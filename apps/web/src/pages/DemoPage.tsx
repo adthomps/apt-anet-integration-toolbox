@@ -1,0 +1,212 @@
+import React from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { ShieldCheck, ShieldAlert, PlayCircle, ExternalLink } from 'lucide-react';
+
+import { methodData } from '@/data';
+import MethodTopNav from '@/components/MethodTopNav';
+import { Badge } from '@/components/ui/badge';
+import AcceptCustomerForm from '@/components/AcceptCustomerForm';
+import AcceptJSForm from '@/components/AcceptJSForm';
+import AcceptUIForm from '@/components/AcceptUIForm';
+import AcceptHostedForm from '@/components/AcceptHostedForm';
+
+import NotFound from './NotFound';
+
+
+// Helper for badge color
+const getBadgeClass = (type?: string) => {
+  if (type === 'saq-a') return 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30';
+  if (type === 'saq-aep') return 'bg-amber-500/20 text-amber-700 border-amber-500/40';
+  return 'bg-gray-500/10 text-gray-600 border-gray-500/30';
+};
+
+// Reusable Hero/Header Section (moved out of DemoPage to avoid re-creation)
+interface DemoHeroProps {
+  method: any;
+}
+const DemoHero: React.FC<DemoHeroProps> = ({ method }) => (
+  <div className="space-y-6">
+    <div className="flex items-center gap-3 flex-wrap">
+      <h1 className="text-3xl font-bold">{method.name} Demo</h1>
+      <Badge
+        variant="outline"
+        className={`gap-1 ${getBadgeClass(method.badge?.type)}`}
+      >
+        {method.badge?.type === 'saq-a' ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
+        {method.badge.text}
+      </Badge>
+    </div>
+    <p className="text-muted-foreground max-w-2xl">{method.description}</p>
+    {method.tags && (
+      <div className="flex gap-2 pt-2">
+        {method.tags.map((tag: string) => (
+          <Badge key={tag} variant="outline" className="text-xs">{tag}</Badge>
+        ))}
+      </div>
+    )}
+    {/* Demo & Sandbox info card */}
+    <div className="w-full mt-4">
+      <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
+        <PlayCircle className="h-6 w-6 text-blue-500 mt-1" />
+        <div>
+          <div className="font-semibold text-base text-foreground">Demo & Sandbox</div>
+          <div className="text-muted-foreground text-base">Try out {method.name} and other payment flows in a safe sandbox environment. No real transactions are processed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+const hostedDemoCards: Record<string, Array<{ title: string; description: string; href: string; external?: boolean; form?: { action: string; linkId: string } }>> = {
+  simpleCheckout: [
+    {
+      title: 'Simple Checkout Demo - Product',
+      description: 'Hosted product checkout using a sandbox Simple Checkout payment button.',
+      href: 'https://scotest.Authorize.net/payment/CatalogPayment.aspx',
+      external: true,
+      form: {
+        action: 'https://scotest.Authorize.net/payment/CatalogPayment.aspx',
+        linkId: 'a6247877-00b6-4ea6-b5a6-028025000d15',
+      },
+    },
+    {
+      title: 'Simple Checkout Demo - VAP',
+      description: 'Hosted Simple Checkout payment button for a second sandbox catalog item.',
+      href: 'https://scotest.Authorize.net/payment/CatalogPayment.aspx',
+      external: true,
+      form: {
+        action: 'https://scotest.Authorize.net/payment/CatalogPayment.aspx',
+        linkId: '575b9479-2ed3-4535-befc-022dc1fc48b8',
+      },
+    },
+  ],
+  invoicing: [
+    {
+      title: 'Invoicing Demo',
+      description: 'Sandbox invoice payment page showing the customer view-and-pay experience.',
+      href: 'https://invoicetest.authorize.net/Invoicing/UI/#/viewandpay/gIxybnoRK7yPZuREPOXstwztuzy4r2NF5l1ozIJy7KPEBYu8DhCMHnvM7Rj424q7',
+      external: true,
+    },
+  ],
+  sim: [
+    {
+      title: 'SIM - Receipt Link Demo',
+      description: 'Receipt link flow where the customer opens a merchant-hosted receipt view.',
+      href: '/dpm-sim/link.html',
+    },
+    {
+      title: 'SIM - Receipt Post Demo',
+      description: 'Receipt data posted back to a merchant endpoint after payment completion.',
+      href: '/dpm-sim/post.html',
+    },
+    {
+      title: 'SIM - Receipt Get Demo',
+      description: 'Receipt data returned to a merchant endpoint by query string.',
+      href: '/dpm-sim/get.html',
+    },
+    {
+      title: 'SIM - Relay Response Demo',
+      description: 'Relay response flow that returns the customer to the merchant site.',
+      href: '/dpm-sim/relay.html',
+    },
+  ],
+  dpm: [
+    {
+      title: 'DPM - Hosted Payment Demo',
+      description: 'Direct Post Method demo with a merchant-hosted form posting to Authorize.Net.',
+      href: '/dpm-sim/dpm.html',
+    },
+  ],
+};
+
+const HostedDemoGrid: React.FC<{ cards: typeof hostedDemoCards[string] }> = ({ cards }) => (
+  <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {cards.map((card) => (
+      <div key={card.title} className="border rounded-lg bg-card p-4 flex flex-col gap-2 shadow">
+        <div className="font-semibold text-primary">{card.title}</div>
+        <div className="text-muted-foreground text-sm mb-2">{card.description}</div>
+        {card.form ? (
+          <form name="PrePage" method="post" action={card.form.action} target="_blank" className="inline-block">
+            <input type="hidden" name="LinkId" value={card.form.linkId} />
+            <button type="submit" className="bg-muted text-foreground px-3 py-1 rounded font-semibold shadow hover:bg-muted/80 text-center">
+              Try Demo <ExternalLink className="inline align-text-bottom ml-1 w-4 h-4" aria-label="Opens external site" />
+            </button>
+          </form>
+        ) : (
+          <a
+            className="bg-muted text-foreground px-3 py-1 rounded font-semibold shadow hover:bg-muted/80 text-center"
+            href={card.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Try Demo <ExternalLink className="inline align-text-bottom ml-1 w-4 h-4" aria-label="Opens external site" />
+          </a>
+        )}
+      </div>
+    ))}
+  </div>
+);
+
+const DemoPage: React.FC = () => {
+  const { methodId } = useParams<{ methodId?: string }>();
+  const navigate = useNavigate();
+
+  const rawMethodKey = methodId ?? '';
+  const methodKey = rawMethodKey.toLowerCase() === 'simplecheckout' ? 'simpleCheckout' : rawMethodKey.toLowerCase();
+  const method = methodData[methodKey];
+  if (!method) {
+    return <NotFound />;
+  }
+
+
+  // DRY: Map methodKey to form component
+  const demoForms: Record<string, React.ComponentType<any>> = {
+    acceptcustomer: AcceptCustomerForm,
+    acceptui: AcceptUIForm,
+    acceptjs: AcceptJSForm,
+    accepthosted: AcceptHostedForm,
+  };
+
+  const DemoForm = demoForms[methodKey];
+  if (DemoForm) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
+        <div className="max-w-5xl mx-auto space-y-8">
+          <MethodTopNav activeTab="demo" />
+          <DemoHero method={method} />
+          <div className="mt-8">
+            <DemoForm
+              onBack={() => navigate('/')}
+              onOverview={() => navigate(`/overview/${methodId}`)}
+              onApi={() => navigate(`/api/${methodId}`)}
+              onGuides={() => navigate(`/guides/${methodId}`)}
+              onAI={() => navigate(`/ai/${methodId}`)}
+              onDiagram={() => navigate(`/diagrams/${methodId}`)}
+              onDemo={() => navigate(`/demo/${methodId}`)}
+              activeTab="demo"
+              hideHero
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const cards = hostedDemoCards[methodKey];
+  if (cards) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
+        <div className="max-w-5xl mx-auto space-y-8">
+          <MethodTopNav activeTab="demo" />
+          <DemoHero method={method} />
+          <HostedDemoGrid cards={cards} />
+        </div>
+      </div>
+    );
+  }
+
+  // Fallback: render NotFound page if no demo is found for the method
+  return <NotFound />;
+};
+
+export default DemoPage;

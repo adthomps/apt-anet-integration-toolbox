@@ -1,0 +1,123 @@
+[
+  {
+    "feature": "Primary use case",
+    "acceptJs": "Custom checkout with full UI control",
+    "acceptUi": "Hosted payment modal with fast integration",
+    "acceptHosted": "Fully hosted checkout and receipt",
+    "acceptCustomer": "Hosted profile and payment method management",
+    "sim": "Legacy hosted payment form",
+    "dpm": "Merchant-hosted form that posts directly to Authorize.Net",
+    "simpleCheckout": "Buy Now and Donate buttons for simple sales",
+    "invoicing": "Send invoices and accept payments online"
+  },
+  {
+    "feature": "Who hosts payment fields?",
+    "acceptJs": "Merchant site",
+    "acceptUi": "Authorize.Net modal",
+    "acceptHosted": "Authorize.Net",
+    "acceptCustomer": "Authorize.Net",
+    "sim": "Authorize.Net",
+    "dpm": "Merchant site",
+    "simpleCheckout": "Authorize.Net",
+    "invoicing": "Authorize.Net"
+  },
+  {
+    "feature": "Who creates the transaction?",
+    "acceptJs": "Merchant server",
+    "acceptUi": "Merchant server",
+    "acceptHosted": "Authorize.Net",
+    "acceptCustomer": "Merchant server via CIM API",
+    "sim": "Authorize.Net",
+    "dpm": "Authorize.Net after form post",
+    "simpleCheckout": "Authorize.Net",
+    "invoicing": "Authorize.Net"
+  },
+  {
+    "feature": "Tokenization method",
+    "acceptJs": "opaqueData",
+    "acceptUi": "opaqueData",
+    "acceptHosted": "Hosted payment token",
+    "acceptCustomer": "Hosted profile token",
+    "sim": "N/A, legacy form post",
+    "dpm": "N/A, direct form post",
+    "simpleCheckout": "N/A, hosted button flow",
+    "invoicing": "N/A, hosted invoice flow"
+  },
+  {
+    "feature": "Requires server-side API call?",
+    "acceptJs": "Yes",
+    "acceptUi": "Yes",
+    "acceptHosted": "Yes for hosted payment token",
+    "acceptCustomer": "Yes for profile/token operations",
+    "sim": "No",
+    "dpm": "No for basic flow",
+    "simpleCheckout": "No",
+    "invoicing": "No for portal-created invoices"
+  },
+  {
+    "feature": "PCI posture (typical)",
+    "acceptJs": "SAQ A-EP",
+    "acceptUi": "SAQ A",
+    "acceptHosted": "SAQ A",
+    "acceptCustomer": "SAQ A",
+    "sim": "SAQ A",
+    "dpm": "SAQ A-EP",
+    "simpleCheckout": "SAQ A",
+    "invoicing": "SAQ A"
+  },
+  {
+    "feature": "Merchant controls checkout UI?",
+    "acceptJs": "Full",
+    "acceptUi": "Partial button/modal control",
+    "acceptHosted": "Minimal hosted-page settings",
+    "acceptCustomer": "Minimal hosted-profile settings",
+    "sim": "Minimal",
+    "dpm": "Full",
+    "simpleCheckout": "Minimal",
+    "invoicing": "None"
+  },
+  {
+    "feature": "Supports cards",
+    "acceptJs": "Yes",
+    "acceptUi": "Yes",
+    "acceptHosted": "Yes",
+    "acceptCustomer": "Yes",
+    "sim": "Yes",
+    "dpm": "Yes",
+    "simpleCheckout": "Yes",
+    "invoicing": "Yes"
+  },
+  {
+    "feature": "Supports eCheck / ACH",
+    "acceptJs": "Yes",
+    "acceptUi": "Optional",
+    "acceptHosted": "Yes",
+    "acceptCustomer": "Yes",
+    "sim": "Yes",
+    "dpm": "Yes",
+    "simpleCheckout": "No",
+    "invoicing": "No"
+  },
+  {
+    "feature": "Supports saved payment methods",
+    "acceptJs": "Via CIM with custom UI",
+    "acceptUi": "Via CIM with custom UI",
+    "acceptHosted": "Pay with saved profile",
+    "acceptCustomer": "Yes, main use case",
+    "sim": "No",
+    "dpm": "No",
+    "simpleCheckout": "No",
+    "invoicing": "No"
+  },
+  {
+    "feature": "Recommended for new projects?",
+    "acceptJs": "Only if custom UI is needed",
+    "acceptUi": "Yes, for modal checkout",
+    "acceptHosted": "Yes, for fully hosted checkout",
+    "acceptCustomer": "Yes, for profile management",
+    "sim": "No, legacy",
+    "dpm": "No, legacy",
+    "simpleCheckout": "Limited/simple use cases only",
+    "invoicing": "Yes, for invoicing workflows"
+  }
+]

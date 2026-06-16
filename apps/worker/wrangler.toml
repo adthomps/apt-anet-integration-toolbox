@@ -1,0 +1,69 @@
+name = "apt-anet-integration-toolbox-worker"
+main = "src/index.ts"
+compatibility_date = "2026-05-05"
+account_id = "257b7e468437a1105470c725617d9268"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "APT_ANET_INTEGRATION_KV"
+id = "a5829e5d36d94368b282bc21a9535989"  # <-- must match your actual KV namespace ID
+
+[[d1_databases]]
+binding = "APT_ANET_INTEGRATION_D1"
+database_name = "apt_anet_integration_d1"
+database_id = "8edd540e-6ab7-4a22-a953-0a087d71a5c1"
+
+# NOTE: For local dev these bindings may be omitted or set in a separate
+# `[env.dev]`/`[env.production]` section. Use `wrangler d1 create` and the
+# Cloudflare dashboard to obtain real `database_id` and KV `id` values.
+
+[env.production]
+name = "apt-anet-integration-toolbox-worker"
+workers_dev = true
+# No custom routes yet — deploy to workers.dev. Add routes later once a Cloudflare zone is configured.
+
+[env.production.vars]
+# Optional default customer profile id for this environment. Set to the Authorize.net customer profile ID
+# you want the frontend to initialize when no user override is present.
+
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID = "524732491"
+# Allowed CORS origin for frontend (replace with your Pages domain)
+# Example: https://<your-project>.pages.dev or your custom domain
+ALLOWED_ORIGIN = "https://apt-anet-integration-toolbox.pages.dev"
+
+[[env.production.kv_namespaces]]
+binding = "APT_ANET_INTEGRATION_KV"
+id = "a5829e5d36d94368b282bc21a9535989"
+
+[[env.production.d1_databases]]
+binding = "APT_ANET_INTEGRATION_D1"
+database_name = "apt_anet_integration_d1"
+database_id = "8edd540e-6ab7-4a22-a953-0a087d71a5c1"
+
+# For sandbox/local development, use `.dev.vars` (copy from `.dev.vars.example`) or set env vars locally.
+# Do NOT commit real secrets to version control.
+
+[env.sandbox]
+# Sandbox environment — useful for a Cloudflare-deployed sandbox/staging worker.
+# You can set secrets for this env with `wrangler secret put <NAME> --env sandbox`.
+name = "apt-anet-integration-toolbox-worker"
+workers_dev = false
+
+[env.sandbox.vars]
+# Optional default customer profile id for sandbox/staging. Useful for shared sandbox instances.
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID = "524732491"
+
+[[env.sandbox.kv_namespaces]]
+binding = "APT_ANET_INTEGRATION_KV"
+id = "a5829e5d36d94368b282bc21a9535989"
+
+[[env.sandbox.d1_databases]]
+binding = "APT_ANET_INTEGRATION_D1"
+database_name = "apt_anet_integration_d1"
+database_id = "8edd540e-6ab7-4a22-a953-0a087d71a5c1"
+
+# Sandbox secrets: optional — set via Wrangler or keep local in `workers/.dev.vars`.
+# Examples:
+# wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env sandbox
+# wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env sandbox
+# wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env sandbox

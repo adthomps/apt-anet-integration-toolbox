@@ -1,0 +1,65 @@
+# Architecture
+
+## System Shape
+
+`apt-anet-integration-toolbox` is a pnpm monorepo with one React web app, one Cloudflare Worker API, and shared packages for config, UI, and utilities.
+
+- `apps/web`: Vite, React, TypeScript, Tailwind, shadcn-compatible UI, method content, demos, and public simulator assets.
+- `apps/worker`: Hono-based Cloudflare Worker exposing retained Authorize.Net sandbox/demo routes under `/api/*`.
+- `packages/config`: shared runtime names, route constants, and deployment-facing config.
+- `packages/ui`: shared UI primitives.
+- `packages/utils`: pure shared helpers.
+- `docs`: APT adoption records, project context, and preserved hosted-toolbox reference material.
+
+## Method Scope
+
+The unified method registry is limited to:
+
+- `acceptjs`
+- `acceptui`
+- `accepthosted`
+- `acceptcustomer`
+- `sim`
+- `dpm`
+- `simpleCheckout`
+- `invoicing`
+
+Unified Checkout and Visa webhook flows were removed from this consolidation pass because they were incomplete.
+
+## Runtime Flow
+
+1. Users browse method overviews, demos, guides, API examples, AI prompts, and diagrams in the web app.
+2. Demo components call `apps/web/src/lib/api.ts`.
+3. The API helper sends requests to the Worker under `/api/*`.
+4. Worker routes validate and normalize inputs, call Authorize.Net sandbox APIs where applicable, and return stable JSON envelopes for API-style endpoints.
+5. Hosted legacy return routes may return HTML/text to model browser form return behavior.
+6. D1 and KV bindings support retained payment/session metadata where routes need persistence.
+
+## Worker API Boundary
+
+JSON endpoints should return:
+
+```json
+{ "success": true, "data": {} }
+```
+
+or:
+
+```json
+{ "success": false, "error": { "code": "INVALID_INPUT", "message": "Safe message" } }
+```
+
+Hosted browser-return endpoints are exempt when HTML/text is the intended integration behavior.
+
+## Cloudflare Resources
+
+- Pages project: `apt-anet-integration-toolbox`
+- Worker: `apt-anet-integration-toolbox-worker`
+- KV binding: `APT_ANET_INTEGRATION_KV`
+- D1 binding: `APT_ANET_INTEGRATION_D1`
+
+Production resource creation and secret rotation are deployment activities, not automatic repo operations.
+
+## Security Boundary
+
+The repo is a sandbox/reference toolbox. It must not store raw cardholder data, real Authorize.Net credentials, or production webhook secrets. Any production hardening must include a separate security review before deployment.

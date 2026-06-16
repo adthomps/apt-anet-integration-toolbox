@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>APT Portfolio - SIM Simple Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 2em auto;
+        }
+
+        .form-group {
+            margin-bottom: 1em;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.3em;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 0.5em;
+        }
+
+        .btn {
+            padding: 0.5em 1.5em;
+            font-size: 1em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Authorize.net SIM Simple Form</h2>
+        <div style="margin-bottom: 1em;">
+            <label for="sandboxSelect"><strong>Sandbox Environment:</strong></label>
+            <select id="sandboxSelect" style="margin-left: 0.5em;">
+                <option value="standard">Standard</option>
+                <option value="vap">VAP</option>
+            </select>
+        </div>
+        <form id="transactTestForm" name="transactTestForm" method="post"
+            action="https://test.Authorize.net/gateway/transact.dll">
+            <!-- Fields will be injected here -->
+            <div id="fieldsContainer"></div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+
+    <!-- Inline fingerprint logic for HMAC-MD5 and SHA-512 -->
+    <script type="text/javascript">
+        /**
+         * Generates a fingerprint and stores it in x_fp_hash input box (HMAC-MD5).
+         * @param {HTMLFormElement} form - The payment form element
+         * Requires x_tran_key, x_fp_hash, x_fp_timestamp, x_fp_sequence, x_login, x_amount, x_currency_code.
+         */
+        function generateFingerprintHMAC(form) {
+            if (!form.x_tran_key || !form.x_fp_hash || !form.x_fp_timestamp || !form.x_fp_sequence || !form.x_login || !form.x_amount || !form.x_currency_code) {
+                console.error("Missing required fields for HMAC fingerprint generation.");
+                return;
+            }
+            form.x_fp_timestamp.value = GetSecondsSince1970();
+            var strhash = `${form.x_login.value}^${form.x_fp_sequence.value}^${form.x_fp_timestamp.value}^${form.x_amount.value}^${form.x_currency_code.value}`;
+            var fingerprint = HMAC(form.x_tran_key.value, strhash);
+            form.x_fp_hash.value = fingerprint;
+        }
+
+        /**
+         * Generates a fingerprint and stores it in x_fp_hash input box (SHA-512).
+         * @param {HTMLFormElement} form - The payment form element
+         * Requires i_signature_key, x_fp_hash, x_fp_timestamp, x_fp_sequence, x_login, x_amount, x_currency_code.
+         */
+        function generateFingerprintSHA512(form) {
+            if (!form.i_signature_key || !form.x_fp_hash || !form.x_fp_timestamp || !form.x_fp_sequence || !form.x_login || !form.x_amount || !form.x_currency_code) {
+                console.error("Missing required fields for SHA-512 fingerprint generation.");
+                return;
+            }
+            form.x_fp_timestamp.value = GetSecondsSince1970();
+            var strhash = `${form.x_login.value}^${form.x_fp_sequence.value}^${form.x_fp_timestamp.value}^${form.x_amount.value}^${form.x_currency_code.value}`;
+            var sha = new sha("SHA-512", "TEXT");
+            sha.setHMACKey(form.i_signature_key.value, "HEX");
+            sha.update(strhash);
+            var fingerprint = sha.getHMAC("HEX");
+            form.x_fp_hash.value = fingerprint;
+        }
+
+        function logLegacyPostPayload(form) {
+            var pairs = [];
+            for (var i = 0; i < form.elements.length; i++) {
+                var el = form.elements[i];
+                if (el.name && el.value !== undefined) {
+                    pairs.push(encodeURIComponent(el.name) + '=' + encodeURIComponent(el.value));
+                }
+            }
+            var payloadString = pairs.join('&');
+            console.log('Legacy SIM POST payload:', payloadString);
+        }
+    </script>
+    <script src="scripts/md5.modern.js"></script>
+    <script src="scripts/sha.modern.js"></script>
+    <script src="scripts/slinklib.js"></script>
+
+    <script>
+        // -------------------------------------------------------------------------
+        // Minimal field definitions for SIM form
+        // -------------------------------------------------------------------------
+        const SANDBOXES = {
+            standard: {
+                apiLogin: "QOAA0OCC$aP94Nn8t528",
+                tranKey: "5SaT35b9D4h7kZP6",
+                action: "https://test.Authorize.net/gateway/transact.dll"
+            },
+            vap: {
+                apiLogin: "8q57jTU8u",
+                tranKey: "246N2eh26UrE95cp",
+                action: "https://test.Authorize.net/gateway/transact.dll"
+            }
+        };
+        let currentSandbox = 'standard';
+        let TRAN_KEY = SANDBOXES[currentSandbox].tranKey;
+        let fields = [
+            { id: "x_login", label: "Login ID", value: SANDBOXES[currentSandbox].apiLogin },
+            { id: "x_fp_sequence", label: "Sequence", value: "1" },
+            { id: "x_fp_timestamp", label: "Timestamp", value: "" },
+            { id: "x_fp_hash", label: "Fingerprint Hash", value: "" },
+            { id: "x_type", label: "Type", value: "auth_capture" },
+            { id: "x_currency_code", label: "Currency Code", value: "USD" },
+            { id: "x_amount", label: "Amount", value: "5" },
+            { id: "x_invoice_num", label: "Invoice Number", value: "" },
+            { id: "x_cust_id", label: "Customer ID", value: "A123" },
+            { id: "x_description", label: "Description", value: "SIM Test Sandbox - OCC" },
+            { id: "x_line_item", label: "Line Item", value: "item1<|>golf balls<|><|>2<|>18.95<|>Y" },
+            { id: "x_show_form", label: "Show Form", value: "payment_form" },
+            { id: "x_response_format", label: "Response Format", value: "0" },
+            { id: "x_duplicate_window", label: "Duplicate Window", value: "0" },
+            { id: "x_return_policy_url", label: "Return Policy URL", value: "https://www.Authorize.net" },
+            { id: "x_cancel_url_text", label: "Cancel URL Text", value: "Cancel Order" },
+            { id: "x_cancel_url", label: "Cancel URL", value: "https://www.Authorize.net" },
+            { id: "x_receipt_link_method", label: "Receipt Link Method", value: "post" },
+            { id: "x_receipt_link_text", label: "Receipt Link Text", value: "Receipt Link" },
+            { id: "x_receipt_link_url", label: "Receipt Link URL", value: "https://adthomps.github.io/product.html" },
+            { id: "x_relay_response", label: "Relay Response", value: "true"},
+            { id: "x_relay_url", label: "Relay Response Url", value: "https://anetreplayresponse.apt-account.workers.dev/" }
+        ];
+
+        // Render fields on page load
+        function renderFields() {
+            const container = document.getElementById('fieldsContainer');
+            container.innerHTML = '';
+            fields.forEach(field => {
+                const div = document.createElement('div');
+                div.className = 'form-group';
+                div.innerHTML = `
+          <label for="${field.id}">${field.label}</label>
+          <input type="text" id="${field.id}" name="${field.id}" value="${field.value || ''}" />
+        `;
+                container.appendChild(div);
+            });
+            // Auto-generate random invoice number
+            const invoice = document.getElementById('x_invoice_num');
+            if (invoice) invoice.value = Math.floor(Math.random() * 1e8).toString();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFields();
+            // Listen for sandbox switch
+            document.getElementById('sandboxSelect').addEventListener('change', function (e) {
+                currentSandbox = this.value;
+                TRAN_KEY = SANDBOXES[currentSandbox].tranKey;
+                fields[0].value = SANDBOXES[currentSandbox].apiLogin;
+                document.getElementById('transactTestForm').action = SANDBOXES[currentSandbox].action;
+                renderFields();
+            });
+        });
+
+        // Generate fingerprint before form submission
+        document.getElementById('transactTestForm').addEventListener('submit', function (e) {
+            // Set timestamp
+            const tsField = document.getElementById('x_fp_timestamp');
+            if (tsField) tsField.value = GetSecondsSince1970();
+            // Build fingerprint string
+            const login = document.getElementById('x_login').value;
+            const sequence = document.getElementById('x_fp_sequence').value;
+            const timestamp = document.getElementById('x_fp_timestamp').value;
+            const amount = document.getElementById('x_amount').value;
+            const currency = document.getElementById('x_currency_code').value;
+            const strhash = `${login}^${sequence}^${timestamp}^${amount}^${currency}`;
+            const hashValue = HMAC(TRAN_KEY, strhash);
+            const fpField = document.getElementById('x_fp_hash');
+            if (fpField) fpField.value = hashValue;
+        });
+    </script>
+</body>
+
+</html>

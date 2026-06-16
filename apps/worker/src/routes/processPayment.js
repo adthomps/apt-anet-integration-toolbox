@@ -1,0 +1,188 @@
+// workers/src/routes/processPayment.js
+// Secure, PCI-compliant /process-payment endpoint for AcceptJS/AcceptUI
+import { z } from 'zod';
+import { isProductionEnv, logDebug, logError, logInfo } from '../utils/safeLogger.js';
+
+const processPaymentSchema = z.object({
+  opaqueData: z.object({
+    dataDescriptor: z.string().optional(),
+    dataValue: z.string().min(1),
+  }),
+  amount: z.union([z.string().min(1), z.number().positive()]).optional(),
+  customerInfo: z
+    .object({
+      amount: z.union([z.string().min(1), z.number().positive()]).optional(),
+    })
+    .optional(),
+});
+
+/**
+ * Registers the /process-payment endpoint on the Hono app.
+ * Handles both sandbox and production Authorize.net environments based on env.
+ *
+ * Expects body: {
+ *   opaqueData: { dataDescriptor, dataValue },
+ *   amount: string | number,
+ *   ...
+ * }
+ */
+export function registerProcessPaymentRoute(app) {
+  app.post('/process-payment', async (c) => {
+    // Enable debug mode if ?debugMode=true is present
+    const url = new URL(c.req.url);
+    const requestedDebugMode = url.searchParams.get('debugMode') === 'true';
+    const env = c.env.AUTHORIZE_NET_ENVIRONMENT || 'sandbox';
+    const apiLoginId = c.env.AUTHORIZE_NET_API_LOGIN_ID;
+    const transactionKey = c.env.AUTHORIZE_NET_TRANSACTION_KEY;
+    const isSandbox = !isProductionEnv(env);
+    const debugMode = requestedDebugMode && isSandbox;
+    const endpoint = isSandbox
+      ? 'https://apitest.authorize.net/xml/v1/request.api'
+      : 'https://api2.authorize.net/xml/v1/request.api';
+
+    logInfo('process-payment', 'Handler invoked', {
+      env,
+      hasApiLoginId: Boolean(apiLoginId),
+      endpoint,
+      debugMode,
+    });
+
+    let body;
+    let debugInfo = {};
+    try {
+      const rawBody = await c.req.json();
+      const parsed = processPaymentSchema.safeParse(rawBody);
+      if (!parsed.success) {
+        return c.json({ success: false, error: 'Invalid request payload', details: parsed.error.flatten() }, 400);
+      }
+      body = parsed.data;
+      const safeBody = {
+        ...body,
+        opaqueData: {
+          ...body.opaqueData,
+          dataValue: '[REDACTED]',
+        },
+      };
+      logDebug('process-payment', 'Request body received', safeBody, debugMode);
+      if (debugMode) debugInfo.requestBody = safeBody;
+    } catch {
+      logInfo('process-payment', 'Invalid JSON body');
+      return c.json({ success: false, error: 'Invalid JSON body' }, 400);
+    }
+    if (!body || !body.opaqueData || !body.opaqueData.dataValue) {
+      return c.json({ success: false, error: 'Missing or invalid payment token (opaqueData)' }, 400);
+    }
+    // Accept amount from either top-level or customerInfo.amount
+    let amount = body.amount;
+    if (!amount && body.customerInfo && body.customerInfo.amount) {
+      amount = body.customerInfo.amount;
+    }
+    if (!amount) {
+      return c.json({ success: false, error: 'Missing amount' }, 400);
+    }
+    // Build Authorize.net createTransactionRequest
+    const payload = {
+      createTransactionRequest: {
+        merchantAuthentication: {
+          name: apiLoginId,
+          transactionKey,
+        },
+        transactionRequest: {
+          transactionType: 'authCaptureTransaction',
+          amount,
+          payment: {
+            opaqueData: body.opaqueData,
+          },
+        },
+      },
+    };
+
+    // Log and store the payload being sent
+    logDebug('process-payment', 'Payload to Authorize.net prepared', {
+      ...payload,
+      createTransactionRequest: {
+        ...payload.createTransactionRequest,
+        merchantAuthentication: {
+          name: '[REDACTED]',
+          transactionKey: '[REDACTED]',
+        },
+      },
+    }, debugMode);
+    if (debugMode) debugInfo.apiPayload = payload;
+
+    let apiResponseRaw = null;
+    let apiResponseParsed = null;
+    try {
+      // Log step: about to send request
+      if (debugMode) debugInfo.step = 'Sending request to Authorize.net';
+      const apiRes = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json, text/xml, application/xml',
+        },
+        body: JSON.stringify(payload)
+      });
+      apiResponseRaw = await apiRes.text();
+      // Log the raw response
+      logDebug('process-payment', 'Raw response from Authorize.net', { apiResponseRaw }, debugMode);
+      // Strip BOM and invisible characters before parsing
+      let cleanResponse = apiResponseRaw.replace(/^[\uFEFF\u200B\u200C\u200D\u200E\u200F]+/, '');
+      // Try to parse as JSON
+      try {
+        apiResponseParsed = JSON.parse(cleanResponse);
+      } catch (parseErr) {
+        debugInfo.parseError = parseErr && parseErr.message ? parseErr.message : String(parseErr);
+        // Try to extract resultCode and message from XML if present
+        const resultCodeMatch = cleanResponse.match(/<resultCode>([^<]+)<\/resultCode>/);
+        const codeMatch = cleanResponse.match(/<code>([^<]+)<\/code>/);
+        const textMatch = cleanResponse.match(/<text>([^<]+)<\/text>/);
+        if (resultCodeMatch) {
+          apiResponseParsed = {
+            messages: {
+              resultCode: resultCodeMatch[1],
+              message: [
+                {
+                  code: codeMatch ? codeMatch[1] : '',
+                  text: textMatch ? textMatch[1] : '',
+                },
+              ],
+            },
+          };
+        }
+      }
+      if (!apiRes.ok) {
+        debugInfo.apiError = `Status: ${apiRes.status} ${apiRes.statusText}`;
+        debugInfo.apiErrorBody = apiResponseRaw;
+      }
+      if (!apiResponseRaw) {
+        debugInfo.apiResponseRaw = 'No response received from Authorize.net';
+      } else {
+        debugInfo.apiResponseRaw = apiResponseRaw;
+      }
+      debugInfo.apiResponseParsed = apiResponseParsed;
+      // Log the parsed response
+      logDebug('process-payment', 'Parsed response', { apiResponseParsed }, debugMode);
+      // Always return debugInfo, even on failure
+      if (apiResponseParsed && apiResponseParsed.messages && apiResponseParsed.messages.resultCode === 'Ok') {
+        return c.json({ success: true, gatewayResponse: apiResponseParsed, debugInfo: debugMode ? debugInfo : {} });
+      } else {
+        // Attach gateway error message if present
+        if (apiResponseParsed && apiResponseParsed.messages && apiResponseParsed.messages.message) {
+          debugInfo.gatewayMessages = apiResponseParsed.messages.message;
+        }
+        if (!Object.keys(debugInfo).length) {
+          debugInfo.status = 'Payment failed, no additional error details returned.';
+        }
+        return c.json({ success: false, gatewayResponse: apiResponseParsed, debugInfo: debugMode ? debugInfo : { status: 'Payment failed, no debug info.' } });
+      }
+    } catch (err) {
+      logError('process-payment', 'Error from payment gateway', { error: String(err) });
+      debugInfo.error = String(err);
+      if (!Object.keys(debugInfo).length) {
+        debugInfo.status = 'Payment failed, no additional error details returned.';
+      }
+      return c.json({ success: false, error: 'Payment gateway error', details: String(err), debugInfo: debugMode ? debugInfo : { status: 'Payment failed, no debug info.' } }, 502);
+    }
+  });
+}

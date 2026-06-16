@@ -1,0 +1,41 @@
+---
+project: apt-anet-integration-toolbox
+purpose: Unified Authorize.Net integration toolbox for retained sandbox/demo methods.
+audience:
+  - developers
+  - integration reviewers
+  - APT maintainers
+adoption_mode: apply
+principles_demonstrated:
+  - thinking-before-building
+  - design-complete-behavior
+  - api-first
+  - security-built-in
+  - validate-before-release
+maturity: active
+showcase: false
+---
+
+# Project Profile
+
+## Purpose
+
+`apt-anet-integration-toolbox` combines retained Accept Suite and hosted Authorize.Net method references into one app with shared docs, demos, content, and Cloudflare Worker sandbox endpoints.
+
+## Audience
+
+- Developers implementing or reviewing Authorize.Net integrations.
+- Maintainers validating Cloudflare Pages and Workers behavior.
+- APT reviewers checking docs, architecture, security, and AI-readiness evidence.
+
+## Adoption Mode
+
+Apply. The repo follows APT principles while keeping project-specific docs and selected portable AI assets locally.
+
+## Maturity
+
+Active. The repo builds and tests locally, but production Cloudflare resources and real secrets are not created by this alignment pass.
+
+## Learning Value
+
+This project demonstrates how to consolidate related integration toolboxes while preserving method boundaries, route contracts, sandbox safety, and validation evidence.

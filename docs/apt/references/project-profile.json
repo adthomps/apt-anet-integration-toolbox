@@ -1,0 +1,19 @@
+{
+  "project": "apt-anet-integration-toolbox",
+  "purpose": "Unified Authorize.Net integration toolbox for retained sandbox and demo methods.",
+  "audience": [
+    "developers",
+    "integration reviewers",
+    "APT maintainers"
+  ],
+  "adoption_mode": "apply",
+  "principles_demonstrated": [
+    "thinking-before-building",
+    "design-complete-behavior",
+    "api-first",
+    "security-built-in",
+    "validate-before-release"
+  ],
+  "maturity": "active",
+  "showcase": false
+}

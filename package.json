@@ -1,0 +1,29 @@
+{
+  "name": "apt-anet-integration-toolbox",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @apt-anet-integration/web dev",
+    "dev:web": "pnpm --filter @apt-anet-integration/web dev",
+    "dev:worker": "pnpm --filter @apt-anet-integration/worker dev",
+    "dev:all": "pnpm -r --parallel --filter @apt-anet-integration/web --filter @apt-anet-integration/worker dev",
+    "build": "pnpm -r --filter @apt-anet-integration/* --if-present build",
+    "lint": "pnpm -r --filter @apt-anet-integration/* --if-present lint",
+    "typecheck": "pnpm -r --filter @apt-anet-integration/* --if-present typecheck",
+    "test": "pnpm -r --filter @apt-anet-integration/* --if-present test",
+    "check:design": "pnpm --filter @apt-anet-integration/web run check:design",
+    "validate:ai": "node ../apt-principles/scripts/validate-ai-readiness.mjs --repo-root . --json",
+    "validate:apt": "node scripts/validate-apt-readiness.mjs",
+    "preview": "pnpm --filter @apt-anet-integration/web preview",
+    "deploy:worker": "pnpm --filter @apt-anet-integration/worker run deploy"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

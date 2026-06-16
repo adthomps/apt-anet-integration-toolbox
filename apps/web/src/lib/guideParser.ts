@@ -1,0 +1,169 @@
+/**
+ * Parse markdown content into structured guide format.
+ * Preserves raw markdown for full rendering.
+ */
+
+export interface ParsedGuide {
+  title: string;
+  description: string;
+  rawMarkdown: string; // Full raw markdown content for rendering
+  sections?: {
+    whenToUse?: string[];
+    whatYouMustDo?: string[];
+    coreFlow?: string[];
+    content?: string;
+  };
+}
+
+/**
+ * Extract list items from lines (handles markdown list format)
+ */
+function extractListItems(lines: string[]): string[] {
+  return lines
+    .map(line => line.trim())
+    .filter(line => line.startsWith('- ') || line.startsWith('* ') || /^\d+\.\s/.test(line))
+    .map(line => line.replace(/^[-*]\s+/, '').replace(/^\d+\.\s+/, ''));
+}
+
+/**
+ * Get content after title (everything except the # title line)
+ */
+function getContentAfterTitle(markdown: string): string {
+  const lines = markdown.trim().split('\n');
+  let titleLineIndex = -1;
+  
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (line.startsWith('# ')) {
+      titleLineIndex = i;
+      break;
+    }
+  }
+  
+  if (titleLineIndex === -1) return markdown;
+  
+  // Return everything after the title line, skipping empty lines immediately after
+  const afterTitle = lines.slice(titleLineIndex + 1);
+  const firstNonEmptyIndex = afterTitle.findIndex(l => l.trim());
+  if (firstNonEmptyIndex === -1) return '';
+  
+  return afterTitle.slice(firstNonEmptyIndex).join('\n');
+}
+
+/**
+ * Parse a single markdown file into a guide object.
+ */
+export function parseGuideMarkdown(markdown: string): ParsedGuide {
+  const lines = markdown.trim().split('\n');
+  
+  // Extract title (first # heading)
+  let title = '';
+  let titleLineIndex = 0;
+  
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (line.startsWith('# ')) {
+      title = line.slice(2).trim();
+      titleLineIndex = i;
+      break;
+    }
+  }
+  
+  // Find all ## headings and their content
+  const sectionMap: Record<string, { startLine: number; endLine: number }> = {};
+  const sectionOrder: string[] = [];
+  
+  for (let i = titleLineIndex + 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (line.startsWith('## ')) {
+      const sectionName = line.slice(3).trim().toLowerCase();
+      sectionOrder.push(sectionName);
+      sectionMap[sectionName] = { startLine: i + 1, endLine: lines.length };
+      
+      // Update previous section's end line
+      if (sectionOrder.length > 1) {
+        const prevSection = sectionOrder[sectionOrder.length - 2];
+        sectionMap[prevSection].endLine = i;
+      }
+    }
+  }
+  
+  // Helper to get section lines
+  const getSectionLines = (sectionName: string): string[] => {
+    const section = sectionMap[sectionName];
+    if (!section) return [];
+    return lines.slice(section.startLine, section.endLine);
+  };
+  
+  // Extract description (first paragraph after title, up to first ## or empty line block)
+  let descriptionEnd = lines.length;
+  let foundNonEmpty = false;
+  
+  for (let i = titleLineIndex + 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (line.startsWith('## ')) {
+      descriptionEnd = i;
+      break;
+    }
+    if (line) {
+      foundNonEmpty = true;
+    } else if (foundNonEmpty) {
+      // Found empty line after content - this ends the description
+      descriptionEnd = i;
+      break;
+    }
+  }
+  
+  const description = lines
+    .slice(titleLineIndex + 1, descriptionEnd)
+    .map(l => l.trim())
+    .filter(l => l)
+    .join(' ');
+  
+  // Build sections object (for backward compatibility)
+  const sections: ParsedGuide['sections'] = {};
+  
+  // When to use
+  const whenToUseLines = getSectionLines('when to use accept.js (custom fields)');
+  if (whenToUseLines.length > 0) {
+    sections.whenToUse = extractListItems(whenToUseLines);
+  }
+  
+  // What you must do
+  const whatYouMustDoLines = getSectionLines('what you still must do (server-side)');
+  if (whatYouMustDoLines.length > 0) {
+    sections.whatYouMustDo = extractListItems(whatYouMustDoLines);
+  }
+  
+  // Core flow
+  const coreFlowLines = getSectionLines('core flow');
+  if (coreFlowLines.length > 0) {
+    sections.coreFlow = extractListItems(coreFlowLines);
+  }
+  
+  // General content (for simple guides)
+  if (Object.keys(sections).length === 0 && sectionOrder.length > 0) {
+    const allSectionContent = sectionOrder.map(name => {
+      const sectionLines = getSectionLines(name);
+      return `**${name.charAt(0).toUpperCase() + name.slice(1)}:**\n${sectionLines.join('\n')}`;
+    }).join('\n\n');
+    sections.content = allSectionContent;
+  }
+  
+  // Get raw markdown content (everything after title for rendering)
+  const rawMarkdown = getContentAfterTitle(markdown);
+  
+  return {
+    title,
+    description,
+    rawMarkdown,
+    sections: Object.keys(sections).length > 0 ? sections : undefined,
+  };
+}
+
+/**
+ * Parse multiple markdown files into guides array.
+ */
+export function parseGuidesFromMarkdown(markdownFiles: string[]): ParsedGuide[] {
+  return markdownFiles.map(parseGuideMarkdown);
+}

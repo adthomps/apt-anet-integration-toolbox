@@ -1,0 +1,57 @@
+// Simple Checkout Product Content Registry
+// This file registers all Simple Checkout product content for easy import and usage in the app.
+
+import overviewGuide from './guides/01-overview.md?raw';
+import quickstartGuide from './guides/02-quickstart.md?raw';
+import implementationGuide from './guides/03-implementation.md?raw';
+import testingGuide from './guides/04-testing.md?raw';
+import securityGuide from './guides/05-security.md?raw';
+import errorsGuide from './guides/06-errors.md?raw';
+import faqsGuide from './guides/07-faqs.md?raw';
+import troubleshootingGuide from './guides/08-troubleshooting.md?raw';
+
+import createButtonExample from './api-examples/01-create-button.md?raw';
+import recurringBillingExample from './api-examples/02-recurring-billing.md?raw';
+import testTransactionExample from './api-examples/03-test-transaction.md?raw';
+import errorHandlingExample from './api-examples/04-error-handling.md?raw';
+
+import projectAssistantPrompt from './ai-prompts/01-project-assistant.md?raw';
+import jumpstartAddonPrompt from './ai-prompts/02-jumpstart-addon.md?raw';
+import troubleshooterPrompt from './ai-prompts/03-troubleshooter.md?raw';
+
+import paymentFlowDiagram from './diagrams/01-simplecheckout-flow.md?raw';
+import errorFlowDiagram from './diagrams/02-error-flow.md?raw';
+
+const simpleCheckoutContent = {
+  id: 'simplecheckout',
+  name: 'Authorize.Net Simple Checkout',
+  guides: [
+    overviewGuide,
+    quickstartGuide,
+    implementationGuide,
+    testingGuide,
+    securityGuide,
+    errorsGuide,
+    faqsGuide,
+    troubleshootingGuide,
+  ],
+  apiExamples: [
+    createButtonExample,
+    recurringBillingExample,
+    testTransactionExample,
+    errorHandlingExample,
+  ],
+  aiPrompts: [
+    projectAssistantPrompt,
+    jumpstartAddonPrompt,
+    troubleshooterPrompt,
+  ],
+  diagrams: [
+    paymentFlowDiagram,
+    errorFlowDiagram,
+  ],
+  aiPrompt: '',
+  aiSpecs: '',
+};
+
+export default simpleCheckoutContent;

@@ -1,0 +1,31 @@
+// API Examples - raw markdown imports
+import getHostedProfilePage from './api-examples/01-getHostedProfilePage.md?raw';
+import hostedProfileSettings from './api-examples/02-hostedProfileSettings.md?raw';
+import hostedFormActions from './api-examples/03-hosted-form-actions.md?raw';
+import iframeCommunicator from './api-examples/04-iframe-communicator.md?raw';
+
+// AI Prompts - new structured format
+import projectAssistant from './ai-prompts/01-project-assistant.md?raw';
+import jumpstartAddon from './ai-prompts/02-jumpstart-addon.md?raw';
+import troubleshooter from './ai-prompts/03-troubleshooter.md?raw';
+
+// Guides - raw markdown imports
+import guideOverview from './guides/01-overview.md?raw';
+import guideQuickstart from './guides/02-quickstart.md?raw';
+import guideImplementation from './guides/03-implementation.md?raw';
+import guideTesting from './guides/04-testing.md?raw';
+import guideSecurity from './guides/05-security.md?raw';
+import guideErrors from './guides/06-errors.md?raw';
+import guideFaqs from './guides/07-faqs.md?raw';
+
+// Diagrams - raw markdown imports
+import diagramIntegrationFlow from './diagrams/01-integration-flow.md?raw';
+
+export const acceptcustomerContent = {
+  apiExamples: [getHostedProfilePage, hostedProfileSettings, hostedFormActions, iframeCommunicator],
+  aiPrompt: projectAssistant,
+  aiSpecs: jumpstartAddon,
+  aiPrompts: [projectAssistant, jumpstartAddon, troubleshooter],
+  guides: [guideOverview, guideQuickstart, guideImplementation, guideTesting, guideSecurity, guideErrors, guideFaqs],
+  diagrams: [diagramIntegrationFlow],
+};

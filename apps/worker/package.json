@@ -1,0 +1,27 @@
+{
+  "name": "@apt-anet-integration/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "build": "wrangler deploy --dry-run --env=\"\"",
+    "deploy": "wrangler deploy --env production",
+    "deploy:prod": "wrangler deploy --env production",
+    "pages:deploy": "wrangler pages deploy ../web/dist --project-name apt-anet-integration-toolbox --branch main",
+    "lint": "echo \"worker lint handled by typecheck\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "hono": "^4.7.0",
+    "jose": "^6.1.3",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260504.0",
+    "typescript": "^5.8.3",
+    "vitest": "^1.0.0",
+    "wrangler": "^4.54.0"
+  }
+}
