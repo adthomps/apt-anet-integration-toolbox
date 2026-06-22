@@ -14,7 +14,7 @@ import { ArrowLeft, User, CreditCard, ShieldCheck, AlertCircle, CheckCircle, Loa
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { postJSON } from '@/lib/api';
+import { getJSON, postJSON } from '@/lib/api';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -171,10 +171,11 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
 
   const loadCustomerProfiles = async () => {
     try {
-      const data = await postJSON('/customer-profiles', {});
-      setCustomerProfiles(data || []);
+      const data = await getJSON('/customer-profiles');
+      setCustomerProfiles(Array.isArray(data?.profiles) ? data.profiles : []);
     } catch (error) {
       console.error('Error loading customer profiles:', error);
+      setCustomerProfiles([]);
     }
   };
 
