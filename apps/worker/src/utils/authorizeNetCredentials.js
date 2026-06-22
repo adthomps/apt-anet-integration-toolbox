@@ -74,7 +74,7 @@ export function resolveAuthorizeNetCredentials(env, options = {}) {
 
 export function getAuthorizeNetApiEndpoint(credentialSet) {
   return credentialSet === 'PROD'
-    ? 'https://api2.authorize.net/xml/v1/request.api'
+    ? 'https://api.authorize.net/xml/v1/request.api'
     : 'https://apitest.authorize.net/xml/v1/request.api';
 }
 
