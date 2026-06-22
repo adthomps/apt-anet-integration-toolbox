@@ -49,7 +49,7 @@ export const ScenarioDetail: React.FC<ScenarioDetailProps> = ({ scenario, cards,
     : "";
 
   return (
-    <div className="rounded-xl border bg-white p-4">
+    <div className="rounded-xl border border-border bg-card p-4 shadow-card">
             {/* Customer Profile (if present) */}
             {customer && (
               <div className="mt-4 rounded-lg bg-muted p-3">

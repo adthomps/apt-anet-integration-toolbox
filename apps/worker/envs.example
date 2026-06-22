@@ -1,17 +1,23 @@
 ### SANDBOX_START
 AUTHORIZE_NET_ENVIRONMENT=sandbox
-AUTHORIZE_NET_API_LOGIN_ID=replace-with-sandbox-api-login-id
-AUTHORIZE_NET_TRANSACTION_KEY=replace-with-sandbox-transaction-key
-AUTHORIZE_NET_CLIENT_KEY=replace-with-sandbox-client-key
+AUTHORIZE_NET_API_LOGIN_ID_CAS=replace-with-sandbox-api-login-id
+AUTHORIZE_NET_TRANSACTION_KEY_CAS=replace-with-sandbox-transaction-key
+AUTHORIZE_NET_CLIENT_KEY_CAS=replace-with-sandbox-client-key
+AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP=replace-with-sandbox-vap-api-login-id
+AUTHORIZE_NET_TRANSACTION_KEY_CAS_VAP=replace-with-sandbox-vap-transaction-key
+AUTHORIZE_NET_CLIENT_KEY_CAS_VAP=replace-with-sandbox-vap-client-key
 AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID=524732491
 CORS_ORIGINS=http://localhost:8081
 ### SANDBOX_END
 
 ### PRODUCTION_START
 AUTHORIZE_NET_ENVIRONMENT=production
-AUTHORIZE_NET_API_LOGIN_ID=replace-with-production-api-login-id
-AUTHORIZE_NET_TRANSACTION_KEY=replace-with-production-transaction-key
-AUTHORIZE_NET_CLIENT_KEY=replace-with-production-client-key
+AUTHORIZE_NET_API_LOGIN_ID_PROD=replace-with-production-api-login-id
+AUTHORIZE_NET_TRANSACTION_KEY_PROD=replace-with-production-transaction-key
+AUTHORIZE_NET_CLIENT_KEY_PROD=replace-with-production-client-key
+AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP=replace-with-production-vap-api-login-id
+AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP=replace-with-production-vap-transaction-key
+AUTHORIZE_NET_CLIENT_KEY_PROD_VAP=replace-with-production-vap-client-key
 AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID=replace-with-production-customer-profile-id
 CORS_ORIGINS=https://apt-anet-integration-toolbox.pages.dev
 ### PRODUCTION_END

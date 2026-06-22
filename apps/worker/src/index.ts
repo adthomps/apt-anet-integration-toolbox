@@ -13,6 +13,7 @@ import { handleRequest as handleReceiptGet } from './receipt-get.js';
 import { handleRequest as handleReceiptPost } from './receipt-post.js';
 import { handleRequest as handleRelay } from './relay.js';
 import { handleRequest as handleSilent } from './silent.js';
+import { getAuthorizeNetJsUrl, resolveAuthorizeNetCredentials } from './utils/authorizeNetCredentials.js';
 
 type Bindings = {
   ALLOWED_ORIGIN?: string;
@@ -62,17 +63,21 @@ api.post('/relay', (c) => handleRelay(c.req.raw));
 api.post('/silent-post', (c) => handleSilent(c.req.raw));
 
 api.get('/get-auth-config', async (c) => {
-  const env = c.env.AUTHORIZE_NET_ENVIRONMENT || 'sandbox';
-  const isProduction = env === 'production' || env === 'prod';
+  const flavor = c.req.query('gatewayFlavor') || 'general';
+  const creds = resolveAuthorizeNetCredentials(c.env, {
+    environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
+    gatewayFlavor: flavor,
+  });
 
   return c.json({
     success: true,
     data: {
-      apiLoginId: c.env.AUTHORIZE_NET_API_LOGIN_ID || 'demo',
-      clientKey: c.env.AUTHORIZE_NET_CLIENT_KEY || 'demo',
+      apiLoginId: creds.apiLoginId || 'demo',
+      clientKey: creds.clientKey || 'demo',
+      credentialSet: creds.credentialSet,
       environment: {
-        name: isProduction ? 'production' : env,
-        jsUrl: isProduction ? 'https://js.authorize.net' : 'https://jstest.authorize.net',
+        name: creds.credentialSet === 'PROD' ? 'production' : creds.environmentName,
+        jsUrl: getAuthorizeNetJsUrl(creds.credentialSet),
       },
     },
   });

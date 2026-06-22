@@ -2,6 +2,7 @@ import { safeParseResponse } from '../utils/safeParseResponse.js';
 import { z } from 'zod';
 import { logWarn } from '../utils/safeLogger.js';
 import { fail, ok, validationError } from '../utils/httpResponse.js';
+import { getAuthorizeNetApiEndpoint, resolveAuthorizeNetCredentials } from '../utils/authorizeNetCredentials.js';
 
 const createCustomerProfileSchema = z.object({
   customerInfo: z.object({
@@ -44,8 +45,13 @@ export function registerAcceptCustomerRoutes(app) {
         return validationError(c, parsed.error.flatten());
       }
       const { customerInfo, debug } = parsed.data;
-      const apiLoginId = c.env.AUTHORIZE_NET_API_LOGIN_ID;
-      const transactionKey = c.env.AUTHORIZE_NET_TRANSACTION_KEY;
+      const creds = resolveAuthorizeNetCredentials(c.env, {
+        environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
+        gatewayFlavor: 'general',
+      });
+      const apiLoginId = creds.apiLoginId;
+      const transactionKey = creds.transactionKey;
+      const endpoint = getAuthorizeNetApiEndpoint(creds.credentialSet);
       if (!apiLoginId || !transactionKey) {
         return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
       }
@@ -60,7 +66,7 @@ export function registerAcceptCustomerRoutes(app) {
           },
         },
       };
-      const resp = await fetch('https://apitest.authorize.net/xml/v1/request.api', {
+      const resp = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(cimRequest),
@@ -106,8 +112,13 @@ export function registerAcceptCustomerRoutes(app) {
         return validationError(c, parsed.error.flatten());
       }
       const { customerProfileId, debug = false } = parsed.data;
-      const apiLoginId = c.env.AUTHORIZE_NET_API_LOGIN_ID;
-      const transactionKey = c.env.AUTHORIZE_NET_TRANSACTION_KEY;
+      const creds = resolveAuthorizeNetCredentials(c.env, {
+        environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
+        gatewayFlavor: 'general',
+      });
+      const apiLoginId = creds.apiLoginId;
+      const transactionKey = creds.transactionKey;
+      const endpoint = getAuthorizeNetApiEndpoint(creds.credentialSet);
       if (!apiLoginId || !transactionKey) return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
       const apiRequest = {
         getCustomerProfileRequest: {
@@ -117,7 +128,7 @@ export function registerAcceptCustomerRoutes(app) {
           includeIssuerInfo: true,
         },
       };
-      const resp = await fetch('https://apitest.authorize.net/xml/v1/request.api', {
+      const resp = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(apiRequest)
       });
       const responseData = await safeParseResponse(resp);
@@ -158,8 +169,13 @@ export function registerAcceptCustomerRoutes(app) {
         return validationError(c, parsed.error.flatten());
       }
       const { customerProfileId, pageType = 'manage', paymentProfileId, shippingAddressId, returnUrl, cancelUrl, displayMode = 'redirect', iframeCommunicatorUrl, debug = false } = parsed.data;
-      const apiLoginId = c.env.AUTHORIZE_NET_API_LOGIN_ID;
-      const transactionKey = c.env.AUTHORIZE_NET_TRANSACTION_KEY;
+      const creds = resolveAuthorizeNetCredentials(c.env, {
+        environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
+        gatewayFlavor: 'general',
+      });
+      const apiLoginId = creds.apiLoginId;
+      const transactionKey = creds.transactionKey;
+      const endpoint = getAuthorizeNetApiEndpoint(creds.credentialSet);
       if (!apiLoginId || !transactionKey) return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
       const referenceId = `ref_${Date.now()}_${Math.random().toString(36).substring(7)}`;
       const finalReturnUrl = returnUrl ? `${returnUrl}${returnUrl.includes('?') ? '&' : '?'}referenceId=${referenceId}` : undefined;
@@ -181,10 +197,17 @@ export function registerAcceptCustomerRoutes(app) {
           hostedProfileSettings: { setting: settings },
         }
       };
-      const resp = await fetch('https://apitest.authorize.net/xml/v1/request.api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tokenRequest) });
+      const resp = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tokenRequest) });
       const responseData = await safeParseResponse(resp);
       if (responseData.messages?.resultCode === 'Ok' && responseData.token) {
-        const gatewayUrlMap = { manage: 'https://test.authorize.net/customer/manage', addPayment: 'https://test.authorize.net/customer/addPayment', editPayment: 'https://test.authorize.net/customer/manage', addShipping: 'https://test.authorize.net/customer/addShipping', editShipping: 'https://test.authorize.net/customer/manage' };
+        const baseCustomerUrl = creds.credentialSet === 'PROD' ? 'https://accept.authorize.net/customer' : 'https://test.authorize.net/customer';
+        const gatewayUrlMap = {
+          manage: `${baseCustomerUrl}/manage`,
+          addPayment: `${baseCustomerUrl}/addPayment`,
+          editPayment: `${baseCustomerUrl}/manage`,
+          addShipping: `${baseCustomerUrl}/addShipping`,
+          editShipping: `${baseCustomerUrl}/manage`,
+        };
         const gatewayUrl = gatewayUrlMap[pageType] || gatewayUrlMap.manage;
         return ok(c, { token: responseData.token, gatewayUrl, referenceId, pageType, displayMode, debug: debug ? { request: tokenRequest, response: responseData, settings } : undefined });
       }
@@ -199,8 +222,13 @@ export function registerAcceptCustomerRoutes(app) {
   app.post('/charge-customer-profile', async (c) => {
     try {
       const { customerProfileId, customerPaymentProfileId, amount, debug } = await c.req.json();
-      const apiLoginId = c.env.AUTHORIZE_NET_API_LOGIN_ID;
-      const transactionKey = c.env.AUTHORIZE_NET_TRANSACTION_KEY;
+      const creds = resolveAuthorizeNetCredentials(c.env, {
+        environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
+        gatewayFlavor: 'general',
+      });
+      const apiLoginId = creds.apiLoginId;
+      const transactionKey = creds.transactionKey;
+      const endpoint = getAuthorizeNetApiEndpoint(creds.credentialSet);
       if (!apiLoginId || !transactionKey) return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
       const profileData = { customerProfileId };
       if (customerPaymentProfileId) profileData.paymentProfile = { paymentProfileId: customerPaymentProfileId };
@@ -211,7 +239,7 @@ export function registerAcceptCustomerRoutes(app) {
           transactionRequest: { transactionType: 'authCaptureTransaction', amount: String(amount), profile: profileData }
         }
       };
-      const resp = await fetch('https://apitest.authorize.net/xml/v1/request.api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(transactionRequest) });
+      const resp = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(transactionRequest) });
       const responseData = await safeParseResponse(resp);
       if (responseData.messages?.resultCode !== 'Ok') {
         const errMsg = responseData.messages?.message?.[0]?.text || 'Unknown error';

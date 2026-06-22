@@ -1,16 +1,22 @@
 // workers/src/routes/testAuth.js
 // Temporary endpoint to test Authorize.net API credentials
 import { fail, ok } from '../utils/httpResponse.js';
+import { getAuthorizeNetApiEndpoint, resolveAuthorizeNetCredentials } from '../utils/authorizeNetCredentials.js';
 
 export function registerTestAuthRoute(app) {
   app.post('/test-auth', async (c) => {
     const env = c.env.AUTHORIZE_NET_ENVIRONMENT || 'sandbox';
-    const apiLoginId = c.env.AUTHORIZE_NET_API_LOGIN_ID;
-    const transactionKey = c.env.AUTHORIZE_NET_TRANSACTION_KEY;
-    const isSandbox = env !== 'production' && env !== 'prod';
-    const endpoint = isSandbox
-      ? 'https://apitest.authorize.net/xml/v1/request.api'
-      : 'https://api2.authorize.net/xml/v1/request.api';
+    const flavor = c.req.query('gatewayFlavor') || 'general';
+    const creds = resolveAuthorizeNetCredentials(c.env, { environmentName: env, gatewayFlavor: flavor });
+    const apiLoginId = creds.apiLoginId;
+    const transactionKey = creds.transactionKey;
+    const endpoint = getAuthorizeNetApiEndpoint(creds.credentialSet);
+
+    if (!apiLoginId || !transactionKey) {
+      return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500, {
+        credentialSet: creds.credentialSet,
+      });
+    }
 
     const payload = {
       authenticateTestRequest: {
@@ -62,9 +68,13 @@ export function registerTestAuthRoute(app) {
         debugInfo.apiError = `Status: ${apiRes.status} ${apiRes.statusText}`;
       }
       if (!apiRes.ok) {
-        return fail(c, 'AUTH_TEST_FAILED', 'Auth test failed', 502, { response: apiResponseParsed, debugInfo });
+        return fail(c, 'AUTH_TEST_FAILED', 'Auth test failed', 502, {
+          response: apiResponseParsed,
+          debugInfo,
+          credentialSet: creds.credentialSet,
+        });
       }
-      return ok(c, { response: apiResponseParsed, debugInfo });
+      return ok(c, { response: apiResponseParsed, debugInfo, credentialSet: creds.credentialSet });
     } catch (err) {
       debugInfo.error = String(err);
       return fail(c, 'AUTH_TEST_FAILED', 'Auth test failed', 502, { debugInfo });

@@ -2,6 +2,8 @@
 
 This file explains how to manage sandbox and production secret values for local testing and Cloudflare. The broader deployment runbook is `docs/deployment/cloudflare.md`.
 
+Authorize.Net credential values belong in Worker secrets/vars, not Pages variables. Pages should only receive non-secret values such as `VITE_API_BASE`.
+
 - Use `apps/worker/envs.example` as a placeholder-only template.
 - Do not put real credentials into `envs.example`; it is checked into the repo as guidance.
 - For local testing, generate `apps/worker/.dev.vars`. This file is ignored by Git.
@@ -18,18 +20,30 @@ Pop-Location
 Set secrets in Cloudflare for the `production` environment:
 
 ```powershell
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD_VAP --env production
 ```
 
 Set sandbox secrets on Cloudflare when deploying the `sandbox` Worker environment:
 
 ```powershell
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS_VAP --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS_VAP --env sandbox
 ```
+
+Lookup behavior in Worker code:
+
+- Production environment prefers `*_PROD` and then `*_PROD_VAP` when `gatewayFlavor=vap`.
+- Sandbox/CAS environment prefers `*_CAS` and then `*_CAS_VAP` when `gatewayFlavor=vap`.
+- Legacy fallback names (`AUTHORIZE_NET_*` and `VAP_AUTHORIZE_NET_*`) are still supported.
 
 Security notes:
 

@@ -59,11 +59,11 @@ export const TestInfoCard: React.FC = () => {
             search={search}
             onSearch={setSearch}
           />
-          <div className="mt-4 divide-y rounded border bg-white">
+          <div className="mt-4 divide-y divide-border rounded border border-border bg-card shadow-card">
             {filtered.map(s => (
               <button
                 key={s.id}
-                className={`w-full text-left px-3 py-2 text-sm font-medium transition ${selected?.id === s.id ? "bg-primary/10 text-primary" : "hover:bg-muted text-foreground"}`}
+                className={`w-full text-left px-3 py-2 text-sm font-medium transition ${selected?.id === s.id ? "bg-primary/15 text-primary" : "text-foreground hover:bg-primary/10"}`}
                 onClick={() => setSelectedId(s.id)}
               >
                 {s.title}

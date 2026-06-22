@@ -4,6 +4,11 @@ import { safeParseResponse } from '../utils/safeParseResponse.js';
 import { z } from 'zod';
 import { logWarn } from '../utils/safeLogger.js';
 import { fail, ok, validationError } from '../utils/httpResponse.js';
+import {
+  getAuthorizeNetApiEndpoint,
+  getAuthorizeNetHostedPaymentUrl,
+  resolveAuthorizeNetCredentials,
+} from '../utils/authorizeNetCredentials.js';
 
 const hostedCustomerInfoSchema = z.object({
   email: z.string().email().optional(),
@@ -62,14 +67,14 @@ export function registerAcceptHostedRoutes(app) {
       const urlTextParam = (typeof returnOptions.urlText === 'string' && returnOptions.urlText.trim().length > 0) ? returnOptions.urlText.trim() : undefined;
       const cancelUrlTextParam = (typeof returnOptions.cancelUrlText === 'string' && returnOptions.cancelUrlText.trim().length > 0) ? returnOptions.cancelUrlText.trim() : undefined;
 
-      const pick = (keyGeneral, keyVap) => (flavor === 'vap' ? c.env[keyVap] : c.env[keyGeneral]);
-      let apiLoginId, transactionKey;
-      try {
-        apiLoginId = pick('AUTHORIZE_NET_API_LOGIN_ID', 'VAP_AUTHORIZE_NET_API_LOGIN_ID');
-        transactionKey = pick('AUTHORIZE_NET_TRANSACTION_KEY', 'VAP_AUTHORIZE_NET_TRANSACTION_KEY');
-      } catch (e) {
-        return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
-      }
+      const creds = resolveAuthorizeNetCredentials(c.env, {
+        environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
+        gatewayFlavor: flavor,
+      });
+      const apiLoginId = creds.apiLoginId;
+      const transactionKey = creds.transactionKey;
+      const endpoint = getAuthorizeNetApiEndpoint(creds.credentialSet);
+      const hostedPaymentUrl = getAuthorizeNetHostedPaymentUrl(creds.credentialSet);
       if (!apiLoginId || !transactionKey) {
         return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
       }
@@ -239,7 +244,7 @@ export function registerAcceptHostedRoutes(app) {
       };
 
       // Send request to Authorize.net
-      const resp = await fetch('https://apitest.authorize.net/xml/v1/request.api', {
+      const resp = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(tokenRequest),
@@ -250,7 +255,27 @@ export function registerAcceptHostedRoutes(app) {
 
       if (root?.messages?.resultCode === 'Ok' && typeof root?.token === 'string' && root.token.length > 0) {
         const token = root.token;
-        return ok(c, { token, displayMode, gatewayUrl: 'https://test.authorize.net/payment/payment', ...(debug ? { debug: { request: { ...tokenRequest, getHostedPaymentPageRequest: { ...tokenRequest.getHostedPaymentPageRequest, merchantAuthentication: { name: '[REDACTED]', transactionKey: '[REDACTED]' } } }, response: root, flavor } } : { flavor }) });
+        return ok(c, {
+          token,
+          displayMode,
+          gatewayUrl: hostedPaymentUrl,
+          ...(debug
+            ? {
+                debug: {
+                  request: {
+                    ...tokenRequest,
+                    getHostedPaymentPageRequest: {
+                      ...tokenRequest.getHostedPaymentPageRequest,
+                      merchantAuthentication: { name: '[REDACTED]', transactionKey: '[REDACTED]' },
+                    },
+                  },
+                  response: root,
+                  flavor,
+                  credentialSet: creds.credentialSet,
+                },
+              }
+            : { flavor }),
+        });
       }
 
       // Build error

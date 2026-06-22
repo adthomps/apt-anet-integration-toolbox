@@ -58,7 +58,7 @@ Use these Cloudflare Pages dashboard fields for the primary setup mode shown in 
 | Build output directory | `apps/web/dist` |
 | Root directory (advanced) path | `/` (repository root) |
 | Environment variable name | `VITE_API_BASE` |
-| Environment variable value | `https://apt-anet-integration-toolbox-worker.<workers-subdomain>.workers.dev` |
+| Environment variable value | `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/` |
 
 Cloudflare can also auto-detect Vite/React, but this repo uses explicit build commands so the `None` preset is expected in dashboard setup.
 
@@ -89,7 +89,7 @@ Valid and invalid pairs:
 Set the Pages environment variable for production and preview builds:
 
 ```text
-VITE_API_BASE=https://apt-anet-integration-toolbox-worker.<workers-subdomain>.workers.dev
+VITE_API_BASE=https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/
 ```
 
 Replace `<workers-subdomain>` with the actual deployed Workers subdomain or use the custom Worker domain if one is configured. If `VITE_API_BASE` is missing, the web app falls back to a placeholder `apt-account.workers.dev` URL, which is not a valid production target.
@@ -184,22 +184,59 @@ For local D1 testing, omit `--remote` and use the local Wrangler state. Do not c
 
 ## Secrets
 
-Set Authorize.Net secrets on the Worker environment that will call Authorize.Net.
+Authorize.Net API login IDs, transaction keys, and client keys must be set as Worker secrets or Worker vars. Do not set these in Pages environment variables.
+
+Pages should only receive non-secret values such as `VITE_API_BASE`.
+
+The Worker now supports separate credential sets for production and sandbox-style environments:
+
+- Production set suffix: `_PROD`
+- Sandbox/CAS set suffix: `_CAS`
+- Optional gateway flavor variant suffix: `_VAP`
+
+Supported names (preferred):
+
+- `AUTHORIZE_NET_API_LOGIN_ID_PROD`
+- `AUTHORIZE_NET_TRANSACTION_KEY_PROD`
+- `AUTHORIZE_NET_CLIENT_KEY_PROD`
+- `AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP`
+- `AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP`
+- `AUTHORIZE_NET_CLIENT_KEY_PROD_VAP`
+- `AUTHORIZE_NET_API_LOGIN_ID_CAS`
+- `AUTHORIZE_NET_TRANSACTION_KEY_CAS`
+- `AUTHORIZE_NET_CLIENT_KEY_CAS`
+- `AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP`
+- `AUTHORIZE_NET_TRANSACTION_KEY_CAS_VAP`
+- `AUTHORIZE_NET_CLIENT_KEY_CAS_VAP`
+
+Legacy fallback names are still supported:
+
+- `AUTHORIZE_NET_API_LOGIN_ID`
+- `AUTHORIZE_NET_TRANSACTION_KEY`
+- `AUTHORIZE_NET_CLIENT_KEY`
+- `VAP_AUTHORIZE_NET_API_LOGIN_ID`
+- `VAP_AUTHORIZE_NET_TRANSACTION_KEY`
 
 Production:
 
 ```bash
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD_VAP --env production
 ```
 
 Sandbox:
 
 ```bash
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS_VAP --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS_VAP --env sandbox
 ```
 
 For local Worker development, create `apps/worker/.dev.vars` from the placeholder template:

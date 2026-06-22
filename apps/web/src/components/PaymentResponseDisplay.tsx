@@ -296,7 +296,7 @@ export const PaymentResponseDisplay = ({ response, onDismiss }: PaymentResponseD
   const cardArtSafe = getCardArt(cardTypeSafe);
 
   return (
-    <div className="border rounded-lg p-4 bg-white shadow-sm">
+    <div className="border border-border rounded-lg p-4 bg-card shadow-card">
       <div className="flex items-center gap-4 mb-2">
         <div className="font-semibold text-lg flex items-center gap-2">
           <CreditCard className="h-5 w-5 text-primary" />

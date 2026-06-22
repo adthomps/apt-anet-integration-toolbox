@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import { isProductionEnv, logDebug, logError, logInfo } from '../utils/safeLogger.js';
 import { fail, ok, validationError } from '../utils/httpResponse.js';
+import { getAuthorizeNetApiEndpoint, resolveAuthorizeNetCredentials } from '../utils/authorizeNetCredentials.js';
 
 const processPaymentSchema = z.object({
   opaqueData: z.object({
@@ -33,16 +34,23 @@ export function registerProcessPaymentRoute(app) {
     const url = new URL(c.req.url);
     const requestedDebugMode = url.searchParams.get('debugMode') === 'true';
     const env = c.env.AUTHORIZE_NET_ENVIRONMENT || 'sandbox';
-    const apiLoginId = c.env.AUTHORIZE_NET_API_LOGIN_ID;
-    const transactionKey = c.env.AUTHORIZE_NET_TRANSACTION_KEY;
+    const flavor = c.req.query('gatewayFlavor') || 'general';
+    const creds = resolveAuthorizeNetCredentials(c.env, { environmentName: env, gatewayFlavor: flavor });
+    const apiLoginId = creds.apiLoginId;
+    const transactionKey = creds.transactionKey;
     const isSandbox = !isProductionEnv(env);
     const debugMode = requestedDebugMode && isSandbox;
-    const endpoint = isSandbox
-      ? 'https://apitest.authorize.net/xml/v1/request.api'
-      : 'https://api2.authorize.net/xml/v1/request.api';
+    const endpoint = getAuthorizeNetApiEndpoint(creds.credentialSet);
+
+    if (!apiLoginId || !transactionKey) {
+      return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500, {
+        credentialSet: creds.credentialSet,
+      });
+    }
 
     logInfo('process-payment', 'Handler invoked', {
       env,
+      credentialSet: creds.credentialSet,
       hasApiLoginId: Boolean(apiLoginId),
       endpoint,
       debugMode,
