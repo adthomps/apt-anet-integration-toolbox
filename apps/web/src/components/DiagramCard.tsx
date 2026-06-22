@@ -14,6 +14,36 @@ interface DiagramCardProps {
 }
 
 // We will initialize mermaid when the component first needs it.
+const mermaidThemeVariables = {
+  background: 'hsl(220, 20%, 8%)',
+  mainBkg: 'hsl(220, 18%, 12%)',
+  secondBkg: 'hsl(220, 18%, 12%)',
+  tertiaryColor: 'hsl(220, 20%, 8%)',
+  primaryColor: 'hsl(220, 18%, 12%)',
+  primaryTextColor: 'hsl(220, 22%, 92%)',
+  primaryBorderColor: 'hsl(220, 78%, 64%)',
+  secondaryColor: 'hsl(220, 14%, 18%)',
+  secondaryTextColor: 'hsl(220, 22%, 92%)',
+  secondaryBorderColor: 'hsl(220, 14%, 24%)',
+  tertiaryTextColor: 'hsl(220, 22%, 92%)',
+  lineColor: 'hsl(220, 78%, 64%)',
+  textColor: 'hsl(220, 22%, 92%)',
+  actorBkg: 'hsl(242, 100%, 96%)',
+  actorTextColor: 'hsl(220, 20%, 8%)',
+  actorBorder: 'hsl(220, 78%, 64%)',
+  signalColor: 'hsl(220, 78%, 64%)',
+  signalTextColor: 'hsl(220, 85%, 93%)',
+  labelBoxBkgColor: 'hsl(220, 18%, 12%)',
+  labelBoxBorderColor: 'hsl(220, 70%, 55%)',
+  labelTextColor: 'hsl(220, 22%, 92%)',
+  loopTextColor: 'hsl(220, 22%, 92%)',
+  noteBkgColor: 'hsl(38, 45%, 13%)',
+  noteTextColor: 'hsl(38, 100%, 83%)',
+  noteBorderColor: 'hsl(38, 92%, 50%)',
+  activationBkgColor: 'hsl(220, 14%, 18%)',
+  activationBorderColor: 'hsl(220, 78%, 64%)',
+  sequenceNumberColor: 'hsl(220, 20%, 8%)',
+};
 
 const DiagramCard: React.FC<DiagramCardProps> = ({ diagram, stepNumber, isLast }) => {
   const { toast } = useToast();
@@ -37,7 +67,25 @@ const DiagramCard: React.FC<DiagramCardProps> = ({ diagram, stepNumber, isLast }
           const mod = await import('mermaid');
           mermaidModule = mod && (mod.default ?? mod);
           try {
-            mermaidModule.initialize({ startOnLoad: false, theme: 'default', sequence: { actorMargin: 50, boxMargin: 10, boxTextMargin: 5, noteMargin: 10, messageMargin: 35, mirrorActors: false, useMaxWidth: true } });
+            mermaidModule.initialize({
+              startOnLoad: false,
+              theme: 'base',
+              themeVariables: mermaidThemeVariables,
+              securityLevel: 'strict',
+              sequence: {
+                actorMargin: 50,
+                boxMargin: 10,
+                boxTextMargin: 5,
+                noteMargin: 10,
+                messageMargin: 35,
+                mirrorActors: false,
+                useMaxWidth: true,
+              },
+              flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+              },
+            });
           } catch (initErr) {
             // ignore init errors if already initialized
           }
@@ -189,7 +237,7 @@ const DiagramCard: React.FC<DiagramCardProps> = ({ diagram, stepNumber, isLast }
           {viewMode === 'diagram' && (
             <div 
               ref={diagramRef}
-              className="bg-card border rounded-lg p-4 overflow-x-auto"
+              className="diagram-surface bg-card border border-border rounded-lg p-4 overflow-x-auto"
               dangerouslySetInnerHTML={{ __html: svgContent }}
             />
           )}

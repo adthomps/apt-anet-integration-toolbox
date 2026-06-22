@@ -117,4 +117,51 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground;
   }
+
+  .diagram-surface svg {
+    color: hsl(var(--foreground));
+    max-width: 100%;
+  }
+
+  .diagram-surface svg text,
+  .diagram-surface svg tspan,
+  .diagram-surface svg .messageText,
+  .diagram-surface svg .loopText,
+  .diagram-surface svg .noteText,
+  .diagram-surface svg .labelText {
+    fill: hsl(var(--foreground)) !important;
+    color: hsl(var(--foreground)) !important;
+  }
+
+  .diagram-surface svg .actor text,
+  .diagram-surface svg .actor tspan {
+    fill: hsl(var(--background)) !important;
+    color: hsl(var(--background)) !important;
+  }
+
+  .diagram-surface svg .messageLine0,
+  .diagram-surface svg .messageLine1,
+  .diagram-surface svg .actor-line,
+  .diagram-surface svg .loopLine,
+  .diagram-surface svg .note-line,
+  .diagram-surface svg path,
+  .diagram-surface svg line {
+    stroke: hsl(var(--primary-glow)) !important;
+  }
+
+  .diagram-surface svg marker path {
+    fill: hsl(var(--primary-glow)) !important;
+  }
+
+  .diagram-surface svg .actor {
+    fill: hsl(242 100% 96%) !important;
+    stroke: hsl(var(--primary-glow)) !important;
+  }
+
+  .diagram-surface svg .note,
+  .diagram-surface svg .loopText,
+  .diagram-surface svg .labelBox {
+    fill: hsl(var(--secondary)) !important;
+    stroke: hsl(var(--primary) / 0.65) !important;
+  }
 }
