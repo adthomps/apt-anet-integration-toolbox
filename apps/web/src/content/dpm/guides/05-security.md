@@ -1,9 +1,9 @@
 # DPM Security Guide
 
-Best practices for securing your Authorize.Net DPM integration.
+Best practices for securing your Authorize.net DPM integration.
 
 ## PCI Scope
-- DPM minimizes PCI scope by posting payment data directly to Authorize.Net
+- DPM minimizes PCI scope by posting payment data directly to Authorize.net
 - Never store cardholder data on your server
 
 ## Fingerprint Security

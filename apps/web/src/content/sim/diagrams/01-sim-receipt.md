@@ -1,6 +1,6 @@
 # SIM Receipt Return Flow
 
-A step-by-step sequence showing how Authorize.Net SIM processes payments using a server-generated fingerprint and receipt/return navigation (Link, GET, or POST).
+A step-by-step sequence showing how Authorize.net SIM processes payments using a server-generated fingerprint and receipt/return navigation (Link, GET, or POST).
 
 ```mermaid
 sequenceDiagram
@@ -8,12 +8,12 @@ sequenceDiagram
     participant Customer
     participant Browser
     participant Merchant as Merchant Site
-    participant Anet as Authorize.Net
+    participant Anet as Authorize.net
 
     Customer->>Browser: Enter payment details in HTML form
     Browser->>Merchant: Submit form (includes x_login, x_amount, x_fp_hash, etc.)
     Merchant->>Merchant: Generate fingerprint (HMAC-MD5) server-side
-    Browser->>Anet: POST form to Authorize.Net SIM endpoint
+    Browser->>Anet: POST form to Authorize.net SIM endpoint
     Anet-->>Browser: Display hosted payment page
     Customer->>Anet: Enter card details (on hosted page)
     Anet->>Anet: Process payment
@@ -25,7 +25,7 @@ sequenceDiagram
 
 ## Key Points
 
-- Payment data is collected only on Authorize.Net–hosted pages; sensitive fields never touch your site.
+- Payment data is collected only on Authorize.net–hosted pages; sensitive fields never touch your site.
 - A server-generated fingerprint (HMAC-MD5 or SHA-512) is required for each transaction.
 - After payment, the customer can return to your site using a receipt method (Link, GET, or POST).
 - Use webhooks for fulfillment; receipt returns are for navigation only.

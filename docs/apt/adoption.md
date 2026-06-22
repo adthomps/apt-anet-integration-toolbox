@@ -12,11 +12,11 @@ status: active
 
 Apply.
 
-`apt-anet-integration-toolbox` uses `../apt-principles` as the canonical source for principles, checklists, templates, and AI-readiness validation. Local files document only the decisions, evidence, and constraints needed for this Authorize.Net integration toolbox.
+`apt-anet-integration-toolbox` uses `../apt-principles` as the canonical source for principles, checklists, templates, and AI-readiness validation. Local files document only the decisions, evidence, and constraints needed for this Authorize.net integration toolbox.
 
 ## Purpose
 
-Provide a unified sandbox/reference toolbox for retained Authorize.Net integration methods across a React web app and Cloudflare Worker API.
+Provide a unified sandbox/reference toolbox for retained Authorize.net integration methods across a React web app and Cloudflare Worker API.
 
 ## Principles Applied
 

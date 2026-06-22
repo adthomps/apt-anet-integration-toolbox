@@ -1,6 +1,6 @@
 # Upgrade DPM to Accept Hosted
 
-A high-level guide for migrating from Authorize.Net DPM to Accept Hosted.
+A high-level guide for migrating from Authorize.net DPM to Accept Hosted.
 
 ## Why Upgrade?
 - Enhanced security and PCI compliance
@@ -18,6 +18,6 @@ A high-level guide for migrating from Authorize.Net DPM to Accept Hosted.
 ## Key Differences
 - Payment token replaces fingerprint
 - Webhooks replace relay response
-- Hosted payment page managed by Authorize.Net
+- Hosted payment page managed by Authorize.net
 
 ---

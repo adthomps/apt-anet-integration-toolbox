@@ -1,13 +1,13 @@
 # Simple Checkout Overview
 
-This guide provides a high-level overview of Authorize.Net Simple Checkout, its features, and use cases.
+This guide provides a high-level overview of Authorize.net Simple Checkout, its features, and use cases.
 
 ## What is Simple Checkout?
-Authorize.Net Simple Checkout allows merchants to quickly add payment buttons to their website without custom development. It is ideal for donations, event tickets, or simple product sales.
+Authorize.net Simple Checkout allows merchants to quickly add payment buttons to their website without custom development. It is ideal for donations, event tickets, or simple product sales.
 
 ## Key Features
 - No coding required
-- Hosted payment form by Authorize.Net
+- Hosted payment form by Authorize.net
 - Supports one-time and recurring payments
 - Easy button creation and management
 

@@ -1,6 +1,6 @@
 ---
 name: API Worker Architect
-description: "Use when designing, reviewing, or refactoring Cloudflare Worker and Hono API routes for retained Authorize.Net sandbox flows."
+description: "Use when designing, reviewing, or refactoring Cloudflare Worker and Hono API routes for retained Authorize.net sandbox flows."
 tools: [read, search, edit, todo]
 user-invocable: true
 ---

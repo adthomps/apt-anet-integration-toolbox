@@ -1,6 +1,6 @@
 # Generate DPM Fingerprint
 
-This example shows how to generate a fingerprint for Authorize.Net DPM using Node.js. The fingerprint is required for each transaction to ensure security and integrity.
+This example shows how to generate a fingerprint for Authorize.net DPM using Node.js. The fingerprint is required for each transaction to ensure security and integrity.
 
 ## How It Works
 - Use HMAC-MD5 or SHA-512 to generate a fingerprint on your server.

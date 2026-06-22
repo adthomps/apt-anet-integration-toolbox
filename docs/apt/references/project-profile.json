@@ -1,6 +1,6 @@
 {
   "project": "apt-anet-integration-toolbox",
-  "purpose": "Unified Authorize.Net integration toolbox for retained sandbox and demo methods.",
+  "purpose": "Unified Authorize.net integration toolbox for retained sandbox and demo methods.",
   "audience": [
     "developers",
     "integration reviewers",
@@ -17,6 +17,6 @@
   "maturity": "active",
   "showcase": {
     "include": false,
-    "summary": "APT-applied Authorize.Net integration toolbox with sandbox-first Cloudflare Pages and Worker deployment evidence."
+    "summary": "APT-applied Authorize.net integration toolbox with sandbox-first Cloudflare Pages and Worker deployment evidence."
   }
 }

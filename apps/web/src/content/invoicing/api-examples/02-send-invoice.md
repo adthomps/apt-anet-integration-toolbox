@@ -1,6 +1,6 @@
 # Send Invoice Example
 
-How to send an invoice to a customer using Authorize.Net Invoicing.
+How to send an invoice to a customer using Authorize.net Invoicing.
 
 ## Steps
 1. After creating an invoice, review the details.

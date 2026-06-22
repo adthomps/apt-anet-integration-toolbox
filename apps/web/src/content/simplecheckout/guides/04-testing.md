@@ -1,6 +1,6 @@
 # Simple Checkout Testing Guide
 
-How to test your Authorize.Net Simple Checkout integration for reliability and user experience.
+How to test your Authorize.net Simple Checkout integration for reliability and user experience.
 
 ## Sandbox Testing
 - Use sandbox credentials to test payment buttons

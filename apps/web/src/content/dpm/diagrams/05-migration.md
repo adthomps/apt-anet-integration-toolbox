@@ -1,6 +1,6 @@
 # DPM to Accept Hosted Migration Diagram
 
-A diagram showing the migration flow from Authorize.Net DPM to Accept Hosted, highlighting key changes in payment initiation and fulfillment.
+A diagram showing the migration flow from Authorize.net DPM to Accept Hosted, highlighting key changes in payment initiation and fulfillment.
 
 ```mermaid
 sequenceDiagram
@@ -8,7 +8,7 @@ sequenceDiagram
     participant Merchant as Merchant Site
     participant DPM as DPM Integration
     participant AH as Accept Hosted
-    participant Anet as Authorize.Net
+    participant Anet as Authorize.net
 
     Merchant->>DPM: Review current DPM implementation
     DPM->>Merchant: Identify fingerprint, relay response, and custom logic
@@ -22,7 +22,7 @@ sequenceDiagram
 ## Key Points
 - Payment token replaces fingerprint for secure session initiation.
 - Webhooks replace relay response for fulfillment and notifications.
-- Hosted payment page managed by Authorize.Net reduces PCI scope.
+- Hosted payment page managed by Authorize.net reduces PCI scope.
 - Migration involves removing legacy DPM logic and implementing Accept Hosted flows.
 - Enables modern, secure, and scalable payment integration.
 

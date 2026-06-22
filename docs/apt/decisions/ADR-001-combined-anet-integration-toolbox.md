@@ -1,4 +1,4 @@
-# ADR-001: Combined Authorize.Net Integration Toolbox
+# ADR-001: Combined Authorize.net Integration Toolbox
 
 ## Status
 
@@ -6,7 +6,7 @@ Accepted, 2026-06-13.
 
 ## Context
 
-The Accept Suite and hosted Authorize.Net toolboxes had overlapping goals: method documentation, demos, sandbox API routes, simulator assets, and validation scripts. Keeping them separate made common behavior harder to govern and test.
+The Accept Suite and hosted Authorize.net toolboxes had overlapping goals: method documentation, demos, sandbox API routes, simulator assets, and validation scripts. Keeping them separate made common behavior harder to govern and test.
 
 ## Decision
 

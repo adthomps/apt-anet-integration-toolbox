@@ -1,6 +1,6 @@
 # SIM Webhook Flow Diagram
 
-A diagram showing how fulfillment can be handled using webhooks in Authorize.Net SIM integrations (modernized approach).
+A diagram showing how fulfillment can be handled using webhooks in Authorize.net SIM integrations (modernized approach).
 
 ```mermaid
 sequenceDiagram
@@ -8,7 +8,7 @@ sequenceDiagram
     participant Customer
     participant Browser
     participant Merchant as Merchant Site
-    participant Anet as Authorize.Net
+    participant Anet as Authorize.net
 
     Customer->>Browser: Submit payment form
     Browser->>Merchant: Generate fingerprint

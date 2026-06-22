@@ -1,6 +1,6 @@
 # Simple Checkout Error Reference
 
-Common errors and troubleshooting tips for Authorize.Net Simple Checkout.
+Common errors and troubleshooting tips for Authorize.net Simple Checkout.
 
 ## Button Not Working
 - Ensure the HTML code is correctly copied to your site

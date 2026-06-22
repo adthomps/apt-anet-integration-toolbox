@@ -1,6 +1,6 @@
 # Invoicing FAQs
 
-Frequently asked questions about Authorize.Net Invoicing.
+Frequently asked questions about Authorize.net Invoicing.
 
 ## Can I customize the invoice template?
 Yes, you can add your business logo and branding in the Merchant Interface.

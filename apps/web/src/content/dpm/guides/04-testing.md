@@ -1,9 +1,9 @@
 # DPM Testing Guide
 
-How to test your Authorize.Net DPM integration for reliability and compliance.
+How to test your Authorize.net DPM integration for reliability and compliance.
 
 ## Sandbox Testing
-- Use Authorize.Net sandbox credentials
+- Use Authorize.net sandbox credentials
 - Simulate successful and failed transactions
 - Test relay response and receipt display
 

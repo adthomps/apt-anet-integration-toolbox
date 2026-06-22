@@ -1,6 +1,6 @@
 # Cloudflare Deployment Runbook
 
-This runbook is the canonical deployment reference for the APT Authorize.Net integration toolbox on Cloudflare Pages and Workers.
+This runbook is the canonical deployment reference for the APT Authorize.net integration toolbox on Cloudflare Pages and Workers.
 
 The project is a two-surface deployment:
 
@@ -15,7 +15,7 @@ Keep this repo in sandbox/reference mode unless production readiness has been ex
 - pnpm 9 or newer.
 - A Cloudflare account with access to Pages, Workers, KV, and D1.
 - Wrangler available through the workspace dependency: `pnpm --filter @apt-anet-integration/worker exec wrangler --version`.
-- Authorize.Net sandbox credentials for local or deployed sandbox testing.
+- Authorize.net sandbox credentials for local or deployed sandbox testing.
 
 Install and validate from the repository root:
 
@@ -184,7 +184,7 @@ For local D1 testing, omit `--remote` and use the local Wrangler state. Do not c
 
 ## Secrets
 
-Authorize.Net API login IDs, transaction keys, and client keys must be set as Worker secrets or Worker vars. Do not set these in Pages environment variables.
+Authorize.net API login IDs, transaction keys, and client keys must be set as Worker secrets or Worker vars. Do not set these in Pages environment variables.
 
 Pages should only receive non-secret values such as `VITE_API_BASE`.
 
@@ -293,7 +293,7 @@ Replace `<workers-subdomain>` with the actual deployed Worker subdomain.
 - Worker rollback: use Cloudflare Workers deployment history or redeploy the last known-good commit.
 - Pages rollback: use Cloudflare Pages deployment history or redeploy the last known-good build.
 - Logs: inspect Worker logs in the Cloudflare dashboard or with Wrangler tail for the deployed Worker.
-- Secrets: rotate Authorize.Net values if they are exposed or copied into a non-secret channel.
+- Secrets: rotate Authorize.net values if they are exposed or copied into a non-secret channel.
 - Production hardening: complete a security/payment review before switching from sandbox/reference behavior to production payment handling.
 
 ## References

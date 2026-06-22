@@ -2,7 +2,7 @@
 
 ## Product Intent
 
-The toolbox is a working reference surface for developers and reviewers learning, testing, and comparing Authorize.Net integration methods. It should feel practical, scannable, and trustworthy rather than promotional.
+The toolbox is a working reference surface for developers and reviewers learning, testing, and comparing Authorize.net integration methods. It should feel practical, scannable, and trustworthy rather than promotional.
 
 ## Navigation Model
 

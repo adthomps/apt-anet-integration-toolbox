@@ -1,6 +1,6 @@
 # Invoicing Security Guide
 
-Best practices for securing your Authorize.Net Invoicing implementation.
+Best practices for securing your Authorize.net Invoicing implementation.
 
 ## PCI Scope
 - Invoicing uses a hosted payment page, minimizing PCI requirements

@@ -1,6 +1,6 @@
 # DPM FAQs
 
-Frequently asked questions about Authorize.Net DPM.
+Frequently asked questions about Authorize.net DPM.
 
 ## Can I customize the payment form?
 Yes, DPM allows full control over the payment form layout and fields.

@@ -1,6 +1,6 @@
 # Simple Checkout Implementation Guide
 
-Detailed instructions for implementing Authorize.Net Simple Checkout on your website.
+Detailed instructions for implementing Authorize.net Simple Checkout on your website.
 
 ## 1. Create Payment Button
 Use the Merchant Interface to create a new Simple Checkout button for your product or service.

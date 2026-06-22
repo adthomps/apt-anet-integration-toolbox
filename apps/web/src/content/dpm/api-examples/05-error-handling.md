@@ -1,9 +1,9 @@
 # DPM Error Handling Example
 
-This example shows how to handle common errors in Authorize.Net DPM integrations using Node.js.
+This example shows how to handle common errors in Authorize.net DPM integrations using Node.js.
 
 ## How It Works
-- Check error codes and messages returned by Authorize.Net.
+- Check error codes and messages returned by Authorize.net.
 - Display user-friendly error messages based on error codes.
 
 ## Example (Node.js)

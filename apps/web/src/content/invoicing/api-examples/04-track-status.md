@@ -1,6 +1,6 @@
 # Track Invoice Status Example
 
-How to track the status of invoices in the Authorize.Net Merchant Interface.
+How to track the status of invoices in the Authorize.net Merchant Interface.
 
 ## Steps
 1. Log in to the Merchant Interface.

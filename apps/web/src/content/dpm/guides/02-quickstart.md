@@ -1,15 +1,15 @@
 # DPM Quickstart
 
-A step-by-step guide to get started with Authorize.Net DPM integration.
+A step-by-step guide to get started with Authorize.net DPM integration.
 
 ## Prerequisites
-- Authorize.Net merchant account
+- Authorize.net merchant account
 - API Login ID and Transaction Key
 - HTTPS-enabled server
 
 ## Steps
 1. Generate a server-side fingerprint for each transaction.
-2. Build a payment form that posts directly to Authorize.Net DPM endpoint.
+2. Build a payment form that posts directly to Authorize.net DPM endpoint.
 3. Handle relay response to display receipt or confirmation.
 4. Test the integration in sandbox mode.
 

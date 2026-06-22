@@ -1,12 +1,12 @@
 # Invoicing Payment Flow Diagram
 
-A step-by-step sequence showing how Authorize.Net Invoicing processes payments from invoice creation to customer payment and confirmation.
+A step-by-step sequence showing how Authorize.net Invoicing processes payments from invoice creation to customer payment and confirmation.
 
 ```mermaid
 sequenceDiagram
     autonumber
     participant Merchant as Merchant Site
-    participant Anet as Authorize.Net
+    participant Anet as Authorize.net
     participant Customer
     participant Browser
 

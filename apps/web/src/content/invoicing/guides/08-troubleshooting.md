@@ -1,6 +1,6 @@
 # Invoicing Troubleshooting Guide
 
-Tips and solutions for common issues with Authorize.Net Invoicing.
+Tips and solutions for common issues with Authorize.net Invoicing.
 
 ## Invoice Not Sending
 - Ensure all required fields are completed

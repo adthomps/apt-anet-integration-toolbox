@@ -5,7 +5,7 @@ This project follows APT Apply-mode standards: think first, preserve behavior, d
 ## Before You Change Code
 
 - Read `AGENTS.md`, `docs/project-context.md`, and the files closest to the change.
-- Confirm whether the change affects web routes, Worker APIs, docs/content, Cloudflare config, or Authorize.Net sandbox behavior.
+- Confirm whether the change affects web routes, Worker APIs, docs/content, Cloudflare config, or Authorize.net sandbox behavior.
 - Keep Unified Checkout and Visa webhook flows out of scope until they are rebuilt as completed method modules.
 
 ## Development
@@ -44,7 +44,7 @@ Update docs when behavior changes:
 
 ## Security
 
-- Never commit real secrets, `.dev.vars`, card data, or production Authorize.Net credentials.
+- Never commit real secrets, `.dev.vars`, card data, or production Authorize.net credentials.
 - Keep examples sandbox-first.
 - Use hosted/tokenized flows where card data may be involved.
 - Review logging before adding request/response details around payment flows.

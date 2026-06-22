@@ -1,6 +1,6 @@
 # Invoicing Testing Guide
 
-How to test your Authorize.Net Invoicing setup for reliability and user experience.
+How to test your Authorize.net Invoicing setup for reliability and user experience.
 
 ## Sandbox Testing
 - Use sandbox credentials to create and send test invoices

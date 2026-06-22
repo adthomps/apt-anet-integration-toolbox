@@ -1,6 +1,6 @@
 # Customer Payment Example
 
-How a customer pays an invoice received from Authorize.Net.
+How a customer pays an invoice received from Authorize.net.
 
 ## Steps
 1. Customer receives invoice email with payment link.

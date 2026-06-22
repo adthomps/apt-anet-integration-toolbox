@@ -25,7 +25,7 @@ import errorFlowDiagram from './diagrams/02-error-flow.md?raw';
 
 const invoicingContent = {
   id: 'invoicing',
-  name: 'Authorize.Net Invoicing',
+  name: 'Authorize.net Invoicing',
   guides: [
     overviewGuide,
     quickstartGuide,

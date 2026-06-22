@@ -1,7 +1,7 @@
 
 # SIM Relay Response and Webhook Flow
 
-A step-by-step sequence showing how Authorize.Net SIM processes payments using a server-generated fingerprint, legacy relay response (UX only), and modern webhook fulfillment (authoritative).
+A step-by-step sequence showing how Authorize.net SIM processes payments using a server-generated fingerprint, legacy relay response (UX only), and modern webhook fulfillment (authoritative).
 
 ```mermaid
 sequenceDiagram
@@ -9,8 +9,8 @@ sequenceDiagram
     participant Customer
     participant Browser
     participant Merchant as Merchant Server/Site
-    participant Anet as Authorize.Net SIM (Hosted UI)
-    participant Webhook as Authorize.Net Webhooks
+    participant Anet as Authorize.net SIM (Hosted UI)
+    participant Webhook as Authorize.net Webhooks
 
     Customer->>Browser: Start checkout
     Browser->>Merchant: Request checkout page
@@ -44,7 +44,7 @@ sequenceDiagram
 
 ## Key Points
 
-- Payment data is collected only on Authorize.Net–hosted pages; sensitive fields never touch your site.
+- Payment data is collected only on Authorize.net–hosted pages; sensitive fields never touch your site.
 - A server-generated fingerprint (HMAC-MD5 or SHA-512) is required for each transaction.
 - Relay Response is browser-mediated and for UX/navigation only—not for fulfillment.
 - Webhooks are the authoritative source for transaction status and order fulfillment.

@@ -1,13 +1,13 @@
 # Invoicing Quickstart
 
-A step-by-step guide to get started with Authorize.Net Invoicing.
+A step-by-step guide to get started with Authorize.net Invoicing.
 
 ## Prerequisites
-- Authorize.Net merchant account
+- Authorize.net merchant account
 - Access to the Merchant Interface
 
 ## Steps
-1. Log in to the Authorize.Net Merchant Interface.
+1. Log in to the Authorize.net Merchant Interface.
 2. Navigate to Invoicing and create a new invoice.
 3. Enter customer and item details.
 4. Send the invoice via email.

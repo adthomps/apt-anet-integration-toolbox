@@ -31,7 +31,7 @@ import migrationDiagram from './diagrams/05-migration.md?raw';
 
 const dpmProductContent = {
   id: 'dpm',
-  name: 'Authorize.Net DPM',
+  name: 'Authorize.net DPM',
   guides: [
     overviewGuide,
     quickstartGuide,

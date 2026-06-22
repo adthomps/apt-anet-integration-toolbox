@@ -113,7 +113,7 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
   dpm: [
     {
       title: 'DPM - Hosted Payment Demo',
-      description: 'Direct Post Method demo with a merchant-hosted form posting to Authorize.Net.',
+      description: 'Direct Post Method demo with a merchant-hosted form posting to Authorize.net.',
       href: '/dpm-sim/dpm.html',
     },
   ],

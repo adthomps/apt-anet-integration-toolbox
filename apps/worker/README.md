@@ -1,6 +1,6 @@
 # APT ANet Integration Toolbox Worker
 
-Cloudflare Worker API for the combined Authorize.Net integration toolbox.
+Cloudflare Worker API for the combined Authorize.net integration toolbox.
 
 ## Local Development
 

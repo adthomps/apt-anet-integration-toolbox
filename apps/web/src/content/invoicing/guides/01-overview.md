@@ -1,9 +1,9 @@
 # Invoicing Overview
 
-This guide provides a high-level overview of Authorize.Net Invoicing, its features, and use cases.
+This guide provides a high-level overview of Authorize.net Invoicing, its features, and use cases.
 
 ## What is Invoicing?
-Authorize.Net Invoicing allows merchants to create, send, and manage invoices directly from the Merchant Interface. Customers can pay invoices online using a secure hosted payment page.
+Authorize.net Invoicing allows merchants to create, send, and manage invoices directly from the Merchant Interface. Customers can pay invoices online using a secure hosted payment page.
 
 ## Key Features
 - Create and send invoices via email

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository is an APT-applied Authorize.Net integration toolbox. Agents must preserve the eight retained methods, keep sandbox behavior explicit, and maintain PCI-safe boundaries while improving docs, demos, Worker APIs, and validation.
+This repository is an APT-applied Authorize.net integration toolbox. Agents must preserve the eight retained methods, keep sandbox behavior explicit, and maintain PCI-safe boundaries while improving docs, demos, Worker APIs, and validation.
 
 ## Required Context
 
@@ -23,7 +23,7 @@ For focused changes, also read the nearest app/package files and any content und
 - Keep hosted receipt, relay, and silent-post endpoints compatible with browser form return flows.
 - Do not reintroduce Unified Checkout or Visa webhook functionality in this consolidation pass.
 - Do not commit secrets, `.dev.vars`, generated build output, local Wrangler state, or real cardholder data.
-- Treat Authorize.Net examples as sandbox/reference material unless production readiness is explicitly requested.
+- Treat Authorize.net examples as sandbox/reference material unless production readiness is explicitly requested.
 - Update docs when commands, route contracts, deployment settings, or method scope changes.
 - Record validation commands and unresolved risks in the final response or audit report.
 

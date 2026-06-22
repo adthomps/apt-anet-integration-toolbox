@@ -1,6 +1,6 @@
 # Invoicing Error Reference
 
-Common errors and troubleshooting tips for Authorize.Net Invoicing.
+Common errors and troubleshooting tips for Authorize.net Invoicing.
 
 ## Invoice Not Delivered
 - Check customer email address for accuracy

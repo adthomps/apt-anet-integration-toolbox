@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository is an APT-style reference toolbox for secure Authorize.Net payment integrations.
+This repository is an APT-style reference toolbox for secure Authorize.net payment integrations.
 
 Primary audiences are:
 - developers building or reviewing Accept Hosted, AcceptJS, AcceptUI, Accept Customer, SIM, DPM, Simple Checkout, and Invoicing flows;
@@ -25,7 +25,7 @@ Major folders:
 
 Data flow:
 1. Browser UI submits payment and profile actions through `apps/web/src/lib/api.ts`.
-2. Worker receives calls on `/api/*`, validates/normalizes requests, and calls Authorize.Net where applicable.
+2. Worker receives calls on `/api/*`, validates/normalizes requests, and calls Authorize.net where applicable.
 3. Worker persists status and response metadata in D1 with KV fallback for select retained flows.
 4. UI polls/reads status and renders success/error states.
 
@@ -53,8 +53,8 @@ Deployment model:
 ## Integrations
 
 External systems and infrastructure:
-- Authorize.Net APIs for retained Accept Suite flows and transaction processing.
-- Authorize.Net hosted/legacy flows for SIM, DPM, Simple Checkout, and Invoicing demos/reference.
+- Authorize.net APIs for retained Accept Suite flows and transaction processing.
+- Authorize.net hosted/legacy flows for SIM, DPM, Simple Checkout, and Invoicing demos/reference.
 - Cloudflare Workers runtime for API hosting.
 - Cloudflare Pages for frontend hosting.
 - Cloudflare D1 for relational metadata.

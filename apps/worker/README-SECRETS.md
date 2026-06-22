@@ -2,7 +2,7 @@
 
 This file explains how to manage sandbox and production secret values for local testing and Cloudflare. The broader deployment runbook is `docs/deployment/cloudflare.md`.
 
-Authorize.Net credential values belong in Worker secrets/vars, not Pages variables. Pages should only receive non-secret values such as `VITE_API_BASE`.
+Authorize.net credential values belong in Worker secrets/vars, not Pages variables. Pages should only receive non-secret values such as `VITE_API_BASE`.
 
 - Use `apps/worker/envs.example` as a placeholder-only template.
 - Do not put real credentials into `envs.example`; it is checked into the repo as guidance.

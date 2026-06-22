@@ -1,6 +1,6 @@
 # DPM Webhook Flow Diagram
 
-A diagram showing how fulfillment can be handled using webhooks instead of relay response in Authorize.Net DPM integrations.
+A diagram showing how fulfillment can be handled using webhooks instead of relay response in Authorize.net DPM integrations.
 
 ```mermaid
 sequenceDiagram
@@ -8,7 +8,7 @@ sequenceDiagram
     participant Customer
     participant Browser
     participant Merchant as Merchant Site
-    participant Anet as Authorize.Net
+    participant Anet as Authorize.net
 
     Customer->>Browser: Submit payment form
     Browser->>Merchant: Generate fingerprint

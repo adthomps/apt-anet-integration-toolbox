@@ -1,11 +1,11 @@
 # DPM Relay Response Diagram
 
-A diagram showing how the relay response mechanism works in Authorize.Net DPM, allowing merchants to display a custom receipt after payment.
+A diagram showing how the relay response mechanism works in Authorize.net DPM, allowing merchants to display a custom receipt after payment.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Anet as Authorize.Net
+    participant Anet as Authorize.net
     participant Merchant as Merchant Site
     participant Browser
 

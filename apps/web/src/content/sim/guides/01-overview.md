@@ -1,7 +1,7 @@
 
 # Server Integration Method (SIM) — Overview
 
-This guide provides a high-level overview of the Authorize.Net Server Integration Method (SIM), its legacy status, and how it fits into modern payment integration strategies.
+This guide provides a high-level overview of the Authorize.net Server Integration Method (SIM), its legacy status, and how it fits into modern payment integration strategies.
 
 > **Status:** Legacy / Maintenance Mode  
 > **For new integrations:** ❌ Not recommended  

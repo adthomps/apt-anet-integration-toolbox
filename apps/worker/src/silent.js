@@ -7,7 +7,7 @@ export async function handleRequest(request) {
       data[entry[0]] = entry[1];
     }
     // Optionally: log or process data here
-    // Respond to Authorize.Net to acknowledge receipt of the Silent Post
+    // Respond to Authorize.net to acknowledge receipt of the Silent Post
     return new Response('Silent Post received', {
       status: 200,
       headers: { 'Content-Type': 'text/plain' }
@@ -27,7 +27,7 @@ export async function handleRequest(request) {
   <div class="max-w-md w-full mx-auto p-6">
     <div class="rounded-lg border bg-white shadow-lg p-8 text-center">
       <h1 class="text-2xl font-bold mb-2 text-[hsl(210,100%,50%)]">Silent Post Endpoint</h1>
-      <p class="mb-4">This endpoint is for receiving payment notifications from Authorize.Net.<br>It does not display data in the browser.</p>
+      <p class="mb-4">This endpoint is for receiving payment notifications from Authorize.net.<br>It does not display data in the browser.</p>
       <div class="mt-8 flex justify-end">
         <a href="/" class="inline-flex items-center px-4 py-2 bg-[hsl(210,100%,50%)] text-white rounded-md shadow hover:bg-[hsl(210,100%,45%)] transition">Back to Home</a>
       </div>

@@ -24,7 +24,7 @@ import errorFlowDiagram from './diagrams/02-error-flow.md?raw';
 
 const simpleCheckoutContent = {
   id: 'simplecheckout',
-  name: 'Authorize.Net Simple Checkout',
+  name: 'Authorize.net Simple Checkout',
   guides: [
     overviewGuide,
     quickstartGuide,

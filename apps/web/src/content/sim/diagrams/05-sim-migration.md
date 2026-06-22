@@ -8,8 +8,8 @@ sequenceDiagram
     participant Customer
     participant Browser
     participant Merchant as Merchant Site
-    participant AnetSIM as Authorize.Net SIM
-    participant AnetAH as Authorize.Net Accept Hosted
+    participant AnetSIM as Authorize.net SIM
+    participant AnetAH as Authorize.net Accept Hosted
 
     %% Legacy SIM Flow
     Customer->>Browser: Enter payment details in HTML form

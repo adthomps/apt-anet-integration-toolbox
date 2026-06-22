@@ -6,31 +6,31 @@
     "acceptHosted": "Fully hosted checkout and receipt",
     "acceptCustomer": "Hosted profile and payment method management",
     "sim": "Legacy hosted payment form",
-    "dpm": "Merchant-hosted form that posts directly to Authorize.Net",
+    "dpm": "Merchant-hosted form that posts directly to Authorize.net",
     "simpleCheckout": "Buy Now and Donate buttons for simple sales",
     "invoicing": "Send invoices and accept payments online"
   },
   {
     "feature": "Who hosts payment fields?",
     "acceptJs": "Merchant site",
-    "acceptUi": "Authorize.Net modal",
-    "acceptHosted": "Authorize.Net",
-    "acceptCustomer": "Authorize.Net",
-    "sim": "Authorize.Net",
+    "acceptUi": "Authorize.net modal",
+    "acceptHosted": "Authorize.net",
+    "acceptCustomer": "Authorize.net",
+    "sim": "Authorize.net",
     "dpm": "Merchant site",
-    "simpleCheckout": "Authorize.Net",
-    "invoicing": "Authorize.Net"
+    "simpleCheckout": "Authorize.net",
+    "invoicing": "Authorize.net"
   },
   {
     "feature": "Who creates the transaction?",
     "acceptJs": "Merchant server",
     "acceptUi": "Merchant server",
-    "acceptHosted": "Authorize.Net",
+    "acceptHosted": "Authorize.net",
     "acceptCustomer": "Merchant server via CIM API",
-    "sim": "Authorize.Net",
-    "dpm": "Authorize.Net after form post",
-    "simpleCheckout": "Authorize.Net",
-    "invoicing": "Authorize.Net"
+    "sim": "Authorize.net",
+    "dpm": "Authorize.net after form post",
+    "simpleCheckout": "Authorize.net",
+    "invoicing": "Authorize.net"
   },
   {
     "feature": "Tokenization method",

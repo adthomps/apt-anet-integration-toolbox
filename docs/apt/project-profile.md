@@ -1,6 +1,6 @@
 ---
 project: apt-anet-integration-toolbox
-purpose: Unified Authorize.Net integration toolbox for retained sandbox/demo methods.
+purpose: Unified Authorize.net integration toolbox for retained sandbox/demo methods.
 audience:
   - developers
   - integration reviewers
@@ -15,18 +15,18 @@ principles_demonstrated:
 maturity: active
 showcase:
   include: false
-  summary: APT-applied Authorize.Net integration toolbox with sandbox-first Cloudflare Pages and Worker deployment evidence.
+  summary: APT-applied Authorize.net integration toolbox with sandbox-first Cloudflare Pages and Worker deployment evidence.
 ---
 
 # Project Profile
 
 ## Purpose
 
-`apt-anet-integration-toolbox` combines retained Accept Suite and hosted Authorize.Net method references into one app with shared docs, demos, content, and Cloudflare Worker sandbox endpoints.
+`apt-anet-integration-toolbox` combines retained Accept Suite and hosted Authorize.net method references into one app with shared docs, demos, content, and Cloudflare Worker sandbox endpoints.
 
 ## Audience
 
-- Developers implementing or reviewing Authorize.Net integrations.
+- Developers implementing or reviewing Authorize.net integrations.
 - Maintainers validating Cloudflare Pages and Workers behavior.
 - APT reviewers checking docs, architecture, security, and AI-readiness evidence.
 
@@ -36,7 +36,7 @@ Apply. The repo follows APT principles while keeping project-specific docs and s
 
 ## Maturity
 
-Active. The repo builds and tests locally, and Cloudflare D1/KV resource identifiers are configured for deployment. Real Authorize.Net secrets remain external and must be set through Wrangler or the Cloudflare dashboard.
+Active. The repo builds and tests locally, and Cloudflare D1/KV resource identifiers are configured for deployment. Real Authorize.net secrets remain external and must be set through Wrangler or the Cloudflare dashboard.
 
 ## Learning Value
 

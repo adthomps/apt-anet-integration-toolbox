@@ -1,13 +1,13 @@
 # Simple Checkout Error Flow Diagram
 
-A diagram showing how errors are handled in Authorize.Net Simple Checkout integrations.
+A diagram showing how errors are handled in Authorize.net Simple Checkout integrations.
 
 ```mermaid
 sequenceDiagram
     autonumber
     participant Customer
     participant Browser
-    participant Anet as Authorize.Net
+    participant Anet as Authorize.net
 
     Customer->>Browser: Click Simple Checkout button
     Browser->>Anet: Redirect to hosted payment form

@@ -1,6 +1,6 @@
 # Simple Checkout Troubleshooting Guide
 
-Tips and solutions for common issues with Authorize.Net Simple Checkout.
+Tips and solutions for common issues with Authorize.net Simple Checkout.
 
 ## Button Not Displaying
 - Ensure the HTML code is placed within the <body> tag

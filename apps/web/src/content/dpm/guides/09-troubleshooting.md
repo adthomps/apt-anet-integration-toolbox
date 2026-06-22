@@ -1,10 +1,10 @@
 # DPM Troubleshooting Guide
 
-Tips and solutions for common issues in Authorize.Net DPM integrations.
+Tips and solutions for common issues in Authorize.net DPM integrations.
 
 ## Fingerprint Errors
 - Double-check algorithm and input values
-- Sync server clock with Authorize.Net
+- Sync server clock with Authorize.net
 
 ## Relay Response Problems
 - Ensure relay response URL is publicly accessible

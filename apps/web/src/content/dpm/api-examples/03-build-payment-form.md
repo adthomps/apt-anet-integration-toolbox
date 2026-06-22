@@ -1,9 +1,9 @@
 # DPM Payment Form Example
 
-This example shows a basic HTML payment form for Authorize.Net DPM. The form posts directly to Authorize.Net and includes all required fields.
+This example shows a basic HTML payment form for Authorize.net DPM. The form posts directly to Authorize.net and includes all required fields.
 
 ## How It Works
-- The form is hosted on your site but posts payment data directly to Authorize.Net.
+- The form is hosted on your site but posts payment data directly to Authorize.net.
 - Include the fingerprint, API Login ID, amount, and other required fields.
 
 ## Example (HTML)

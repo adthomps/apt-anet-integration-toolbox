@@ -1,13 +1,13 @@
 # Invoicing Error Flow Diagram
 
-A diagram showing how errors are handled in Authorize.Net Invoicing integrations.
+A diagram showing how errors are handled in Authorize.net Invoicing integrations.
 
 ```mermaid
 sequenceDiagram
     autonumber
     participant Customer
     participant Browser
-    participant Anet as Authorize.Net
+    participant Anet as Authorize.net
     participant Merchant as Merchant Site
 
     Customer->>Browser: Click invoice payment link

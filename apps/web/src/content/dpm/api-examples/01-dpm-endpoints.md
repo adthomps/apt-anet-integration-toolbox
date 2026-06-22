@@ -1,16 +1,16 @@
 # DPM Endpoints Reference
 
-This guide lists the key endpoints used in Authorize.Net DPM integrations, with explanations for each.
+This guide lists the key endpoints used in Authorize.net DPM integrations, with explanations for each.
 
 ## Main Endpoints
 
 - **Payment Submission**
   - `https://secure.authorize.net/gateway/transact.dll`
-  - Used for submitting payment forms directly to Authorize.Net.
+  - Used for submitting payment forms directly to Authorize.net.
 
 - **Relay Response**
   - Your custom URL (e.g., `https://yourdomain.com/relay-response`)
-  - Authorize.Net posts transaction results here for custom receipt/confirmation.
+  - Authorize.net posts transaction results here for custom receipt/confirmation.
 
 ## Example Usage
 

@@ -1,9 +1,9 @@
 # Simple Checkout FAQs
 
-Frequently asked questions about Authorize.Net Simple Checkout.
+Frequently asked questions about Authorize.net Simple Checkout.
 
 ## Can I customize the payment form?
-No, the payment form is fully hosted and managed by Authorize.Net for security and compliance.
+No, the payment form is fully hosted and managed by Authorize.net for security and compliance.
 
 ## Can I use recurring billing?
 Yes, Simple Checkout supports recurring billing options for subscription products.

@@ -1,4 +1,4 @@
-Purpose: Your Authorize.Net payment integration modernization skill for this toolbox.
+Purpose: Your Authorize.net payment integration modernization skill for this toolbox.
 
 
 

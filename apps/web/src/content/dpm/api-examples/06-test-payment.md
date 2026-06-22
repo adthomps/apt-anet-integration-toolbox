@@ -3,7 +3,7 @@
 This example shows how to test a DPM payment using Node.js and Axios. Use sandbox credentials for testing.
 
 ## How It Works
-- Send a POST request to Authorize.Net DPM endpoint with payment data.
+- Send a POST request to Authorize.net DPM endpoint with payment data.
 - Log the response or handle errors as needed.
 
 ## Example (Node.js)

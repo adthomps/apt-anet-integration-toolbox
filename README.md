@@ -1,6 +1,6 @@
 # APT ANet Integration Toolbox
 
-APT-style monorepo for Authorize.Net integration documentation, demos, and sandbox Worker routes.
+APT-style monorepo for Authorize.net integration documentation, demos, and sandbox Worker routes.
 
 This repo applies APT principles in **Apply** mode. The canonical source is the sibling `../apt-principles` repo, matching https://github.com/adthomps/apt-principles. Local adoption records live in `docs/apt/`.
 
@@ -112,7 +112,7 @@ pnpm --filter @apt-anet-integration/worker run pages:deploy
 
 ## Secrets
 
-Set Authorize.Net secrets with Wrangler. See `apps/worker/README-SECRETS.md` and `docs/deployment/cloudflare.md` for local `.dev.vars`, sandbox, and production setup.
+Set Authorize.net secrets with Wrangler. See `apps/worker/README-SECRETS.md` and `docs/deployment/cloudflare.md` for local `.dev.vars`, sandbox, and production setup.
 
 ```bash
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env production

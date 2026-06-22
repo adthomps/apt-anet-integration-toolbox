@@ -1,6 +1,6 @@
 # Invoicing Implementation Guide
 
-Detailed instructions for implementing and managing Authorize.Net Invoicing.
+Detailed instructions for implementing and managing Authorize.net Invoicing.
 
 ## 1. Create and Send Invoices
 Use the Merchant Interface to create invoices, add items, and send to customers.
