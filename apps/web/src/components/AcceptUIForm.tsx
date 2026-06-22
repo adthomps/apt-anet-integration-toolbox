@@ -7,10 +7,11 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useToast } from '@/hooks/use-toast';
-import { useFlavor } from '@/hooks/use-flavor';
+import { useFlavor, type GatewaySelection } from '@/hooks/use-flavor';
 import { ArrowLeft, ShieldCheck, CreditCard, User, Eye, EyeOff, Code, ChevronDown, BookOpen, Sparkles, GitBranch, FileText, Monitor } from 'lucide-react';
 import { postJSON, getAuthConfig } from '@/lib/api';
 import PaymentResponseDisplay from './PaymentResponseDisplay';
@@ -55,7 +56,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
   const method = acceptuiMethod;
   const isSaqA = method.badge.type === 'saq-a';
   const { toast } = useToast();
-  const { vapEnabled, setVapEnabled } = useFlavor();
+  const { gatewaySelection, gatewaySelectionLabel, gatewayFlavor, environmentName, setGatewaySelection } = useFlavor();
   const [customerInfo, setCustomerInfo] = useState<CustomerInfo>({
     firstName: 'John',
     lastName: 'Doe',
@@ -89,9 +90,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
   useEffect(() => {
     const loadAuthConfigAndAcceptUI = async () => {
       try {
-        // Get auth configuration (respect gateway flavor toggle)
-        const flavor = (typeof window !== 'undefined') ? (localStorage.getItem('gatewayFlavor') ?? 'general') : 'general';
-        const config = await getAuthConfig(flavor);
+        const config = await getAuthConfig(gatewayFlavor, environmentName);
         
         if (!config.success) {
           throw new Error('Failed to load authentication configuration');
@@ -107,7 +106,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 
         // Load AcceptUI v3
         const script = document.createElement('script');
-        script.src = 'https://jstest.authorize.net/v3/AcceptUI.js';
+        script.src = `${config.environment.jsUrl}/v3/AcceptUI.js`;
         script.charset = 'utf-8';
         
         script.onload = () => {
@@ -142,7 +141,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
       setIsAcceptLoaded(false);
       setAcceptError(null);
     };
-  }, [toast]);
+  }, [environmentName, gatewayFlavor]);
 
   // Log debugInfo to console on every payment failure
   useEffect(() => {
@@ -288,7 +287,8 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
       console.log('AcceptUI v3 - Processing payment with token');
 
       // Send debugMode as query param if enabled
-      const processPaymentUrl = debugMode ? '/process-payment?debugMode=true' : '/process-payment';
+      const processPaymentBase = `/process-payment?gatewayFlavor=${encodeURIComponent(gatewayFlavor)}&environmentName=${encodeURIComponent(environmentName)}`;
+      const processPaymentUrl = debugMode ? `${processPaymentBase}&debugMode=true` : processPaymentBase;
       const data = await postJSON(processPaymentUrl, {
         opaqueData: paymentToken.opaqueData,
         customerInfo: {
@@ -484,7 +484,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
             </div>
           </div>
         )}
-        {/* Debug Mode and VAP Sandbox as separate side-by-side cards */}
+        {/* Debug mode and gateway environment selection */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="border-primary/20 bg-gradient-card shadow-card">
             <CardHeader>
@@ -507,18 +507,26 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 
           <Card className="border-primary/20 bg-gradient-card shadow-card">
             <CardHeader>
-              <CardTitle className="text-sm flex items-center gap-2">VAP Sandbox</CardTitle>
-              <CardDescription className="text-xs">Sandbox selection for this demo</CardDescription>
+              <CardTitle className="text-sm flex items-center gap-2">Gateway Environment</CardTitle>
+              <CardDescription className="text-xs">Select one of four environment options</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Label className="text-sm">VAP Sandbox</Label>
-                  <Badge variant="outline">{vapEnabled ? 'Enabled' : 'Disabled'}</Badge>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <Label htmlFor="acceptui-gateway-selection" className="text-sm">Environment</Label>
+                  <Badge variant="outline">{gatewaySelectionLabel}</Badge>
                 </div>
-                <div>
-                  <Switch checked={vapEnabled} onCheckedChange={(v) => setVapEnabled(Boolean(v))} />
-                </div>
+                <Select value={gatewaySelection} onValueChange={(value) => setGatewaySelection(value as GatewaySelection)}>
+                  <SelectTrigger id="acceptui-gateway-selection">
+                    <SelectValue placeholder="Select environment" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="sandbox-general">Sandbox - General</SelectItem>
+                    <SelectItem value="sandbox-vap">Sandbox - VAP</SelectItem>
+                    <SelectItem value="production-general">Production - General</SelectItem>
+                    <SelectItem value="production-vap">Production - VAP</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </CardContent>
           </Card>

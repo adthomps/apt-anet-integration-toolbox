@@ -4,6 +4,14 @@ const env = {
   CORS_ORIGINS: 'http://localhost:8081,https://apt-anet-integration-toolbox.pages.dev',
   AUTHORIZE_NET_API_LOGIN_ID: 'demo-login',
   AUTHORIZE_NET_CLIENT_KEY: 'demo-client',
+  AUTHORIZE_NET_API_LOGIN_ID_CAS: 'cas-general-login',
+  AUTHORIZE_NET_CLIENT_KEY_CAS: 'cas-general-client',
+  AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP: 'cas-vap-login',
+  AUTHORIZE_NET_CLIENT_KEY_CAS_VAP: 'cas-vap-client',
+  AUTHORIZE_NET_API_LOGIN_ID_PROD: 'prod-general-login',
+  AUTHORIZE_NET_CLIENT_KEY_PROD: 'prod-general-client',
+  AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP: 'prod-vap-login',
+  AUTHORIZE_NET_CLIENT_KEY_PROD_VAP: 'prod-vap-client',
 };
 
 function request(path, options = {}, requestEnv = env) {
@@ -30,9 +38,66 @@ describe('Integration toolbox Worker app', () => {
     expect(res.status).toBe(200);
     const json = await res.json();
     expect(json.success).toBe(true);
-    expect(json.data.apiLoginId).toBe('demo-login');
-    expect(json.data.clientKey).toBe('demo-client');
+    expect(json.data.apiLoginId).toBe('cas-general-login');
+    expect(json.data.clientKey).toBe('cas-general-client');
     expect(json.data.environment.jsUrl).toBe('https://jstest.authorize.net');
+  });
+
+  it('GET /api/get-auth-config supports all 4 environment selections', async () => {
+    const selections = [
+      {
+        path: '/api/get-auth-config?environmentName=sandbox&gatewayFlavor=general',
+        expected: {
+          apiLoginId: 'cas-general-login',
+          clientKey: 'cas-general-client',
+          jsUrl: 'https://jstest.authorize.net',
+          name: 'sandbox',
+          credentialSet: 'CAS',
+        },
+      },
+      {
+        path: '/api/get-auth-config?environmentName=sandbox&gatewayFlavor=vap',
+        expected: {
+          apiLoginId: 'cas-vap-login',
+          clientKey: 'cas-vap-client',
+          jsUrl: 'https://jstest.authorize.net',
+          name: 'sandbox',
+          credentialSet: 'CAS',
+        },
+      },
+      {
+        path: '/api/get-auth-config?environmentName=production&gatewayFlavor=general',
+        expected: {
+          apiLoginId: 'prod-general-login',
+          clientKey: 'prod-general-client',
+          jsUrl: 'https://js.authorize.net',
+          name: 'production',
+          credentialSet: 'PROD',
+        },
+      },
+      {
+        path: '/api/get-auth-config?environmentName=production&gatewayFlavor=vap',
+        expected: {
+          apiLoginId: 'prod-vap-login',
+          clientKey: 'prod-vap-client',
+          jsUrl: 'https://js.authorize.net',
+          name: 'production',
+          credentialSet: 'PROD',
+        },
+      },
+    ];
+
+    for (const selection of selections) {
+      const res = await request(selection.path);
+      expect(res.status).toBe(200);
+      const json = await res.json();
+      expect(json.success).toBe(true);
+      expect(json.data.apiLoginId).toBe(selection.expected.apiLoginId);
+      expect(json.data.clientKey).toBe(selection.expected.clientKey);
+      expect(json.data.environment.jsUrl).toBe(selection.expected.jsUrl);
+      expect(json.data.environment.name).toBe(selection.expected.name);
+      expect(json.data.credentialSet).toBe(selection.expected.credentialSet);
+    }
   });
 
   it('applies CORS for configured web origins', async () => {

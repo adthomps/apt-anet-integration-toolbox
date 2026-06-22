@@ -16,7 +16,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { ShieldCheck, CreditCard, User, MapPin, Eye, EyeOff, ArrowLeft, Landmark, Code, ChevronDown, ShieldAlert, BookOpen, Sparkles, GitBranch, FileText, Monitor } from 'lucide-react';
 import { acceptjsMethod } from '@/data/methods/acceptjs';
 import { useToast } from '@/hooks/use-toast';
-import { useFlavor } from '@/hooks/use-flavor';
+import { useFlavor, type GatewaySelection } from '@/hooks/use-flavor';
 import { postJSON, getAuthConfig } from '@/lib/api';
 import PaymentResponseDisplay from './PaymentResponseDisplay';
 
@@ -38,7 +38,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 	const method = acceptjsMethod;
 	const isSaqA = method.badge.type === 'saq-aep';
 	const { toast } = useToast();
-	const { vapEnabled, setVapEnabled } = useFlavor();
+	const { gatewaySelection, gatewaySelectionLabel, gatewayFlavor, environmentName, setGatewaySelection } = useFlavor();
 	const [customerInfo, setCustomerInfo] = useState({
 		firstName: 'John',
 		lastName: 'Doe',
@@ -69,8 +69,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 	useEffect(() => {
 		const loadAuthConfigAndAcceptJS = async () => {
 			try {
-				const flavor = (typeof window !== 'undefined') ? (localStorage.getItem('gatewayFlavor') ?? 'general') : 'general';
-				const config = await getAuthConfig(flavor);
+				const config = await getAuthConfig(gatewayFlavor, environmentName);
 				if (!config.success) throw new Error('Failed to load authentication configuration');
 				if (!config.environment || !config.environment.jsUrl) {
 					setAcceptJSError('Payment system configuration is missing Accept.js URL. Please contact support.');
@@ -98,7 +97,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 			setIsAcceptJSLoaded(false);
 			setAcceptJSError(null);
 		};
-	}, []);
+	}, [environmentName, gatewayFlavor]);
 
 	const handleCustomerInfoChange = (field: string, value: string) => {
 		setCustomerInfo(prev => ({ ...prev, [field]: value }));
@@ -161,7 +160,9 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 		}
 		setIsProcessing(true);
 		try {
-			const data = await postJSON('/process-payment', {
+			const data = await postJSON(
+				`/process-payment?gatewayFlavor=${encodeURIComponent(gatewayFlavor)}&environmentName=${encodeURIComponent(environmentName)}`,
+				{
 				opaqueData: paymentToken.opaqueData,
 				customerInfo: {
 					firstName: customerInfo.firstName,
@@ -175,7 +176,8 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 					country: 'US',
 					amount: parseFloat(customerInfo.amount),
 				},
-			});
+			}
+			);
 			if (data?.success) {
 				// Unified mapping: always set rawResponse and parsedGateway
 				setPaymentResponse({
@@ -300,7 +302,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 						 </div>
 					 </div>
 				 )}
-				{/* Debug Mode and VAP Sandbox as separate side-by-side cards */}
+				{/* Debug mode and gateway environment selection */}
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<Card className="border-primary/20 bg-gradient-card shadow-card">
 						<CardHeader><CardTitle className="text-sm flex items-center gap-2">Debug Mode</CardTitle><CardDescription className="text-xs">Toggle debug panels for this demo</CardDescription></CardHeader>
@@ -315,11 +317,24 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 						</CardContent>
 					</Card>
 					<Card className="border-primary/20 bg-gradient-card shadow-card">
-						<CardHeader><CardTitle className="text-sm flex items-center gap-2">VAP Sandbox</CardTitle><CardDescription className="text-xs">Sandbox selection for this demo</CardDescription></CardHeader>
+						<CardHeader><CardTitle className="text-sm flex items-center gap-2">Gateway Environment</CardTitle><CardDescription className="text-xs">Select one of four environment options</CardDescription></CardHeader>
 						<CardContent>
-							<div className="flex items-center justify-between">
-								<div className="flex items-center gap-2"><Label className="text-sm">VAP Sandbox</Label><Badge variant="outline">{vapEnabled ? 'Enabled' : 'Disabled'}</Badge></div>
-								<div><Switch checked={vapEnabled} onCheckedChange={(v) => setVapEnabled(Boolean(v))} /></div>
+							<div className="space-y-2">
+								<div className="flex items-center justify-between gap-3">
+									<Label htmlFor="acceptjs-gateway-selection" className="text-sm">Environment</Label>
+									<Badge variant="outline">{gatewaySelectionLabel}</Badge>
+								</div>
+								<Select value={gatewaySelection} onValueChange={(value) => setGatewaySelection(value as GatewaySelection)}>
+									<SelectTrigger id="acceptjs-gateway-selection">
+										<SelectValue placeholder="Select environment" />
+									</SelectTrigger>
+									<SelectContent>
+										<SelectItem value="sandbox-general">Sandbox - General</SelectItem>
+										<SelectItem value="sandbox-vap">Sandbox - VAP</SelectItem>
+										<SelectItem value="production-general">Production - General</SelectItem>
+										<SelectItem value="production-vap">Production - VAP</SelectItem>
+									</SelectContent>
+								</Select>
 							</div>
 						</CardContent>
 					</Card>

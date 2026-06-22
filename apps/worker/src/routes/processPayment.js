@@ -33,7 +33,7 @@ export function registerProcessPaymentRoute(app) {
     // Enable debug mode if ?debugMode=true is present
     const url = new URL(c.req.url);
     const requestedDebugMode = url.searchParams.get('debugMode') === 'true';
-    const env = c.env.AUTHORIZE_NET_ENVIRONMENT || 'sandbox';
+    const env = c.req.query('environmentName') || c.env.AUTHORIZE_NET_ENVIRONMENT || 'sandbox';
     const flavor = c.req.query('gatewayFlavor') || 'general';
     const creds = resolveAuthorizeNetCredentials(c.env, { environmentName: env, gatewayFlavor: flavor });
     const apiLoginId = creds.apiLoginId;

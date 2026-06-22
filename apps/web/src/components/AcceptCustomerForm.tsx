@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
-import { useFlavor } from '@/hooks/use-flavor';
+import { useFlavor, type GatewaySelection } from '@/hooks/use-flavor';
 import { ArrowLeft, User, CreditCard, ShieldCheck, AlertCircle, CheckCircle, Loader2, Copy, Eye, RefreshCw, Code, ChevronDown, Globe, ExternalLink, Monitor, X, BookOpen, Sparkles, GitBranch, FileText } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -73,7 +73,7 @@ interface FetchedProfile {
 
 const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, onDemo }) => {
   const { toast } = useToast();
-  const { vapEnabled, setVapEnabled } = useFlavor();
+  const { gatewaySelection, gatewaySelectionLabel, gatewayFlavor, environmentName, setGatewaySelection } = useFlavor();
   const [loading, setLoading] = useState(false);
   const [debugMode, setDebugMode] = useState(false);
   const [debugInfo, setDebugInfo] = useState<any>(null);
@@ -186,6 +186,8 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
       const data = await postJSON('/create-customer-profile', {
         customerInfo,
         debug: debugMode,
+        gatewayFlavor,
+        environmentName,
       });
 
       if (debugMode && data?.debug) {
@@ -240,6 +242,8 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
       const data = await postJSON('/get-customer-profile', {
         customerProfileId: profileId,
         debug: debugMode,
+        gatewayFlavor,
+        environmentName,
       });
 
       if (debugMode && data?.debug) {
@@ -308,7 +312,9 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
         paymentProfileId: paymentProfileId || undefined,
         shippingAddressId: shippingAddressId || undefined,
         displayMode: displayMode,
-        debug: debugMode
+        debug: debugMode,
+        gatewayFlavor,
+        environmentName,
       };
 
       // Add return URL only for redirect mode
@@ -401,6 +407,8 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
         customerPaymentProfileId: chargePaymentProfileId || undefined,
         amount: parseFloat(paymentAmount),
         debug: debugMode,
+        gatewayFlavor,
+        environmentName,
       });
 
       if (debugMode && data?.debug) {
@@ -455,7 +463,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
 
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
       <div className="max-w-5xl mx-auto space-y-6">
-        {/* Debug Mode and VAP Sandbox as separate side-by-side cards */}
+        {/* Debug mode and gateway environment selection */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="border-primary/20 bg-gradient-card shadow-card">
             <CardHeader>
@@ -477,18 +485,26 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
           </Card>
           <Card className="border-primary/20 bg-gradient-card shadow-card">
             <CardHeader>
-              <CardTitle className="text-sm flex items-center gap-2">VAP Sandbox</CardTitle>
-              <CardDescription className="text-xs">Sandbox selection for this demo</CardDescription>
+              <CardTitle className="text-sm flex items-center gap-2">Gateway Environment</CardTitle>
+              <CardDescription className="text-xs">Select one of four environment options</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Label className="text-sm">VAP Sandbox</Label>
-                  <Badge variant="outline">{vapEnabled ? 'Enabled' : 'Disabled'}</Badge>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <Label htmlFor="acceptcustomer-gateway-selection" className="text-sm">Environment</Label>
+                  <Badge variant="outline">{gatewaySelectionLabel}</Badge>
                 </div>
-                <div>
-                  <Switch checked={vapEnabled} onCheckedChange={(v) => setVapEnabled(Boolean(v))} />
-                </div>
+                <Select value={gatewaySelection} onValueChange={(value) => setGatewaySelection(value as GatewaySelection)}>
+                  <SelectTrigger id="acceptcustomer-gateway-selection">
+                    <SelectValue placeholder="Select environment" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="sandbox-general">Sandbox - General</SelectItem>
+                    <SelectItem value="sandbox-vap">Sandbox - VAP</SelectItem>
+                    <SelectItem value="production-general">Production - General</SelectItem>
+                    <SelectItem value="production-vap">Production - VAP</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </CardContent>
           </Card>

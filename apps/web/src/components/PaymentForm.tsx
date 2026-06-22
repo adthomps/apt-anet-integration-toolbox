@@ -13,7 +13,7 @@ import { Switch } from '@/components/ui/switch';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { ShieldCheck, CreditCard, User, MapPin, Eye, EyeOff, ArrowLeft, Landmark, Code, ChevronDown, ShieldAlert, BookOpen, Sparkles, GitBranch, FileText, Monitor } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { useFlavor } from '@/hooks/use-flavor';
+import { useFlavor, type GatewaySelection } from '@/hooks/use-flavor';
 import { postJSON, getAuthConfig } from '@/lib/api';
 import PaymentResponseDisplay from './PaymentResponseDisplay';
 
@@ -51,7 +51,7 @@ interface PaymentFormProps {
 
 const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormProps) => {
   const { toast } = useToast();
-  const { vapEnabled, setVapEnabled } = useFlavor();
+  const { gatewaySelection, gatewaySelectionLabel, gatewayFlavor, environmentName, setGatewaySelection } = useFlavor();
   const [customerInfo, setCustomerInfo] = useState<CustomerInfo>({
     firstName: '',
     lastName: '',
@@ -88,9 +88,7 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
   useEffect(() => {
     const loadAuthConfigAndAcceptJS = async () => {
       try {
-        // Get the auth configuration (respect gateway flavor toggle)
-        const flavor = (typeof window !== 'undefined') ? (localStorage.getItem('gatewayFlavor') ?? 'general') : 'general';
-        const config = await getAuthConfig(flavor);
+        const config = await getAuthConfig(gatewayFlavor, environmentName);
         
         if (!config.success) {
           throw new Error('Failed to load authentication configuration');
@@ -139,7 +137,7 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
       setIsAcceptJSLoaded(false);
       setAcceptJSError(null);
     };
-  }, []);
+  }, [environmentName, gatewayFlavor]);
 
   const handleCustomerInfoChange = (field: keyof CustomerInfo, value: string) => {
     setCustomerInfo(prev => ({ ...prev, [field]: value }));
@@ -258,7 +256,9 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
         zip: customerInfo.zip,
       });
 
-      const data = await postJSON('/process-payment', {
+      const data = await postJSON(
+        `/process-payment?gatewayFlavor=${encodeURIComponent(gatewayFlavor)}&environmentName=${encodeURIComponent(environmentName)}`,
+        {
         opaqueData: paymentToken.opaqueData,
         customerInfo: {
           firstName: customerInfo.firstName,
@@ -272,7 +272,8 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
           country: 'US',
           amount: parseFloat(customerInfo.amount),
         },
-      });
+      }
+      );
 
       if (data?.success) {
         const tx = data.gatewayResponse?.transactionResponse || {};
@@ -440,7 +441,7 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
           </div>
         </div>
 
-        {/* Debug Mode and VAP Sandbox as separate side-by-side cards */}
+        {/* Debug mode and gateway environment selection */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <Card className="border-primary/20 bg-gradient-card shadow-card">
             <CardHeader>
@@ -463,18 +464,26 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
 
           <Card className="border-primary/20 bg-gradient-card shadow-card">
             <CardHeader>
-              <CardTitle className="text-sm flex items-center gap-2">VAP Sandbox</CardTitle>
-              <CardDescription className="text-xs">Sandbox selection for this demo</CardDescription>
+              <CardTitle className="text-sm flex items-center gap-2">Gateway Environment</CardTitle>
+              <CardDescription className="text-xs">Select one of four environment options</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Label className="text-sm">VAP Sandbox</Label>
-                  <Badge variant="outline">{vapEnabled ? 'Enabled' : 'Disabled'}</Badge>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <Label htmlFor="payment-gateway-selection" className="text-sm">Environment</Label>
+                  <Badge variant="outline">{gatewaySelectionLabel}</Badge>
                 </div>
-                <div>
-                  <Switch checked={vapEnabled} onCheckedChange={(v) => setVapEnabled(Boolean(v))} />
-                </div>
+                <Select value={gatewaySelection} onValueChange={(value) => setGatewaySelection(value as GatewaySelection)}>
+                  <SelectTrigger id="payment-gateway-selection">
+                    <SelectValue placeholder="Select environment" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="sandbox-general">Sandbox - General</SelectItem>
+                    <SelectItem value="sandbox-vap">Sandbox - VAP</SelectItem>
+                    <SelectItem value="production-general">Production - General</SelectItem>
+                    <SelectItem value="production-vap">Production - VAP</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </CardContent>
           </Card>

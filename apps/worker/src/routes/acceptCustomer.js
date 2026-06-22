@@ -5,6 +5,8 @@ import { fail, ok, validationError } from '../utils/httpResponse.js';
 import { getAuthorizeNetApiEndpoint, resolveAuthorizeNetCredentials } from '../utils/authorizeNetCredentials.js';
 
 const createCustomerProfileSchema = z.object({
+  gatewayFlavor: z.string().optional(),
+  environmentName: z.string().optional(),
   customerInfo: z.object({
     firstName: z.string().min(1),
     lastName: z.string().min(1),
@@ -20,11 +22,15 @@ const createCustomerProfileSchema = z.object({
 });
 
 const getCustomerProfileSchema = z.object({
+  gatewayFlavor: z.string().optional(),
+  environmentName: z.string().optional(),
   customerProfileId: z.string().min(1),
   debug: z.boolean().optional(),
 });
 
 const hostedProfileTokenSchema = z.object({
+  gatewayFlavor: z.string().optional(),
+  environmentName: z.string().optional(),
   customerProfileId: z.string().min(1),
   pageType: z.enum(['manage', 'addPayment', 'editPayment', 'addShipping', 'editShipping']).optional(),
   paymentProfileId: z.string().optional(),
@@ -44,10 +50,10 @@ export function registerAcceptCustomerRoutes(app) {
       if (!parsed.success) {
         return validationError(c, parsed.error.flatten());
       }
-      const { customerInfo, debug } = parsed.data;
+      const { customerInfo, debug, gatewayFlavor = 'general', environmentName } = parsed.data;
       const creds = resolveAuthorizeNetCredentials(c.env, {
-        environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
-        gatewayFlavor: 'general',
+        environmentName: environmentName || c.env.AUTHORIZE_NET_ENVIRONMENT,
+        gatewayFlavor,
       });
       const apiLoginId = creds.apiLoginId;
       const transactionKey = creds.transactionKey;
@@ -111,10 +117,10 @@ export function registerAcceptCustomerRoutes(app) {
       if (!parsed.success) {
         return validationError(c, parsed.error.flatten());
       }
-      const { customerProfileId, debug = false } = parsed.data;
+      const { customerProfileId, debug = false, gatewayFlavor = 'general', environmentName } = parsed.data;
       const creds = resolveAuthorizeNetCredentials(c.env, {
-        environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
-        gatewayFlavor: 'general',
+        environmentName: environmentName || c.env.AUTHORIZE_NET_ENVIRONMENT,
+        gatewayFlavor,
       });
       const apiLoginId = creds.apiLoginId;
       const transactionKey = creds.transactionKey;
@@ -168,10 +174,22 @@ export function registerAcceptCustomerRoutes(app) {
       if (!parsed.success) {
         return validationError(c, parsed.error.flatten());
       }
-      const { customerProfileId, pageType = 'manage', paymentProfileId, shippingAddressId, returnUrl, cancelUrl, displayMode = 'redirect', iframeCommunicatorUrl, debug = false } = parsed.data;
+      const {
+        customerProfileId,
+        pageType = 'manage',
+        paymentProfileId,
+        shippingAddressId,
+        returnUrl,
+        cancelUrl,
+        displayMode = 'redirect',
+        iframeCommunicatorUrl,
+        debug = false,
+        gatewayFlavor = 'general',
+        environmentName,
+      } = parsed.data;
       const creds = resolveAuthorizeNetCredentials(c.env, {
-        environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
-        gatewayFlavor: 'general',
+        environmentName: environmentName || c.env.AUTHORIZE_NET_ENVIRONMENT,
+        gatewayFlavor,
       });
       const apiLoginId = creds.apiLoginId;
       const transactionKey = creds.transactionKey;
@@ -221,10 +239,10 @@ export function registerAcceptCustomerRoutes(app) {
   // POST /charge-customer-profile
   app.post('/charge-customer-profile', async (c) => {
     try {
-      const { customerProfileId, customerPaymentProfileId, amount, debug } = await c.req.json();
+      const { customerProfileId, customerPaymentProfileId, amount, debug, gatewayFlavor = 'general', environmentName } = await c.req.json();
       const creds = resolveAuthorizeNetCredentials(c.env, {
-        environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
-        gatewayFlavor: 'general',
+        environmentName: environmentName || c.env.AUTHORIZE_NET_ENVIRONMENT,
+        gatewayFlavor,
       });
       const apiLoginId = creds.apiLoginId;
       const transactionKey = creds.transactionKey;

@@ -26,6 +26,7 @@ const hostedCustomerInfoSchema = z.object({
 const acceptHostedRequestSchema = z
   .object({
     gatewayFlavor: z.string().optional(),
+    environmentName: z.string().optional(),
     existingCustomerEmail: z.string().email().optional(),
     customerInfo: hostedCustomerInfoSchema.optional(),
     amount: z.union([z.string().min(1), z.number().positive()]).optional(),
@@ -68,7 +69,7 @@ export function registerAcceptHostedRoutes(app) {
       const cancelUrlTextParam = (typeof returnOptions.cancelUrlText === 'string' && returnOptions.cancelUrlText.trim().length > 0) ? returnOptions.cancelUrlText.trim() : undefined;
 
       const creds = resolveAuthorizeNetCredentials(c.env, {
-        environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
+        environmentName: requestBody?.environmentName || c.env.AUTHORIZE_NET_ENVIRONMENT,
         gatewayFlavor: flavor,
       });
       const apiLoginId = creds.apiLoginId;

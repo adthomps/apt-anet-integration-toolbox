@@ -7,7 +7,11 @@ registerProcessPaymentRoute(app);
 
 async function testFetch(path, options) {
   const req = new Request('http://localhost' + path, options);
-  return app.request(req, undefined, {});
+  return app.request(req, undefined, {
+    AUTHORIZE_NET_ENVIRONMENT: 'sandbox',
+    AUTHORIZE_NET_API_LOGIN_ID_CAS: 'test-login',
+    AUTHORIZE_NET_TRANSACTION_KEY_CAS: 'test-transaction-key',
+  });
 }
 
 afterEach(() => {

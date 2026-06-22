@@ -33,6 +33,15 @@ The Worker serves retained Accept Suite API helpers plus hosted-method receipt a
 
 Unified Checkout and Visa webhook routes are intentionally not present in this consolidation pass.
 
+## Environment Selection
+
+`GET /api/get-auth-config` supports optional query parameters:
+
+- `environmentName`: `sandbox` or `production`
+- `gatewayFlavor`: `general` or `vap`
+
+This enables four explicit environment selections in the UI while preserving the existing defaults when parameters are omitted.
+
 ## Build And Deploy
 
 ```bash

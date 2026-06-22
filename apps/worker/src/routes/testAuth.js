@@ -5,7 +5,7 @@ import { getAuthorizeNetApiEndpoint, resolveAuthorizeNetCredentials } from '../u
 
 export function registerTestAuthRoute(app) {
   app.post('/test-auth', async (c) => {
-    const env = c.env.AUTHORIZE_NET_ENVIRONMENT || 'sandbox';
+    const env = c.req.query('environmentName') || c.env.AUTHORIZE_NET_ENVIRONMENT || 'sandbox';
     const flavor = c.req.query('gatewayFlavor') || 'general';
     const creds = resolveAuthorizeNetCredentials(c.env, { environmentName: env, gatewayFlavor: flavor });
     const apiLoginId = creds.apiLoginId;

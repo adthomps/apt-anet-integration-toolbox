@@ -8,12 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from "@/components/ui/separator";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { useFlavor } from '@/hooks/use-flavor';
+import { useFlavor, type GatewaySelection } from '@/hooks/use-flavor';
 import { ArrowLeft, ShieldCheck, CreditCard, User, MapPin, ExternalLink, UserCheck, ChevronDown, Code, Globe, Monitor, X, BookOpen, Sparkles, GitBranch, FileText } from "lucide-react";
 import { postJSON } from "@/lib/api";
 import { getIframeCommunicatorUrl } from "@/lib/utils";
@@ -69,7 +70,7 @@ interface AcceptHostedFormProps {
 
 const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, onDemo, activeTab, hideHero }: AcceptHostedFormProps) => {
   const { toast } = useToast();
-  const { vapEnabled, setVapEnabled } = useFlavor();
+  const { gatewaySelection, gatewaySelectionLabel, gatewayFlavor, environmentName, setGatewaySelection } = useFlavor();
   const [customerInfo, setCustomerInfo] = useState<CustomerInfo>({
     firstName: "John",
     lastName: "Doe",
@@ -184,7 +185,8 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
         amount: parseFloat(customerInfo.amount),
         // For returning customers, optionally add new payment methods to their existing profile
         addPaymentToProfile: saveNewPaymentMethod,
-        gatewayFlavor: (typeof window !== 'undefined' ? (localStorage.getItem('gatewayFlavor') ?? 'general') : 'general'),
+        gatewayFlavor,
+        environmentName,
       } : {
         ...basePayload,
         customerInfo: {
@@ -200,7 +202,8 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
           amount: parseFloat(customerInfo.amount),
         },
         createProfile: createProfile,
-        gatewayFlavor: (typeof window !== 'undefined' ? (localStorage.getItem('gatewayFlavor') ?? 'general') : 'general'),
+        gatewayFlavor,
+        environmentName,
       };
 
       // Store request for debugging
@@ -461,7 +464,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
           </div>
         )}
 
-        {/* Debug Mode and VAP Sandbox as separate side-by-side cards */}
+        {/* Debug mode and gateway environment selection */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card className="border-primary/20 bg-gradient-card shadow-card">
             <CardHeader>
@@ -484,18 +487,26 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
 
           <Card className="border-primary/20 bg-gradient-card shadow-card">
             <CardHeader>
-              <CardTitle className="text-sm flex items-center gap-2">VAP Sandbox</CardTitle>
-              <CardDescription className="text-xs">Sandbox selection for this demo</CardDescription>
+              <CardTitle className="text-sm flex items-center gap-2">Gateway Environment</CardTitle>
+              <CardDescription className="text-xs">Select one of four environment options</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Label className="text-sm">VAP Sandbox</Label>
-                  <Badge variant="outline">{vapEnabled ? 'Enabled' : 'Disabled'}</Badge>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <Label htmlFor="accepthosted-gateway-selection" className="text-sm">Environment</Label>
+                  <Badge variant="outline">{gatewaySelectionLabel}</Badge>
                 </div>
-                <div>
-                  <Switch checked={vapEnabled} onCheckedChange={(v) => setVapEnabled(Boolean(v))} />
-                </div>
+                <Select value={gatewaySelection} onValueChange={(value) => setGatewaySelection(value as GatewaySelection)}>
+                  <SelectTrigger id="accepthosted-gateway-selection">
+                    <SelectValue placeholder="Select environment" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="sandbox-general">Sandbox - General</SelectItem>
+                    <SelectItem value="sandbox-vap">Sandbox - VAP</SelectItem>
+                    <SelectItem value="production-general">Production - General</SelectItem>
+                    <SelectItem value="production-vap">Production - VAP</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </CardContent>
           </Card>

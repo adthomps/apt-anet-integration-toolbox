@@ -64,8 +64,9 @@ api.post('/silent-post', (c) => handleSilent(c.req.raw));
 
 api.get('/get-auth-config', async (c) => {
   const flavor = c.req.query('gatewayFlavor') || 'general';
+  const requestedEnvironment = c.req.query('environmentName') || c.env.AUTHORIZE_NET_ENVIRONMENT;
   const creds = resolveAuthorizeNetCredentials(c.env, {
-    environmentName: c.env.AUTHORIZE_NET_ENVIRONMENT,
+    environmentName: requestedEnvironment,
     gatewayFlavor: flavor,
   });
 

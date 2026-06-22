@@ -70,10 +70,11 @@ export async function getJSON(path: string) {
   return normalizeResponse(await res.json())
 }
 
-export async function getAuthConfig(gatewayFlavor?: string) {
+export async function getAuthConfig(gatewayFlavor?: string, environmentName?: string) {
   try {
     const flavor = gatewayFlavor ?? (typeof window !== 'undefined' ? (localStorage.getItem('gatewayFlavor') ?? 'general') : 'general');
-    const path = `/get-auth-config?gatewayFlavor=${encodeURIComponent(flavor)}`;
+    const environment = environmentName ?? (typeof window !== 'undefined' ? (localStorage.getItem('gatewayEnvironment') ?? 'sandbox') : 'sandbox');
+    const path = `/get-auth-config?gatewayFlavor=${encodeURIComponent(flavor)}&environmentName=${encodeURIComponent(environment)}`;
     const response = await getJSON(path);
     return response?.success && response.data ? { success: true, ...response.data } : response;
   } catch (err: any) {
