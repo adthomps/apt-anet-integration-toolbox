@@ -371,7 +371,7 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
                   AcceptJS Payment
                 </h1>
                 <div className="flex items-center gap-2 mt-1">
-                  <Badge variant="outline" className="bg-amber-500/10 text-amber-600 border-amber-500/30 gap-1">
+                  <Badge variant="outline" className="bg-warning/10 text-warning border-warning/30 gap-1">
                     SAQ A-EP
                   </Badge>
                 </div>
@@ -483,9 +483,9 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
         {/* Debug Info Panel */}
         {debugMode && debugInfo && (
           <Collapsible open={showDebug} onOpenChange={setShowDebug}>
-            <Card className="border-yellow-500/50 bg-yellow-500/5">
+            <Card className="border-warning/50 bg-warning/5">
               <CollapsibleTrigger asChild>
-                <CardHeader className="cursor-pointer hover:bg-accent/5 transition-colors">
+                <CardHeader className="cursor-pointer hover:bg-primary/5 transition-colors">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-sm flex items-center gap-2">
                       <Code className="h-4 w-4" />

@@ -48,7 +48,7 @@ const FeatureMatrixTable: React.FC = () => {
             {data.map((row, i) => (
               <tr
                 key={i}
-                className="even:bg-muted/30 hover:bg-accent focus-within:bg-accent outline-none transition-colors"
+                className="even:bg-muted/30 hover:bg-primary/10 focus-within:bg-primary/10 outline-none transition-colors"
                 tabIndex={0}
                 aria-label={`Row ${i + 1}`}
               >

@@ -15,6 +15,6 @@ describe('Accept Webhook Routes', () => {
     expect(res.status).toBe(200);
     const json = await res.json();
     expect(json.success).toBe(true);
-    expect(json.message).toMatch(/Accept webhook endpoint/);
+    expect(json.data.message).toMatch(/Accept webhook endpoint/);
   });
 });

@@ -13,7 +13,9 @@ principles_demonstrated:
   - security-built-in
   - validate-before-release
 maturity: active
-showcase: false
+showcase:
+  include: false
+  summary: APT-applied Authorize.Net integration toolbox with sandbox-first Cloudflare Pages and Worker deployment evidence.
 ---
 
 # Project Profile
@@ -34,7 +36,7 @@ Apply. The repo follows APT principles while keeping project-specific docs and s
 
 ## Maturity
 
-Active. The repo builds and tests locally, but production Cloudflare resources and real secrets are not created by this alignment pass.
+Active. The repo builds and tests locally, and Cloudflare D1/KV resource identifiers are configured for deployment. Real Authorize.Net secrets remain external and must be set through Wrangler or the Cloudflare dashboard.
 
 ## Learning Value
 

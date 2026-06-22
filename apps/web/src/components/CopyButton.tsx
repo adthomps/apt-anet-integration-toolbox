@@ -20,7 +20,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({ value, label = "Copy", c
   return (
     <button
       type="button"
-      className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition hover:bg-gray-100 active:bg-gray-200 ${className}`}
+      className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium transition hover:bg-muted active:bg-muted ${className}`}
       onClick={handleCopy}
       aria-label={label}
     >

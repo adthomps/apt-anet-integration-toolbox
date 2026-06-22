@@ -25,7 +25,7 @@ export const ScenarioTabs: React.FC<ScenarioTabsProps> = ({ scenarios, selectedC
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-2">
         <button
-          className={`px-3 py-1 rounded-full text-xs font-semibold border ${selectedCategory === "all" ? "bg-blue-600 text-white" : "bg-white text-gray-700"}`}
+          className={`px-3 py-1 rounded-full text-xs font-semibold border ${selectedCategory === "all" ? "bg-primary text-white" : "bg-white text-foreground"}`}
           onClick={() => onSelectCategory("all")}
         >
           All
@@ -33,7 +33,7 @@ export const ScenarioTabs: React.FC<ScenarioTabsProps> = ({ scenarios, selectedC
         {categories.map(cat => (
           <button
             key={cat}
-            className={`px-3 py-1 rounded-full text-xs font-semibold border ${selectedCategory === cat ? "bg-blue-600 text-white" : "bg-white text-gray-700"}`}
+            className={`px-3 py-1 rounded-full text-xs font-semibold border ${selectedCategory === cat ? "bg-primary text-white" : "bg-white text-foreground"}`}
             onClick={() => onSelectCategory(cat)}
           >
             {CATEGORY_LABELS[cat]}

@@ -27,7 +27,7 @@ const ApiExamplesPage: React.FC = () => {
               <h1 className="text-3xl font-bold">{method.name} API Examples</h1>
               <Badge
                 variant="outline"
-                className={`gap-1 ${isSaqA ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30' : 'bg-amber-500/10 text-amber-600 border-amber-500/30'}`}
+                className={`gap-1 ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}
               >
                 {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
                 {method.badge.text}
@@ -59,9 +59,9 @@ const ApiExamplesPage: React.FC = () => {
 
         {/* Flow Banner */}
         {flow && (
-          <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 mb-4 flex items-center gap-2 shadow-sm">
-            <span className="font-semibold text-blue-700 text-base">Flow:</span>
-            <span className="text-blue-900 text-base ml-2">{flow}</span>
+          <div className="rounded-xl border border-primary/20 bg-primary/10 p-4 mb-4 flex items-center gap-2 shadow-sm">
+            <span className="font-semibold text-primary text-base">Flow:</span>
+            <span className="text-primary text-base ml-2">{flow}</span>
           </div>
         )}
 

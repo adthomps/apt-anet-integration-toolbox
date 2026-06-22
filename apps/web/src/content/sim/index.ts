@@ -1,4 +1,4 @@
-// Demo Product Content Registry
+// SIM Content Registry
 // This file registers all demo product content for easy import and usage in the app.
 
 //Guides

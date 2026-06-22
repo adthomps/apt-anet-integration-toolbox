@@ -50,10 +50,10 @@ const SiteFooter = () => {
             </p>
             <div className="flex items-center gap-2">
               <ShieldCheck aria-hidden className="h-5 w-5 text-primary" />
-              <h2 className="text-base font-semibold leading-none text-zinc-100">Accept Suite Toolbox</h2>
+              <h2 className="text-base font-semibold leading-none text-zinc-100">Authorize.net Integration Toolbox Information & Testing</h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-zinc-300">
-              Practical integration reference for Authorize.net Accept Suite testing, implementation workflows, and
+              Practical integration reference for Authorize.net integration and API implementation workflows, and
               operational troubleshooting.
             </p>
           </section>
@@ -90,7 +90,6 @@ const SiteFooter = () => {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-6 py-4 text-xs text-zinc-400 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Applied Practical Thinking. All rights reserved.</p>
           <p>Sandbox implementation reference and support-ready documentation.</p>
-          <p>Operational system guidance for Accept Suite integration teams.</p>
         </div>
       </div>
     </footer>

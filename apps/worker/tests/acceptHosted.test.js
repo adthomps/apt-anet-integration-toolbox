@@ -61,7 +61,7 @@ describe('Accept Hosted Routes', () => {
     expect(res.status).toBe(200);
     const json = await res.json();
     expect(json.success).toBe(true);
-    expect(json.token).toBe('mock-hosted-token');
+    expect(json.data.token).toBe('mock-hosted-token');
   });
 
   it('POST /accept-hosted-token returns 400 when payload is invalid', async () => {
@@ -69,6 +69,6 @@ describe('Accept Hosted Routes', () => {
     expect(res.status).toBe(400);
     const json = await res.json();
     expect(json.success).toBe(false);
-    expect(json.error).toMatch(/invalid request payload/i);
+    expect(json.error.message).toMatch(/invalid request payload/i);
   });
 });

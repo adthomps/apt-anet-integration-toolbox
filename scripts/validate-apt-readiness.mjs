@@ -10,9 +10,11 @@ const aptValidator = path.resolve(repoRoot, "../apt-principles/scripts/validate-
 const commands = [
   ["pnpm", ["lint"]],
   ["pnpm", ["typecheck"]],
+  ["pnpm", ["check:design"]],
   ["pnpm", ["test"]],
   ["pnpm", ["build"]],
   ["pnpm", ["--filter", "@apt-anet-integration/worker", "build"]],
+  ["node", [path.resolve(repoRoot, "../apt-principles/scripts/validate-project-profile.mjs"), "--repo-root", repoRoot]],
   ["node", [aptValidator, "--repo-root", repoRoot, "--json"]]
 ];
 

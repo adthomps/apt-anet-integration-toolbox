@@ -403,7 +403,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                 icon={<ShieldCheck className="h-6 w-6 text-primary shrink-0" />}
                 title="Accept Hosted Payment"
                 badgeText="SAQ A"
-                badgeClass="bg-amber-500/10 text-amber-600 border-amber-500/30 gap-1"
+                badgeClass="bg-warning/10 text-warning border-warning/30 gap-1"
                 headline="Authorize.net Accept Hosted (redirect, lightbox, iframe)"
               />
             </div>
@@ -516,7 +516,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                 <RadioGroupItem value="redirect" id="redirect" className="peer sr-only" />
                 <Label 
                   htmlFor="redirect" 
-                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-accent/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
+                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-primary/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
                 >
                   <div className="flex items-center gap-2">
                     <Globe className="h-4 w-4" />
@@ -533,7 +533,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                 <RadioGroupItem value="lightbox" id="lightbox" className="peer sr-only" />
                 <Label 
                   htmlFor="lightbox" 
-                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-accent/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
+                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-primary/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
                 >
                   <div className="flex items-center gap-2">
                     <ExternalLink className="h-4 w-4" />
@@ -550,7 +550,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                 <RadioGroupItem value="iframe" id="iframe" className="peer sr-only" />
                 <Label 
                   htmlFor="iframe" 
-                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-accent/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
+                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-primary/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
                 >
                   <div className="flex items-center gap-2">
                     <Code className="h-4 w-4" />
@@ -565,8 +565,8 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
             </RadioGroup>
             
             {displayMode !== 'redirect' && (
-              <Alert className="mt-4 bg-blue-50 dark:bg-blue-950 border-blue-200 dark:border-blue-800">
-                <Code className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <Alert className="mt-4 bg-primary/10 dark:bg-primary/10 border-primary/20 dark:border-primary/30">
+                <Code className="h-4 w-4 text-primary dark:text-primary" />
                 <AlertDescription className="text-xs">
                   <strong>iFrameCommunicator:</strong> Uses <code className="bg-muted px-1 rounded">/iFrameCommunicator.html</code> for cross-origin messaging between your page and the hosted form.
                 </AlertDescription>
@@ -580,7 +580,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
           <Card className="shadow-card bg-gradient-card border-primary/20">
             <Collapsible open={showDebug} onOpenChange={setShowDebug}>
               <CollapsibleTrigger asChild>
-                <CardHeader className="cursor-pointer hover:bg-accent/5 transition-colors">
+                <CardHeader className="cursor-pointer hover:bg-primary/5 transition-colors">
                   <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center gap-2">
                       <Code className="h-5 w-5 text-primary" />
@@ -662,7 +662,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                   {debugInfo.responseData && (
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-sm font-semibold text-green-600 dark:text-green-400">
+                        <Label className="text-sm font-semibold text-success dark:text-success">
                           Edge Function Response
                         </Label>
                         <Button
@@ -675,12 +675,12 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                           Copy
                         </Button>
                       </div>
-                      <pre className="bg-muted p-4 rounded-lg text-xs overflow-x-auto border border-green-500/20">
+                      <pre className="bg-muted p-4 rounded-lg text-xs overflow-x-auto border border-success/20">
                         {JSON.stringify(debugInfo.responseData, null, 2)}
                       </pre>
                       {debugInfo.responseData.token && (
-                        <Alert className="bg-green-50 dark:bg-green-950 border-green-200 dark:border-green-800">
-                          <ShieldCheck className="h-4 w-4 text-green-600 dark:text-green-400" />
+                        <Alert className="bg-success/10 dark:bg-success/10 border-success/20 dark:border-success/30">
+                          <ShieldCheck className="h-4 w-4 text-success dark:text-success" />
                           <AlertDescription className="text-xs">
                             ✅ Token generated successfully (length: {debugInfo.responseData.token.length} characters)
                           </AlertDescription>
@@ -703,7 +703,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                     </div>
                   )}
 
-                  <Alert className="bg-blue-50 dark:bg-blue-950 border-blue-200 dark:border-blue-800">
+                  <Alert className="bg-primary/10 dark:bg-primary/10 border-primary/20 dark:border-primary/30">
                     <AlertDescription className="text-xs">
                       💡 <strong>Tip:</strong> Check the edge function logs for the full Authorize.net API
                       request/response. The logs contain sanitized versions showing the exact structure sent to
@@ -785,8 +785,8 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                 {isReturningCustomer ? (
                   // Simplified form for returning customers - only show amount
                   <div className="space-y-4">
-                    <Alert className="bg-green-50 dark:bg-green-950 border-green-200 dark:border-green-800">
-                      <UserCheck className="h-4 w-4 text-green-600 dark:text-green-400" />
+                    <Alert className="bg-success/10 dark:bg-success/10 border-success/20 dark:border-success/30">
+                      <UserCheck className="h-4 w-4 text-success dark:text-success" />
                       <AlertDescription className="text-sm">
                         <strong>Profile Lookup:</strong> Customer information will be loaded from your saved profile. 
                         Your saved payment methods will be available on the payment page.
@@ -821,8 +821,8 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                       </div>
                       
                       {saveNewPaymentMethod ? (
-                        <Alert className="bg-blue-50 dark:bg-blue-950 border-blue-200 dark:border-blue-800">
-                          <CreditCard className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                        <Alert className="bg-primary/10 dark:bg-primary/10 border-primary/20 dark:border-primary/30">
+                          <CreditCard className="h-4 w-4 text-primary dark:text-primary" />
                           <AlertDescription className="text-sm">
                             If you enter a new payment method, it will be saved to your profile for future use.
                           </AlertDescription>

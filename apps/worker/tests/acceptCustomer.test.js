@@ -14,7 +14,7 @@ describe('AcceptCustomer Routes', () => {
     const res = await testFetch('/customer-profiles', { method: 'GET' });
     expect(res.status).toBe(200);
     const json = await res.json();
-    expect(json).toEqual([]);
+    expect(json).toEqual({ success: true, data: { profiles: [] } });
   });
 
   it('POST /create-customer-profile requires credentials', async () => {
@@ -26,6 +26,6 @@ describe('AcceptCustomer Routes', () => {
     expect(res.status).toBe(500);
     const json = await res.json();
     expect(json.success).toBe(false);
-    expect(json.error).toMatch(/credentials/);
+    expect(json.error.message).toMatch(/credentials/);
   });
 });

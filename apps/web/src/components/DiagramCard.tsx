@@ -195,13 +195,13 @@ const DiagramCard: React.FC<DiagramCardProps> = ({ diagram, stepNumber, isLast }
           )}
 
           {viewMode === 'raw' && (
-            <pre className="bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto text-sm">
+            <pre className="bg-muted text-foreground p-4 rounded-lg overflow-x-auto text-sm">
               <code>{diagram.mermaidCode}</code>
             </pre>
           )}
 
           {viewMode === 'markdown' && (
-            <pre className="bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto text-sm whitespace-pre-wrap">
+            <pre className="bg-muted text-foreground p-4 rounded-lg overflow-x-auto text-sm whitespace-pre-wrap">
               <code>{diagram.rawMarkdown}</code>
             </pre>
           )}

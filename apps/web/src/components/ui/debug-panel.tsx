@@ -18,7 +18,7 @@ export function DebugPanel({ open, onOpenChange, request, response, flavorLabel 
   return (
     <Collapsible open={open} onOpenChange={onOpenChange}>
       <CollapsibleTrigger asChild>
-        <CardHeader className="cursor-pointer hover:bg-accent/5 transition-colors">
+        <CardHeader className="cursor-pointer hover:bg-primary/5 transition-colors">
           <div className="flex items-center justify-between">
             <CardTitle className="text-sm flex items-center gap-2">
               <Code className="h-4 w-4" />
@@ -33,7 +33,7 @@ export function DebugPanel({ open, onOpenChange, request, response, flavorLabel 
         </CardHeader>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <Card className="border-yellow-500/50 bg-yellow-500/5">
+        <Card className="border-warning/50 bg-warning/5">
           <CardContent className="space-y-4">
             {request && (
               <div className="space-y-2">

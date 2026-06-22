@@ -15,6 +15,6 @@ describe('AcceptUI Routes', () => {
     expect(res.status).toBe(200);
     const json = await res.json();
     expect(json.success).toBe(true);
-    expect(json.message).toMatch(/AcceptUI endpoint/);
+    expect(json.data.message).toMatch(/AcceptUI endpoint/);
   });
 });

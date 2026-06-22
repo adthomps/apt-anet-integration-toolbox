@@ -162,7 +162,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
           <div className="absolute top-2 right-2 z-10 opacity-80 group-hover:opacity-100">
             <CopyButton text={code} label="Copy" successLabel="Copied" />
           </div>
-          <pre className="bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto text-sm">
+          <pre className="bg-muted text-foreground p-4 rounded-lg overflow-x-auto text-sm">
             <code className="font-mono whitespace-pre-wrap break-words">{displayLines.join('\n')}</code>
           </pre>
         </div>

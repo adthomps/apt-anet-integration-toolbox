@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { logWarn, logError } from '../utils/safeLogger.js';
+import { fail, ok, validationError } from '../utils/httpResponse.js';
 
 const paymentStatusQuerySchema = z.object({
   referenceId: z.string().min(1).optional(),
@@ -28,7 +29,7 @@ export function registerPaymentStatusRoutes(app) {
         transactionId: u.searchParams.get('transactionId') || undefined,
       });
       if (!parsedQuery.success) {
-        return c.json({ success: false, error: 'Invalid request query', details: parsedQuery.error.flatten() }, 400);
+        return validationError(c, parsedQuery.error.flatten(), 'Invalid request query');
       }
 
       const referenceId = parsedQuery.data.referenceId;
@@ -40,11 +41,11 @@ export function registerPaymentStatusRoutes(app) {
           const q = 'SELECT * FROM pending_payments WHERE gateway_transaction_id = ? LIMIT 1';
               const res = await c.env.APT_ANET_INTEGRATION_D1.prepare(q).bind(transIdQuery).all();
           const rows = res && res.results ? res.results : res;
-          if (rows && rows.length > 0) return c.json({ success: true, ...rows[0] });
-          return c.json({ success: false, error: 'not_found' }, 404);
+          if (rows && rows.length > 0) return ok(c, rows[0]);
+          return fail(c, 'NOT_FOUND', 'Payment status not found', 404);
         } catch (dbErr) {
           logWarn('payment-status', 'D1 lookup by transaction id failed', { error: String(dbErr) });
-          return c.json({ success: false, error: 'db_error' }, 500);
+          return fail(c, 'DB_ERROR', 'D1 lookup failed', 500);
         }
       }
 
@@ -54,11 +55,11 @@ export function registerPaymentStatusRoutes(app) {
           const q = 'SELECT * FROM pending_payments WHERE reference_id = ? LIMIT 1';
               const res = await c.env.APT_ANET_INTEGRATION_D1.prepare(q).bind(referenceId).all();
           const rows = res && res.results ? res.results : res;
-          if (rows && rows.length > 0) return c.json({ success: true, ...rows[0] });
-          return c.json({ success: false, error: 'not_found' }, 404);
+          if (rows && rows.length > 0) return ok(c, rows[0]);
+          return fail(c, 'NOT_FOUND', 'Payment status not found', 404);
         } catch (dbErr) {
           logWarn('payment-status', 'D1 lookup by reference id failed', { error: String(dbErr) });
-          return c.json({ success: false, error: 'db_error' }, 500);
+          return fail(c, 'DB_ERROR', 'D1 lookup failed', 500);
         }
       }
 
@@ -67,18 +68,18 @@ export function registerPaymentStatusRoutes(app) {
         try {
           const key = `pending:${referenceId}`;
               const val = await c.env.APT_ANET_INTEGRATION_KV.get(key);
-          if (val) return c.json({ success: true, ...JSON.parse(val) });
-          return c.json({ success: false, error: 'not_found' }, 404);
+          if (val) return ok(c, JSON.parse(val));
+          return fail(c, 'NOT_FOUND', 'Payment status not found', 404);
         } catch (kvErr) {
           logWarn('payment-status', 'KV lookup failed', { error: String(kvErr) });
-          return c.json({ success: false, error: 'kv_error' }, 500);
+          return fail(c, 'KV_ERROR', 'KV lookup failed', 500);
         }
       }
 
-      return c.json({ success: false, error: 'no_storage' }, 500);
+      return fail(c, 'NO_STORAGE', 'No payment status storage binding is configured', 500);
     } catch (err) {
       logError('payment-status', 'Unhandled payment-status error', { error: String(err) });
-      return c.json({ success: false, error: String(err) }, 500);
+      return fail(c, 'INTERNAL_ERROR', 'Unhandled payment status error', 500, { cause: String(err) });
     }
   });
 
@@ -87,7 +88,7 @@ export function registerPaymentStatusRoutes(app) {
     try {
       const parsed = saveGatewayResponseSchema.safeParse(await c.req.json());
       if (!parsed.success) {
-        return c.json({ success: false, error: 'Invalid request payload', details: parsed.error.flatten() }, 400);
+        return validationError(c, parsed.error.flatten());
       }
 
       const { referenceId, gatewayResponse, status } = parsed.data;
@@ -102,10 +103,10 @@ export function registerPaymentStatusRoutes(app) {
           const accType = tx.accountType || null;
           const update = `UPDATE pending_payments SET status = ?, gateway_response = ?, gateway_transaction_id = ?, gateway_response_code = ?, gateway_auth_code = ?, gateway_account_number = ?, gateway_account_type = ?, updated_at = ? WHERE reference_id = ?`;
               await c.env.APT_ANET_INTEGRATION_D1.prepare(update).bind(status || 'pending', JSON.stringify(gatewayResponse), transId, respCode, authCode, accNum, accType, new Date().toISOString(), referenceId).run();
-          return c.json({ success: true });
+          return ok(c, { referenceId, status: status || 'pending' });
         } catch (dbErr) {
           logWarn('payment-status', 'D1 save gateway response failed', { error: String(dbErr) });
-          return c.json({ success: false, error: 'db_error' }, 500);
+          return fail(c, 'DB_ERROR', 'D1 save failed', 500);
         }
       }
 
@@ -118,17 +119,17 @@ export function registerPaymentStatusRoutes(app) {
           parsed.status = status || 'pending';
           parsed.updated_at = new Date().toISOString();
               await c.env.APT_ANET_INTEGRATION_KV.put(key, JSON.stringify(parsed));
-          return c.json({ success: true });
+          return ok(c, { referenceId, status: parsed.status });
         } catch (kvErr) {
           logWarn('payment-status', 'KV save gateway response failed', { error: String(kvErr) });
-          return c.json({ success: false, error: 'kv_error' }, 500);
+          return fail(c, 'KV_ERROR', 'KV save failed', 500);
         }
       }
 
-      return c.json({ success: false, error: 'no_storage' }, 500);
+      return fail(c, 'NO_STORAGE', 'No payment status storage binding is configured', 500);
     } catch (err) {
       logError('payment-status', 'Unhandled save-gateway-response error', { error: String(err) });
-      return c.json({ success: false, error: String(err) }, 500);
+      return fail(c, 'INTERNAL_ERROR', 'Unhandled save gateway response error', 500, { cause: String(err) });
     }
   });
 }

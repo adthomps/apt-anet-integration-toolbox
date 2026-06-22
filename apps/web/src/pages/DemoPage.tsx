@@ -15,9 +15,9 @@ import NotFound from './NotFound';
 
 // Helper for badge color
 const getBadgeClass = (type?: string) => {
-  if (type === 'saq-a') return 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30';
-  if (type === 'saq-aep') return 'bg-amber-500/20 text-amber-700 border-amber-500/40';
-  return 'bg-gray-500/10 text-gray-600 border-gray-500/30';
+  if (type === 'saq-a') return 'bg-success/10 text-success border-success/30';
+  if (type === 'saq-aep') return 'bg-warning/20 text-warning border-warning/40';
+  return 'bg-muted text-muted-foreground border-muted-foreground/30';
 };
 
 // Reusable Hero/Header Section (moved out of DemoPage to avoid re-creation)
@@ -46,8 +46,8 @@ const DemoHero: React.FC<DemoHeroProps> = ({ method }) => (
     )}
     {/* Demo & Sandbox info card */}
     <div className="w-full mt-4">
-      <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
-        <PlayCircle className="h-6 w-6 text-blue-500 mt-1" />
+      <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/10 p-4">
+        <PlayCircle className="h-6 w-6 text-primary mt-1" />
         <div>
           <div className="font-semibold text-base text-foreground">Demo & Sandbox</div>
           <div className="text-muted-foreground text-base">Try out {method.name} and other payment flows in a safe sandbox environment. No real transactions are processed.</div>

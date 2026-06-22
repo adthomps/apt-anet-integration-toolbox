@@ -16,7 +16,7 @@ const HomePage: React.FC = () => {
           <div className="flex items-center justify-center gap-2">
             <ShieldCheck className="h-8 w-8 text-primary" />
             <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent">
-              Authorize.Net Integration Toolbox Information & Testing
+              Authorize.net Integration Toolbox Information & Testing
             </h1>
           </div>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
@@ -75,27 +75,27 @@ const HomePage: React.FC = () => {
                         variant="outline"
                         className={`gap-1 shrink-0 ${
                           isSaqA
-                            ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/30"
-                            : "bg-amber-500/10 text-amber-600 border-amber-500/30"
+                            ? "bg-success/10 text-success border-success/30"
+                            : "bg-warning/10 text-warning border-warning/30"
                         }`}
                       >
                         {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
                         {badge.text}
                       </Badge>
                     ) : (
-                      <Badge variant="outline" className="gap-1 shrink-0 bg-gray-200 text-gray-500 border-gray-300">
+                      <Badge variant="outline" className="gap-1 shrink-0 bg-muted text-muted-foreground border-muted">
                         Missing Badge
                       </Badge>
                     )}
                   </CardTitle>
                   <div className="text-xs text-muted-foreground bg-muted/50 rounded px-2 py-1 inline-block mt-2">
-                    {pciScope || <span className="italic text-gray-400">No PCI scope info</span>}
+                    {pciScope || <span className="italic text-muted-foreground">No PCI scope info</span>}
                   </div>
                   <CardDescription className="mt-2">
                     {error ? (
-                      <span className="text-red-600 font-semibold">{error}</span>
+                      <span className="text-destructive font-semibold">{error}</span>
                     ) : isIncomplete ? (
-                      <span className="italic text-gray-400">Content unavailable or incomplete.</span>
+                      <span className="italic text-muted-foreground">Content unavailable or incomplete.</span>
                     ) : (
                       description
                     )}
@@ -133,7 +133,7 @@ const HomePage: React.FC = () => {
                           <li key={idx}>• {item}</li>
                         ))
                       ) : (
-                        <li className="italic text-gray-400">No use cases listed.</li>
+                        <li className="italic text-muted-foreground">No use cases listed.</li>
                       )}
                     </ul>
                   </div>

@@ -10,7 +10,7 @@ interface AcceptHeaderProps {
   headline: string;
 }
 
-const AcceptHeader: React.FC<AcceptHeaderProps> = ({ icon, title, badgeText, badgeClass = "bg-amber-500/10 text-amber-600 border-amber-500/30 gap-1", headline }) => (
+const AcceptHeader: React.FC<AcceptHeaderProps> = ({ icon, title, badgeText, badgeClass = "bg-warning/10 text-warning border-warning/30 gap-1", headline }) => (
   <>
     <div className="flex items-center gap-3 flex-wrap md:flex-nowrap">
       {icon}

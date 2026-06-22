@@ -1,5 +1,6 @@
 // workers/src/routes/testAuth.js
 // Temporary endpoint to test Authorize.net API credentials
+import { fail, ok } from '../utils/httpResponse.js';
 
 export function registerTestAuthRoute(app) {
   app.post('/test-auth', async (c) => {
@@ -60,10 +61,13 @@ export function registerTestAuthRoute(app) {
       if (!apiRes.ok) {
         debugInfo.apiError = `Status: ${apiRes.status} ${apiRes.statusText}`;
       }
-      return c.json({ success: apiRes.ok, response: apiResponseParsed, debugInfo });
+      if (!apiRes.ok) {
+        return fail(c, 'AUTH_TEST_FAILED', 'Auth test failed', 502, { response: apiResponseParsed, debugInfo });
+      }
+      return ok(c, { response: apiResponseParsed, debugInfo });
     } catch (err) {
       debugInfo.error = String(err);
-      return c.json({ success: false, error: 'Auth test failed', debugInfo }, 502);
+      return fail(c, 'AUTH_TEST_FAILED', 'Auth test failed', 502, { debugInfo });
     }
   });
 }

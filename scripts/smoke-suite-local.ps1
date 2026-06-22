@@ -10,7 +10,7 @@ function Add-Result($name, $ok, $detail) {
 
 Write-Host "Running local smoke suite against $WorkerBase"
 
-# Read default customer profile ID from workers/.dev.vars if present
+# Read default customer profile ID from apps/worker/.dev.vars if present
 $devVarsPath = Join-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath '..\\apps\\worker') -ChildPath '.dev.vars'
 $defaultCustomerProfileIdFromDev = $null
 if (Test-Path $devVarsPath) {

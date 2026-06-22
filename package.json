@@ -17,7 +17,7 @@
     "lint": "pnpm -r --filter @apt-anet-integration/* --if-present lint",
     "typecheck": "pnpm -r --filter @apt-anet-integration/* --if-present typecheck",
     "test": "pnpm -r --filter @apt-anet-integration/* --if-present test",
-    "check:design": "pnpm --filter @apt-anet-integration/web run check:design",
+    "check:design": "node scripts/check-design-alignment.mjs",
     "validate:ai": "node ../apt-principles/scripts/validate-ai-readiness.mjs --repo-root . --json",
     "validate:apt": "node scripts/validate-apt-readiness.mjs",
     "preview": "pnpm --filter @apt-anet-integration/web preview",

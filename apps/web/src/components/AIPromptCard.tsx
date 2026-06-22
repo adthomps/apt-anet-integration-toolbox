@@ -99,7 +99,7 @@ const AIPromptCard: React.FC<AIPromptCardProps> = ({ prompt, stepNumber, isLast,
               {/* Hard rules */}
               {prompt.sections.hardRules && prompt.sections.hardRules.length > 0 && (
                 <div className="space-y-2">
-                  <div className="text-sm font-medium flex items-center gap-2 text-red-600">
+                  <div className="text-sm font-medium flex items-center gap-2 text-destructive">
                     <AlertTriangle className="h-4 w-4" />
                     Hard rules
                   </div>
@@ -115,7 +115,7 @@ const AIPromptCard: React.FC<AIPromptCardProps> = ({ prompt, stepNumber, isLast,
               {prompt.sections.tips && prompt.sections.tips.length > 0 && (
                 <div className="space-y-2">
                   <div className="text-sm font-medium flex items-center gap-2">
-                    <Lightbulb className="h-4 w-4 text-yellow-600" />
+                    <Lightbulb className="h-4 w-4 text-warning" />
                     Tips
                   </div>
                   <ul className="text-sm text-muted-foreground space-y-1 pl-6">
@@ -129,7 +129,7 @@ const AIPromptCard: React.FC<AIPromptCardProps> = ({ prompt, stepNumber, isLast,
               {/* Common mistakes */}
               {prompt.sections.commonMistakes && prompt.sections.commonMistakes.length > 0 && (
                 <div className="space-y-2">
-                  <div className="text-sm font-medium flex items-center gap-2 text-amber-600">
+                  <div className="text-sm font-medium flex items-center gap-2 text-warning">
                     <AlertTriangle className="h-4 w-4" />
                     Common mistakes
                   </div>

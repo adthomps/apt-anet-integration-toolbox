@@ -1,6 +1,7 @@
 import { safeParseResponse } from '../utils/safeParseResponse.js';
 import { z } from 'zod';
 import { logWarn } from '../utils/safeLogger.js';
+import { fail, ok, validationError } from '../utils/httpResponse.js';
 
 const createCustomerProfileSchema = z.object({
   customerInfo: z.object({
@@ -40,13 +41,13 @@ export function registerAcceptCustomerRoutes(app) {
     try {
       const parsed = createCustomerProfileSchema.safeParse(await c.req.json());
       if (!parsed.success) {
-        return c.json({ success: false, error: 'Invalid request payload', details: parsed.error.flatten() }, 400);
+        return validationError(c, parsed.error.flatten());
       }
       const { customerInfo, debug } = parsed.data;
       const apiLoginId = c.env.AUTHORIZE_NET_API_LOGIN_ID;
       const transactionKey = c.env.AUTHORIZE_NET_TRANSACTION_KEY;
       if (!apiLoginId || !transactionKey) {
-        return c.json({ success: false, error: 'Authorize.net credentials not configured' }, 500);
+        return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
       }
       const cimRequest = {
         createCustomerProfileRequest: {
@@ -67,7 +68,7 @@ export function registerAcceptCustomerRoutes(app) {
       const responseData = await safeParseResponse(resp);
       if (responseData.messages?.resultCode !== 'Ok') {
         const errMsg = responseData.messages?.message?.[0]?.text || 'Unknown error';
-        return c.json({ success: false, error: `Authorize.net error: ${errMsg}` }, 500);
+        return fail(c, 'AUTHORIZE_NET_ERROR', `Authorize.net error: ${errMsg}`, 500);
       }
       const customerProfileId = responseData.customerProfileId;
       // store to D1 if present
@@ -91,9 +92,9 @@ export function registerAcceptCustomerRoutes(app) {
       } catch (dbErr) {
         logWarn('accept-customer', 'DB store profile error', { error: String(dbErr) });
       }
-      return c.json({ success: true, customerProfileId, debug: debug ? { request: cimRequest, response: responseData } : undefined });
+      return ok(c, { customerProfileId, debug: debug ? { request: cimRequest, response: responseData } : undefined });
     } catch (err) {
-      return c.json({ success: false, error: String(err) }, 500);
+      return fail(c, 'INTERNAL_ERROR', String(err), 500);
     }
   });
 
@@ -102,12 +103,12 @@ export function registerAcceptCustomerRoutes(app) {
     try {
       const parsed = getCustomerProfileSchema.safeParse(await c.req.json());
       if (!parsed.success) {
-        return c.json({ success: false, error: 'Invalid request payload', details: parsed.error.flatten() }, 400);
+        return validationError(c, parsed.error.flatten());
       }
       const { customerProfileId, debug = false } = parsed.data;
       const apiLoginId = c.env.AUTHORIZE_NET_API_LOGIN_ID;
       const transactionKey = c.env.AUTHORIZE_NET_TRANSACTION_KEY;
-      if (!apiLoginId || !transactionKey) return c.json({ success: false, error: 'Authorize.net credentials not configured' }, 500);
+      if (!apiLoginId || !transactionKey) return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
       const apiRequest = {
         getCustomerProfileRequest: {
           merchantAuthentication: { name: apiLoginId, transactionKey },
@@ -140,12 +141,12 @@ export function registerAcceptCustomerRoutes(app) {
           country: addr.country,
           phoneNumber: addr.phoneNumber,
         }));
-        return c.json({ success: true, profile: { customerProfileId: profile.customerProfileId, merchantCustomerId: profile.merchantCustomerId, description: profile.description, email: profile.email, paymentProfiles, shippingAddresses }, debug: debug ? { request: apiRequest, response: responseData } : undefined });
+        return ok(c, { profile: { customerProfileId: profile.customerProfileId, merchantCustomerId: profile.merchantCustomerId, description: profile.description, email: profile.email, paymentProfiles, shippingAddresses }, debug: debug ? { request: apiRequest, response: responseData } : undefined });
       }
       const errMsg = responseData.messages?.message?.[0]?.text || 'Failed to fetch customer profile';
-      return c.json({ success: false, error: errMsg, debug: debug ? { request: apiRequest, response: responseData } : undefined }, 400);
+      return fail(c, 'CUSTOMER_PROFILE_ERROR', errMsg, 400, debug ? { request: apiRequest, response: responseData } : undefined);
     } catch (err) {
-      return c.json({ success: false, error: String(err) }, 500);
+      return fail(c, 'INTERNAL_ERROR', String(err), 500);
     }
   });
 
@@ -154,12 +155,12 @@ export function registerAcceptCustomerRoutes(app) {
     try {
       const parsed = hostedProfileTokenSchema.safeParse(await c.req.json());
       if (!parsed.success) {
-        return c.json({ success: false, error: 'Invalid request payload', details: parsed.error.flatten() }, 400);
+        return validationError(c, parsed.error.flatten());
       }
       const { customerProfileId, pageType = 'manage', paymentProfileId, shippingAddressId, returnUrl, cancelUrl, displayMode = 'redirect', iframeCommunicatorUrl, debug = false } = parsed.data;
       const apiLoginId = c.env.AUTHORIZE_NET_API_LOGIN_ID;
       const transactionKey = c.env.AUTHORIZE_NET_TRANSACTION_KEY;
-      if (!apiLoginId || !transactionKey) return c.json({ success: false, error: 'Authorize.net credentials not configured' }, 500);
+      if (!apiLoginId || !transactionKey) return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
       const referenceId = `ref_${Date.now()}_${Math.random().toString(36).substring(7)}`;
       const finalReturnUrl = returnUrl ? `${returnUrl}${returnUrl.includes('?') ? '&' : '?'}referenceId=${referenceId}` : undefined;
       const finalCancelUrl = cancelUrl ? `${cancelUrl}${cancelUrl.includes('?') ? '&' : '?'}cancelled=true&referenceId=${referenceId}` : undefined;
@@ -185,12 +186,12 @@ export function registerAcceptCustomerRoutes(app) {
       if (responseData.messages?.resultCode === 'Ok' && responseData.token) {
         const gatewayUrlMap = { manage: 'https://test.authorize.net/customer/manage', addPayment: 'https://test.authorize.net/customer/addPayment', editPayment: 'https://test.authorize.net/customer/manage', addShipping: 'https://test.authorize.net/customer/addShipping', editShipping: 'https://test.authorize.net/customer/manage' };
         const gatewayUrl = gatewayUrlMap[pageType] || gatewayUrlMap.manage;
-        return c.json({ success: true, token: responseData.token, gatewayUrl, referenceId, pageType, displayMode, debug: debug ? { request: tokenRequest, response: responseData, settings } : undefined });
+        return ok(c, { token: responseData.token, gatewayUrl, referenceId, pageType, displayMode, debug: debug ? { request: tokenRequest, response: responseData, settings } : undefined });
       }
       const errMsg = responseData.messages?.message?.[0]?.text || 'Failed to generate token';
-      return c.json({ success: false, error: errMsg, debug: debug ? { request: tokenRequest, response: responseData } : undefined }, 400);
+      return fail(c, 'HOSTED_PROFILE_TOKEN_ERROR', errMsg, 400, debug ? { request: tokenRequest, response: responseData } : undefined);
     } catch (err) {
-      return c.json({ success: false, error: String(err) }, 500);
+      return fail(c, 'INTERNAL_ERROR', String(err), 500);
     }
   });
 
@@ -200,7 +201,7 @@ export function registerAcceptCustomerRoutes(app) {
       const { customerProfileId, customerPaymentProfileId, amount, debug } = await c.req.json();
       const apiLoginId = c.env.AUTHORIZE_NET_API_LOGIN_ID;
       const transactionKey = c.env.AUTHORIZE_NET_TRANSACTION_KEY;
-      if (!apiLoginId || !transactionKey) return c.json({ success: false, error: 'Authorize.net credentials not configured' }, 500);
+      if (!apiLoginId || !transactionKey) return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
       const profileData = { customerProfileId };
       if (customerPaymentProfileId) profileData.paymentProfile = { paymentProfileId: customerPaymentProfileId };
       const transactionRequest = {
@@ -214,16 +215,16 @@ export function registerAcceptCustomerRoutes(app) {
       const responseData = await safeParseResponse(resp);
       if (responseData.messages?.resultCode !== 'Ok') {
         const errMsg = responseData.messages?.message?.[0]?.text || 'Unknown error';
-        return c.json({ success: false, error: `Authorize.net error: ${errMsg}` }, 500);
+        return fail(c, 'AUTHORIZE_NET_ERROR', `Authorize.net error: ${errMsg}`, 500);
       }
       const tx = responseData.transactionResponse;
       if (tx?.responseCode !== '1') {
         const errMsg = tx?.errors?.[0]?.errorText || 'Transaction declined';
-        return c.json({ success: false, error: errMsg }, 400);
+        return fail(c, 'TRANSACTION_DECLINED', errMsg, 400);
       }
-      return c.json({ success: true, transactionId: tx.transId, authCode: tx.authCode, accountNumber: tx.accountNumber, accountType: tx.accountType, debug: debug ? { request: transactionRequest, response: responseData } : undefined });
+      return ok(c, { transactionId: tx.transId, authCode: tx.authCode, accountNumber: tx.accountNumber, accountType: tx.accountType, debug: debug ? { request: transactionRequest, response: responseData } : undefined });
     } catch (err) {
-      return c.json({ success: false, error: String(err) }, 500);
+      return fail(c, 'INTERNAL_ERROR', String(err), 500);
     }
   });
 
@@ -234,12 +235,12 @@ export function registerAcceptCustomerRoutes(app) {
         const q = 'SELECT * FROM customer_profiles ORDER BY created_at DESC';
         const res = await c.env.APT_ANET_INTEGRATION_D1.prepare(q).all();
         const rows = res && res.results ? res.results : res;
-        return c.json(rows || []);
+        return ok(c, { profiles: rows || [] });
       }
-      return c.json([]);
+      return ok(c, { profiles: [] });
     } catch (err) {
       console.warn('customer-profiles error', String(err));
-      return c.json([], 500);
+      return fail(c, 'CUSTOMER_PROFILE_LIST_ERROR', 'Failed to list customer profiles', 500, { cause: String(err) });
     }
   });
 }

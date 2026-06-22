@@ -93,13 +93,13 @@ const PaymentResult = () => {
   const getStatusIcon = () => {
     switch (status) {
       case 'approved':
-        return <CheckCircle className="h-16 w-16 text-green-500" />;
+        return <CheckCircle className="h-16 w-16 text-success" />;
       case 'declined':
         return <XCircle className="h-16 w-16 text-destructive" />;
       case 'pending':
-        return <AlertCircle className="h-16 w-16 text-yellow-500" />;
+        return <AlertCircle className="h-16 w-16 text-warning" />;
       case 'cancelled':
-        return <AlertCircle className="h-16 w-16 text-yellow-500" />;
+        return <AlertCircle className="h-16 w-16 text-warning" />;
       default:
         return <AlertCircle className="h-16 w-16 text-destructive" />;
     }
@@ -108,7 +108,7 @@ const PaymentResult = () => {
   const getStatusBadge = () => {
     switch (status) {
       case 'approved':
-        return <Badge className="bg-green-500">Payment Successful</Badge>;
+        return <Badge className="bg-success/100">Payment Successful</Badge>;
       case 'pending':
         return <Badge variant="outline">Payment Processing</Badge>;
       case 'declined':
@@ -231,29 +231,29 @@ const PaymentResult = () => {
                 
                 {/* Customer Profile Info */}
                 {(transactionDetails.customerProfileId || transactionDetails.customerPaymentProfileId) && (
-                  <div className="mt-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-                    <h4 className="font-semibold text-green-800 dark:text-green-200 mb-2">
+                  <div className="mt-4 p-4 bg-success/10 dark:bg-success/10 border border-success/20 dark:border-success/30 rounded-lg">
+                    <h4 className="font-semibold text-success dark:text-success mb-2">
                       ✅ Payment Method Saved
                     </h4>
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       {transactionDetails.customerProfileId && (
                         <div>
-                          <p className="text-green-600 dark:text-green-400">Customer Profile ID</p>
-                          <p className="font-mono text-green-800 dark:text-green-200">
+                          <p className="text-success dark:text-success">Customer Profile ID</p>
+                          <p className="font-mono text-success dark:text-success">
                             {transactionDetails.customerProfileId}
                           </p>
                         </div>
                       )}
                       {transactionDetails.customerPaymentProfileId && (
                         <div>
-                          <p className="text-green-600 dark:text-green-400">Payment Profile ID</p>
-                          <p className="font-mono text-green-800 dark:text-green-200">
+                          <p className="text-success dark:text-success">Payment Profile ID</p>
+                          <p className="font-mono text-success dark:text-success">
                             {transactionDetails.customerPaymentProfileId}
                           </p>
                         </div>
                       )}
                     </div>
-                    <p className="text-xs text-green-600 dark:text-green-400 mt-2">
+                    <p className="text-xs text-success dark:text-success mt-2">
                       Your payment method has been saved for faster checkout next time.
                     </p>
                   </div>

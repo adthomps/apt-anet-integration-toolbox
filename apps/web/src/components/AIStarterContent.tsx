@@ -373,9 +373,9 @@ const AIStarterContent: React.FC<Props> = ({ method }) => {
   if (!hasAnyAI) return (
     <div className="space-y-4">
       {infoBanner}
-      <Card className="border-amber-300/20">
+      <Card className="border-warning/20">
         <CardHeader>
-          <CardTitle className="text-sm text-amber-600">Documentation Not Found</CardTitle>
+          <CardTitle className="text-sm text-warning">Documentation Not Found</CardTitle>
           <CardDescription>No AI starter content found in src/content/{method}/ai-prompts</CardDescription>
         </CardHeader>
         <CardContent>

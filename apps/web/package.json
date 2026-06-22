@@ -9,7 +9,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check:design": "tsc --noEmit",
+    "check:design": "node ../../scripts/check-design-alignment.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

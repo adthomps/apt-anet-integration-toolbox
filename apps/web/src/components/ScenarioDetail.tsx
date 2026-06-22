@@ -52,8 +52,8 @@ export const ScenarioDetail: React.FC<ScenarioDetailProps> = ({ scenario, cards,
     <div className="rounded-xl border bg-white p-4">
             {/* Customer Profile (if present) */}
             {customer && (
-              <div className="mt-4 rounded-lg bg-gray-50 p-3">
-                <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">
+              <div className="mt-4 rounded-lg bg-muted p-3">
+                <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
                   Returning Customer Profile
                 </div>
                 <div className="flex flex-col gap-2">
@@ -87,13 +87,13 @@ export const ScenarioDetail: React.FC<ScenarioDetailProps> = ({ scenario, cards,
             )}
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="text-sm font-semibold text-gray-900">{scenario.title}</div>
+          <div className="text-sm font-semibold text-foreground">{scenario.title}</div>
           {scenario.description ? (
-            <div className="mt-1 text-sm text-gray-600">{scenario.description}</div>
+            <div className="mt-1 text-sm text-muted-foreground">{scenario.description}</div>
           ) : null}
         </div>
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700">
+          <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-foreground">
             {scenario.rail.toUpperCase()}
           </span>
           <CopyButton value={copyAllText} label="Copy all" />
@@ -101,25 +101,25 @@ export const ScenarioDetail: React.FC<ScenarioDetailProps> = ({ scenario, cards,
       </div>
 
       {/* Recommended instrument */}
-      <div className="mt-4 rounded-lg bg-gray-50 p-3">
-        <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+      <div className="mt-4 rounded-lg bg-muted p-3">
+        <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           Recommended {scenario.rail === "card" ? "Card" : "ACH"} Instrument
         </div>
         {scenario.rail === "card" && card ? (
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <div className="text-sm text-gray-800">
+            <div className="text-sm text-foreground">
               <span className="font-semibold">{card.brand}</span>{" "}
               <span className="font-mono">
                 {showSensitive ? card.pan : mask(card.pan)}
               </span>
-              <div className="mt-1 text-xs text-gray-600">
+              <div className="mt-1 text-xs text-muted-foreground">
                 Exp: {card.expHint} • CVV: {card.cvvHint}
               </div>
             </div>
             <div className="flex gap-2">
               <CopyButton value={card.pan} label="Copy PAN" />
               <button
-                className="text-xs underline text-gray-500 hover:text-gray-700"
+                className="text-xs underline text-muted-foreground hover:text-foreground"
                 onClick={() => setShowSensitive(s => !s)}
                 type="button"
               >
@@ -130,12 +130,12 @@ export const ScenarioDetail: React.FC<ScenarioDetailProps> = ({ scenario, cards,
         ) : null}
         {scenario.rail === "ach" && achInst ? (
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <div className="text-sm text-gray-800">
+            <div className="text-sm text-foreground">
               <span className="font-mono">Routing {achInst.routingNumber}</span>{" "}
               <span className="font-mono">
                 {showSensitive ? achInst.accountNumber : mask(achInst.accountNumber)}
               </span>
-              <div className="mt-1 text-xs text-gray-600">
+              <div className="mt-1 text-xs text-muted-foreground">
                 Type: {achInst.accountType}
               </div>
             </div>
@@ -143,7 +143,7 @@ export const ScenarioDetail: React.FC<ScenarioDetailProps> = ({ scenario, cards,
               <CopyButton value={achInst.routingNumber} label="Copy routing" />
               <CopyButton value={achInst.accountNumber} label="Copy account" />
               <button
-                className="text-xs underline text-gray-500 hover:text-gray-700"
+                className="text-xs underline text-muted-foreground hover:text-foreground"
                 onClick={() => setShowSensitive(s => !s)}
                 type="button"
               >
@@ -156,18 +156,18 @@ export const ScenarioDetail: React.FC<ScenarioDetailProps> = ({ scenario, cards,
 
       {/* Requirements */}
       <div className="mt-4">
-        <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+        <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           Use these values
         </div>
         <div className="mt-2 divide-y rounded-lg border">
           {scenario.requirements.map(req => (
             <div key={req.field} className="flex items-start justify-between gap-3 p-3">
               <div>
-                <div className="text-sm font-medium text-gray-900">
-                  {req.label}{req.optional ? <span className="ml-2 text-xs text-gray-500">(optional)</span> : null}
+                <div className="text-sm font-medium text-foreground">
+                  {req.label}{req.optional ? <span className="ml-2 text-xs text-muted-foreground">(optional)</span> : null}
                 </div>
-                <div className="mt-1 font-mono text-sm text-gray-800">{req.value}</div>
-                {req.helper ? <div className="mt-1 text-xs text-gray-600">{req.helper}</div> : null}
+                <div className="mt-1 font-mono text-sm text-foreground">{req.value}</div>
+                {req.helper ? <div className="mt-1 text-xs text-muted-foreground">{req.helper}</div> : null}
               </div>
               <CopyButton value={req.value} label="Copy" />
             </div>
@@ -176,10 +176,10 @@ export const ScenarioDetail: React.FC<ScenarioDetailProps> = ({ scenario, cards,
       </div>
 
       {/* Expected */}
-      <div className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-3">
-        <div className="text-xs font-semibold uppercase tracking-wide text-blue-700">Expected result</div>
-        <div className="mt-1 text-sm font-semibold text-blue-900">{scenario.expected.label}</div>
-        {scenario.expected.details ? <div className="mt-1 text-sm text-blue-900/80">{scenario.expected.details}</div> : null}
+      <div className="mt-4 rounded-lg border border-primary/20 bg-primary/10 p-3">
+        <div className="text-xs font-semibold uppercase tracking-wide text-primary">Expected result</div>
+        <div className="mt-1 text-sm font-semibold text-primary">{scenario.expected.label}</div>
+        {scenario.expected.details ? <div className="mt-1 text-sm text-primary/80">{scenario.expected.details}</div> : null}
       </div>
     </div>
   );

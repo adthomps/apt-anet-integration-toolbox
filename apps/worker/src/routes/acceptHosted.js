@@ -3,6 +3,7 @@
 import { safeParseResponse } from '../utils/safeParseResponse.js';
 import { z } from 'zod';
 import { logWarn } from '../utils/safeLogger.js';
+import { fail, ok, validationError } from '../utils/httpResponse.js';
 
 const hostedCustomerInfoSchema = z.object({
   email: z.string().email().optional(),
@@ -48,7 +49,7 @@ export function registerAcceptHostedRoutes(app) {
     try {
       const parsedBody = acceptHostedRequestSchema.safeParse(await c.req.json());
       if (!parsedBody.success) {
-        return c.json({ success: false, error: 'Invalid request payload', details: parsedBody.error.flatten() }, 400);
+        return validationError(c, parsedBody.error.flatten());
       }
       const requestBody = parsedBody.data;
       const flavor = (requestBody?.gatewayFlavor || 'general').toLowerCase();
@@ -67,10 +68,10 @@ export function registerAcceptHostedRoutes(app) {
         apiLoginId = pick('AUTHORIZE_NET_API_LOGIN_ID', 'VAP_AUTHORIZE_NET_API_LOGIN_ID');
         transactionKey = pick('AUTHORIZE_NET_TRANSACTION_KEY', 'VAP_AUTHORIZE_NET_TRANSACTION_KEY');
       } catch (e) {
-        return c.json({ success: false, error: 'Authorize.net credentials not configured' }, 500);
+        return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
       }
       if (!apiLoginId || !transactionKey) {
-        return c.json({ success: false, error: 'Authorize.net credentials not configured' }, 500);
+        return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500);
       }
 
       const referenceId = `${Date.now().toString().slice(-10)}${Math.random().toString(36).substring(2,8)}`;
@@ -88,7 +89,7 @@ export function registerAcceptHostedRoutes(app) {
             customerProfileId = rows[0].authorize_net_customer_profile_id;
             customerProfileData = rows[0];
           } else {
-            return c.json({ success: false, error: 'No customer profile found for this email. Please register as a new customer.' }, 400);
+            return fail(c, 'CUSTOMER_PROFILE_NOT_FOUND', 'No customer profile found for this email. Please register as a new customer.', 400);
           }
         }
 
@@ -249,7 +250,7 @@ export function registerAcceptHostedRoutes(app) {
 
       if (root?.messages?.resultCode === 'Ok' && typeof root?.token === 'string' && root.token.length > 0) {
         const token = root.token;
-        return c.json({ success: true, token, displayMode, gatewayUrl: 'https://test.authorize.net/payment/payment', ...(debug ? { debug: { request: { ...tokenRequest, getHostedPaymentPageRequest: { ...tokenRequest.getHostedPaymentPageRequest, merchantAuthentication: { name: '[REDACTED]', transactionKey: '[REDACTED]' } } }, response: root, flavor } } : { flavor }) });
+        return ok(c, { token, displayMode, gatewayUrl: 'https://test.authorize.net/payment/payment', ...(debug ? { debug: { request: { ...tokenRequest, getHostedPaymentPageRequest: { ...tokenRequest.getHostedPaymentPageRequest, merchantAuthentication: { name: '[REDACTED]', transactionKey: '[REDACTED]' } } }, response: root, flavor } } : { flavor }) });
       }
 
       // Build error
@@ -262,10 +263,15 @@ export function registerAcceptHostedRoutes(app) {
         if (first) { errorCode = first.code ?? errorCode; errorText = first.text ?? errorText; }
       }
 
-      return c.json({ success: false, error: `${errorText}${errorCode ? ` (Code: ${errorCode})` : ''}`, details: { resultCode: messages?.resultCode, errorCode, errorText }, ...(debug ? { debug: { request: tokenRequest, response: root } } : {}) }, 400);
+      return fail(c, 'HOSTED_TOKEN_ERROR', `${errorText}${errorCode ? ` (Code: ${errorCode})` : ''}`, 400, {
+        resultCode: messages?.resultCode,
+        errorCode,
+        errorText,
+        ...(debug ? { debug: { request: tokenRequest, response: root } } : {}),
+      });
 
     } catch (error) {
-      return c.json({ success: false, error: (error && error.message) ? error.message : String(error) }, 500);
+      return fail(c, 'INTERNAL_ERROR', (error && error.message) ? error.message : String(error), 500);
     }
   });
 }

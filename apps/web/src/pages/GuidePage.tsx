@@ -30,7 +30,7 @@ const GuidePage: React.FC = () => {
               <h1 className="text-3xl font-bold">{method.name} Guides</h1>
               <Badge
                 variant="outline"
-                className={`gap-1 ${isSaqA ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30' : 'bg-amber-500/10 text-amber-600 border-amber-500/30'}`}
+                className={`gap-1 ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}
               >
                 {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
                 {method.badge.text}
@@ -46,8 +46,8 @@ const GuidePage: React.FC = () => {
             )}
             {/* Documentation & Guides info card */}
             <div className="w-full">
-              <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
-                <BookOpen className="h-6 w-6 text-blue-500 mt-1" />
+              <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/10 p-4">
+                <BookOpen className="h-6 w-6 text-primary mt-1" />
                 <div>
                   <div className="font-semibold text-base text-foreground">Documentation & Guides</div>
                   <div className="text-muted-foreground text-base">Step-by-step documentation to help you understand and implement AcceptJS.</div>

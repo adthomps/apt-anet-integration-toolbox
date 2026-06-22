@@ -405,7 +405,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
                   <h1 className="text-3xl font-bold">{method.name} Demo</h1>
                   <Badge
                     variant="outline"
-                    className={`gap-1 bg-gray-500/10 text-gray-600 border-gray-500/30`}
+                    className={`gap-1 bg-muted text-muted-foreground border-muted-foreground/30`}
                   >
                     <ShieldCheck className="h-3 w-3" />
                     {method.badge.text}
@@ -478,8 +478,8 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         {/* AcceptUI.js Library Load Banner */}
         {isAcceptLoaded && !acceptError && (
           <div className="w-full mb-4">
-            <div className="flex items-center gap-2 rounded-lg bg-green-100 border border-green-300 px-4 py-2 text-green-800 text-sm">
-              <svg className="h-4 w-4 text-green-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+            <div className="flex items-center gap-2 rounded-lg bg-success/10 border border-success/30 px-4 py-2 text-success text-sm">
+              <svg className="h-4 w-4 text-success" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
               AcceptUI v3 library loaded successfully.
             </div>
           </div>
@@ -527,27 +527,27 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         {/* Debug Info Panel */}
         {debugMode && debugInfo && (
           <Collapsible open={showDebug} onOpenChange={setShowDebug}>
-            <Card className="border-blue-500/60 bg-blue-50/80">
+            <Card className="border-primary/60 bg-primary/10">
               <CollapsibleTrigger asChild>
-                <CardHeader className="cursor-pointer hover:bg-blue-100/70 transition-colors">
+                <CardHeader className="cursor-pointer hover:bg-primary/15 transition-colors">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm flex items-center gap-2 text-blue-700 font-semibold">
-                      <Code className="h-4 w-4 text-blue-600" />
+                    <CardTitle className="text-sm flex items-center gap-2 text-primary font-semibold">
+                      <Code className="h-4 w-4 text-primary" />
                       Technical Details
                     </CardTitle>
                     <ChevronDown className={`h-4 w-4 transition-transform ${showDebug ? 'rotate-180' : ''}`} />
                   </div>
-                  <CardDescription className="text-blue-600">API request and response details for troubleshooting</CardDescription>
+                  <CardDescription className="text-primary">API request and response details for troubleshooting</CardDescription>
                 </CardHeader>
               </CollapsibleTrigger>
               <CollapsibleContent>
                 <CardContent className="space-y-4">
                   {Object.entries(debugInfo).map(([key, value]) => (
                     <div className="space-y-2" key={key}>
-                      <Label className={`text-sm font-semibold${key.toLowerCase().includes('error') ? ' text-red-600' : ''}`}>
+                      <Label className={`text-sm font-semibold${key.toLowerCase().includes('error') ? ' text-destructive' : ''}`}>
                         {key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase())}
                       </Label>
-                      <pre className={`bg-muted p-4 rounded-lg text-xs overflow-x-auto border max-h-48${key.toLowerCase().includes('error') ? ' text-red-600' : ''}`}>
+                      <pre className={`bg-muted p-4 rounded-lg text-xs overflow-x-auto border max-h-48${key.toLowerCase().includes('error') ? ' text-destructive' : ''}`}>
                         {typeof value === 'string' ? value : JSON.stringify(value, null, 2)}
                       </pre>
                     </div>
@@ -723,7 +723,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
                 <span className="flex items-center gap-2">
-                  <Eye className="h-5 w-5 text-gray-500" />
+                  <Eye className="h-5 w-5 text-muted-foreground" />
                   AcceptUI v3 Payment Token
                 </span>
                 <Button

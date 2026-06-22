@@ -44,7 +44,7 @@ const CodeBlock: React.FC<{ code: string }> = ({ code }) => {
         {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
         {copied ? 'Copied' : 'Copy'}
       </Button>
-      <pre className="bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto text-sm">
+      <pre className="bg-muted text-foreground p-4 rounded-lg overflow-x-auto text-sm">
         <code>{code}</code>
       </pre>
     </div>
@@ -87,7 +87,7 @@ const AIStarterContent: React.FC<{ method: string }> = ({ method }) => {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <pre className="bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto text-sm whitespace-pre-wrap">
+            <pre className="bg-muted text-foreground p-4 rounded-lg overflow-x-auto text-sm whitespace-pre-wrap">
               <code>{legacyData.prompt}</code>
             </pre>
           </CardContent>
@@ -272,7 +272,7 @@ const MethodDetailPage: React.FC<MethodDetailPageProps> = ({ method, onBack, onD
               </h1>
               <Badge 
                 variant="outline" 
-                className={`gap-1 ${isSaqA ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30' : 'bg-amber-500/10 text-amber-600 border-amber-500/30'}`}
+                className={`gap-1 ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}
               >
                 {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
                 {data.badge.text}
@@ -378,7 +378,7 @@ const MethodDetailPage: React.FC<MethodDetailPageProps> = ({ method, onBack, onD
                   <span className="text-sm font-medium text-muted-foreground">Supports:</span>
                   <div className="flex gap-2 flex-wrap">
                     {data.integrationArchitecture.supports.map(item => (
-                      <Badge key={item} variant="outline" className={`text-xs ${isSaqA ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30' : 'bg-amber-500/10 text-amber-600 border-amber-500/30'}`}>
+                      <Badge key={item} variant="outline" className={`text-xs ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}>
                         {item}
                       </Badge>
                     ))}
@@ -426,7 +426,7 @@ const MethodDetailPage: React.FC<MethodDetailPageProps> = ({ method, onBack, onD
             </div>
 
             {/* Security & Compliance */}
-            <Card className={data.warnings.length > 0 ? 'border-amber-500/20' : ''}>
+            <Card className={data.warnings.length > 0 ? 'border-warning/20' : ''}>
               <CardHeader>
                 <CardTitle className="text-base">Security & Compliance</CardTitle>
               </CardHeader>
@@ -444,9 +444,9 @@ const MethodDetailPage: React.FC<MethodDetailPageProps> = ({ method, onBack, onD
 
             {/* Warnings (if any) */}
             {data.warnings.length > 0 && (
-              <Card className="bg-amber-500/5 border-amber-500/20">
+              <Card className="bg-warning/5 border-warning/20">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-base flex items-center gap-2 text-amber-600">
+                  <CardTitle className="text-base flex items-center gap-2 text-warning">
                     <Ban className="h-4 w-4" />
                     Do Not Do This
                   </CardTitle>
@@ -455,7 +455,7 @@ const MethodDetailPage: React.FC<MethodDetailPageProps> = ({ method, onBack, onD
                   <ul className="space-y-2 text-sm text-muted-foreground">
                     {data.warnings.map((warning, index) => (
                       <li key={index} className="flex items-start gap-2">
-                        <span className="text-amber-600">•</span>
+                        <span className="text-warning">•</span>
                         <span>{warning}</span>
                       </li>
                     ))}
@@ -570,7 +570,7 @@ const MethodDetailPage: React.FC<MethodDetailPageProps> = ({ method, onBack, onD
               </h1>
               <Badge
                 variant="outline"
-                className={`gap-1 ${isSaqA ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30' : 'bg-amber-500/10 text-amber-600 border-amber-500/30'}`}
+                className={`gap-1 ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}
               >
                 {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
                 {data.badge.text}

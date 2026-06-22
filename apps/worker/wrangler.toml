@@ -6,12 +6,12 @@ workers_dev = true
 
 [[kv_namespaces]]
 binding = "APT_ANET_INTEGRATION_KV"
-id = "a5829e5d36d94368b282bc21a9535989"  # <-- must match your actual KV namespace ID
+id = "3b09b4e7c1c74b5a81fb5408d59db55e"
 
 [[d1_databases]]
 binding = "APT_ANET_INTEGRATION_D1"
-database_name = "apt_anet_integration_d1"
-database_id = "8edd540e-6ab7-4a22-a953-0a087d71a5c1"
+database_name = "apt-anet-integration"
+database_id = "917864e7-1635-4dfe-9631-be4a20bd698f"
 
 # NOTE: For local dev these bindings may be omitted or set in a separate
 # `[env.dev]`/`[env.production]` section. Use `wrangler d1 create` and the
@@ -33,12 +33,12 @@ ALLOWED_ORIGIN = "https://apt-anet-integration-toolbox.pages.dev"
 
 [[env.production.kv_namespaces]]
 binding = "APT_ANET_INTEGRATION_KV"
-id = "a5829e5d36d94368b282bc21a9535989"
+id = "3b09b4e7c1c74b5a81fb5408d59db55e"
 
 [[env.production.d1_databases]]
 binding = "APT_ANET_INTEGRATION_D1"
-database_name = "apt_anet_integration_d1"
-database_id = "8edd540e-6ab7-4a22-a953-0a087d71a5c1"
+database_name = "apt-anet-integration"
+database_id = "917864e7-1635-4dfe-9631-be4a20bd698f"
 
 # For sandbox/local development, use `.dev.vars` (copy from `.dev.vars.example`) or set env vars locally.
 # Do NOT commit real secrets to version control.
@@ -55,14 +55,14 @@ AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID = "524732491"
 
 [[env.sandbox.kv_namespaces]]
 binding = "APT_ANET_INTEGRATION_KV"
-id = "a5829e5d36d94368b282bc21a9535989"
+id = "3b09b4e7c1c74b5a81fb5408d59db55e"
 
 [[env.sandbox.d1_databases]]
 binding = "APT_ANET_INTEGRATION_D1"
-database_name = "apt_anet_integration_d1"
-database_id = "8edd540e-6ab7-4a22-a953-0a087d71a5c1"
+database_name = "apt-anet-integration"
+database_id = "917864e7-1635-4dfe-9631-be4a20bd698f"
 
-# Sandbox secrets: optional — set via Wrangler or keep local in `workers/.dev.vars`.
+# Sandbox secrets: optional — set via Wrangler or keep local in `apps/worker/.dev.vars`.
 # Examples:
 # wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env sandbox
 # wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env sandbox

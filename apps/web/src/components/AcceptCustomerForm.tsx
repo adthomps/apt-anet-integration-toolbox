@@ -510,7 +510,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                 <RadioGroupItem value="redirect" id="cim-redirect" className="peer sr-only" />
                 <Label 
                   htmlFor="cim-redirect" 
-                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-accent/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
+                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-primary/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
                 >
                   <div className="flex items-center gap-2">
                     <Globe className="h-4 w-4" />
@@ -527,7 +527,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                 <RadioGroupItem value="lightbox" id="cim-lightbox" className="peer sr-only" />
                 <Label 
                   htmlFor="cim-lightbox" 
-                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-accent/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
+                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-primary/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
                 >
                   <div className="flex items-center gap-2">
                     <ExternalLink className="h-4 w-4" />
@@ -544,7 +544,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                 <RadioGroupItem value="iframe" id="cim-iframe" className="peer sr-only" />
                 <Label 
                   htmlFor="cim-iframe" 
-                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-accent/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
+                  className="flex flex-col gap-2 p-4 border rounded-lg cursor-pointer hover:bg-primary/5 transition-colors peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5"
                 >
                   <div className="flex items-center gap-2">
                     <Code className="h-4 w-4" />
@@ -559,8 +559,8 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
             </RadioGroup>
             
             {displayMode !== 'redirect' && (
-              <Alert className="mt-4 bg-blue-50 dark:bg-blue-950 border-blue-200 dark:border-blue-800">
-                <Code className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <Alert className="mt-4 bg-primary/10 dark:bg-primary/10 border-primary/20 dark:border-primary/30">
+                <Code className="h-4 w-4 text-primary dark:text-primary" />
                 <AlertDescription className="text-xs">
                   <strong>iFrameCommunicator:</strong> Uses <code className="bg-muted px-1 rounded">/iFrameCommunicator.html</code> for cross-origin messaging between your page and the hosted form.
                 </AlertDescription>
@@ -632,9 +632,9 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
         {/* Debug Info Panel */}
         {debugMode && debugInfo && (
           <Collapsible defaultOpen>
-            <Card className="border-yellow-500/50 bg-yellow-500/5">
+            <Card className="border-warning/50 bg-warning/5">
               <CollapsibleTrigger asChild>
-                <CardHeader className="cursor-pointer hover:bg-accent/5 transition-colors">
+                <CardHeader className="cursor-pointer hover:bg-primary/5 transition-colors">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-sm flex items-center gap-2">
                       <Code className="h-4 w-4" />

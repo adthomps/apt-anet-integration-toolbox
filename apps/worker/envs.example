@@ -1,0 +1,17 @@
+### SANDBOX_START
+AUTHORIZE_NET_ENVIRONMENT=sandbox
+AUTHORIZE_NET_API_LOGIN_ID=replace-with-sandbox-api-login-id
+AUTHORIZE_NET_TRANSACTION_KEY=replace-with-sandbox-transaction-key
+AUTHORIZE_NET_CLIENT_KEY=replace-with-sandbox-client-key
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID=524732491
+CORS_ORIGINS=http://localhost:8081
+### SANDBOX_END
+
+### PRODUCTION_START
+AUTHORIZE_NET_ENVIRONMENT=production
+AUTHORIZE_NET_API_LOGIN_ID=replace-with-production-api-login-id
+AUTHORIZE_NET_TRANSACTION_KEY=replace-with-production-transaction-key
+AUTHORIZE_NET_CLIENT_KEY=replace-with-production-client-key
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID=replace-with-production-customer-profile-id
+CORS_ORIGINS=https://apt-anet-integration-toolbox.pages.dev
+### PRODUCTION_END

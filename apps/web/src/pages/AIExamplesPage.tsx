@@ -25,7 +25,7 @@ const AIExamplesPage: React.FC = () => {
               <h1 className="text-3xl font-bold">{method.name} AI Examples</h1>
               <Badge
                 variant="outline"
-                className={`gap-1 ${isSaqA ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30' : 'bg-amber-500/10 text-amber-600 border-amber-500/30'}`}
+                className={`gap-1 ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}
               >
                 {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
                 {method.badge.text}
@@ -41,8 +41,8 @@ const AIExamplesPage: React.FC = () => {
             )}
             {/* AI Examples & Prompts info card */}
             <div className="w-full mt-4">
-              <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
-                <Bot className="h-6 w-6 text-blue-500 mt-1" />
+              <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/10 p-4">
+                <Bot className="h-6 w-6 text-primary mt-1" />
                 <div>
                   <div className="font-semibold text-base text-foreground">AI Examples & Prompts</div>
                   <div className="text-muted-foreground text-base">Curated prompt templates and AI integration examples for Accept Suite. Use these to accelerate your LLM, Copilot, or automation projects.</div>

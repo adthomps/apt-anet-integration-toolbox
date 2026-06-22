@@ -43,7 +43,7 @@ describe('ProcessPayment Route', () => {
     expect(res.status).toBe(200);
     const json = await res.json();
     expect(json.success).toBe(true);
-    expect(json.gatewayResponse?.messages?.resultCode).toBe('Ok');
+    expect(json.data.gatewayResponse?.messages?.resultCode).toBe('Ok');
   });
 
   it('POST /process-payment returns 400 when opaqueData is missing', async () => {
@@ -56,6 +56,7 @@ describe('ProcessPayment Route', () => {
     expect(res.status).toBe(400);
     const json = await res.json();
     expect(json.success).toBe(false);
-    expect(json.error).toMatch(/invalid request payload/i);
+    expect(json.error.message).toMatch(/invalid request payload/i);
+    expect(json.error.details?.fieldErrors?.opaqueData).toBeDefined();
   });
 });

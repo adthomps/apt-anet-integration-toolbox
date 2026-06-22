@@ -45,9 +45,9 @@ export const TestInfoCard: React.FC = () => {
   return (
     <div className="flex flex-col gap-4">
       {/* Banner */}
-      <div className="rounded-lg border-l-4 border-yellow-400 bg-yellow-50 p-3">
-        <div className="font-semibold text-yellow-800">{banner.title}</div>
-        <div className="text-sm text-yellow-700">{banner.message}</div>
+      <div className="rounded-lg border-l-4 border-warning bg-warning/10 p-3">
+        <div className="font-semibold text-warning">{banner.title}</div>
+        <div className="text-sm text-warning">{banner.message}</div>
       </div>
       <div className="flex flex-col md:flex-row gap-6">
         {/* Left: Scenario list */}
@@ -63,14 +63,14 @@ export const TestInfoCard: React.FC = () => {
             {filtered.map(s => (
               <button
                 key={s.id}
-                className={`w-full text-left px-3 py-2 text-sm font-medium transition ${selected?.id === s.id ? "bg-blue-50 text-blue-900" : "hover:bg-gray-50 text-gray-800"}`}
+                className={`w-full text-left px-3 py-2 text-sm font-medium transition ${selected?.id === s.id ? "bg-primary/10 text-primary" : "hover:bg-muted text-foreground"}`}
                 onClick={() => setSelectedId(s.id)}
               >
                 {s.title}
               </button>
             ))}
             {filtered.length === 0 && (
-              <div className="p-3 text-sm text-gray-500">No scenarios found.</div>
+              <div className="p-3 text-sm text-muted-foreground">No scenarios found.</div>
             )}
           </div>
         </div>
@@ -83,7 +83,7 @@ export const TestInfoCard: React.FC = () => {
               ach={instruments.ach}
             />
           ) : (
-            <div className="p-4 text-gray-500">Select a scenario to view details.</div>
+            <div className="p-4 text-muted-foreground">Select a scenario to view details.</div>
           )}
         </div>
       </div>

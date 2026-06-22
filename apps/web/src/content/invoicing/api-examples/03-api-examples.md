@@ -1,5 +1,5 @@
 
-# Demo Product API Examples
+# Invoicing API Examples
 
 ## Example: Simulate Payment Success
 

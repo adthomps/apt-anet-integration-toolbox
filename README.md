@@ -52,8 +52,10 @@ pnpm validate:apt
 - Worker API base path: `/api/*`
 - KV binding: `APT_ANET_INTEGRATION_KV`
 - D1 binding: `APT_ANET_INTEGRATION_D1`
+- KV namespace: `apt-anet-integration` / `3b09b4e7c1c74b5a81fb5408d59db55e`
+- D1 database: `apt-anet-integration` / `917864e7-1635-4dfe-9631-be4a20bd698f`
 
-The first consolidation preserves the copied Cloudflare KV and D1 IDs in `apps/worker/wrangler.toml`; creating new resources is a deployment step before production cutover.
+Cloudflare KV and D1 bindings are configured in `apps/worker/wrangler.toml`. Confirm these IDs before deploying to a different Cloudflare account.
 
 ## APT Alignment
 
@@ -71,21 +73,27 @@ This repo keeps APT doctrine in `../apt-principles` and stores only project-spec
 
 ## Cloudflare Build And Deploy
 
+The canonical Cloudflare runbook is `docs/deployment/cloudflare.md`. Keep this README as the short setup summary and update the runbook when Pages settings, Worker settings, resource IDs, secrets, migrations, or smoke-test steps change.
+
 ### Pages
 
 - Cloudflare Pages project: `apt-anet-integration-toolbox`
 - Cloudflare project root directory: repository root
+- Root directory (advanced) path: `/`
+- Framework preset: `None` (manual command mode)
 - Build command: `pnpm --filter @apt-anet-integration/web build`
 - Build output directory: `apps/web/dist`
 - Web app path: `apps/web`
 - Production branch: `main`
 - Required Pages environment variable: `VITE_API_BASE=https://apt-anet-integration-toolbox-worker.<workers-subdomain>.workers.dev`
+- Alternate mode: if root directory is `apps/web`, use build command `pnpm build` and output directory `dist`
+- Do not pair root `apps/web` with output `apps/web/dist`
 
 Manual deploy from the repo root:
 
 ```bash
 pnpm --filter @apt-anet-integration/web build
-pnpm --filter @apt-anet-integration/worker exec wrangler pages deploy apps/web/dist --project-name apt-anet-integration-toolbox --branch main
+pnpm --filter @apt-anet-integration/worker run pages:deploy
 ```
 
 ### Worker
@@ -97,10 +105,14 @@ pnpm --filter @apt-anet-integration/worker exec wrangler pages deploy apps/web/d
 - Local dev command: `pnpm --filter @apt-anet-integration/worker dev`
 - Worker build command: `pnpm --filter @apt-anet-integration/worker build`
 - Worker deploy command: `pnpm --filter @apt-anet-integration/worker run deploy`
+- Worker Builds path field: `apps/worker`
+- Worker Builds build command: `pnpm build`
+- Worker Builds deploy command: `pnpm run deploy`
+- Worker Builds non-production deploy command: `npx wrangler versions upload`
 
 ## Secrets
 
-Set Authorize.Net secrets with Wrangler from `apps/worker`.
+Set Authorize.Net secrets with Wrangler. See `apps/worker/README-SECRETS.md` and `docs/deployment/cloudflare.md` for local `.dev.vars`, sandbox, and production setup.
 
 ```bash
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env production

@@ -28,7 +28,7 @@ const CodeBlock: React.FC<CodeBlockProps> = ({ code, label }) => {
         <div className="text-xs font-medium text-muted-foreground mb-1">{label}</div>
       )}
       <div className="relative">
-        <pre className="bg-slate-900 text-slate-100 p-4 pr-20 rounded-lg overflow-x-auto text-sm">
+        <pre className="bg-muted text-foreground p-4 pr-20 rounded-lg overflow-x-auto text-sm">
           <code>{code}</code>
         </pre>
         <Button
@@ -60,12 +60,12 @@ const ApiExampleCard: React.FC<ApiExampleCardProps> = ({ example, stepNumber, is
   // Language color for badge
   const languageColorClass =
     example.language === 'json'
-      ? 'bg-green-500/10 text-green-600 border-green-500/30'
+      ? 'bg-success/100/10 text-success border-success/30'
       : example.language === 'html'
-      ? 'bg-pink-500/10 text-pink-600 border-pink-500/30'
+      ? 'bg-secondary text-secondary-foreground border-border'
       : example.language === 'xml'
-      ? 'bg-purple-500/10 text-purple-600 border-purple-500/30'
-      : 'bg-blue-500/10 text-blue-600 border-blue-500/30';
+      ? 'bg-secondary text-secondary-foreground border-border'
+      : 'bg-primary/100/10 text-primary border-primary/30';
 
   return (
     <div className="relative flex gap-4 pb-6 last:pb-0">
@@ -121,7 +121,7 @@ const ApiExampleCard: React.FC<ApiExampleCardProps> = ({ example, stepNumber, is
               {/* Common mistakes */}
               {example.sections.commonMistakes && example.sections.commonMistakes.length > 0 && (
                 <div className="space-y-2">
-                  <div className="text-sm font-medium flex items-center gap-2 text-amber-600">
+                  <div className="text-sm font-medium flex items-center gap-2 text-warning">
                     <AlertTriangle className="h-4 w-4" />
                     Common mistakes
                   </div>

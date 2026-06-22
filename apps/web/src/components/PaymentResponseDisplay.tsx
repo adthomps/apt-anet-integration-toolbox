@@ -317,16 +317,16 @@ export const PaymentResponseDisplay = ({ response, onDismiss }: PaymentResponseD
           </div>
         )}
       </div>
-      <Card className={`shadow-card ${response.success ? 'border-green-200 bg-green-50/50' : 'border-red-200 bg-red-50/50'}`}>
+      <Card className={`shadow-card ${response.success ? 'border-success/20 bg-success/10' : 'border-destructive/20 bg-destructive/10'}`}>
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               {response.success ? (
-                <CheckCircle className="h-6 w-6 text-green-600" />
+                <CheckCircle className="h-6 w-6 text-success" />
               ) : (
-                <XCircle className="h-6 w-6 text-red-600" />
+                <XCircle className="h-6 w-6 text-destructive" />
               )}
-              <span className={response.success ? 'text-green-800' : 'text-red-800'}>
+              <span className={response.success ? 'text-success' : 'text-destructive'}>
                 Payment {response.success ? 'Successful' : 'Failed'}
               </span>
             </div>

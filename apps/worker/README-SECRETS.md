@@ -1,44 +1,38 @@
-# Secrets and local testing
+# Secrets And Local Testing
 
-This file explains how to manage sandbox and production secret values for local testing and Cloudflare.
+This file explains how to manage sandbox and production secret values for local testing and Cloudflare. The broader deployment runbook is `docs/deployment/cloudflare.md`.
 
-- Use `envs.example` as a template that contains two placeholder blocks: `SANDBOX` and `PRODUCTION`.
-- Do NOT put real credentials into `envs.example` — it is checked into the repo as guidance only.
-- For local testing, copy a block into `workers/.dev.vars` (this file is in `.gitignore`).
+- Use `apps/worker/envs.example` as a placeholder-only template.
+- Do not put real credentials into `envs.example`; it is checked into the repo as guidance.
+- For local testing, generate `apps/worker/.dev.vars`. This file is ignored by Git.
 
-Quick commands (PowerShell) to create local `.dev.vars` with the sandbox placeholders:
+Create local `.dev.vars` with sandbox placeholders:
 
 ```powershell
-Push-Location workers
-# Use the helper to write sandbox placeholders into .dev.vars
+Push-Location apps/worker
 .\load-env.ps1 -Env sandbox
-# Edit .dev.vars and replace placeholders with real sandbox credentials
-# (use a secure editor)
+# Edit .dev.vars and replace placeholders with real sandbox credentials.
 Pop-Location
 ```
 
-To set secrets in Cloudflare for the `production` environment (recommended):
+Set secrets in Cloudflare for the `production` environment:
 
 ```powershell
-Push-Location workers
-wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env production
-wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env production
-wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env production
-wrangler secret put AUTHORIZE_NET_WEBHOOK_SIGNATURE_KEY --env production
-Pop-Location
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env production
 ```
 
-To set sandbox secrets on Cloudflare (optional, if you want the deployed sandbox worker to have secrets):
+Set sandbox secrets on Cloudflare when deploying the `sandbox` Worker environment:
 
 ```powershell
-Push-Location workers
-wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env sandbox
-wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env sandbox
-wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env sandbox
-Pop-Location
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env sandbox
 ```
 
 Security notes:
-- Never commit real secrets to Git.
+
+- Never commit real secrets, `.dev.vars`, local Wrangler state, or real cardholder data.
 - Rotate keys if they become exposed.
-- The `CLIENT_KEY` is used in the browser but should be stored per-environment and rotated if compromised.
+- `AUTHORIZE_NET_CLIENT_KEY` is returned to the browser for Accept.js/Accept UI setup, but it should still be managed per environment and rotated if compromised.

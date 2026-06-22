@@ -16,8 +16,8 @@ describe('PaymentStatus Routes', () => {
     expect(res.status).toBe(400);
     const json = await res.json();
     expect(json.success).toBe(false);
-    expect(json.error).toMatch(/invalid request query/i);
-    expect(json.details?.formErrors).toBeDefined();
+    expect(json.error.message).toMatch(/invalid request query/i);
+    expect(json.error.details?.formErrors).toBeDefined();
   });
 
   it('POST /save-gateway-response returns 400 when payload is missing required fields', async () => {
@@ -30,8 +30,8 @@ describe('PaymentStatus Routes', () => {
     expect(res.status).toBe(400);
     const json = await res.json();
     expect(json.success).toBe(false);
-    expect(json.error).toMatch(/invalid request payload/i);
-    expect(json.details?.fieldErrors?.gatewayResponse).toBeDefined();
+    expect(json.error.message).toMatch(/invalid request payload/i);
+    expect(json.error.details?.fieldErrors?.gatewayResponse).toBeDefined();
   });
 
   it('POST /save-gateway-response returns 400 when gatewayResponse is not an object', async () => {
@@ -47,7 +47,7 @@ describe('PaymentStatus Routes', () => {
     expect(res.status).toBe(400);
     const json = await res.json();
     expect(json.success).toBe(false);
-    expect(json.error).toMatch(/invalid request payload/i);
-    expect(json.details?.fieldErrors?.gatewayResponse).toBeDefined();
+    expect(json.error.message).toMatch(/invalid request payload/i);
+    expect(json.error.details?.fieldErrors?.gatewayResponse).toBeDefined();
   });
 });

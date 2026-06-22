@@ -2,6 +2,7 @@
 // Secure, PCI-compliant /process-payment endpoint for AcceptJS/AcceptUI
 import { z } from 'zod';
 import { isProductionEnv, logDebug, logError, logInfo } from '../utils/safeLogger.js';
+import { fail, ok, validationError } from '../utils/httpResponse.js';
 
 const processPaymentSchema = z.object({
   opaqueData: z.object({
@@ -53,7 +54,7 @@ export function registerProcessPaymentRoute(app) {
       const rawBody = await c.req.json();
       const parsed = processPaymentSchema.safeParse(rawBody);
       if (!parsed.success) {
-        return c.json({ success: false, error: 'Invalid request payload', details: parsed.error.flatten() }, 400);
+        return validationError(c, parsed.error.flatten());
       }
       body = parsed.data;
       const safeBody = {
@@ -67,10 +68,10 @@ export function registerProcessPaymentRoute(app) {
       if (debugMode) debugInfo.requestBody = safeBody;
     } catch {
       logInfo('process-payment', 'Invalid JSON body');
-      return c.json({ success: false, error: 'Invalid JSON body' }, 400);
+      return fail(c, 'INVALID_JSON', 'Invalid JSON body', 400);
     }
     if (!body || !body.opaqueData || !body.opaqueData.dataValue) {
-      return c.json({ success: false, error: 'Missing or invalid payment token (opaqueData)' }, 400);
+      return fail(c, 'MISSING_PAYMENT_TOKEN', 'Missing or invalid payment token (opaqueData)', 400);
     }
     // Accept amount from either top-level or customerInfo.amount
     let amount = body.amount;
@@ -78,7 +79,7 @@ export function registerProcessPaymentRoute(app) {
       amount = body.customerInfo.amount;
     }
     if (!amount) {
-      return c.json({ success: false, error: 'Missing amount' }, 400);
+      return fail(c, 'MISSING_AMOUNT', 'Missing amount', 400);
     }
     // Build Authorize.net createTransactionRequest
     const payload = {
@@ -165,7 +166,7 @@ export function registerProcessPaymentRoute(app) {
       logDebug('process-payment', 'Parsed response', { apiResponseParsed }, debugMode);
       // Always return debugInfo, even on failure
       if (apiResponseParsed && apiResponseParsed.messages && apiResponseParsed.messages.resultCode === 'Ok') {
-        return c.json({ success: true, gatewayResponse: apiResponseParsed, debugInfo: debugMode ? debugInfo : {} });
+        return ok(c, { gatewayResponse: apiResponseParsed, debugInfo: debugMode ? debugInfo : {} });
       } else {
         // Attach gateway error message if present
         if (apiResponseParsed && apiResponseParsed.messages && apiResponseParsed.messages.message) {
@@ -174,7 +175,10 @@ export function registerProcessPaymentRoute(app) {
         if (!Object.keys(debugInfo).length) {
           debugInfo.status = 'Payment failed, no additional error details returned.';
         }
-        return c.json({ success: false, gatewayResponse: apiResponseParsed, debugInfo: debugMode ? debugInfo : { status: 'Payment failed, no debug info.' } });
+        return fail(c, 'PAYMENT_FAILED', 'Payment gateway declined or did not approve the transaction', 400, {
+          gatewayResponse: apiResponseParsed,
+          debugInfo: debugMode ? debugInfo : { status: 'Payment failed, no debug info.' },
+        });
       }
     } catch (err) {
       logError('process-payment', 'Error from payment gateway', { error: String(err) });
@@ -182,7 +186,10 @@ export function registerProcessPaymentRoute(app) {
       if (!Object.keys(debugInfo).length) {
         debugInfo.status = 'Payment failed, no additional error details returned.';
       }
-      return c.json({ success: false, error: 'Payment gateway error', details: String(err), debugInfo: debugMode ? debugInfo : { status: 'Payment failed, no debug info.' } }, 502);
+      return fail(c, 'PAYMENT_GATEWAY_ERROR', 'Payment gateway error', 502, {
+        cause: String(err),
+        debugInfo: debugMode ? debugInfo : { status: 'Payment failed, no debug info.' },
+      });
     }
   });
 }

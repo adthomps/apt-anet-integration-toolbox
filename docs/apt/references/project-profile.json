@@ -15,5 +15,8 @@
     "validate-before-release"
   ],
   "maturity": "active",
-  "showcase": false
+  "showcase": {
+    "include": false,
+    "summary": "APT-applied Authorize.Net integration toolbox with sandbox-first Cloudflare Pages and Worker deployment evidence."
+  }
 }
