@@ -14,6 +14,7 @@ import { handleRequest as handleReceiptPost } from './receipt-post.js';
 import { handleRequest as handleRelay } from './relay.js';
 import { handleRequest as handleSilent } from './silent.js';
 import { getAuthorizeNetJsUrl, resolveAuthorizeNetCredentials } from './utils/authorizeNetCredentials.js';
+import { fail } from './utils/httpResponse.js';
 
 type Bindings = {
   ALLOWED_ORIGIN?: string;
@@ -25,6 +26,12 @@ type Bindings = {
 
 const app = new Hono<{ Bindings: Bindings }>();
 const api = new Hono<{ Bindings: Bindings }>();
+const DEFAULT_CORS_ORIGINS = [
+  'http://localhost:8081',
+  'https://preview.apt-anet-integration-toolbox.pages.dev',
+  'https://apt-anet-integration-toolbox.pages.dev',
+  'https://anet.appliedpracticalthinking.com',
+];
 
 app.use('*', logger());
 app.use(
@@ -34,7 +41,7 @@ app.use(
       const configured = (
         c.env.CORS_ORIGINS ||
         c.env.ALLOWED_ORIGIN ||
-        'http://localhost:8081,https://preview.apt-anet-integration-toolbox.pages.dev,https://apt-anet-integration-toolbox.pages.dev'
+        DEFAULT_CORS_ORIGINS.join(',')
       )
         .split(',')
         .map((value) => value.trim())
@@ -69,12 +76,26 @@ api.get('/get-auth-config', async (c) => {
     environmentName: requestedEnvironment,
     gatewayFlavor: flavor,
   });
+  const missingCredentials = [
+    !creds.apiLoginId ? 'apiLoginId' : undefined,
+    !creds.clientKey ? 'clientKey' : undefined,
+  ].filter(Boolean);
+
+  if (missingCredentials.length > 0) {
+    return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net browser credentials are not configured for the selected environment.', 500, {
+      credentialSet: creds.credentialSet,
+      environmentName: creds.environmentName,
+      gatewayFlavor: creds.gatewayFlavor,
+      missing: missingCredentials,
+      selectedKeys: creds.selectedKeys,
+    });
+  }
 
   return c.json({
     success: true,
     data: {
-      apiLoginId: creds.apiLoginId || 'demo',
-      clientKey: creds.clientKey || 'demo',
+      apiLoginId: creds.apiLoginId,
+      clientKey: creds.clientKey,
       credentialSet: creds.credentialSet,
       environment: {
         name: creds.credentialSet === 'PROD' ? 'production' : creds.environmentName,

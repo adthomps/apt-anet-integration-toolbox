@@ -91,7 +91,7 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
         const config = await getAuthConfig(gatewayFlavor, environmentName);
         
         if (!config.success) {
-          throw new Error('Failed to load authentication configuration');
+          throw new Error(config.errorEnvelope?.message || config.error || 'Failed to load authentication configuration');
         }
         
         setAuthConfig(config);
@@ -122,7 +122,7 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
         document.head.appendChild(script);
       } catch (error) {
         console.error('Error loading auth config and AcceptJS:', error);
-        setAcceptJSError('Failed to initialize payment system');
+        setAcceptJSError(error instanceof Error ? error.message : 'Failed to initialize payment system');
       }
     };
 

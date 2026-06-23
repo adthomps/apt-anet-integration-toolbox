@@ -1,7 +1,7 @@
 import app from '../src/index.ts';
 
 const env = {
-  CORS_ORIGINS: 'http://localhost:8081,https://apt-anet-integration-toolbox.pages.dev',
+  CORS_ORIGINS: 'http://localhost:8081,https://apt-anet-integration-toolbox.pages.dev,https://anet.appliedpracticalthinking.com',
   AUTHORIZE_NET_API_LOGIN_ID: 'demo-login',
   AUTHORIZE_NET_CLIENT_KEY: 'demo-client',
   AUTHORIZE_NET_API_LOGIN_ID_CAS: 'cas-general-login',
@@ -105,6 +105,38 @@ describe('Integration toolbox Worker app', () => {
       headers: { Origin: 'http://localhost:8081' },
     });
     expect(res.headers.get('access-control-allow-origin')).toBe('http://localhost:8081');
+  });
+
+  it('applies CORS for the custom production Pages domain', async () => {
+    const res = await request('/api/get-auth-config', {
+      headers: { Origin: 'https://anet.appliedpracticalthinking.com' },
+    });
+    expect(res.headers.get('access-control-allow-origin')).toBe('https://anet.appliedpracticalthinking.com');
+  });
+
+  it('handles OPTIONS preflight for the custom production Pages domain', async () => {
+    const res = await request('/api/get-auth-config', {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://anet.appliedpracticalthinking.com',
+        'Access-Control-Request-Method': 'GET',
+      },
+    });
+    expect(res.status).toBe(204);
+    expect(res.headers.get('access-control-allow-origin')).toBe('https://anet.appliedpracticalthinking.com');
+    expect(res.headers.get('access-control-allow-methods')).toContain('GET');
+  });
+
+  it('GET /api/get-auth-config returns MISSING_CREDENTIALS instead of demo values when sandbox credentials are absent', async () => {
+    const res = await request('/api/get-auth-config?environmentName=sandbox&gatewayFlavor=general', {}, {});
+    expect(res.status).toBe(500);
+    const json = await res.json();
+    expect(json.success).toBe(false);
+    expect(json.error.code).toBe('MISSING_CREDENTIALS');
+    expect(json.error.message).toMatch(/credentials are not configured/i);
+    expect(json.error.details.credentialSet).toBe('CAS');
+    expect(json.error.details.missing).toEqual(['apiLoginId', 'clientKey']);
+    expect(JSON.stringify(json)).not.toContain('demo');
   });
 
   it('serves the hosted receipt GET endpoint', async () => {

@@ -93,7 +93,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         const config = await getAuthConfig(gatewayFlavor, environmentName);
         
         if (!config.success) {
-          throw new Error('Failed to load authentication configuration');
+          throw new Error(config.errorEnvelope?.message || config.error || 'Failed to load authentication configuration');
         }
         
         setAuthConfig(config);
@@ -125,7 +125,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         document.head.appendChild(script);
       } catch (error) {
         console.error('Error loading AcceptUI v3:', error);
-        setAcceptError('Failed to initialize AcceptUI v3 system');
+        setAcceptError(error instanceof Error ? error.message : 'Failed to initialize AcceptUI v3 system');
       }
     };
 

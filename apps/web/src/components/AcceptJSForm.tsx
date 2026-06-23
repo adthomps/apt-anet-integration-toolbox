@@ -70,7 +70,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 		const loadAuthConfigAndAcceptJS = async () => {
 			try {
 				const config = await getAuthConfig(gatewayFlavor, environmentName);
-				if (!config.success) throw new Error('Failed to load authentication configuration');
+				if (!config.success) throw new Error(config.errorEnvelope?.message || config.error || 'Failed to load authentication configuration');
 				if (!config.environment || !config.environment.jsUrl) {
 					setAcceptJSError('Payment system configuration is missing Accept.js URL. Please contact support.');
 					setIsAcceptJSLoaded(false);
@@ -86,7 +86,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 				script.onerror = (error) => { setAcceptJSError('Failed to load payment library'); setIsAcceptJSLoaded(false); };
 				document.head.appendChild(script);
 			} catch (error) {
-				setAcceptJSError('Failed to initialize payment system');
+				setAcceptJSError(error instanceof Error ? error.message : 'Failed to initialize payment system');
 				setIsAcceptJSLoaded(false);
 			}
 		};

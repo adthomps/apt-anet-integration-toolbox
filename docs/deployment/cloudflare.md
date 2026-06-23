@@ -145,15 +145,17 @@ Example production vars in `apps/worker/wrangler.toml`:
 
 ```toml
 [env.production.vars]
-ALLOWED_ORIGIN = "https://apt-anet-integration-toolbox.pages.dev"
+CORS_ORIGINS = "https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
 AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID = "524732491"
 ```
 
 Use comma-separated `CORS_ORIGINS` when multiple origins are needed:
 
 ```toml
-CORS_ORIGINS = "https://apt-anet-integration-toolbox.pages.dev,https://preview.apt-anet-integration-toolbox.pages.dev"
+CORS_ORIGINS = "https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev,https://preview.apt-anet-integration-toolbox.pages.dev"
 ```
+
+If the browser reports `No 'Access-Control-Allow-Origin' header is present`, confirm the request origin exactly matches one of the comma-separated values. For the current custom domain, include `https://anet.appliedpracticalthinking.com`.
 
 ## KV And D1 Provisioning
 
@@ -193,6 +195,15 @@ The Worker now supports separate credential sets for production and sandbox-styl
 - Production set suffix: `_PROD`
 - Sandbox/CAS set suffix: `_CAS`
 - Optional gateway flavor variant suffix: `_VAP`
+
+The frontend environment selector maps directly to these Worker-side names:
+
+- Sandbox + General: `AUTHORIZE_NET_API_LOGIN_ID_CAS`, `AUTHORIZE_NET_TRANSACTION_KEY_CAS`, `AUTHORIZE_NET_CLIENT_KEY_CAS`
+- Sandbox + VAP: `AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP`, `AUTHORIZE_NET_TRANSACTION_KEY_CAS_VAP`, `AUTHORIZE_NET_CLIENT_KEY_CAS_VAP`
+- Production + General: `AUTHORIZE_NET_API_LOGIN_ID_PROD`, `AUTHORIZE_NET_TRANSACTION_KEY_PROD`, `AUTHORIZE_NET_CLIENT_KEY_PROD`
+- Production + VAP: `AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP`, `AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP`, `AUTHORIZE_NET_CLIENT_KEY_PROD_VAP`
+
+`GET /api/get-auth-config` returns `MISSING_CREDENTIALS` when the selected browser credential pair is absent. It no longer returns placeholder `demo` values, so a deployed app that shows missing credentials needs Worker secrets updated before Pages smoke testing.
 
 Supported names (preferred):
 

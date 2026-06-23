@@ -42,6 +42,15 @@ Unified Checkout and Visa webhook routes are intentionally not present in this c
 
 This enables four explicit environment selections in the UI while preserving the existing defaults when parameters are omitted.
 
+Environment selections map to Worker secrets by suffix:
+
+- Sandbox + General uses `*_CAS`
+- Sandbox + VAP uses `*_CAS_VAP`
+- Production + General uses `*_PROD`
+- Production + VAP uses `*_PROD_VAP`
+
+If the selected API login ID or public client key is missing, `/api/get-auth-config` returns a `MISSING_CREDENTIALS` error instead of placeholder demo values.
+
 ## Build And Deploy
 
 ```bash
@@ -54,9 +63,12 @@ The build script runs `wrangler deploy --dry-run`. The deploy script publishes t
 ## Secrets
 
 ```bash
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_CAS --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD --env production
 ```
 
-Do not commit real secrets or `.dev.vars`.
+Pages should only receive non-secret values such as `VITE_API_BASE`. Do not commit real secrets or `.dev.vars`.

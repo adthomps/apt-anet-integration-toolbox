@@ -27,9 +27,8 @@ workers_dev = true
 # you want the frontend to initialize when no user override is present.
 
 AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID = "524732491"
-# Allowed CORS origin for frontend (replace with your Pages domain)
-# Example: https://<your-project>.pages.dev or your custom domain
-ALLOWED_ORIGIN = "https://apt-anet-integration-toolbox.pages.dev"
+# Allowed CORS origins for frontend Pages deployments and the custom production domain.
+CORS_ORIGINS = "https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
 
 [[env.production.kv_namespaces]]
 binding = "APT_ANET_INTEGRATION_KV"
@@ -52,6 +51,7 @@ workers_dev = false
 [env.sandbox.vars]
 # Optional default customer profile id for sandbox/staging. Useful for shared sandbox instances.
 AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID = "524732491"
+CORS_ORIGINS = "http://localhost:8081,https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
 
 [[env.sandbox.kv_namespaces]]
 binding = "APT_ANET_INTEGRATION_KV"
