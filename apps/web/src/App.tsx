@@ -11,6 +11,8 @@ import ApiExamplesPage from "./pages/ApiExamplesPage";
 import AIExamplesPage from "./pages/AIExamplesPage";
 import DiagramsPage from "./pages/DiagramsPage";
 import FeatureMatrixPage from "./pages/FeatureMatrixPage";
+import ReferencePage from "./pages/ReferencePage";
+import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 
 import NotFound from "./pages/NotFound";
@@ -26,6 +28,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <SiteHeader />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/overview/:methodId" element={<OverviewPage />} />
@@ -35,6 +38,8 @@ const App = () => (
           <Route path="/ai/:methodId" element={<AIExamplesPage />} />
           <Route path="/diagrams/:methodId" element={<DiagramsPage />} />
           <Route path="/feature-matrix" element={<FeatureMatrixPage />} />
+          <Route path="/reference" element={<ReferencePage />} />
+          <Route path="/reference/:familyId" element={<ReferencePage />} />
           <Route path="/payment-result" element={<PaymentResult />} />
           <Route path="/orders/:id" element={<OrderDetails />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

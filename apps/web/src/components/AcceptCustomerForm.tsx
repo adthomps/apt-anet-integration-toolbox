@@ -14,7 +14,7 @@ import { ArrowLeft, User, CreditCard, ShieldCheck, AlertCircle, CheckCircle, Loa
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { getJSON, postJSON } from '@/lib/api';
+import { getAuthConfig, getJSON, postJSON } from '@/lib/api';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -114,7 +114,13 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
   });
 
   const [paymentAmount, setPaymentAmount] = useState('29.99');
-  const [selectedCustomerId, setSelectedCustomerId] = useState('524732491');
+  const [selectedCustomerId, setSelectedCustomerId] = useState('');
+  const selectedCustomerProfileStorageKey = `selectedCustomerProfileId:${environmentName}:${gatewayFlavor}`;
+
+  const saveSelectedCustomerProfileId = (profileId: string) => {
+    setSelectedCustomerId(profileId);
+    localStorage.setItem(selectedCustomerProfileStorageKey, profileId);
+  };
 
 
   // Handle messages from the iFrameCommunicator
@@ -162,12 +168,27 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
 
   useEffect(() => {
     loadCustomerProfiles();
-    // Load saved profile from localStorage
-    const savedProfileId = localStorage.getItem('selectedCustomerProfileId');
-    if (savedProfileId) {
-      setSelectedCustomerId(savedProfileId);
-    }
   }, []);
+
+  useEffect(() => {
+    const loadDefaultCustomerProfileId = async () => {
+      const savedProfileId = localStorage.getItem(selectedCustomerProfileStorageKey);
+      if (savedProfileId) {
+        setSelectedCustomerId(savedProfileId);
+        return;
+      }
+
+      const config = await getAuthConfig(gatewayFlavor, environmentName);
+      if (config?.success && config.defaultCustomerProfileId) {
+        setSelectedCustomerId(config.defaultCustomerProfileId);
+        return;
+      }
+
+      setSelectedCustomerId('');
+    };
+
+    loadDefaultCustomerProfileId();
+  }, [environmentName, gatewayFlavor, selectedCustomerProfileStorageKey]);
 
   const loadCustomerProfiles = async () => {
     try {
@@ -203,8 +224,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
         });
         await loadCustomerProfiles();
         // Auto-select and persist the new profile
-        setSelectedCustomerId(newProfileId);
-        localStorage.setItem('selectedCustomerProfileId', newProfileId);
+        saveSelectedCustomerProfileId(newProfileId);
         setSelectedTab('manage');
         setPageType('addPayment');
       } else {
@@ -966,7 +986,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                                        size="sm"
                                        variant="outline"
                                        onClick={() => {
-                                         setSelectedCustomerId(fetchedProfile.customerProfileId);
+                                         saveSelectedCustomerProfileId(fetchedProfile.customerProfileId);
                                          setPaymentProfileId(pp.customerPaymentProfileId);
                                          setPageType('editPayment');
                                          setSelectedTab('manage');
@@ -1012,7 +1032,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                                        size="sm"
                                        variant="outline"
                                        onClick={() => {
-                                         setSelectedCustomerId(fetchedProfile.customerProfileId);
+                                         saveSelectedCustomerProfileId(fetchedProfile.customerProfileId);
                                          setShippingAddressId(addr.customerAddressId);
                                          setPageType('editShipping');
                                          setSelectedTab('manage');
@@ -1139,7 +1159,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                         id="ownerProfileIdEdit"
                         placeholder="e.g., 524732491"
                         value={selectedCustomerId || ''}
-                        onChange={(e) => setSelectedCustomerId(e.target.value)}
+                        onChange={(e) => saveSelectedCustomerProfileId(e.target.value)}
                       />
                       <p className="text-xs text-muted-foreground">
                         The customer profile that owns this payment method
@@ -1170,7 +1190,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                         id="ownerProfileIdShipEdit"
                         placeholder="e.g., 524732491"
                         value={selectedCustomerId || ''}
-                        onChange={(e) => setSelectedCustomerId(e.target.value)}
+                        onChange={(e) => saveSelectedCustomerProfileId(e.target.value)}
                       />
                       <p className="text-xs text-muted-foreground">
                         The customer profile that owns this shipping address
@@ -1192,10 +1212,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                         placeholder="Enter profile ID manually..."
                         value={selectedCustomerId || ''}
                         onChange={(e) => {
-                          setSelectedCustomerId(e.target.value);
-                          if (e.target.value) {
-                            localStorage.setItem('selectedCustomerProfileId', e.target.value);
-                          }
+                          saveSelectedCustomerProfileId(e.target.value);
                         }}
                       />
                       <p className="text-xs text-muted-foreground">
@@ -1220,8 +1237,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                                 : 'hover:border-primary/50'
                             }`}
                             onClick={() => {
-                              setSelectedCustomerId(profile.authorize_net_customer_profile_id);
-                              localStorage.setItem('selectedCustomerProfileId', profile.authorize_net_customer_profile_id);
+                              saveSelectedCustomerProfileId(profile.authorize_net_customer_profile_id);
                             }}
                           >
                             <CardContent className="pt-6">
@@ -1298,10 +1314,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                     placeholder="e.g., 524732491"
                     value={selectedCustomerId || ''}
                     onChange={(e) => {
-                      setSelectedCustomerId(e.target.value);
-                      if (e.target.value) {
-                        localStorage.setItem('selectedCustomerProfileId', e.target.value);
-                      }
+                      saveSelectedCustomerProfileId(e.target.value);
                     }}
                   />
                   <p className="text-xs text-muted-foreground">
@@ -1336,8 +1349,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                             : 'hover:border-primary/50'
                         }`}
                         onClick={() => {
-                          setSelectedCustomerId(profile.authorize_net_customer_profile_id);
-                          localStorage.setItem('selectedCustomerProfileId', profile.authorize_net_customer_profile_id);
+                          saveSelectedCustomerProfileId(profile.authorize_net_customer_profile_id);
                         }}
                       >
                         <CardContent className="pt-6">

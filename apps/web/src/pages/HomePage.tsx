@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen, Sparkles } from 'lucide-react';
+import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen } from 'lucide-react';
 import { comparisonCards } from '@/data';
 
 const HomePage: React.FC = () => {
@@ -13,29 +13,15 @@ const HomePage: React.FC = () => {
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Header */}
         <div className="text-center space-y-4">
-          <div className="flex items-center justify-center gap-2">
-            <ShieldCheck className="h-8 w-8 text-primary" />
-            <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-2">
+            <ShieldCheck className="h-7 w-7 shrink-0 text-primary sm:h-8 sm:w-8" />
+            <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent sm:text-4xl">
               Authorize.net Integration Toolbox Information & Testing
             </h1>
           </div>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Compare retained Accept Suite, hosted, legacy, Simple Checkout, and Invoicing integration methods.
           </p>
-          <div className="flex items-center justify-center gap-4">
-            <Badge variant="outline" className="gap-2">
-              <ShieldCheck className="h-4 w-4" />
-              Sandbox Environment
-            </Badge>
-            <a
-              href="/feature-matrix"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 transition text-sm font-medium"
-              style={{ textDecoration: 'none' }}
-            >
-              <Sparkles className="h-4 w-4" />
-              Feature Matrix
-            </a>
-          </div>
         </div>
 
         {/* Comparison Cards */}

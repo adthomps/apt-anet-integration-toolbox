@@ -50,6 +50,7 @@ Environment selections map to Worker secrets by suffix:
 - Production + VAP uses `*_PROD_VAP`
 
 If the selected API login ID or public client key is missing, `/api/get-auth-config` returns a `MISSING_CREDENTIALS` error instead of placeholder demo values.
+Default customer profile IDs use the same explicit suffixes: `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS`, `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP`, `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD`, and `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP`.
 
 ## Build And Deploy
 
@@ -66,9 +67,11 @@ The build script runs `wrangler deploy --dry-run`. The deploy script publishes t
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_CAS --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD --env production
 ```
 
 Pages should only receive non-secret values such as `VITE_API_BASE`. Do not commit real secrets or `.dev.vars`.

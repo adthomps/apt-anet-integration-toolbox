@@ -18,6 +18,50 @@ const processPaymentSchema = z.object({
     .optional(),
 });
 
+const REDACTED = '[REDACTED]';
+
+function redactOpaqueData(opaqueData) {
+  if (!opaqueData) return opaqueData;
+  return {
+    ...opaqueData,
+    dataValue: opaqueData.dataValue ? REDACTED : opaqueData.dataValue,
+  };
+}
+
+function redactProcessPaymentBody(body) {
+  return {
+    ...body,
+    opaqueData: redactOpaqueData(body.opaqueData),
+  };
+}
+
+function redactAuthorizeNetPayload(payload) {
+  const request = payload?.createTransactionRequest;
+  const transactionRequest = request?.transactionRequest;
+
+  return {
+    ...payload,
+    createTransactionRequest: {
+      ...request,
+      merchantAuthentication: {
+        name: REDACTED,
+        transactionKey: REDACTED,
+      },
+      transactionRequest: transactionRequest
+        ? {
+          ...transactionRequest,
+          payment: transactionRequest.payment?.opaqueData
+            ? {
+              ...transactionRequest.payment,
+              opaqueData: redactOpaqueData(transactionRequest.payment.opaqueData),
+            }
+            : transactionRequest.payment,
+        }
+        : transactionRequest,
+    },
+  };
+}
+
 /**
  * Registers the /process-payment endpoint on the Hono app.
  * Handles both sandbox and production Authorize.net environments based on env.
@@ -65,13 +109,7 @@ export function registerProcessPaymentRoute(app) {
         return validationError(c, parsed.error.flatten());
       }
       body = parsed.data;
-      const safeBody = {
-        ...body,
-        opaqueData: {
-          ...body.opaqueData,
-          dataValue: '[REDACTED]',
-        },
-      };
+      const safeBody = redactProcessPaymentBody(body);
       logDebug('process-payment', 'Request body received', safeBody, debugMode);
       if (debugMode) debugInfo.requestBody = safeBody;
     } catch {
@@ -107,17 +145,9 @@ export function registerProcessPaymentRoute(app) {
     };
 
     // Log and store the payload being sent
-    logDebug('process-payment', 'Payload to Authorize.net prepared', {
-      ...payload,
-      createTransactionRequest: {
-        ...payload.createTransactionRequest,
-        merchantAuthentication: {
-          name: '[REDACTED]',
-          transactionKey: '[REDACTED]',
-        },
-      },
-    }, debugMode);
-    if (debugMode) debugInfo.apiPayload = payload;
+    const redactedPayload = redactAuthorizeNetPayload(payload);
+    logDebug('process-payment', 'Payload to Authorize.net prepared', redactedPayload, debugMode);
+    if (debugMode) debugInfo.apiPayload = redactedPayload;
 
     let apiResponseRaw = null;
     let apiResponseParsed = null;

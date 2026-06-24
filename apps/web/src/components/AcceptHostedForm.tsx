@@ -167,8 +167,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
     setProcessingStep("Validating payment details...");
 
     try {
-      console.log("🔵 Step 1: Submitting hosted payment request...");
-
       // For returning customers, only send amount (profile has the rest)
       // For new customers, send all customer info
       const basePayload = {
@@ -212,7 +210,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
       const data = await postJSON('/accept-hosted-token', requestPayload);
 
       setProcessingStep("Generating secure payment token...");
-      console.log("🔵 Step 2: Edge function response:", { data });
 
       // Store response for debugging
       setDebugInfo((prev) => ({
@@ -228,8 +225,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
 
       if (data.success) {
         setProcessingStep("Token generated successfully!");
-        console.log("✅ Step 3: Payment token generated successfully");
-        console.log("🎫 Token:", data.token ? `${data.token.substring(0, 30)}...` : "undefined");
 
         setGeneratedToken(data.token);
         setShowDebug(true);
@@ -252,8 +247,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
             : "Opening payment form...",
         });
 
-        console.log("🚀 Step 4: Launching payment form with display mode:", displayMode);
-
         if (displayMode === 'redirect') {
           // Full page redirect - create a form to POST the token
           const form = document.createElement("form");
@@ -268,8 +261,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
 
           form.appendChild(tokenInput);
           document.body.appendChild(form);
-
-          console.log("📤 Step 5: Submitting form to Authorize.net hosted payment page...");
 
           // Submit the form after a small delay to show processing state
           setTimeout(() => {
@@ -307,7 +298,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
       try {
         if (error?.context && typeof error.context.json === 'function') {
           const errorBody = await error.context.json();
-          console.log("Parsed error body:", errorBody);
           setDebugInfo((prev) => ({ ...prev, errorBody }));
           if (errorBody?.error) {
             errorMessage = errorBody.error;
@@ -373,23 +363,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
       description: `${label} copied to clipboard`,
     });
   };
-
-  useEffect(() => {
-    const header = document.querySelector('.flex.items-center.gap-3.flex-wrap');
-    console.log('AcceptHostedForm Header DOM:', header);
-    if (header) {
-      console.log('Header children:', header.children);
-      const styles = window.getComputedStyle(header);
-      console.log('Header computed styles:', styles);
-    }
-    const parent = header?.parentElement;
-    console.log('Header parent DOM:', parent);
-    if (parent) {
-      const parentStyles = window.getComputedStyle(parent);
-      console.log('Header parent computed styles:', parentStyles);
-    }
-  }, []);
-
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-accent/5 p-6">

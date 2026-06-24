@@ -2,16 +2,18 @@ import app from '../src/index.ts';
 
 const env = {
   CORS_ORIGINS: 'http://localhost:8081,https://apt-anet-integration-toolbox.pages.dev,https://anet.appliedpracticalthinking.com',
-  AUTHORIZE_NET_API_LOGIN_ID: 'demo-login',
-  AUTHORIZE_NET_CLIENT_KEY: 'demo-client',
   AUTHORIZE_NET_API_LOGIN_ID_CAS: 'cas-general-login',
   AUTHORIZE_NET_CLIENT_KEY_CAS: 'cas-general-client',
+  AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS: 'cas-general-profile',
   AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP: 'cas-vap-login',
   AUTHORIZE_NET_CLIENT_KEY_CAS_VAP: 'cas-vap-client',
+  AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP: 'cas-vap-profile',
   AUTHORIZE_NET_API_LOGIN_ID_PROD: 'prod-general-login',
   AUTHORIZE_NET_CLIENT_KEY_PROD: 'prod-general-client',
+  AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD: 'prod-general-profile',
   AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP: 'prod-vap-login',
   AUTHORIZE_NET_CLIENT_KEY_PROD_VAP: 'prod-vap-client',
+  AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP: 'prod-vap-profile',
 };
 
 function request(path, options = {}, requestEnv = env) {
@@ -53,6 +55,7 @@ describe('Integration toolbox Worker app', () => {
           jsUrl: 'https://jstest.authorize.net',
           name: 'sandbox',
           credentialSet: 'CAS',
+          defaultCustomerProfileId: 'cas-general-profile',
         },
       },
       {
@@ -63,6 +66,7 @@ describe('Integration toolbox Worker app', () => {
           jsUrl: 'https://jstest.authorize.net',
           name: 'sandbox',
           credentialSet: 'CAS',
+          defaultCustomerProfileId: 'cas-vap-profile',
         },
       },
       {
@@ -73,6 +77,7 @@ describe('Integration toolbox Worker app', () => {
           jsUrl: 'https://js.authorize.net',
           name: 'production',
           credentialSet: 'PROD',
+          defaultCustomerProfileId: 'prod-general-profile',
         },
       },
       {
@@ -83,6 +88,7 @@ describe('Integration toolbox Worker app', () => {
           jsUrl: 'https://js.authorize.net',
           name: 'production',
           credentialSet: 'PROD',
+          defaultCustomerProfileId: 'prod-vap-profile',
         },
       },
     ];
@@ -97,6 +103,7 @@ describe('Integration toolbox Worker app', () => {
       expect(json.data.environment.jsUrl).toBe(selection.expected.jsUrl);
       expect(json.data.environment.name).toBe(selection.expected.name);
       expect(json.data.credentialSet).toBe(selection.expected.credentialSet);
+      expect(json.data.defaultCustomerProfileId).toBe(selection.expected.defaultCustomerProfileId);
     }
   });
 
@@ -137,6 +144,25 @@ describe('Integration toolbox Worker app', () => {
     expect(json.error.details.credentialSet).toBe('CAS');
     expect(json.error.details.missing).toEqual(['apiLoginId', 'clientKey']);
     expect(JSON.stringify(json)).not.toContain('demo');
+  });
+
+  it('GET /api/get-auth-config ignores unsuffixed legacy credential names', async () => {
+    const res = await request(
+      '/api/get-auth-config?environmentName=sandbox&gatewayFlavor=general',
+      {},
+      {
+        AUTHORIZE_NET_API_LOGIN_ID: 'legacy-login',
+        AUTHORIZE_NET_CLIENT_KEY: 'legacy-client',
+        AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID: 'legacy-profile',
+      }
+    );
+    expect(res.status).toBe(500);
+    const json = await res.json();
+    expect(json.success).toBe(false);
+    expect(json.error.code).toBe('MISSING_CREDENTIALS');
+    expect(JSON.stringify(json)).not.toContain('legacy-login');
+    expect(JSON.stringify(json)).not.toContain('legacy-client');
+    expect(JSON.stringify(json)).not.toContain('legacy-profile');
   });
 
   it('serves the hosted receipt GET endpoint', async () => {

@@ -23,10 +23,12 @@ workers_dev = true
 # No custom routes yet — deploy to workers.dev. Add routes later once a Cloudflare zone is configured.
 
 [env.production.vars]
-# Optional default customer profile id for this environment. Set to the Authorize.net customer profile ID
-# you want the frontend to initialize when no user override is present.
-
-AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID = "524732491"
+# Optional default customer profile IDs for this Worker runtime.
+# Set each value to an Authorize.net customer profile ID from the matching credential set.
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS = "524732491"
+# AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP = "replace-with-sandbox-vap-customer-profile-id"
+# AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD = "replace-with-production-customer-profile-id"
+# AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP = "replace-with-production-vap-customer-profile-id"
 # Allowed CORS origins for frontend Pages deployments and the custom production domain.
 CORS_ORIGINS = "https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
 
@@ -49,8 +51,9 @@ name = "apt-anet-integration-toolbox-worker"
 workers_dev = false
 
 [env.sandbox.vars]
-# Optional default customer profile id for sandbox/staging. Useful for shared sandbox instances.
-AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID = "524732491"
+# Optional default customer profile IDs for sandbox/staging. Useful for shared sandbox instances.
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS = "524732491"
+# AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP = "replace-with-sandbox-vap-customer-profile-id"
 CORS_ORIGINS = "http://localhost:8081,https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
 
 [[env.sandbox.kv_namespaces]]

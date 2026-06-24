@@ -49,6 +49,58 @@ interface PaymentFormProps {
   onAI?: () => void;
 }
 
+const REDACTED = '[REDACTED]';
+
+const redactOpaqueData = (opaqueData: any) => opaqueData
+  ? { ...opaqueData, dataValue: opaqueData.dataValue ? REDACTED : opaqueData.dataValue }
+  : opaqueData;
+
+const last4 = (value: FormDataEntryValue | null) => String(value || '').replace(/\D/g, '').slice(-4);
+
+const buildTokenizationDebugSummary = (secureData: any, paymentType: 'card' | 'bank') => ({
+  authData: {
+    apiLoginID: secureData.authData?.apiLoginID ? REDACTED : undefined,
+    clientKey: secureData.authData?.clientKey ? REDACTED : undefined,
+  },
+  paymentType,
+  cardData: secureData.cardData
+    ? {
+      cardNumberLast4: last4(secureData.cardData.cardNumber),
+      month: secureData.cardData.month,
+      year: secureData.cardData.year,
+      cardCode: secureData.cardData.cardCode ? REDACTED : undefined,
+    }
+    : undefined,
+  bankData: secureData.bankData
+    ? {
+      accountType: secureData.bankData.accountType,
+      routingNumber: secureData.bankData.routingNumber ? REDACTED : undefined,
+      accountNumberLast4: last4(secureData.bankData.accountNumber),
+      nameOnAccount: secureData.bankData.nameOnAccount,
+      bankName: secureData.bankData.bankName,
+    }
+    : undefined,
+});
+
+const buildProcessDebugInfo = (data: any, requestBody: any, tokenizationInfo: any) => {
+  const workerDebug = data?.debugInfo || data?.details?.debugInfo || {};
+  const gatewayResponse = data?.gatewayResponse || data?.details?.gatewayResponse || workerDebug.apiResponseParsed;
+
+  return {
+    tokenization: tokenizationInfo,
+    requestBody,
+    workerDebug,
+    apiPayload: workerDebug.apiPayload,
+    apiResponseRaw: workerDebug.apiResponseRaw,
+    apiResponseParsed: workerDebug.apiResponseParsed || gatewayResponse,
+    gatewayMessages: workerDebug.gatewayMessages || gatewayResponse?.messages?.message,
+    step: workerDebug.step,
+    error: data?.error || workerDebug.error,
+  };
+};
+
+const renderDebugLabel = (key: string) => key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
+
 const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormProps) => {
   const { toast } = useToast();
   const { gatewaySelection, gatewaySelectionLabel, gatewayFlavor, environmentName, setGatewaySelection } = useFlavor();
@@ -108,7 +160,6 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
         script.charset = 'utf-8';
         
         script.onload = () => {
-          console.log('AcceptJS loaded successfully');
           setIsAcceptJSLoaded(true);
           setAcceptJSError(null);
         };
@@ -189,8 +240,6 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
           ...cardData,
           cardNumber: (cardData.cardNumber || '').replace(/\s+/g, ''),
         };
-
-        console.log('Calling Accept.dispatchData with card data:', { authData, cardData });
       } else {
         const bankData = {
           accountType: formData.get('accountType') as string,
@@ -201,11 +250,25 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
         };
 
         secureData.bankData = bankData;
-        console.log('Calling Accept.dispatchData with bank data:', { authData, bankData });
       }
 
       (window as any).Accept.dispatchData(secureData, (response: any) => {
-        console.log('Accept.js response:', response);
+        const tokenizationInfo = {
+          requestBody: buildTokenizationDebugSummary(secureData, paymentType),
+          environment: {
+            gatewayFlavor,
+            environmentName,
+            jsUrl: authConfig.environment?.jsUrl,
+          },
+          responseBody: {
+            messages: response.messages,
+            opaqueData: redactOpaqueData(response.opaqueData),
+          },
+        };
+        if (debugMode) {
+          setDebugInfo({ tokenization: tokenizationInfo });
+          setShowDebug(true);
+        }
         if (response.messages.resultCode === "Error") {
           let errorMsg = '';
           for (let i = 0; i < response.messages.message.length; i++) {
@@ -227,7 +290,13 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
         }
       });
     } catch (error) {
-      console.error('Accept.dispatchData error:', error);
+      if (debugMode) {
+        setDebugInfo((prev: any) => ({
+          ...prev,
+          error: error instanceof Error ? error.message : String(error),
+        }));
+        setShowDebug(true);
+      }
       toast({
         title: "Payment Error",
         description: "Failed to process payment information",
@@ -249,16 +318,7 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
     setIsProcessing(true);
     
     try {
-      console.log('Invoking process-payment with:', {
-        descriptor: paymentToken.opaqueData.dataDescriptor,
-        nonceLength: paymentToken.opaqueData.dataValue?.length || 0,
-        amount: customerInfo.amount,
-        zip: customerInfo.zip,
-      });
-
-      const data = await postJSON(
-        `/process-payment?gatewayFlavor=${encodeURIComponent(gatewayFlavor)}&environmentName=${encodeURIComponent(environmentName)}`,
-        {
+      const requestBody = {
         opaqueData: paymentToken.opaqueData,
         customerInfo: {
           firstName: customerInfo.firstName,
@@ -272,8 +332,21 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
           country: 'US',
           amount: parseFloat(customerInfo.amount),
         },
-      }
+      };
+      const safeRequestBody = {
+        ...requestBody,
+        opaqueData: redactOpaqueData(requestBody.opaqueData),
+      };
+      const processPaymentBase = `/process-payment?gatewayFlavor=${encodeURIComponent(gatewayFlavor)}&environmentName=${encodeURIComponent(environmentName)}`;
+      const processPaymentUrl = debugMode ? `${processPaymentBase}&debugMode=true` : processPaymentBase;
+      const data = await postJSON(
+        processPaymentUrl,
+        requestBody
       );
+      if (debugMode) {
+        setDebugInfo((prev: any) => buildProcessDebugInfo(data, safeRequestBody, prev?.tokenization));
+        setShowDebug(true);
+      }
 
       if (data?.success) {
         const tx = data.gatewayResponse?.transactionResponse || {};
@@ -312,8 +385,11 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
           amount: '',
         });
       } else {
-        console.error('Gateway returned failure:', data);
-        setPaymentResponse(data);
+        setPaymentResponse({
+          ...data,
+          rawResponse: data.gatewayResponse || data.details?.gatewayResponse || data,
+          parsedGateway: data.gatewayResponse || data.details?.gatewayResponse || data,
+        });
         setResponseType('failure');
         setShowResponseDetails(true);
 
@@ -326,7 +402,13 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
       }
       
     } catch (error: any) {
-      console.error('Payment processing error (caught):', error);
+      if (debugMode) {
+        setDebugInfo((prev: any) => ({
+          ...prev,
+          error: error.message || "There was an error processing your payment. Please try again.",
+        }));
+        setShowDebug(true);
+      }
       
       // Store error response
       const errorResponse = {
@@ -507,22 +589,16 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
               </CollapsibleTrigger>
               <CollapsibleContent>
                 <CardContent className="space-y-4">
-                  {debugInfo.request && (
-                    <div className="space-y-2">
-                      <Label className="text-sm font-semibold">API Request</Label>
-                      <pre className="bg-muted p-4 rounded-lg text-xs overflow-x-auto border max-h-48">
-                        {JSON.stringify(debugInfo.request, null, 2)}
+                  {Object.entries(debugInfo).map(([key, value]) => (
+                    <div className="space-y-2" key={key}>
+                      <Label className={`text-sm font-semibold${key.toLowerCase().includes('error') ? ' text-destructive' : ''}`}>
+                        {renderDebugLabel(key)}
+                      </Label>
+                      <pre className={`bg-muted p-4 rounded-lg text-xs overflow-x-auto border max-h-48${key.toLowerCase().includes('error') ? ' text-destructive' : ''}`}>
+                        {typeof value === 'string' ? value : JSON.stringify(value, null, 2)}
                       </pre>
                     </div>
-                  )}
-                  {debugInfo.response && (
-                    <div className="space-y-2">
-                      <Label className="text-sm font-semibold">API Response</Label>
-                      <pre className="bg-muted p-4 rounded-lg text-xs overflow-x-auto border max-h-48">
-                        {JSON.stringify(debugInfo.response, null, 2)}
-                      </pre>
-                    </div>
-                  )}
+                  ))}
                 </CardContent>
               </CollapsibleContent>
             </Card>

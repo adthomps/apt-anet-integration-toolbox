@@ -8,6 +8,7 @@ import MarkdownRenderer from '@/components/MarkdownRenderer';
 import GuideCard from '@/components/GuideCard';
 import MethodTopNav from '@/components/MethodTopNav';
 import { Card, CardContent } from '@/components/ui/card';
+import RelatedReferenceLinks from '@/components/RelatedReferenceLinks';
 // ...existing code...
 
 
@@ -56,6 +57,8 @@ const GuidePage: React.FC = () => {
             </div>
           </div>
         )}
+
+        <RelatedReferenceLinks methodId={methodId} />
 
         {/* Guide Cards */}
         {guides.length === 0 ? (

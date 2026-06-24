@@ -51,6 +51,29 @@ interface AcceptUIFormProps {
   hideHero?: boolean;
 }
 
+const REDACTED = '[REDACTED]';
+
+const redactOpaqueData = (opaqueData: any) => opaqueData
+  ? { ...opaqueData, dataValue: opaqueData.dataValue ? REDACTED : opaqueData.dataValue }
+  : opaqueData;
+
+const buildProcessDebugInfo = (data: any, requestBody: any, tokenizationInfo: any) => {
+  const workerDebug = data?.debugInfo || data?.details?.debugInfo || {};
+  const gatewayResponse = data?.gatewayResponse || data?.details?.gatewayResponse || workerDebug.apiResponseParsed;
+
+  return {
+    tokenization: tokenizationInfo,
+    requestBody,
+    workerDebug,
+    apiPayload: workerDebug.apiPayload,
+    apiResponseRaw: workerDebug.apiResponseRaw,
+    apiResponseParsed: workerDebug.apiResponseParsed || gatewayResponse,
+    gatewayMessages: workerDebug.gatewayMessages || gatewayResponse?.messages?.message,
+    step: workerDebug.step,
+    error: data?.error || workerDebug.error,
+  };
+};
+
 import { acceptuiMethod } from '@/data/methods/acceptui';
 const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, onDemo, activeTab, hideHero }: AcceptUIFormProps) => {
   const method = acceptuiMethod;
@@ -110,8 +133,6 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         script.charset = 'utf-8';
         
         script.onload = () => {
-          console.log('AcceptUI v3 loaded, window.Accept:', window.Accept);
-          console.log('Available methods:', window.Accept ? Object.keys(window.Accept) : 'No Accept object');
           setIsAcceptLoaded(true);
           setAcceptError(null);
         };
@@ -143,11 +164,9 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
     };
   }, [environmentName, gatewayFlavor]);
 
-  // Log debugInfo to console on every payment failure
+  // Derive a compact user-facing diagnostic message from the debug payload.
   useEffect(() => {
     if (debugInfo && paymentResponse && paymentResponse.success === false) {
-      // Log the full debugInfo object
-      console.error('AcceptUI Payment Failure Debug Info:', debugInfo);
       // Extract the most relevant error message
       let errorMsg = null;
       // Try parsed gateway response first
@@ -194,7 +213,6 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
   // Update button when config changes and AcceptUI is loaded
   useEffect(() => {
     if (authConfig && isAcceptLoaded && acceptUIButtonRef.current) {
-      console.log('Setting AcceptUI v3 attributes...');
       const btn = acceptUIButtonRef.current;
       btn.setAttribute('data-billingAddressOptions', '{"show":true, "required":false}');
       btn.setAttribute('data-apiLoginID', authConfig.apiLoginId);
@@ -204,19 +222,6 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
       btn.setAttribute('data-paymentOptions', '{"showCreditCard": true, "showBankAccount": true}');
       btn.setAttribute('data-responseHandler', 'acceptUIResponseHandler');
       
-      console.log('AcceptUI v3 button attributes set:', {
-        apiLoginID: authConfig.apiLoginId,
-        clientKey: authConfig.clientKey,
-        className: btn.className,
-        attributes: btn.attributes
-      });
-      
-      // Check available methods on window.Accept
-      if (window.Accept) {
-        console.log('AcceptUI v3 methods available:', Object.keys(window.Accept));
-      } else {
-        console.warn('AcceptUI v3 Accept object not available');
-      }
     }
   }, [authConfig, isAcceptLoaded]);
 
@@ -231,7 +236,21 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
   useEffect(() => {
     // Define global response handler for AcceptUI v3
     (window as any).acceptUIResponseHandler = (response: any) => {
-      console.log('AcceptUI v3 lightbox response:', response);
+      const tokenizationInfo = {
+        environment: {
+          gatewayFlavor,
+          environmentName,
+          jsUrl: authConfig?.environment?.jsUrl,
+        },
+        responseBody: {
+          messages: response.messages,
+          opaqueData: redactOpaqueData(response.opaqueData),
+        },
+      };
+      if (debugMode) {
+        setDebugInfo({ tokenization: tokenizationInfo });
+        setShowDebug(true);
+      }
       
       if (response.messages && response.messages.resultCode === "Error") {
         const errors = response.messages.message.map((msg: any) => `${msg.code}: ${msg.text}`).join(', ');
@@ -256,7 +275,13 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
           description: "Payment information captured securely via lightbox",
         });
       } else {
-        console.error('AcceptUI v3 - Unexpected response format:', response);
+        if (debugMode) {
+          setDebugInfo((prev: any) => ({
+            ...prev,
+            error: 'Unexpected response format from AcceptUI v3 lightbox',
+          }));
+          setShowDebug(true);
+        }
         toast({
           title: "AcceptUI v3 Response Error",
           description: "Unexpected response format from AcceptUI v3 lightbox",
@@ -269,7 +294,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
     return () => {
       delete (window as any).acceptUIResponseHandler;
     };
-  }, [toast]);
+  }, [authConfig, debugMode, environmentName, gatewayFlavor, toast]);
 
   const processPayment = async () => {
     if (!paymentToken) {
@@ -284,12 +309,10 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
     setIsProcessing(true);
     
     try {
-      console.log('AcceptUI v3 - Processing payment with token');
-
       // Send debugMode as query param if enabled
       const processPaymentBase = `/process-payment?gatewayFlavor=${encodeURIComponent(gatewayFlavor)}&environmentName=${encodeURIComponent(environmentName)}`;
       const processPaymentUrl = debugMode ? `${processPaymentBase}&debugMode=true` : processPaymentBase;
-      const data = await postJSON(processPaymentUrl, {
+      const requestBody = {
         opaqueData: paymentToken.opaqueData,
         customerInfo: {
           firstName: customerInfo.firstName,
@@ -303,18 +326,19 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
           country: 'US',
           amount: parseFloat(customerInfo.amount)
         }
-      });
+      };
+      const safeRequestBody = {
+        ...requestBody,
+        opaqueData: redactOpaqueData(requestBody.opaqueData),
+      };
+      const data = await postJSON(processPaymentUrl, requestBody);
 
-      // Always set debugInfo.apiResponseRaw to the full gateway response
-      if (data?.debugInfo) {
-        setDebugInfo({
-          ...data.debugInfo,
-          apiResponseRaw: data.gatewayResponse,
-        });
+      const shouldShowDebug = debugMode || !data?.success;
+      if (shouldShowDebug) {
+        setDebugInfo((prev: any) => buildProcessDebugInfo(data, safeRequestBody, prev?.tokenization));
+        setShowDebug(debugMode);
       } else {
-        setDebugInfo({
-          apiResponseRaw: data.gatewayResponse,
-        });
+        setDebugInfo(null);
       }
       if (data?.success) {
         const tx = data.gatewayResponse?.transactionResponse || {};
@@ -352,7 +376,11 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
           description: 'AcceptUI v3 Test Transaction'
         });
       } else {
-        setPaymentResponse(data);
+        setPaymentResponse({
+          ...data,
+          rawResponse: data.gatewayResponse || data.details?.gatewayResponse || data,
+          parsedGateway: data.gatewayResponse || data.details?.gatewayResponse || data,
+        });
         setShowResponseDetails(true);
         toast({
           title: "AcceptUI v3 Payment Failed",
@@ -362,8 +390,13 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
       }
       
     } catch (error: any) {
-      console.error('AcceptUI v3 payment processing error:', error);
-      
+      if (debugMode) {
+        setDebugInfo((prev: any) => ({
+          ...prev,
+          error: error.message || "There was an error processing your payment.",
+        }));
+        setShowDebug(true);
+      }
       const errorResponse = {
         success: false,
         error: error.message || "There was an error processing your payment. Please try again.",
@@ -533,7 +566,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         </div>
 
         {/* Debug Info Panel */}
-        {debugMode && debugInfo && (
+        {(debugMode || paymentResponse?.success === false) && debugInfo && (
           <Collapsible open={showDebug} onOpenChange={setShowDebug}>
             <Card className="border-primary/60 bg-primary/10">
               <CollapsibleTrigger asChild>

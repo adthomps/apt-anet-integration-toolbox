@@ -6,6 +6,7 @@ import ApiExampleCard from '@/components/ApiExampleCard';
 import MethodTopNav from '@/components/MethodTopNav';
 import { Badge } from '@/components/ui/badge';
 import { ShieldCheck, ShieldAlert } from 'lucide-react';
+import RelatedReferenceLinks from '@/components/RelatedReferenceLinks';
 
 const ApiExamplesPage: React.FC = () => {
   const { methodId } = useParams<{ methodId: string }>();
@@ -64,6 +65,8 @@ const ApiExamplesPage: React.FC = () => {
             <span className="text-primary text-base ml-2">{flow}</span>
           </div>
         )}
+
+        <RelatedReferenceLinks methodId={methodId} />
 
         {/* API Example Cards */}
         {examples.length === 0 ? (

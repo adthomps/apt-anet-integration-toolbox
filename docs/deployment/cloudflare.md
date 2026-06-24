@@ -146,7 +146,8 @@ Example production vars in `apps/worker/wrangler.toml`:
 ```toml
 [env.production.vars]
 CORS_ORIGINS = "https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
-AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID = "524732491"
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS = "524732491"
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD = "replace-with-production-customer-profile-id"
 ```
 
 Use comma-separated `CORS_ORIGINS` when multiple origins are needed:
@@ -203,6 +204,13 @@ The frontend environment selector maps directly to these Worker-side names:
 - Production + General: `AUTHORIZE_NET_API_LOGIN_ID_PROD`, `AUTHORIZE_NET_TRANSACTION_KEY_PROD`, `AUTHORIZE_NET_CLIENT_KEY_PROD`
 - Production + VAP: `AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP`, `AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP`, `AUTHORIZE_NET_CLIENT_KEY_PROD_VAP`
 
+Default customer profile IDs use the same suffix pattern:
+
+- Sandbox + General: `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS`
+- Sandbox + VAP: `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP`
+- Production + General: `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD`
+- Production + VAP: `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP`
+
 `GET /api/get-auth-config` returns `MISSING_CREDENTIALS` when the selected browser credential pair is absent. It no longer returns placeholder `demo` values, so a deployed app that shows missing credentials needs Worker secrets updated before Pages smoke testing.
 
 Supported names (preferred):
@@ -210,23 +218,21 @@ Supported names (preferred):
 - `AUTHORIZE_NET_API_LOGIN_ID_PROD`
 - `AUTHORIZE_NET_TRANSACTION_KEY_PROD`
 - `AUTHORIZE_NET_CLIENT_KEY_PROD`
+- `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD`
 - `AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP`
 - `AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP`
 - `AUTHORIZE_NET_CLIENT_KEY_PROD_VAP`
+- `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP`
 - `AUTHORIZE_NET_API_LOGIN_ID_CAS`
 - `AUTHORIZE_NET_TRANSACTION_KEY_CAS`
 - `AUTHORIZE_NET_CLIENT_KEY_CAS`
+- `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS`
 - `AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP`
 - `AUTHORIZE_NET_TRANSACTION_KEY_CAS_VAP`
 - `AUTHORIZE_NET_CLIENT_KEY_CAS_VAP`
+- `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP`
 
-Legacy fallback names are still supported:
-
-- `AUTHORIZE_NET_API_LOGIN_ID`
-- `AUTHORIZE_NET_TRANSACTION_KEY`
-- `AUTHORIZE_NET_CLIENT_KEY`
-- `VAP_AUTHORIZE_NET_API_LOGIN_ID`
-- `VAP_AUTHORIZE_NET_TRANSACTION_KEY`
+Unsuffixed and `VAP_`-prefixed legacy fallback names are not supported for active deployments. Configure the explicit environment/flavor names above in the Worker runtime Variables and secrets section.
 
 Production:
 
@@ -234,9 +240,11 @@ Production:
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD_VAP --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP --env production
 ```
 
 Sandbox:
@@ -245,9 +253,11 @@ Sandbox:
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_CAS --env sandbox
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS --env sandbox
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS --env sandbox
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP --env sandbox
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS_VAP --env sandbox
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS_VAP --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP --env sandbox
 ```
 
 For local Worker development, create `apps/worker/.dev.vars` from the placeholder template:

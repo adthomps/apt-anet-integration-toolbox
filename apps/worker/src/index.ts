@@ -96,6 +96,7 @@ api.get('/get-auth-config', async (c) => {
     data: {
       apiLoginId: creds.apiLoginId,
       clientKey: creds.clientKey,
+      defaultCustomerProfileId: creds.defaultCustomerProfileId,
       credentialSet: creds.credentialSet,
       environment: {
         name: creds.credentialSet === 'PROD' ? 'production' : creds.environmentName,
