@@ -13,10 +13,6 @@ const invoicingMethod: MethodData & { id?: string; displayMethods?: string[]; ke
     'Customer pays via secure hosted page',
     'Automated email notifications and reminders',
     'No payment data on merchant server',
-    'No create-invoice API — dashboard only',
-    'API: XML/JSON optional — getTransactionDetailsRequest for reporting',
-    'API: REST Webhooks — only programmatic notification available',
-    'API: No SOAP equivalent'
   ],
   tags: ['hosted', 'no-code', 'invoicing'],
   howItWorks: {
@@ -61,7 +57,13 @@ const invoicingMethod: MethodData & { id?: string; displayMethods?: string[]; ke
   warnings: [
     'Limited to invoice-based payments',
     'No in-person payment support'
-  ]
+  ],
+  apiSupport: {
+    nvp: null,
+    xmlJson: 'Optional — getTransactionDetailsRequest for post-payment reporting; no API to create or send invoices',
+    soap: null,
+    rest: 'REST Webhooks — only programmatic payment notification available for this method',
+  },
 };
 
 export { invoicingMethod };

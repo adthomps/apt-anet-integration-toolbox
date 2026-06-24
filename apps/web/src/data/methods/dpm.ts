@@ -9,10 +9,6 @@ const dpmMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatu
     'Card data POSTs directly to Authorize.net',
     'Higher PCI requirements (SAQ A-EP)',
     'Legacy method — migrate to Accept.js',
-    'API: NVP form POST — HMAC-SHA512 signed, card fields on your page',
-    'API: XML/JSON optional — getTransactionDetailsRequest for reporting',
-    'API: REST Webhooks — authoritative fulfillment (recommended over relay response)',
-    'API: No SOAP equivalent'
   ],
   id: 'dpm',
   name: 'Direct Post Method (DPM)',
@@ -60,7 +56,13 @@ const dpmMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatu
     'Not recommended for new integrations',
     'Merchant is responsible for PCI compliance',
     'Legacy method, consider modern alternatives'
-  ]
+  ],
+  apiSupport: {
+    nvp: 'Required — HMAC-SHA512 signed form POST; your page renders card fields, form POSTs directly to Authorize.net',
+    xmlJson: 'Optional — getTransactionDetailsRequest for post-payment reporting; migrate to Accept.js + createTransactionRequest',
+    soap: null,
+    rest: 'REST Webhooks — authoritative fulfillment signal; recommended over relay response (browser-mediated)',
+  },
 };
 
 export { dpmMethod };

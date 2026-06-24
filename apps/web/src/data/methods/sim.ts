@@ -7,12 +7,9 @@ const simMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatu
   displayMethods: ['Hosted payment form'],
   keyFeatures: [
     'No payment data on merchant server',
-    'Limited UI customization',
-    'Legacy method (not recommended for new projects)',
-    'API: NVP form POST — HMAC-SHA512 signed, hosted page',
-    'API: XML/JSON optional — getTransactionDetailsRequest for reporting',
-    'API: REST Webhooks — authoritative fulfillment (recommended over relay response)',
-    'API: No SOAP equivalent'
+    'Authorize.net hosts the payment form',
+    'HMAC-SHA512 fingerprint required per transaction',
+    'Relay response for UX; webhooks for fulfillment',
   ],
   id: 'sim',
   name: 'Server Integration Method (SIM)',
@@ -61,7 +58,13 @@ const simMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatu
     'Not recommended for new integrations',
     'Limited customization and branding',
     'Deprecated in favor of newer hosted solutions'
-  ]
+  ],
+  apiSupport: {
+    nvp: 'Required — HMAC-SHA512 signed form POST to transact.dll; Authorize.net serves the hosted payment page',
+    xmlJson: 'Optional — getTransactionDetailsRequest for post-payment reporting and reconciliation',
+    soap: null,
+    rest: 'REST Webhooks — authoritative fulfillment signal; recommended over relay response (browser-mediated)',
+  },
 };
 
 export { simMethod };

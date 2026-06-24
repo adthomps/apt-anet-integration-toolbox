@@ -9,10 +9,6 @@ const simpleCheckoutMethod: MethodData & { id?: string; displayMethods?: string[
     'Hosted checkout (Authorize.net page)',
     'Fixed amounts only — set in dashboard',
     'Deprecated — migrate to Accept Hosted',
-    'API: NVP button POST (x_login + x_amount, no fingerprint)',
-    'API: No create-button API — dashboard only',
-    'API: XML/JSON optional — getTransactionDetailsRequest for reporting',
-    'API: REST Webhooks — only programmatic notification available'
   ],
   id: 'simpleCheckout',
   name: 'Simple Checkout',
@@ -58,7 +54,13 @@ const simpleCheckoutMethod: MethodData & { id?: string; displayMethods?: string[
   warnings: [
     'Limited to simple sales/donations',
     'No recurring billing or advanced features'
-  ]
+  ],
+  apiSupport: {
+    nvp: 'Yes — MI generates button HTML with x_login + x_amount; customer browser POSTs to Authorize.net (no fingerprint required)',
+    xmlJson: 'Optional — getTransactionDetailsRequest for post-payment reporting; no API to create or manage buttons',
+    soap: null,
+    rest: 'REST Webhooks — only programmatic payment notification available for this method',
+  },
 };
 
 export { simpleCheckoutMethod };

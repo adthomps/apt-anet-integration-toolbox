@@ -14,9 +14,6 @@ export const acceptuiMethod: MethodData & { displayMethods?: string[]; keyFeatur
     'Hosted secure UI (modal popup)',
     'Quick integration via button attribute',
     'Minimal PCI scope (SAQ A)',
-    'API: XML/JSON createTransactionRequest (required)',
-    'API: REST Webhooks for fulfillment',
-    'API: CIM SOAP (legacy reference only)'
   ],
   pciScope: 'No card data on your page (lowest PCI scope)',
   howItWorks: {
@@ -79,6 +76,12 @@ export const acceptuiMethod: MethodData & { displayMethods?: string[]; keyFeatur
     'Do not use in environments where popups are blocked without fallback',
     'Ensure global responseHandler is defined before opening',
   ],
+  apiSupport: {
+    nvp: null,
+    xmlJson: 'Required — createTransactionRequest with opaqueData nonce returned by AcceptUI callback',
+    soap: 'CIM SOAP available (legacy only; use XML/JSON for all new code)',
+    rest: 'REST Webhooks — subscribe to payment events (authcapture, fraud, void, refund)',
+  },
 };
 
 export const acceptuiApiExamples: ApiExamples = {

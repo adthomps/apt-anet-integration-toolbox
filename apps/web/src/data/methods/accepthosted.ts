@@ -16,9 +16,6 @@ export const accepthostedMethod: MethodData & { displayMethods?: string[]; keyFe
     'Multiple display options (redirect / popup / iFrame)',
     'Customer profile support',
     'iFrameCommunicator cross-domain messaging',
-    'API: XML/JSON getHostedPaymentPageRequest (required)',
-    'API: REST Webhooks — authoritative fulfillment signal',
-    'API: No SOAP equivalent'
   ],
   pciScope: 'No card data on your servers (lowest PCI scope)',
   howItWorks: {
@@ -82,6 +79,12 @@ export const accepthostedMethod: MethodData & { displayMethods?: string[]; keyFe
     'Do not expose hosted payment tokens in client-side logs',
     'Token expires; regenerate on retries',
   ],
+  apiSupport: {
+    nvp: null,
+    xmlJson: 'Required — getHostedPaymentPageRequest returns one-time page token; no SOAP equivalent for this call',
+    soap: null,
+    rest: 'REST Webhooks — authoritative payment confirmation; use instead of iFrameCommunicator postMessage alone',
+  },
 };
 
 export const accepthostedApiExamples: ApiExamples = {

@@ -13,11 +13,8 @@ export const acceptcustomerMethod: MethodData & { displayMethods?: string[]; key
   keyFeatures: [
     'No card data on your servers',
     'Stored payment profiles (CIM)',
-    'Hosted form for card entry (iFrame)',
+    'Hosted iFrame for card entry',
     'Direct API for charging stored profiles',
-    'API: XML/JSON getHostedProfilePageRequest + CIM calls (required)',
-    'API: REST Webhooks — payment + profile events',
-    'API: CIM SOAP (legacy reference only)'
   ],
   pciScope: 'No card data on your servers (lowest PCI scope)',
   howItWorks: {
@@ -79,6 +76,12 @@ export const acceptcustomerMethod: MethodData & { displayMethods?: string[]; key
     'Do not use editPayment/editShipping without the specific profile ID',
     'Do not assume first payment profile; allow explicit selection',
   ],
+  apiSupport: {
+    nvp: null,
+    xmlJson: 'Required — getHostedProfilePageRequest for token; CIM calls: createCustomerProfileRequest, createTransactionRequest (profile)',
+    soap: 'CIM SOAP available (legacy only — CreateCustomerProfile, CreateCustomerProfileTransaction; use XML/JSON)',
+    rest: 'REST Webhooks — payment events + customer profile events (created, updated, deleted)',
+  },
 };
 
 export const acceptcustomerApiExamples: ApiExamples = {

@@ -35,6 +35,13 @@ export interface MethodBadge {
   text: string;
 }
 
+export interface ApiSupport {
+  nvp: string | null;       // NVP / form-POST usage (null = not used)
+  xmlJson: string;          // XML/JSON API usage
+  soap: string | null;      // SOAP API (null = no equivalent)
+  rest: string;             // REST Webhooks usage
+}
+
 export interface MethodData {
   name: string;
   badge: MethodBadge;
@@ -49,6 +56,7 @@ export interface MethodData {
   bestUseCases: string[];
   securityCompliance: string[];
   warnings: string[];
+  apiSupport?: ApiSupport;
 }
 
 export interface AIStarterContent {

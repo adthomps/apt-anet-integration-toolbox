@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom';
 import { methodData } from '@/data';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowRight, ShieldCheck, ShieldAlert, Ban } from 'lucide-react';
+import { ArrowRight, ShieldCheck, ShieldAlert, Ban, Code2 } from 'lucide-react';
 import MethodTopNav from '@/components/MethodTopNav';
 
 const OverviewPage: React.FC = () => {
@@ -188,6 +188,47 @@ const OverviewPage: React.FC = () => {
             </ul>
           </CardContent>
         </Card>
+
+        {/* API Support */}
+        {data.apiSupport && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base flex items-center gap-2">
+                <Code2 className="h-4 w-4 text-primary" />
+                API Support
+              </CardTitle>
+              <CardDescription>Which Authorize.net API families this method uses</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">NVP / Form POST API</div>
+                  {data.apiSupport.nvp ? (
+                    <p className="text-sm text-foreground">{data.apiSupport.nvp}</p>
+                  ) : (
+                    <p className="text-sm text-muted-foreground italic">Not used by this method</p>
+                  )}
+                </div>
+                <div className="space-y-1">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">XML/JSON API (Authorize.net API)</div>
+                  <p className="text-sm text-foreground">{data.apiSupport.xmlJson}</p>
+                </div>
+                <div className="space-y-1">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">SOAP API</div>
+                  {data.apiSupport.soap ? (
+                    <p className="text-sm text-foreground">{data.apiSupport.soap}</p>
+                  ) : (
+                    <p className="text-sm text-muted-foreground italic">No SOAP equivalent for this method</p>
+                  )}
+                </div>
+                <div className="space-y-1">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">REST API / Webhooks</div>
+                  <p className="text-sm text-foreground">{data.apiSupport.rest}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Warnings (if any) */}
         {data.warnings.length > 0 && (
