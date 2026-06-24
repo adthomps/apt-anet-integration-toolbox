@@ -12,9 +12,12 @@ export const acceptcustomerMethod: MethodData & { displayMethods?: string[]; key
   ],
   keyFeatures: [
     'No card data on your servers',
-    'Stored payment profiles',
-    'Hosted form for card entry',
-    'Direct API for charging'
+    'Stored payment profiles (CIM)',
+    'Hosted form for card entry (iFrame)',
+    'Direct API for charging stored profiles',
+    'API: XML/JSON getHostedProfilePageRequest + CIM calls (required)',
+    'API: REST Webhooks — payment + profile events',
+    'API: CIM SOAP (legacy reference only)'
   ],
   pciScope: 'No card data on your servers (lowest PCI scope)',
   howItWorks: {

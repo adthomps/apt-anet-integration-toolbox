@@ -13,9 +13,12 @@ export const accepthostedMethod: MethodData & { displayMethods?: string[]; keyFe
   ],
   keyFeatures: [
     'No card data on your servers',
-    'Multiple display options',
+    'Multiple display options (redirect / popup / iFrame)',
     'Customer profile support',
-    'Webhook transaction confirmation'
+    'iFrameCommunicator cross-domain messaging',
+    'API: XML/JSON getHostedPaymentPageRequest (required)',
+    'API: REST Webhooks — authoritative fulfillment signal',
+    'API: No SOAP equivalent'
   ],
   pciScope: 'No card data on your servers (lowest PCI scope)',
   howItWorks: {

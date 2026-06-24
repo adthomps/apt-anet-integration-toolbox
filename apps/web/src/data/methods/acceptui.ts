@@ -11,9 +11,12 @@ export const acceptuiMethod: MethodData & { displayMethods?: string[]; keyFeatur
   ],
   keyFeatures: [
     'No card data on your page',
-    'Hosted secure UI',
-    'Quick integration',
-    'Minimal PCI scope'
+    'Hosted secure UI (modal popup)',
+    'Quick integration via button attribute',
+    'Minimal PCI scope (SAQ A)',
+    'API: XML/JSON createTransactionRequest (required)',
+    'API: REST Webhooks for fulfillment',
+    'API: CIM SOAP (legacy reference only)'
   ],
   pciScope: 'No card data on your page (lowest PCI scope)',
   howItWorks: {

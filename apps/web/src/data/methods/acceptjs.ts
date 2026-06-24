@@ -10,10 +10,13 @@ export const acceptjsMethod: MethodData & { displayMethods?: string[]; keyFeatur
     'Custom Form (your design)'
   ],
   keyFeatures: [
-    'Client-side tokenization',
+    'Client-side tokenization (opaqueData nonce)',
     'Full design control',
     'Credit card & eCheck',
-    'Real-time validation'
+    'Real-time validation',
+    'API: XML/JSON createTransactionRequest (required)',
+    'API: REST Webhooks for fulfillment',
+    'API: CIM SOAP (legacy reference only)'
   ],
   pciScope: 'Card data enters your page (higher PCI scope)',
   howItWorks: {

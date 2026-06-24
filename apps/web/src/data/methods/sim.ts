@@ -7,9 +7,12 @@ const simMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatu
   displayMethods: ['Hosted payment form'],
   keyFeatures: [
     'No payment data on merchant server',
-    'Easy to implement',
     'Limited UI customization',
-    'Legacy method (not recommended for new projects)'
+    'Legacy method (not recommended for new projects)',
+    'API: NVP form POST — HMAC-SHA512 signed, hosted page',
+    'API: XML/JSON optional — getTransactionDetailsRequest for reporting',
+    'API: REST Webhooks — authoritative fulfillment (recommended over relay response)',
+    'API: No SOAP equivalent'
   ],
   id: 'sim',
   name: 'Server Integration Method (SIM)',

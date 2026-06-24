@@ -9,13 +9,14 @@ const invoicingMethod: MethodData & { id?: string; displayMethods?: string[]; ke
   description: 'Send invoices and accept payments online. Authorize.net handles the invoice delivery, payment collection, and notifications.',
   displayMethods: ['Merchant portal, email invoice, hosted payment page'],
   keyFeatures: [
-    'No-code invoicing and payment collection',
-    'Merchant portal for invoice creation',
+    'No-code invoicing via Merchant Interface',
     'Customer pays via secure hosted page',
     'Automated email notifications and reminders',
     'No payment data on merchant server',
-    'Supports credit card and eCheck',
-    'Custom branding and reporting'
+    'No create-invoice API — dashboard only',
+    'API: XML/JSON optional — getTransactionDetailsRequest for reporting',
+    'API: REST Webhooks — only programmatic notification available',
+    'API: No SOAP equivalent'
   ],
   tags: ['hosted', 'no-code', 'invoicing'],
   howItWorks: {

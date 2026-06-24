@@ -5,10 +5,14 @@ import { User, Server, CreditCard, Lock, AlertTriangle } from 'lucide-react';
 const dpmMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   displayMethods: ['Merchant-hosted form, direct POST'],
   keyFeatures: [
-    'Full UI control',
-    'Merchant server receives payment data',
-    'Higher PCI requirements',
-    'Legacy method (not recommended for new projects)'
+    'Full UI control (merchant renders form)',
+    'Card data POSTs directly to Authorize.net',
+    'Higher PCI requirements (SAQ A-EP)',
+    'Legacy method — migrate to Accept.js',
+    'API: NVP form POST — HMAC-SHA512 signed, card fields on your page',
+    'API: XML/JSON optional — getTransactionDetailsRequest for reporting',
+    'API: REST Webhooks — authoritative fulfillment (recommended over relay response)',
+    'API: No SOAP equivalent'
   ],
   id: 'dpm',
   name: 'Direct Post Method (DPM)',

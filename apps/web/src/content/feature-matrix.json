@@ -119,5 +119,49 @@
     "dpm": "No, legacy",
     "simpleCheckout": "Limited/simple use cases only",
     "invoicing": "Yes, for invoicing workflows"
+  },
+  {
+    "feature": "NVP API (form POST)",
+    "acceptJs": "No",
+    "acceptUi": "No",
+    "acceptHosted": "No",
+    "acceptCustomer": "No",
+    "sim": "Yes — HMAC-SHA512 signed form POST to transact.dll",
+    "dpm": "Yes — HMAC-SHA512 signed form POST, card fields on merchant page",
+    "simpleCheckout": "Yes — MI-generated button HTML posts x_login + x_amount",
+    "invoicing": "No"
+  },
+  {
+    "feature": "XML/JSON API (Authorize.net API)",
+    "acceptJs": "Yes — createTransactionRequest with opaqueData (required)",
+    "acceptUi": "Yes — createTransactionRequest with opaqueData (required)",
+    "acceptHosted": "Yes — getHostedPaymentPageRequest for token (required)",
+    "acceptCustomer": "Yes — getHostedProfilePageRequest + CIM calls (required)",
+    "sim": "Optional — getTransactionDetailsRequest for post-payment reporting",
+    "dpm": "Optional — getTransactionDetailsRequest for post-payment reporting",
+    "simpleCheckout": "Optional — getTransactionDetailsRequest for post-payment reporting",
+    "invoicing": "Optional — getTransactionDetailsRequest for post-payment reporting"
+  },
+  {
+    "feature": "SOAP API equivalent",
+    "acceptJs": "CIM SOAP — legacy reference only; XML/JSON preferred",
+    "acceptUi": "CIM SOAP — legacy reference only; XML/JSON preferred",
+    "acceptHosted": "None — hosted page token is XML/JSON only",
+    "acceptCustomer": "CIM SOAP — legacy reference only; XML/JSON preferred",
+    "sim": "None",
+    "dpm": "None",
+    "simpleCheckout": "None",
+    "invoicing": "None"
+  },
+  {
+    "feature": "REST Webhooks",
+    "acceptJs": "Yes — payment events (authcapture, fraud, void, refund)",
+    "acceptUi": "Yes — payment events (authcapture, fraud, void, refund)",
+    "acceptHosted": "Yes — payment events; authoritative alternative to postMessage",
+    "acceptCustomer": "Yes — payment + customer profile events",
+    "sim": "Yes — payment events; authoritative alternative to relay response",
+    "dpm": "Yes — payment events; authoritative alternative to relay response",
+    "simpleCheckout": "Yes — only programmatic notification available",
+    "invoicing": "Yes — only programmatic notification available"
   }
 ]

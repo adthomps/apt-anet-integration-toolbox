@@ -5,10 +5,14 @@ import { User, Lock, CreditCard } from 'lucide-react';
 const simpleCheckoutMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   displayMethods: ['Buy Now/Donate button'],
   keyFeatures: [
-    'No coding required',
-    'Hosted checkout',
-    'Limited to simple sales/donations',
-    'No recurring billing or advanced features'
+    'No coding required — MI-generated button HTML',
+    'Hosted checkout (Authorize.net page)',
+    'Fixed amounts only — set in dashboard',
+    'Deprecated — migrate to Accept Hosted',
+    'API: NVP button POST (x_login + x_amount, no fingerprint)',
+    'API: No create-button API — dashboard only',
+    'API: XML/JSON optional — getTransactionDetailsRequest for reporting',
+    'API: REST Webhooks — only programmatic notification available'
   ],
   id: 'simpleCheckout',
   name: 'Simple Checkout',

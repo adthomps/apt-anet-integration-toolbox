@@ -15,10 +15,10 @@ const HomePage: React.FC = () => {
         <div className="text-center space-y-4">
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-2">
             <ShieldCheck className="h-7 w-7 shrink-0 text-primary sm:h-8 sm:w-8" />
-          </div>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Compare retained Accept Suite, hosted, legacy, Simple Checkout, and Invoicing integration methods.
           </p>
+          </div>
         </div>
 
         {/* Comparison Cards */}
