@@ -12,7 +12,7 @@ sequenceDiagram
 
     Customer->>Browser: Enter payment details in HTML form
     Browser->>Merchant: Submit form (includes x_login, x_amount, x_fp_hash, etc.)
-    Merchant->>Merchant: Generate fingerprint (HMAC-MD5) server-side
+    Merchant->>Merchant: Generate fingerprint (HMAC-SHA512) server-side
     Browser->>Anet: POST form to Authorize.net SIM endpoint
     Anet-->>Browser: Display hosted payment page
     Customer->>Anet: Enter card details (on hosted page)
@@ -26,7 +26,7 @@ sequenceDiagram
 ## Key Points
 
 - Payment data is collected only on Authorize.net–hosted pages; sensitive fields never touch your site.
-- A server-generated fingerprint (HMAC-MD5 or SHA-512) is required for each transaction.
+- A server-generated fingerprint (HMAC-SHA512 using your Signature Key) is required for each transaction.
 - After payment, the customer can return to your site using a receipt method (Link, GET, or POST).
 - Use webhooks for fulfillment; receipt returns are for navigation only.
 - Always use HTTPS for all payment and return pages.

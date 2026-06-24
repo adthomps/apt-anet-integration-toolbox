@@ -11,6 +11,7 @@ import guideErrors from './guides/06-errors.md?raw';
 import guideFaqs from './guides/07-faqs.md?raw';
 import guideUpgradeSim from './guides/08-upgrade-sim-to-accept-hosted.md?raw';
 import guideTroubleshooting from './guides/09-sim-troubleshooting.md?raw';
+import guideApiReference from './guides/10-api-reference.md?raw';
 
 //API Examples
 import apiExampleEndpoints from './api-examples/01-sim-endpoints.md?raw';
@@ -41,7 +42,7 @@ import diagramMigration from './diagrams/05-sim-migration.md?raw';
 const simContent = {
   id: 'sim',
   name: 'Server Integration Method (SIM)',
-  guides: [guideOverview, guideQuickstart, guideImplementation, guideTesting, guideSecurity, guideErrors, guideFaqs, guideUpgradeSim, guideTroubleshooting],
+  guides: [guideOverview, guideQuickstart, guideImplementation, guideTesting, guideSecurity, guideErrors, guideFaqs, guideUpgradeSim, guideTroubleshooting, guideApiReference],
   apiExamples: {
     endpoints: apiExampleEndpoints,
     fingerprint: apiExampleFingerprint,

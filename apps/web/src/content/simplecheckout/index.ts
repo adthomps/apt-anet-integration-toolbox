@@ -9,6 +9,7 @@ import securityGuide from './guides/05-security.md?raw';
 import errorsGuide from './guides/06-errors.md?raw';
 import faqsGuide from './guides/07-faqs.md?raw';
 import troubleshootingGuide from './guides/08-troubleshooting.md?raw';
+import apiReferenceGuide from './guides/09-api-reference.md?raw';
 
 import createButtonExample from './api-examples/01-create-button.md?raw';
 import recurringBillingExample from './api-examples/02-recurring-billing.md?raw';
@@ -34,6 +35,7 @@ const simpleCheckoutContent = {
     errorsGuide,
     faqsGuide,
     troubleshootingGuide,
+    apiReferenceGuide,
   ],
   apiExamples: [
     createButtonExample,

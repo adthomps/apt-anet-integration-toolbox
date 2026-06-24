@@ -10,6 +10,7 @@ import errorsGuide from './guides/06-errors.md?raw';
 import faqsGuide from './guides/07-faqs.md?raw';
 import upgradeGuide from './guides/08-upgrade-dpm-to-accept-hosted.md?raw';
 import troubleshootingGuide from './guides/09-troubleshooting.md?raw';
+import apiReferenceGuide from './guides/10-api-reference.md?raw';
 
 import dpmEndpointsExample from './api-examples/01-dpm-endpoints.md?raw';
 import fingerprintExample from './api-examples/02-generate-fingerprint.md?raw';
@@ -42,6 +43,7 @@ const dpmProductContent = {
     faqsGuide,
     upgradeGuide,
     troubleshootingGuide,
+    apiReferenceGuide,
   ],
   apiExamples: [
     dpmEndpointsExample,

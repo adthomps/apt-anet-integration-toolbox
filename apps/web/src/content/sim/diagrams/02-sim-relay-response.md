@@ -45,7 +45,7 @@ sequenceDiagram
 ## Key Points
 
 - Payment data is collected only on Authorize.net–hosted pages; sensitive fields never touch your site.
-- A server-generated fingerprint (HMAC-MD5 or SHA-512) is required for each transaction.
+- A server-generated fingerprint (HMAC-SHA512 using your Signature Key) is required for each transaction.
 - Relay Response is browser-mediated and for UX/navigation only—not for fulfillment.
 - Webhooks are the authoritative source for transaction status and order fulfillment.
 - Always use HTTPS for all payment, return, and webhook endpoints.

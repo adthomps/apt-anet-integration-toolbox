@@ -9,6 +9,7 @@ import securityGuide from './guides/05-security.md?raw';
 import errorsGuide from './guides/06-errors.md?raw';
 import faqsGuide from './guides/07-faqs.md?raw';
 import troubleshootingGuide from './guides/08-troubleshooting.md?raw';
+import apiReferenceGuide from './guides/09-api-reference.md?raw';
 
 import createInvoiceExample from './api-examples/01-create-invoice.md?raw';
 import sendInvoiceExample from './api-examples/02-send-invoice.md?raw';
@@ -35,6 +36,7 @@ const invoicingContent = {
     errorsGuide,
     faqsGuide,
     troubleshootingGuide,
+    apiReferenceGuide,
   ],
   apiExamples: [
     createInvoiceExample,

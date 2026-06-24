@@ -20,6 +20,7 @@ import guideTesting from './guides/04-testing.md?raw';
 import guideSecurity from './guides/05-security.md?raw';
 import guideErrors from './guides/06-errors.md?raw';
 import guideFaqs from './guides/07-faqs.md?raw';
+import guideApiReference from './guides/08-api-reference.md?raw';
 
 // Diagrams - raw markdown imports
 import diagramIntegrationFlow from './diagrams/01-integration-flow.md?raw';
@@ -29,6 +30,6 @@ export const acceptjsContent = {
   aiPrompt: projectAssistant,
   aiSpecs: jumpstartAddon,
   aiPrompts: [projectAssistant, jumpstartAddon, troubleshooter],
-  guides: [guideOverview, guideQuickstart, guideImplementation, guideTesting, guideSecurity, guideErrors, guideFaqs],
+  guides: [guideOverview, guideQuickstart, guideImplementation, guideTesting, guideSecurity, guideErrors, guideFaqs, guideApiReference],
   diagrams: [diagramIntegrationFlow],
 };

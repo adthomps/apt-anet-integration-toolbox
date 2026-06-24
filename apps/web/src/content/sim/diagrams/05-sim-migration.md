@@ -14,7 +14,7 @@ sequenceDiagram
     %% Legacy SIM Flow
     Customer->>Browser: Enter payment details in HTML form
     Browser->>Merchant: Submit form (x_login, x_amount, x_fp_hash, etc.)
-    Merchant->>Merchant: Generate fingerprint (HMAC-MD5/SHA-512)
+    Merchant->>Merchant: Generate fingerprint (HMAC-SHA512)
     Browser->>AnetSIM: POST form to SIM endpoint
     AnetSIM-->>Browser: Display hosted payment page
     Customer->>AnetSIM: Enter card details
