@@ -84,11 +84,6 @@ const SiteHeader = () => {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 border-l border-border pl-4 lg:flex">
-          <span className="h-2 w-2 rounded-full bg-warning" aria-hidden />
-          <span className="text-xs font-medium text-muted-foreground">Sandbox reference</span>
-        </div>
-
         <Button
           type="button"
           variant="ghost"

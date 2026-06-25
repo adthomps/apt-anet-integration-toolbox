@@ -8,7 +8,10 @@
     "sim": "Legacy hosted payment form",
     "dpm": "Merchant-hosted form that posts directly to Authorize.net",
     "simpleCheckout": "Buy Now and Donate buttons for simple sales",
-    "invoicing": "Send invoices and accept payments online"
+    "invoicing": "Send invoices and accept payments online",
+    "xmlJsonApi": "Programmatic payments, CIM, ARB, reporting, and fraud management",
+    "soapApi": "Legacy CIM, ARB, and reporting (supported; no new features)",
+    "restApi": "Event-driven webhooks and OAuth partner authorization"
   },
   {
     "feature": "Who hosts payment fields?",
@@ -19,7 +22,10 @@
     "sim": "Authorize.net",
     "dpm": "Merchant site",
     "simpleCheckout": "Authorize.net",
-    "invoicing": "Authorize.net"
+    "invoicing": "Authorize.net",
+    "xmlJsonApi": "Merchant (nonce via Accept.js/UI) or Authorize.net (Accept Hosted token)",
+    "soapApi": "Merchant — card data submitted directly in SOAP envelope",
+    "restApi": "N/A — notification and authorization layer, not payment collection"
   },
   {
     "feature": "Who creates the transaction?",
@@ -30,29 +36,38 @@
     "sim": "Authorize.net",
     "dpm": "Authorize.net after form post",
     "simpleCheckout": "Authorize.net",
-    "invoicing": "Authorize.net"
+    "invoicing": "Authorize.net",
+    "xmlJsonApi": "Merchant server",
+    "soapApi": "Merchant server",
+    "restApi": "N/A"
   },
   {
     "feature": "Tokenization method",
-    "acceptJs": "opaqueData",
-    "acceptUi": "opaqueData",
-    "acceptHosted": "Hosted payment token",
-    "acceptCustomer": "Hosted profile token",
-    "sim": "N/A, legacy form post",
-    "dpm": "N/A, direct form post",
-    "simpleCheckout": "N/A, hosted button flow",
-    "invoicing": "N/A, hosted invoice flow"
+    "acceptJs": "opaqueData nonce",
+    "acceptUi": "opaqueData nonce",
+    "acceptHosted": "Hosted payment page token",
+    "acceptCustomer": "Hosted profile page token",
+    "sim": "N/A — legacy NVP form post",
+    "dpm": "N/A — direct NVP form post",
+    "simpleCheckout": "N/A — hosted button flow",
+    "invoicing": "N/A — hosted invoice flow",
+    "xmlJsonApi": "opaqueData nonce (from Accept.js/UI) or stored customerPaymentProfileId",
+    "soapApi": "Direct card data in SOAP envelope (not recommended; use XML/JSON)",
+    "restApi": "N/A"
   },
   {
     "feature": "Requires server-side API call?",
     "acceptJs": "Yes",
     "acceptUi": "Yes",
-    "acceptHosted": "Yes for hosted payment token",
-    "acceptCustomer": "Yes for profile/token operations",
+    "acceptHosted": "Yes — getHostedPaymentPageRequest",
+    "acceptCustomer": "Yes — getHostedProfilePageRequest + CIM",
     "sim": "No",
     "dpm": "No for basic flow",
     "simpleCheckout": "No",
-    "invoicing": "No for portal-created invoices"
+    "invoicing": "No for portal-created invoices",
+    "xmlJsonApi": "Yes — all operations are server-side API calls",
+    "soapApi": "Yes — all operations",
+    "restApi": "Yes — webhook subscription management and OAuth token exchange"
   },
   {
     "feature": "PCI posture (typical)",
@@ -63,18 +78,24 @@
     "sim": "SAQ A",
     "dpm": "SAQ A-EP",
     "simpleCheckout": "SAQ A",
-    "invoicing": "SAQ A"
+    "invoicing": "SAQ A",
+    "xmlJsonApi": "SAQ A-EP minimum; use nonces to minimize scope",
+    "soapApi": "SAQ D — card data in SOAP envelope",
+    "restApi": "N/A — no card data"
   },
   {
     "feature": "Merchant controls checkout UI?",
     "acceptJs": "Full",
-    "acceptUi": "Partial button/modal control",
-    "acceptHosted": "Minimal hosted-page settings",
-    "acceptCustomer": "Minimal hosted-profile settings",
+    "acceptUi": "Partial — button and modal settings",
+    "acceptHosted": "Minimal — hosted page settings",
+    "acceptCustomer": "Minimal — hosted profile settings",
     "sim": "Minimal",
     "dpm": "Full",
     "simpleCheckout": "Minimal",
-    "invoicing": "None"
+    "invoicing": "None",
+    "xmlJsonApi": "Full — pair with Accept.js for full UI control",
+    "soapApi": "Full",
+    "restApi": "N/A"
   },
   {
     "feature": "Supports cards",
@@ -85,7 +106,10 @@
     "sim": "Yes",
     "dpm": "Yes",
     "simpleCheckout": "Yes",
-    "invoicing": "Yes"
+    "invoicing": "Yes",
+    "xmlJsonApi": "Yes",
+    "soapApi": "Yes",
+    "restApi": "N/A"
   },
   {
     "feature": "Supports eCheck / ACH",
@@ -96,29 +120,52 @@
     "sim": "Yes",
     "dpm": "Yes",
     "simpleCheckout": "No",
-    "invoicing": "No"
+    "invoicing": "No",
+    "xmlJsonApi": "Yes",
+    "soapApi": "Yes — CIM SOAP eCheck",
+    "restApi": "N/A"
   },
   {
     "feature": "Supports saved payment methods",
     "acceptJs": "Via CIM with custom UI",
     "acceptUi": "Via CIM with custom UI",
     "acceptHosted": "Pay with saved profile",
-    "acceptCustomer": "Yes, main use case",
+    "acceptCustomer": "Yes — main use case",
     "sim": "No",
     "dpm": "No",
     "simpleCheckout": "No",
-    "invoicing": "No"
+    "invoicing": "No",
+    "xmlJsonApi": "Yes — createCustomerProfileRequest and charge by profileId",
+    "soapApi": "Yes — CIM SOAP (legacy)",
+    "restApi": "N/A"
   },
   {
     "feature": "Recommended for new projects?",
     "acceptJs": "Only if custom UI is needed",
-    "acceptUi": "Yes, for modal checkout",
-    "acceptHosted": "Yes, for fully hosted checkout",
-    "acceptCustomer": "Yes, for profile management",
-    "sim": "No, legacy",
-    "dpm": "No, legacy",
-    "simpleCheckout": "Limited/simple use cases only",
-    "invoicing": "Yes, for invoicing workflows"
+    "acceptUi": "Yes — for modal checkout",
+    "acceptHosted": "Yes — for fully hosted checkout",
+    "acceptCustomer": "Yes — for profile management",
+    "sim": "No — legacy",
+    "dpm": "No — legacy",
+    "simpleCheckout": "Limited / simple use cases only",
+    "invoicing": "Yes — for invoicing workflows",
+    "xmlJsonApi": "Yes — primary API for all modern integrations",
+    "soapApi": "No — legacy; use XML/JSON API",
+    "restApi": "Yes — pair webhooks with any integration method"
+  },
+  {
+    "feature": "Modern replacement",
+    "acceptJs": "— (current; replaces legacy AIM direct API)",
+    "acceptUi": "— (current)",
+    "acceptHosted": "— (current)",
+    "acceptCustomer": "— (current)",
+    "sim": "Accept Hosted",
+    "dpm": "Accept.js + XML/JSON API",
+    "simpleCheckout": "Accept Hosted",
+    "invoicing": "— (current)",
+    "xmlJsonApi": "— (current)",
+    "soapApi": "XML/JSON API",
+    "restApi": "— (current)"
   },
   {
     "feature": "NVP API (form POST)",
@@ -127,41 +174,53 @@
     "acceptHosted": "No",
     "acceptCustomer": "No",
     "sim": "Yes — HMAC-SHA512 signed form POST to transact.dll",
-    "dpm": "Yes — HMAC-SHA512 signed form POST, card fields on merchant page",
-    "simpleCheckout": "Yes — MI-generated button HTML posts x_login + x_amount",
-    "invoicing": "No"
+    "dpm": "Yes — HMAC-SHA512 signed; card fields on merchant page",
+    "simpleCheckout": "Yes — MI-generated button HTML (x_login + x_amount)",
+    "invoicing": "No",
+    "xmlJsonApi": "No",
+    "soapApi": "No",
+    "restApi": "No"
   },
   {
     "feature": "XML/JSON API (Authorize.net API)",
-    "acceptJs": "Yes — createTransactionRequest with opaqueData (required)",
-    "acceptUi": "Yes — createTransactionRequest with opaqueData (required)",
-    "acceptHosted": "Yes — getHostedPaymentPageRequest for token (required)",
-    "acceptCustomer": "Yes — getHostedProfilePageRequest + CIM calls (required)",
-    "sim": "Optional — getTransactionDetailsRequest for post-payment reporting",
-    "dpm": "Optional — getTransactionDetailsRequest for post-payment reporting",
-    "simpleCheckout": "Optional — getTransactionDetailsRequest for post-payment reporting",
-    "invoicing": "Optional — getTransactionDetailsRequest for post-payment reporting"
+    "acceptJs": "Required — createTransactionRequest with opaqueData",
+    "acceptUi": "Required — createTransactionRequest with opaqueData",
+    "acceptHosted": "Required — getHostedPaymentPageRequest for token",
+    "acceptCustomer": "Required — getHostedProfilePageRequest + CIM calls",
+    "sim": "Optional — getTransactionDetailsRequest for reporting",
+    "dpm": "Optional — getTransactionDetailsRequest for reporting",
+    "simpleCheckout": "Optional — getTransactionDetailsRequest for reporting",
+    "invoicing": "Optional — getTransactionDetailsRequest for reporting",
+    "xmlJsonApi": "IS this API — JSON/XML POST to request.api endpoint",
+    "soapApi": "No — separate SOAP protocol",
+    "restApi": "Complementary — pair with webhook event delivery"
   },
   {
-    "feature": "SOAP API equivalent",
-    "acceptJs": "CIM SOAP — legacy reference only; XML/JSON preferred",
-    "acceptUi": "CIM SOAP — legacy reference only; XML/JSON preferred",
-    "acceptHosted": "None — hosted page token is XML/JSON only",
-    "acceptCustomer": "CIM SOAP — legacy reference only; XML/JSON preferred",
+    "feature": "SOAP API",
+    "acceptJs": "CIM SOAP — legacy reference only",
+    "acceptUi": "CIM SOAP — legacy reference only",
+    "acceptHosted": "None — token request is XML/JSON only",
+    "acceptCustomer": "CIM SOAP — legacy reference only",
     "sim": "None",
     "dpm": "None",
     "simpleCheckout": "None",
-    "invoicing": "None"
+    "invoicing": "None",
+    "xmlJsonApi": "No — separate SOAP protocol",
+    "soapApi": "IS this API — WSDL at Service.asmx endpoint",
+    "restApi": "No"
   },
   {
-    "feature": "REST Webhooks",
+    "feature": "REST API / Webhooks",
     "acceptJs": "Yes — payment events (authcapture, fraud, void, refund)",
-    "acceptUi": "Yes — payment events (authcapture, fraud, void, refund)",
-    "acceptHosted": "Yes — payment events; authoritative alternative to postMessage",
+    "acceptUi": "Yes — payment events",
+    "acceptHosted": "Yes — authoritative alternative to iFrame postMessage",
     "acceptCustomer": "Yes — payment + customer profile events",
-    "sim": "Yes — payment events; authoritative alternative to relay response",
-    "dpm": "Yes — payment events; authoritative alternative to relay response",
+    "sim": "Yes — authoritative; recommended over relay response",
+    "dpm": "Yes — authoritative; recommended over relay response",
     "simpleCheckout": "Yes — only programmatic notification available",
-    "invoicing": "Yes — only programmatic notification available"
+    "invoicing": "Yes — only programmatic notification available",
+    "xmlJsonApi": "Complementary — subscribe to events for transaction confirmations",
+    "soapApi": "Complementary — subscribe to events for transaction confirmations",
+    "restApi": "IS this API — /rest/v1/webhooks, /oauth/v1/token"
   }
 ]
