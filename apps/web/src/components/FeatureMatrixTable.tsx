@@ -17,6 +17,7 @@ const HOSTED_GROUPS: ColGroup[] = [
   {
     label: 'Modern Accept Suite',
     cols: [
+      { key: 'acceptJs',       label: 'Accept.js' },
       { key: 'acceptUi',       label: 'Accept UI' },
       { key: 'acceptHosted',   label: 'Accept Hosted' },
       { key: 'acceptCustomer', label: 'Accept Customer' },
@@ -34,10 +35,8 @@ const HOSTED_GROUPS: ColGroup[] = [
 ];
 
 // Tab 2 — Direct APIs
-// Accept.js (developer tokenization library, modern AIM replacement) +
-// the three Authorize.net API protocol families.
+// The three Authorize.net API protocol families.
 const DIRECT_COLS: Col[] = [
-  { key: 'acceptJs',    label: 'Accept.js' },
   { key: 'xmlJsonApi',  label: 'XML/JSON API' },
   { key: 'soapApi',     label: 'SOAP API' },
   { key: 'restApi',     label: 'REST / Webhooks' },
@@ -163,8 +162,8 @@ const FeatureMatrixTable: React.FC = () => (
       <TabsContent value="hosted">
         <div className="mb-3">
           <p className="text-sm text-muted-foreground">
-            All integration methods where Authorize.net (or a hosted button/page) collects payment data.
-            SIM is the predecessor to Accept Hosted; DPM is the predecessor to Accept.js.
+            All integration methods where Authorize.net (or a hosted button/page) collects payment data —
+            modern Accept Suite and legacy hosted methods. SIM is the predecessor to Accept Hosted; DPM is the predecessor to Accept.js.
           </p>
         </div>
         <MatrixTable groups={HOSTED_GROUPS} />
@@ -173,8 +172,7 @@ const FeatureMatrixTable: React.FC = () => (
       <TabsContent value="direct">
         <div className="mb-3">
           <p className="text-sm text-muted-foreground">
-            Accept.js (developer tokenization library — the modern AIM replacement) and the underlying
-            Authorize.net API protocol families used to build complete payment workflows.
+            The underlying Authorize.net API protocol families used alongside hosted methods to build complete payment workflows.
           </p>
         </div>
         <MatrixTable cols={DIRECT_COLS} />
