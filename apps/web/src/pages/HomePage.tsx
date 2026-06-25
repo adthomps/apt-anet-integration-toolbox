@@ -140,7 +140,6 @@ const HomePage: React.FC = () => {
         {/* Header */}
         <div className="text-center space-y-4">
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-2">
-            <ShieldCheck className="h-7 w-7 shrink-0 text-primary sm:h-8 sm:w-8" />
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               Compare Accept Suite, hosted, legacy, and direct API integration methods for Authorize.net.
             </p>
