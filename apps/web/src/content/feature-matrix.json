@@ -11,7 +11,8 @@
     "invoicing": "Send invoices and accept payments online",
     "xmlJsonApi": "Programmatic payments, CIM, ARB, reporting, and fraud management",
     "soapApi": "Legacy CIM, ARB, and reporting (supported; no new features)",
-    "restApi": "Event-driven webhooks and OAuth partner authorization"
+    "restApi": "Event-driven webhooks and OAuth partner authorization",
+    "nvpApi": "Legacy direct-post API — AIM (server-to-server NVP), SIM (hosted form), DPM (merchant-hosted direct post)"
   },
   {
     "feature": "Who hosts payment fields?",
@@ -25,7 +26,8 @@
     "invoicing": "Authorize.net",
     "xmlJsonApi": "Merchant (nonce via Accept.js/UI) or Authorize.net (Accept Hosted token)",
     "soapApi": "Merchant — card data submitted directly in SOAP envelope",
-    "restApi": "N/A — notification and authorization layer, not payment collection"
+    "restApi": "N/A — notification and authorization layer, not payment collection",
+    "nvpApi": "Merchant server (AIM/DPM) or Authorize.net (SIM)"
   },
   {
     "feature": "Who creates the transaction?",
@@ -39,7 +41,8 @@
     "invoicing": "Authorize.net",
     "xmlJsonApi": "Merchant server",
     "soapApi": "Merchant server",
-    "restApi": "N/A"
+    "restApi": "N/A",
+    "nvpApi": "Merchant server (AIM) or Authorize.net after form POST (SIM/DPM)"
   },
   {
     "feature": "Tokenization method",
@@ -47,13 +50,14 @@
     "acceptUi": "opaqueData nonce",
     "acceptHosted": "Hosted payment page token",
     "acceptCustomer": "Hosted profile page token",
-    "sim": "N/A — legacy NVP form post",
-    "dpm": "N/A — direct NVP form post",
+    "sim": "N/A — HMAC-SHA512 signed redirect",
+    "dpm": "N/A — HMAC-SHA512 signed direct post",
     "simpleCheckout": "N/A — hosted button flow",
     "invoicing": "N/A — hosted invoice flow",
     "xmlJsonApi": "opaqueData nonce (from Accept.js/UI) or stored customerPaymentProfileId",
     "soapApi": "Direct card data in SOAP envelope (not recommended; use XML/JSON)",
-    "restApi": "N/A"
+    "restApi": "N/A",
+    "nvpApi": "None — raw card data in NVP POST (AIM) or HMAC-SHA512 signed form POST (SIM/DPM)"
   },
   {
     "feature": "Requires server-side API call?",
@@ -67,7 +71,8 @@
     "invoicing": "No for portal-created invoices",
     "xmlJsonApi": "Yes — all operations are server-side API calls",
     "soapApi": "Yes — all operations",
-    "restApi": "Yes — webhook subscription management and OAuth token exchange"
+    "restApi": "Yes — webhook subscription management and OAuth token exchange",
+    "nvpApi": "Yes for AIM — NVP POST to secure.authorize.net; No for SIM/DPM (client-side form POST)"
   },
   {
     "feature": "PCI posture (typical)",
@@ -81,7 +86,8 @@
     "invoicing": "SAQ A",
     "xmlJsonApi": "SAQ A-EP minimum; use nonces to minimize scope",
     "soapApi": "SAQ D — card data in SOAP envelope",
-    "restApi": "N/A — no card data"
+    "restApi": "N/A — no card data",
+    "nvpApi": "SAQ D (AIM); SAQ A-EP (DPM); SAQ A (SIM)"
   },
   {
     "feature": "Merchant controls checkout UI?",
@@ -95,7 +101,8 @@
     "invoicing": "None",
     "xmlJsonApi": "Full — pair with Accept.js for full UI control",
     "soapApi": "Full",
-    "restApi": "N/A"
+    "restApi": "N/A",
+    "nvpApi": "Full (AIM/DPM) / Minimal (SIM)"
   },
   {
     "feature": "Supports cards",
@@ -109,7 +116,8 @@
     "invoicing": "Yes",
     "xmlJsonApi": "Yes",
     "soapApi": "Yes",
-    "restApi": "N/A"
+    "restApi": "N/A",
+    "nvpApi": "Yes"
   },
   {
     "feature": "Supports eCheck / ACH",
@@ -123,7 +131,8 @@
     "invoicing": "No",
     "xmlJsonApi": "Yes",
     "soapApi": "Yes — CIM SOAP eCheck",
-    "restApi": "N/A"
+    "restApi": "N/A",
+    "nvpApi": "Yes"
   },
   {
     "feature": "Supports saved payment methods",
@@ -137,7 +146,8 @@
     "invoicing": "No",
     "xmlJsonApi": "Yes — createCustomerProfileRequest and charge by profileId",
     "soapApi": "Yes — CIM SOAP (legacy)",
-    "restApi": "N/A"
+    "restApi": "N/A",
+    "nvpApi": "No — does not support CIM natively"
   },
   {
     "feature": "Recommended for new projects?",
@@ -147,15 +157,16 @@
     "acceptCustomer": "Yes — for profile management",
     "sim": "No — legacy",
     "dpm": "No — legacy",
-    "simpleCheckout": "Limited / simple use cases only",
+    "simpleCheckout": "Limited — simple use cases only",
     "invoicing": "Yes — for invoicing workflows",
     "xmlJsonApi": "Yes — primary API for all modern integrations",
     "soapApi": "No — legacy; use XML/JSON API",
-    "restApi": "Yes — pair webhooks with any integration method"
+    "restApi": "Yes — pair webhooks with any integration method",
+    "nvpApi": "No — legacy; use XML/JSON API + Accept.js"
   },
   {
     "feature": "Modern replacement",
-    "acceptJs": "— (current; replaces legacy AIM direct API)",
+    "acceptJs": "— (current)",
     "acceptUi": "— (current)",
     "acceptHosted": "— (current)",
     "acceptCustomer": "— (current)",
@@ -165,62 +176,7 @@
     "invoicing": "— (current)",
     "xmlJsonApi": "— (current)",
     "soapApi": "XML/JSON API",
-    "restApi": "— (current)"
-  },
-  {
-    "feature": "NVP API (form POST)",
-    "acceptJs": "No",
-    "acceptUi": "No",
-    "acceptHosted": "No",
-    "acceptCustomer": "No",
-    "sim": "Yes — HMAC-SHA512 signed form POST to transact.dll",
-    "dpm": "Yes — HMAC-SHA512 signed; card fields on merchant page",
-    "simpleCheckout": "Yes — MI-generated button HTML (x_login + x_amount)",
-    "invoicing": "No",
-    "xmlJsonApi": "No",
-    "soapApi": "No",
-    "restApi": "No"
-  },
-  {
-    "feature": "XML/JSON API (Authorize.net API)",
-    "acceptJs": "Required — createTransactionRequest with opaqueData",
-    "acceptUi": "Required — createTransactionRequest with opaqueData",
-    "acceptHosted": "Required — getHostedPaymentPageRequest for token",
-    "acceptCustomer": "Required — getHostedProfilePageRequest + CIM calls",
-    "sim": "Optional — getTransactionDetailsRequest for reporting",
-    "dpm": "Optional — getTransactionDetailsRequest for reporting",
-    "simpleCheckout": "Optional — getTransactionDetailsRequest for reporting",
-    "invoicing": "Optional — getTransactionDetailsRequest for reporting",
-    "xmlJsonApi": "IS this API — JSON/XML POST to request.api endpoint",
-    "soapApi": "No — separate SOAP protocol",
-    "restApi": "Complementary — pair with webhook event delivery"
-  },
-  {
-    "feature": "SOAP API",
-    "acceptJs": "CIM SOAP — legacy reference only",
-    "acceptUi": "CIM SOAP — legacy reference only",
-    "acceptHosted": "None — token request is XML/JSON only",
-    "acceptCustomer": "CIM SOAP — legacy reference only",
-    "sim": "None",
-    "dpm": "None",
-    "simpleCheckout": "None",
-    "invoicing": "None",
-    "xmlJsonApi": "No — separate SOAP protocol",
-    "soapApi": "IS this API — WSDL at Service.asmx endpoint",
-    "restApi": "No"
-  },
-  {
-    "feature": "REST API / Webhooks",
-    "acceptJs": "Yes — payment events (authcapture, fraud, void, refund)",
-    "acceptUi": "Yes — payment events",
-    "acceptHosted": "Yes — authoritative alternative to iFrame postMessage",
-    "acceptCustomer": "Yes — payment + customer profile events",
-    "sim": "Yes — authoritative; recommended over relay response",
-    "dpm": "Yes — authoritative; recommended over relay response",
-    "simpleCheckout": "Yes — only programmatic notification available",
-    "invoicing": "Yes — only programmatic notification available",
-    "xmlJsonApi": "Complementary — subscribe to events for transaction confirmations",
-    "soapApi": "Complementary — subscribe to events for transaction confirmations",
-    "restApi": "IS this API — /rest/v1/webhooks, /oauth/v1/token"
+    "restApi": "— (current)",
+    "nvpApi": "XML/JSON API + Accept.js (AIM/DPM) / Accept Hosted (SIM)"
   }
 ]

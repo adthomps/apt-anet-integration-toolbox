@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen, Code, Network, Globe } from 'lucide-react';
+import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen, Code, Network, Globe, Landmark, Package } from 'lucide-react';
 import { comparisonCards } from '@/data';
 
 // ── Direct API protocol cards ────────────────────────────────────────────────
@@ -83,6 +83,26 @@ const DIRECT_API_CARDS: DirectApiCard[] = [
       'ISV/partner OAuth authorization',
     ],
   },
+  {
+    id: 'nvp-api',
+    title: 'AIM / NVP API',
+    referenceId: 'nvp-api',
+    icon: Landmark,
+    badge: 'Legacy',
+    badgeVariant: 'legacy',
+    description:
+      'Legacy Name-Value Pair API covering AIM (direct server-to-server POST), SIM (hosted form with HMAC-SHA512 fingerprint), and DPM (merchant-hosted direct post). Predecessor to XML/JSON API and Accept.js.',
+    keyFeatures: [
+      'AIM: direct NVP POST to secure.authorize.net',
+      'SIM: HMAC-SHA512 signed redirect to hosted form',
+      'DPM: merchant-hosted form posting card data directly',
+      'Migrate to XML/JSON API + Accept.js or Accept Hosted',
+    ],
+    bestUseCases: [
+      'Maintaining existing AIM/SIM/DPM integrations',
+      'Understanding legacy Authorize.net flows',
+    ],
+  },
 ];
 
 // ── HomePage ─────────────────────────────────────────────────────────────────
@@ -104,11 +124,12 @@ const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Tabs: Hosted Solutions | Direct APIs */}
+        {/* Tabs: Hosted Solutions | Direct APIs | ISV & Platforms */}
         <Tabs defaultValue="hosted">
           <TabsList className="mb-4">
             <TabsTrigger value="hosted">Hosted Solutions</TabsTrigger>
             <TabsTrigger value="direct">Direct APIs</TabsTrigger>
+            <TabsTrigger value="isv">ISV &amp; Platforms</TabsTrigger>
           </TabsList>
 
           {/* ── Hosted Solutions ── */}
@@ -239,7 +260,7 @@ const HomePage: React.FC = () => {
             <p className="text-sm text-muted-foreground mb-4">
               The Authorize.net API protocol families used alongside hosted methods to build complete payment workflows.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
               {DIRECT_API_CARDS.map((card) => {
                 const Icon = card.icon;
                 const isPrimary = card.badgeVariant === 'primary';
@@ -291,6 +312,57 @@ const HomePage: React.FC = () => {
                   </Card>
                 );
               })}
+            </div>
+          </TabsContent>
+
+          {/* ── ISV & Platforms ── */}
+          <TabsContent value="isv">
+            <p className="text-sm text-muted-foreground mb-4">
+              Pre-built Authorize.net integrations for ecommerce platforms and headless commerce frameworks.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+              {/* Medusa */}
+              <Card className="border-primary/20 flex flex-col">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 flex-wrap">
+                    <Package className="h-5 w-5 text-primary shrink-0" />
+                    <span>Medusa Commerce</span>
+                    <Badge variant="outline" className="gap-1 shrink-0 text-xs bg-primary/10 text-primary border-primary/30">
+                      Headless
+                    </Badge>
+                  </CardTitle>
+                  <CardDescription className="mt-2">
+                    Authorize.net payment provider plugin for Medusa v2. Handles charge, capture, refund, and
+                    cancel through the Medusa payment module system using the XML/JSON API.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4 flex-1">
+                  <div>
+                    <h4 className="font-medium mb-2">Key Features:</h4>
+                    <ul className="text-sm text-muted-foreground space-y-1">
+                      <li>• Medusa v2 payment provider plugin</li>
+                      <li>• authorize, capture, refund, cancel lifecycle</li>
+                      <li>• XML/JSON API (createTransactionRequest)</li>
+                      <li>• REST Webhooks for authoritative fulfillment</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-medium mb-2">Best For:</h4>
+                    <ul className="text-sm text-muted-foreground space-y-1">
+                      <li>• Headless commerce storefronts on Medusa</li>
+                      <li>• Teams using Medusa's modular payment system</li>
+                    </ul>
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button asChild variant="outline" className="w-full gap-1">
+                    <Link to="/reference/anet-api">
+                      <BookOpen className="h-4 w-4" />
+                      XML/JSON API Reference
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
             </div>
           </TabsContent>
         </Tabs>
