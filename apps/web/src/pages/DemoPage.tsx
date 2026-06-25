@@ -158,6 +158,22 @@ const DemoPage: React.FC = () => {
     return <NotFound />;
   }
 
+  if ((method as any).hasDemo === false) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
+        <div className="max-w-5xl mx-auto space-y-8">
+          <MethodTopNav activeTab="demo" />
+          <div className="flex flex-col items-center justify-center py-20 text-center gap-4">
+            <p className="text-lg font-semibold text-foreground">{method.name}</p>
+            <p className="text-muted-foreground max-w-md">
+              No interactive demo is available for this integration method. Use the Guides or API Examples tabs to explore implementation details.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
 
   // DRY: Map methodKey to form component
   const demoForms: Record<string, React.ComponentType<any>> = {

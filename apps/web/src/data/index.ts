@@ -7,6 +7,10 @@ import { simMethod } from './methods/sim';
 import { dpmMethod } from './methods/dpm';
 import { simpleCheckoutMethod } from './methods/simpleCheckout';
 import { invoicingMethod } from './methods/invoicing';
+import { xmlJsonApiMethod } from './methods/xmlJsonApi';
+import { soapApiMethod } from './methods/soapApi';
+import { restApiMethod } from './methods/restApi';
+import { nvpApiMethod } from './methods/nvpApi';
 import { methodContent } from '../content';
 import { parseApiExamplesFromMarkdown } from '../lib/markdownParser';
 import { parseAIPromptsFromMarkdown } from '../lib/aiPromptParser';
@@ -23,6 +27,10 @@ export const methods = [
   { id: 'dpm', name: 'DPM' },
   { id: 'simpleCheckout', name: 'Simple Checkout' },
   { id: 'invoicing', name: 'Invoicing' },
+  { id: 'xmlJsonApi', name: 'XML / JSON API' },
+  { id: 'soapApi', name: 'SOAP API' },
+  { id: 'restApi', name: 'REST / Webhooks' },
+  { id: 'nvpApi', name: 'AIM / NVP API' },
 ];
 
 // Build comparison cards from MethodData for single source of truth (only one declaration)
@@ -63,6 +71,18 @@ export async function loadMethodModule(name: string) {
         return { simpleCheckoutMethod } as any;
       case 'invoicing':
         return { invoicingMethod } as any;
+      case 'xmljsonapi':
+      case 'xmlJsonApi':
+        return { xmlJsonApiMethod } as any;
+      case 'soapapi':
+      case 'soapApi':
+        return { soapApiMethod } as any;
+      case 'restapi':
+      case 'restApi':
+        return { restApiMethod } as any;
+      case 'nvpapi':
+      case 'nvpApi':
+        return { nvpApiMethod } as any;
       default:
         // No dynamic fallback to avoid bundling the same method modules both
         // statically and dynamically. If you add method modules beyond the
@@ -195,6 +215,10 @@ export const methodData: Record<string, MethodData> = {
   dpm: dpmMethod,
   simpleCheckout: simpleCheckoutMethod,
   invoicing: invoicingMethod,
+  xmlJsonApi: xmlJsonApiMethod,
+  soapApi: soapApiMethod,
+  restApi: restApiMethod,
+  nvpApi: nvpApiMethod,
 };
 
 // Build comparison cards from MethodData for single source of truth
@@ -207,6 +231,7 @@ export const comparisonCards: ComparisonCard[] = Object.entries(methodData).map(
   displayMethods: (data as any).displayMethods || [],
   keyFeatures: (data as any).keyFeatures || [],
   bestUseCases: data.bestUseCases || [],
+  hasDemo: (data as any).hasDemo !== false,
 }));
 
 // Parse API examples, AI prompts, and guides from raw markdown content

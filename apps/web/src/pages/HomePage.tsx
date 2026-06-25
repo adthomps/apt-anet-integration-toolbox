@@ -4,112 +4,135 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen, Code, Network, Globe, Landmark, Package } from 'lucide-react';
-import { comparisonCards } from '@/data';
+import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen, Code2, Ban, Package } from 'lucide-react';
+import { comparisonCards, type ComparisonCard } from '@/data';
 
-// ── Direct API protocol cards ────────────────────────────────────────────────
+// ── ID sets for tab filtering ────────────────────────────────────────────────
 
-interface DirectApiCard {
-  id: string;
-  title: string;
-  referenceId: string;
-  icon: React.ElementType;
-  badge: string;
-  badgeVariant: 'primary' | 'legacy';
-  description: string;
-  keyFeatures: string[];
-  bestUseCases: string[];
+const HOSTED_IDS = new Set([
+  'acceptjs', 'acceptui', 'accepthosted', 'acceptcustomer',
+  'sim', 'dpm', 'simpleCheckout', 'invoicing',
+]);
+
+const DIRECT_IDS = new Set(['xmlJsonApi', 'soapApi', 'restApi', 'nvpApi']);
+
+const hostedCards = comparisonCards.filter(c => HOSTED_IDS.has(c.id));
+const directCards = comparisonCards.filter(c => DIRECT_IDS.has(c.id));
+
+// ── Badge helper ─────────────────────────────────────────────────────────────
+
+const getBadgeClass = (type?: string) => {
+  if (type === 'saq-a') return 'bg-success/10 text-success border-success/30';
+  if (type === 'saq-aep') return 'bg-warning/10 text-warning border-warning/30';
+  if (type === 'api-protocol') return 'bg-primary/10 text-primary border-primary/30';
+  return 'bg-muted text-muted-foreground border-muted-foreground/30';
+};
+
+const getBadgeIcon = (type?: string) => {
+  if (type === 'saq-a') return ShieldCheck;
+  if (type === 'saq-aep') return ShieldAlert;
+  if (type === 'api-protocol') return Code2;
+  return Ban;
+};
+
+// ── Shared MethodCard component ───────────────────────────────────────────────
+
+interface MethodCardProps {
+  card: ComparisonCard;
 }
 
-const DIRECT_API_CARDS: DirectApiCard[] = [
-  {
-    id: 'anet-api',
-    title: 'XML / JSON API',
-    referenceId: 'anet-api',
-    icon: Code,
-    badge: 'Primary API',
-    badgeVariant: 'primary',
-    description:
-      'The core Authorize.net server API for programmatic payments, CIM profile management, ARB subscriptions, reporting, and fraud management.',
-    keyFeatures: [
-      'createTransactionRequest for all payment types',
-      'CIM: stored customer profiles and payment methods',
-      'ARB: recurring billing subscriptions',
-      'Reporting, fraud filters, and advanced management',
-    ],
-    bestUseCases: [
-      'Server-to-server payment processing',
-      'Charging stored CIM profiles',
-      'All modern Authorize.net integrations',
-    ],
-  },
-  {
-    id: 'soap-api',
-    title: 'SOAP API',
-    referenceId: 'soap-api',
-    icon: Network,
-    badge: 'Legacy',
-    badgeVariant: 'legacy',
-    description:
-      'Legacy WSDL-based API for CIM profile management, ARB subscriptions, and reporting. Supported but receives no new features — use XML/JSON for new code.',
-    keyFeatures: [
-      'CreateCustomerProfile / GetCustomerProfile',
-      'ARB subscription creation and management',
-      'Legacy transaction reporting',
-      'Migrate new work to XML/JSON API',
-    ],
-    bestUseCases: [
-      'Maintaining existing SOAP integrations',
-      'Legacy CIM profile workflows',
-    ],
-  },
-  {
-    id: 'rest-api',
-    title: 'REST / Webhooks',
-    referenceId: 'rest-api',
-    icon: Globe,
-    badge: 'Event-Driven',
-    badgeVariant: 'primary',
-    description:
-      'Event-driven webhooks for authoritative payment notifications and OAuth 2.0 for ISV/partner authorization and merchant boarding.',
-    keyFeatures: [
-      'Webhook subscriptions: authcapture, fraud, void, refund',
-      'HMAC-SHA512 payload verification',
-      'OAuth 2.0 for ISV/partner integrations (Solution ID)',
-      'Merchant boarding and closure',
-    ],
-    bestUseCases: [
-      'Authoritative fulfillment trigger (replaces relay response)',
-      'ISV/partner OAuth authorization',
-    ],
-  },
-  {
-    id: 'nvp-api',
-    title: 'AIM / NVP API',
-    referenceId: 'nvp-api',
-    icon: Landmark,
-    badge: 'Legacy',
-    badgeVariant: 'legacy',
-    description:
-      'Legacy Name-Value Pair API covering AIM (direct server-to-server POST), SIM (hosted form with HMAC-SHA512 fingerprint), and DPM (merchant-hosted direct post). Predecessor to XML/JSON API and Accept.js.',
-    keyFeatures: [
-      'AIM: direct NVP POST to secure.authorize.net',
-      'SIM: HMAC-SHA512 signed redirect to hosted form',
-      'DPM: merchant-hosted form posting card data directly',
-      'Migrate to XML/JSON API + Accept.js or Accept Hosted',
-    ],
-    bestUseCases: [
-      'Maintaining existing AIM/SIM/DPM integrations',
-      'Understanding legacy Authorize.net flows',
-    ],
-  },
-];
+const MethodCard: React.FC<MethodCardProps> = ({ card }) => {
+  const navigate = useNavigate();
+  const badge = card?.badge;
+  const pciScope = card?.pciScope || '';
+  const description = card?.description || '';
+  const displayMethods = Array.isArray(card?.displayMethods) ? card.displayMethods : [];
+  const keyFeatures = Array.isArray(card?.keyFeatures) ? card.keyFeatures : [];
+  const bestUseCases = Array.isArray(card?.bestUseCases) ? card.bestUseCases : [];
+  const hasDemo = card?.hasDemo !== false;
+  const BadgeIcon = getBadgeIcon(badge?.type);
+
+  return (
+    <Card className="border-primary/20 flex flex-col">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 flex-wrap">
+          <span>{card.name}</span>
+          {badge ? (
+            <Badge variant="outline" className={`gap-1 shrink-0 ${getBadgeClass(badge.type)}`}>
+              <BadgeIcon className="h-3 w-3" />
+              {badge.text}
+            </Badge>
+          ) : (
+            <Badge variant="outline" className="gap-1 shrink-0 bg-muted text-muted-foreground border-muted">
+              Missing Badge
+            </Badge>
+          )}
+        </CardTitle>
+        <div className="text-xs text-muted-foreground bg-muted/50 rounded px-2 py-1 inline-block mt-2">
+          {pciScope || <span className="italic text-muted-foreground">No PCI scope info</span>}
+        </div>
+        <CardDescription className="mt-2">{description}</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4 flex-1">
+        {displayMethods.length > 0 && (
+          <div>
+            <h4 className="font-medium mb-2">Display Methods:</h4>
+            <ul className="text-sm text-muted-foreground space-y-1">
+              {displayMethods.map((method, idx) => (
+                <li key={idx} className="flex items-center gap-2">
+                  <CheckCircle className="h-3 w-3 text-primary" />
+                  {method}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {keyFeatures.length > 0 && (
+          <div>
+            <h4 className="font-medium mb-2">Key Features:</h4>
+            <ul className="text-sm text-muted-foreground space-y-1">
+              {keyFeatures.map((feature, idx) => (
+                <li key={idx}>• {feature}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div>
+          <h4 className="font-medium mb-2">Best For:</h4>
+          <ul className="text-sm text-muted-foreground space-y-1">
+            {bestUseCases.length > 0 ? (
+              bestUseCases.map((item, idx) => (
+                <li key={idx}>• {item}</li>
+              ))
+            ) : (
+              <li className="italic text-muted-foreground">No use cases listed.</li>
+            )}
+          </ul>
+        </div>
+      </CardContent>
+      <CardFooter className="flex gap-1 flex-wrap">
+        <Button
+          variant="outline"
+          onClick={() => navigate(`/overview/${card.id}`)}
+          className={hasDemo ? 'flex-1 gap-1' : 'w-full gap-1'}
+        >
+          <BookOpen className="h-4 w-4" />
+          Overview
+        </Button>
+        {hasDemo && (
+          <Button onClick={() => navigate(`/demo/${card.id}`)} className="flex-1 gap-1">
+            <Play className="h-4 w-4" />
+            Demo
+          </Button>
+        )}
+      </CardFooter>
+    </Card>
+  );
+};
 
 // ── HomePage ─────────────────────────────────────────────────────────────────
 
 const HomePage: React.FC = () => {
-  const navigate = useNavigate();
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-accent/5 p-6">
       <div className="max-w-6xl mx-auto space-y-8">
@@ -139,119 +162,7 @@ const HomePage: React.FC = () => {
               Includes the modern Accept Suite and legacy hosted methods.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-              {comparisonCards.length === 0 ? (
-                <div className="col-span-full text-center text-muted-foreground py-12">
-                  <span className="text-lg font-semibold">No payment methods available. Please check your configuration.</span>
-                </div>
-              ) : (
-                comparisonCards.map((card) => {
-                  const name = card?.name || 'Unknown Method';
-                  const badge = card?.badge;
-                  const pciScope = card?.pciScope || '';
-                  const description = card?.description || '';
-                  const displayMethods = Array.isArray(card?.displayMethods) ? card.displayMethods : [];
-                  const keyFeatures = Array.isArray(card?.keyFeatures) ? card.keyFeatures : [];
-                  const bestUseCases = Array.isArray(card?.bestUseCases) ? card.bestUseCases : [];
-                  const isIncomplete = !card?.name || !card?.badge || !card?.description;
-                  const hasError = !card || typeof card !== 'object';
-                  const isSaqA = badge?.type === 'saq-a';
-
-                  return (
-                    <Card key={card.id || name} className="border-primary/20 flex flex-col">
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2 flex-wrap">
-                          <span>{name}</span>
-                          {badge ? (
-                            <Badge
-                              variant="outline"
-                              className={`gap-1 shrink-0 ${
-                                isSaqA
-                                  ? 'bg-success/10 text-success border-success/30'
-                                  : 'bg-warning/10 text-warning border-warning/30'
-                              }`}
-                            >
-                              {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
-                              {badge.text}
-                            </Badge>
-                          ) : (
-                            <Badge variant="outline" className="gap-1 shrink-0 bg-muted text-muted-foreground border-muted">
-                              Missing Badge
-                            </Badge>
-                          )}
-                        </CardTitle>
-                        <div className="text-xs text-muted-foreground bg-muted/50 rounded px-2 py-1 inline-block mt-2">
-                          {pciScope || <span className="italic text-muted-foreground">No PCI scope info</span>}
-                        </div>
-                        <CardDescription className="mt-2">
-                          {hasError ? (
-                            <span className="text-destructive font-semibold">Card data missing or invalid.</span>
-                          ) : isIncomplete ? (
-                            <span className="italic text-muted-foreground">Content unavailable or incomplete.</span>
-                          ) : (
-                            description
-                          )}
-                        </CardDescription>
-                      </CardHeader>
-                      <CardContent className="space-y-4 flex-1">
-                        {displayMethods.length > 0 && (
-                          <div>
-                            <h4 className="font-medium mb-2">Display Methods:</h4>
-                            <ul className="text-sm text-muted-foreground space-y-1">
-                              {displayMethods.map((method, idx) => (
-                                <li key={idx} className="flex items-center gap-2">
-                                  <CheckCircle className="h-3 w-3 text-primary" />
-                                  {method}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                        {keyFeatures.length > 0 && (
-                          <div>
-                            <h4 className="font-medium mb-2">Key Features:</h4>
-                            <ul className="text-sm text-muted-foreground space-y-1">
-                              {keyFeatures.map((feature, idx) => (
-                                <li key={idx}>• {feature}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                        <div>
-                          <h4 className="font-medium mb-2">Best For:</h4>
-                          <ul className="text-sm text-muted-foreground space-y-1">
-                            {bestUseCases.length > 0 ? (
-                              bestUseCases.map((item, idx) => (
-                                <li key={idx}>• {item}</li>
-                              ))
-                            ) : (
-                              <li className="italic text-muted-foreground">No use cases listed.</li>
-                            )}
-                          </ul>
-                        </div>
-                      </CardContent>
-                      <CardFooter className="flex gap-1 flex-wrap">
-                        <Button
-                          variant="outline"
-                          onClick={() => navigate(`/overview/${card.id}`)}
-                          className="flex-1 gap-1"
-                          disabled={!!hasError || isIncomplete}
-                        >
-                          <BookOpen className="h-4 w-4" />
-                          Overview
-                        </Button>
-                        <Button
-                          onClick={() => navigate(`/demo/${card.id}`)}
-                          className="flex-1 gap-1"
-                          disabled={!!hasError || isIncomplete}
-                        >
-                          <Play className="h-4 w-4" />
-                          Demo
-                        </Button>
-                      </CardFooter>
-                    </Card>
-                  );
-                })
-              )}
+              {hostedCards.map(card => <MethodCard key={card.id} card={card} />)}
             </div>
           </TabsContent>
 
@@ -261,57 +172,7 @@ const HomePage: React.FC = () => {
               The Authorize.net API protocol families used alongside hosted methods to build complete payment workflows.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-              {DIRECT_API_CARDS.map((card) => {
-                const Icon = card.icon;
-                const isPrimary = card.badgeVariant === 'primary';
-                return (
-                  <Card key={card.id} className="border-primary/20 flex flex-col">
-                    <CardHeader>
-                      <CardTitle className="flex items-center gap-2 flex-wrap">
-                        <Icon className="h-5 w-5 text-primary shrink-0" />
-                        <span>{card.title}</span>
-                        <Badge
-                          variant="outline"
-                          className={`gap-1 shrink-0 text-xs ${
-                            isPrimary
-                              ? 'bg-primary/10 text-primary border-primary/30'
-                              : 'bg-muted text-muted-foreground border-muted-foreground/30'
-                          }`}
-                        >
-                          {card.badge}
-                        </Badge>
-                      </CardTitle>
-                      <CardDescription className="mt-2">{card.description}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4 flex-1">
-                      <div>
-                        <h4 className="font-medium mb-2">Key Features:</h4>
-                        <ul className="text-sm text-muted-foreground space-y-1">
-                          {card.keyFeatures.map((f, idx) => (
-                            <li key={idx}>• {f}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-medium mb-2">Best For:</h4>
-                        <ul className="text-sm text-muted-foreground space-y-1">
-                          {card.bestUseCases.map((u, idx) => (
-                            <li key={idx}>• {u}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </CardContent>
-                    <CardFooter>
-                      <Button asChild className="w-full gap-1">
-                        <Link to={`/reference/${card.referenceId}`}>
-                          <BookOpen className="h-4 w-4" />
-                          Open Reference
-                        </Link>
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                );
-              })}
+              {directCards.map(card => <MethodCard key={card.id} card={card} />)}
             </div>
           </TabsContent>
 
@@ -321,7 +182,6 @@ const HomePage: React.FC = () => {
               Pre-built Authorize.net integrations for ecommerce platforms and headless commerce frameworks.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {/* Medusa */}
               <Card className="border-primary/20 flex flex-col">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 flex-wrap">

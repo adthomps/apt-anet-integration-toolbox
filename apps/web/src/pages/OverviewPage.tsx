@@ -28,7 +28,17 @@ const OverviewPage: React.FC = () => {
     );
   }
 
-  const isSaqA = data.badge.type === 'saq-a';
+  const badgeType = data.badge.type;
+  const badgeClass =
+    badgeType === 'saq-a' ? 'bg-success/10 text-success border-success/30' :
+    badgeType === 'saq-aep' ? 'bg-warning/10 text-warning border-warning/30' :
+    badgeType === 'api-protocol' ? 'bg-primary/10 text-primary border-primary/30' :
+    'bg-muted text-muted-foreground border-muted-foreground/30';
+  const BadgeIcon =
+    badgeType === 'saq-a' ? ShieldCheck :
+    badgeType === 'saq-aep' ? ShieldAlert :
+    badgeType === 'api-protocol' ? Code2 :
+    Ban;
 
 
   return (
@@ -40,11 +50,8 @@ const OverviewPage: React.FC = () => {
         <div className="space-y-2">
           <div className="flex items-center gap-3 flex-wrap">
             <h1 className="text-3xl font-bold">{data.name} Overview</h1>
-            <Badge
-              variant="outline"
-              className={`gap-1 ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}
-            >
-              {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
+            <Badge variant="outline" className={`gap-1 ${badgeClass}`}>
+              <BadgeIcon className="h-3 w-3" />
               {data.badge.text}
             </Badge>
           </div>

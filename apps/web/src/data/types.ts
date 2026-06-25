@@ -31,7 +31,7 @@ export interface IntegrationArchitecture {
 }
 
 export interface MethodBadge {
-  type: 'saq-a' | 'saq-aep';
+  type: 'saq-a' | 'saq-aep' | 'api-protocol' | 'legacy';
   text: string;
 }
 
@@ -47,6 +47,8 @@ export interface MethodData {
   badge: MethodBadge;
   description: string;
   tags: string[];
+  /** Whether this method has an interactive demo page. Defaults to true when absent. */
+  hasDemo?: boolean;
   howItWorks: {
     steps: MethodStep[];
   };
@@ -73,4 +75,5 @@ export interface ComparisonCard {
   displayMethods: string[];
   keyFeatures: string[];
   bestUseCases: string[];
+  hasDemo?: boolean;
 }

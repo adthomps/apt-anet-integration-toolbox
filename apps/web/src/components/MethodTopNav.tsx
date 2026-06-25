@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, FileText, BookOpen, Code, Sparkles, GitBranch, Monitor } from 'lucide-react';
+import { methodData } from '@/data';
 
 interface MethodTopNavProps {
   activeTab: 'overview' | 'guides' | 'api' | 'ai' | 'diagrams' | 'demo';
@@ -20,6 +21,10 @@ const MethodTopNav: React.FC<MethodTopNavProps> = ({ activeTab }) => {
   const navigate = useNavigate();
   const { methodId } = useParams<{ methodId: string }>();
 
+  const method = methodData[methodId ?? ''];
+  const hasDemo = method ? (method as any).hasDemo !== false : true;
+  const visibleTabs = hasDemo ? tabConfig : tabConfig.filter(t => t.key !== 'demo');
+
   const handleTab = (tab: string) => {
     if (!methodId) return;
     if (tab === 'demo') {
@@ -36,7 +41,7 @@ const MethodTopNav: React.FC<MethodTopNavProps> = ({ activeTab }) => {
         Back
       </Button>
       <div className="flex bg-muted rounded-lg p-1 shrink-0">
-        {tabConfig.map(tab => (
+        {visibleTabs.map(tab => (
           <Button
             key={tab.key}
             variant={activeTab === tab.key ? 'secondary' : 'ghost'}

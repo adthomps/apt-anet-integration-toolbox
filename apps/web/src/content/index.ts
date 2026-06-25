@@ -7,6 +7,10 @@ import simContent from './sim';
 import dpmContent from './dpm';
 import simpleCheckoutContent from './simplecheckout';
 import invoicingContent from './invoicing';
+import { xmlJsonApiContent } from './xmlJsonApi';
+import { soapApiContent } from './soapApi';
+import { restApiContent } from './restApi';
+import { nvpApiContent } from './nvpApi';
 
 export interface MethodContent {
   apiExamples: string[] | Record<string, string>;
@@ -26,6 +30,10 @@ export const methodContent: Record<string, MethodContent> = {
   dpm: dpmContent,
   simpleCheckout: simpleCheckoutContent,
   invoicing: invoicingContent,
+  xmlJsonApi: xmlJsonApiContent,
+  soapApi: soapApiContent,
+  restApi: restApiContent,
+  nvpApi: nvpApiContent,
 };
 
 // Re-export individual method content
@@ -37,3 +45,7 @@ export { default as simContent } from './sim';
 export { default as dpmContent } from './dpm';
 export { default as simpleCheckoutContent } from './simplecheckout';
 export { default as invoicingContent } from './invoicing';
+export { xmlJsonApiContent } from './xmlJsonApi';
+export { soapApiContent } from './soapApi';
+export { restApiContent } from './restApi';
+export { nvpApiContent } from './nvpApi';
