@@ -3,20 +3,27 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { guidesContent, methodData } from '@/data';
 import { Badge } from '@/components/ui/badge';
-import { ShieldCheck, ShieldAlert, BookOpen } from 'lucide-react';
+import { ShieldCheck, ShieldAlert, BookOpen, Code2, Ban } from 'lucide-react';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import GuideCard from '@/components/GuideCard';
 import MethodTopNav from '@/components/MethodTopNav';
 import { Card, CardContent } from '@/components/ui/card';
-import RelatedReferenceLinks from '@/components/RelatedReferenceLinks';
-// ...existing code...
 
 
 const GuidePage: React.FC = () => {
   const { methodId } = useParams<{ methodId: string }>();
   const guides = guidesContent[methodId ?? '']?.guides || [];
   const method = methodData[methodId ?? ''];
-  const isSaqA = method?.badge?.type === 'saq-a';
+  const badgeType = method?.badge?.type;
+  const badgeClass =
+    badgeType === 'saq-a' ? 'bg-success/10 text-success border-success/30' :
+    badgeType === 'saq-aep' ? 'bg-warning/10 text-warning border-warning/30' :
+    badgeType === 'api-protocol' ? 'bg-primary/10 text-primary border-primary/30' :
+    'bg-muted text-muted-foreground border-muted-foreground/30';
+  const BadgeIcon =
+    badgeType === 'saq-a' ? ShieldCheck :
+    badgeType === 'saq-aep' ? ShieldAlert :
+    badgeType === 'api-protocol' ? Code2 : Ban;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-accent/5 p-6">
@@ -29,11 +36,8 @@ const GuidePage: React.FC = () => {
           <div className="space-y-2">
             <div className="flex items-center gap-3 flex-wrap">
               <h1 className="text-3xl font-bold">{method.name} Guides</h1>
-              <Badge
-                variant="outline"
-                className={`gap-1 ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}
-              >
-                {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
+              <Badge variant="outline" className={`gap-1 ${badgeClass}`}>
+                <BadgeIcon className="h-3 w-3" />
                 {method.badge.text}
               </Badge>
             </div>
@@ -51,14 +55,13 @@ const GuidePage: React.FC = () => {
                 <BookOpen className="h-6 w-6 text-primary mt-1" />
                 <div>
                   <div className="font-semibold text-base text-foreground">Documentation & Guides</div>
-                  <div className="text-muted-foreground text-base">Step-by-step documentation to help you understand and implement AcceptJS.</div>
+                  <div className="text-muted-foreground text-base">Step-by-step documentation to help you understand and implement {method.name}.</div>
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        <RelatedReferenceLinks methodId={methodId} />
 
         {/* Guide Cards */}
         {guides.length === 0 ? (

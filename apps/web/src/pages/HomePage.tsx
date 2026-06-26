@@ -51,6 +51,7 @@ const MethodCard: React.FC<MethodCardProps> = ({ card }) => {
   const bestUseCases = Array.isArray(card?.bestUseCases) ? card.bestUseCases : [];
   const hasDemo = card?.hasDemo !== false;
   const BadgeIcon = getBadgeIcon(badge?.type);
+  const isDirectApi = badge?.type === 'api-protocol' || badge?.type === 'legacy';
 
   return (
     <Card className="border-primary/20 flex flex-col">
@@ -74,7 +75,7 @@ const MethodCard: React.FC<MethodCardProps> = ({ card }) => {
         <CardDescription className="mt-2">{description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 flex-1">
-        {displayMethods.length > 0 && (
+        {!isDirectApi && displayMethods.length > 0 && (
           <div>
             <h4 className="font-medium mb-2">Display Methods:</h4>
             <ul className="text-sm text-muted-foreground space-y-1">
@@ -114,15 +115,20 @@ const MethodCard: React.FC<MethodCardProps> = ({ card }) => {
         <Button
           variant="outline"
           onClick={() => navigate(`/overview/${card.id}`)}
-          className={hasDemo ? 'flex-1 gap-1' : 'w-full gap-1'}
+          className="flex-1 gap-1"
         >
           <BookOpen className="h-4 w-4" />
           Overview
         </Button>
-        {hasDemo && (
+        {hasDemo ? (
           <Button onClick={() => navigate(`/demo/${card.id}`)} className="flex-1 gap-1">
             <Play className="h-4 w-4" />
             Demo
+          </Button>
+        ) : (
+          <Button variant="secondary" onClick={() => navigate(`/guides/${card.id}`)} className="flex-1 gap-1">
+            <BookOpen className="h-4 w-4" />
+            Guides
           </Button>
         )}
       </CardFooter>
@@ -213,11 +219,17 @@ const HomePage: React.FC = () => {
                     </ul>
                   </div>
                 </CardContent>
-                <CardFooter>
-                  <Button asChild variant="outline" className="w-full gap-1">
-                    <Link to="/reference/anet-api">
+                <CardFooter className="flex gap-1 flex-wrap">
+                  <Button asChild variant="outline" className="flex-1 gap-1">
+                    <Link to="/overview/xmlJsonApi">
                       <BookOpen className="h-4 w-4" />
-                      XML/JSON API Reference
+                      XML/JSON API
+                    </Link>
+                  </Button>
+                  <Button asChild variant="secondary" className="flex-1 gap-1">
+                    <Link to="/overview/restApi">
+                      <BookOpen className="h-4 w-4" />
+                      REST / Webhooks
                     </Link>
                   </Button>
                 </CardFooter>

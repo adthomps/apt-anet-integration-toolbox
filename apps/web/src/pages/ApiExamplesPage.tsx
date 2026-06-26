@@ -5,15 +5,23 @@ import { apiExamples, methodData } from '@/data';
 import ApiExampleCard from '@/components/ApiExampleCard';
 import MethodTopNav from '@/components/MethodTopNav';
 import { Badge } from '@/components/ui/badge';
-import { ShieldCheck, ShieldAlert } from 'lucide-react';
-import RelatedReferenceLinks from '@/components/RelatedReferenceLinks';
+import { ShieldCheck, ShieldAlert, Code2, Ban } from 'lucide-react';
 
 const ApiExamplesPage: React.FC = () => {
   const { methodId } = useParams<{ methodId: string }>();
   const examples = apiExamples[methodId ?? '']?.examples || [];
   const flow = apiExamples[methodId ?? '']?.flow || '';
   const method = methodData[methodId ?? ''];
-  const isSaqA = method?.badge?.type === 'saq-a';
+  const badgeType = method?.badge?.type;
+  const badgeClass =
+    badgeType === 'saq-a' ? 'bg-success/10 text-success border-success/30' :
+    badgeType === 'saq-aep' ? 'bg-warning/10 text-warning border-warning/30' :
+    badgeType === 'api-protocol' ? 'bg-primary/10 text-primary border-primary/30' :
+    'bg-muted text-muted-foreground border-muted-foreground/30';
+  const BadgeIcon =
+    badgeType === 'saq-a' ? ShieldCheck :
+    badgeType === 'saq-aep' ? ShieldAlert :
+    badgeType === 'api-protocol' ? Code2 : Ban;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-accent/5 p-6">
@@ -26,11 +34,8 @@ const ApiExamplesPage: React.FC = () => {
           <div className="space-y-2">
             <div className="flex items-center gap-3 flex-wrap">
               <h1 className="text-3xl font-bold">{method.name} API Examples</h1>
-              <Badge
-                variant="outline"
-                className={`gap-1 ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}
-              >
-                {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
+              <Badge variant="outline" className={`gap-1 ${badgeClass}`}>
+                <BadgeIcon className="h-3 w-3" />
                 {method.badge.text}
               </Badge>
             </div>
@@ -66,7 +71,6 @@ const ApiExamplesPage: React.FC = () => {
           </div>
         )}
 
-        <RelatedReferenceLinks methodId={methodId} />
 
         {/* API Example Cards */}
         {examples.length === 0 ? (

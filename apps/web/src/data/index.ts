@@ -12,6 +12,7 @@ import { soapApiMethod } from './methods/soapApi';
 import { restApiMethod } from './methods/restApi';
 import { nvpApiMethod } from './methods/nvpApi';
 import { methodContent } from '../content';
+import { referenceFamilyById, methodReferenceFamilyIds } from '../content/reference';
 import { parseApiExamplesFromMarkdown } from '../lib/markdownParser';
 import { parseAIPromptsFromMarkdown } from '../lib/aiPromptParser';
 import { parseGuidesFromMarkdown } from '../lib/guideParser';
@@ -272,6 +273,14 @@ export const guidesContent: Record<string, any> = Object.fromEntries(
       guidesArr = content.guides;
     } else if (content.guides && typeof content.guides === 'object') {
       guidesArr = Object.values(content.guides);
+    }
+    // Auto-append auth reference guides for methods that use auth
+    const relatedFamilyIds = methodReferenceFamilyIds[key] || [];
+    if (relatedFamilyIds.includes('auth')) {
+      const authFamily = referenceFamilyById['auth'];
+      if (authFamily) {
+        guidesArr = [...guidesArr, ...authFamily.guides];
+      }
     }
     const guides = parseGuidesFromMarkdown(guidesArr);
     return [key, { guides }];
