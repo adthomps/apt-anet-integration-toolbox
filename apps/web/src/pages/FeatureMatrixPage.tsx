@@ -22,12 +22,18 @@ const FeatureMatrixPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-accent/5 p-6">
       <div className="max-w-5xl mx-auto space-y-6">
-        <div className="flex items-center gap-2 -ml-2">
-          <Button variant="ghost" size="sm" onClick={handleBack} className="gap-1">
-            <ArrowLeft className="h-4 w-4" />
-            Back
-          </Button>
+        <Button variant="ghost" size="sm" onClick={handleBack} className="gap-1 -ml-2">
+          <ArrowLeft className="h-4 w-4" />
+          Back
+        </Button>
+
+        <div className="space-y-1">
+          <h1 className="text-3xl font-bold">API Feature Matrix</h1>
+          <p className="text-muted-foreground">
+            Compare capabilities and PCI posture across all Authorize.net integration methods and API protocols.
+          </p>
         </div>
+
         <Card className="border-primary/20 shadow-md">
           <CardContent className="p-6">
             <FeatureMatrixTable />

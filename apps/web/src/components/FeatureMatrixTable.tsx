@@ -114,13 +114,6 @@ const TableSection: React.FC<SectionProps & { children: React.ReactNode }> = ({
 
 const FeatureMatrixTable: React.FC = () => (
   <div className="w-full">
-    <div className="mb-6">
-      <div className="text-xl font-bold">Authorize.net Integration Feature Matrix</div>
-      <div className="text-muted-foreground text-sm mt-1">
-        Compare capabilities and PCI posture across all Authorize.net integration methods and API protocols.
-      </div>
-    </div>
-
     <Tabs defaultValue="hosted">
       <TabsList className="mb-6">
         <TabsTrigger value="hosted">Hosted Solutions</TabsTrigger>
