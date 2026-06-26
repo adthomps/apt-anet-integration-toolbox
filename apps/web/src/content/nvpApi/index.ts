@@ -6,7 +6,7 @@ import guide04 from '../reference/nvp-api/04-examples.md?raw';
 import guide05 from '../reference/nvp-api/05-troubleshooting.md?raw';
 
 export const nvpApiContent = {
-  apiExamples: [] as string[],
+  apiExamples: [guide04],
   aiPrompt: '',
   aiSpecs: '',
   aiPrompts: [] as string[],

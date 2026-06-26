@@ -6,7 +6,7 @@ import guide04 from '../reference/rest-api/04-examples.md?raw';
 import guide05 from '../reference/rest-api/05-troubleshooting.md?raw';
 
 export const restApiContent = {
-  apiExamples: [] as string[],
+  apiExamples: [guide04],
   aiPrompt: '',
   aiSpecs: '',
   aiPrompts: [] as string[],

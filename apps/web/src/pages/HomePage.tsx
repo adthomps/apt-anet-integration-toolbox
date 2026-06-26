@@ -1,10 +1,10 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen, Code2, Ban, Package } from 'lucide-react';
+import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen, Code2, Ban } from 'lucide-react';
 import { comparisonCards, type ComparisonCard } from '@/data';
 
 // ── ID sets for tab filtering ────────────────────────────────────────────────
@@ -15,9 +15,11 @@ const HOSTED_IDS = new Set([
 ]);
 
 const DIRECT_IDS = new Set(['xmlJsonApi', 'soapApi', 'restApi', 'nvpApi']);
+const ISV_IDS = new Set(['medusa']);
 
 const hostedCards = comparisonCards.filter(c => HOSTED_IDS.has(c.id));
 const directCards = comparisonCards.filter(c => DIRECT_IDS.has(c.id));
+const isvCards = comparisonCards.filter(c => ISV_IDS.has(c.id));
 
 // ── Badge helper ─────────────────────────────────────────────────────────────
 
@@ -39,9 +41,10 @@ const getBadgeIcon = (type?: string) => {
 
 interface MethodCardProps {
   card: ComparisonCard;
+  overviewOnly?: boolean;
 }
 
-const MethodCard: React.FC<MethodCardProps> = ({ card }) => {
+const MethodCard: React.FC<MethodCardProps> = ({ card, overviewOnly = false }) => {
   const navigate = useNavigate();
   const badge = card?.badge;
   const pciScope = card?.pciScope || '';
@@ -120,7 +123,7 @@ const MethodCard: React.FC<MethodCardProps> = ({ card }) => {
           <BookOpen className="h-4 w-4" />
           Overview
         </Button>
-        {hasDemo ? (
+        {!overviewOnly && (hasDemo ? (
           <Button onClick={() => navigate(`/demo/${card.id}`)} className="flex-1 gap-1">
             <Play className="h-4 w-4" />
             Demo
@@ -130,7 +133,7 @@ const MethodCard: React.FC<MethodCardProps> = ({ card }) => {
             <BookOpen className="h-4 w-4" />
             Guides
           </Button>
-        )}
+        ))}
       </CardFooter>
     </Card>
   );
@@ -186,53 +189,7 @@ const HomePage: React.FC = () => {
               Pre-built Authorize.net integrations for ecommerce platforms and headless commerce frameworks.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-              <Card className="border-primary/20 flex flex-col">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 flex-wrap">
-                    <Package className="h-5 w-5 text-primary shrink-0" />
-                    <span>Medusa Commerce</span>
-                    <Badge variant="outline" className="gap-1 shrink-0 text-xs bg-primary/10 text-primary border-primary/30">
-                      Headless
-                    </Badge>
-                  </CardTitle>
-                  <CardDescription className="mt-2">
-                    Authorize.net payment provider plugin for Medusa v2. Handles charge, capture, refund, and
-                    cancel through the Medusa payment module system using the XML/JSON API.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4 flex-1">
-                  <div>
-                    <h4 className="font-medium mb-2">Key Features:</h4>
-                    <ul className="text-sm text-muted-foreground space-y-1">
-                      <li>• Medusa v2 payment provider plugin</li>
-                      <li>• authorize, capture, refund, cancel lifecycle</li>
-                      <li>• XML/JSON API (createTransactionRequest)</li>
-                      <li>• REST Webhooks for authoritative fulfillment</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="font-medium mb-2">Best For:</h4>
-                    <ul className="text-sm text-muted-foreground space-y-1">
-                      <li>• Headless commerce storefronts on Medusa</li>
-                      <li>• Teams using Medusa's modular payment system</li>
-                    </ul>
-                  </div>
-                </CardContent>
-                <CardFooter className="flex gap-1 flex-wrap">
-                  <Button asChild variant="outline" className="flex-1 gap-1">
-                    <Link to="/overview/xmlJsonApi">
-                      <BookOpen className="h-4 w-4" />
-                      XML/JSON API
-                    </Link>
-                  </Button>
-                  <Button asChild variant="secondary" className="flex-1 gap-1">
-                    <Link to="/overview/restApi">
-                      <BookOpen className="h-4 w-4" />
-                      REST / Webhooks
-                    </Link>
-                  </Button>
-                </CardFooter>
-              </Card>
+              {isvCards.map(card => <MethodCard key={card.id} card={card} overviewOnly />)}
             </div>
           </TabsContent>
         </Tabs>

@@ -11,6 +11,7 @@ import { xmlJsonApiMethod } from './methods/xmlJsonApi';
 import { soapApiMethod } from './methods/soapApi';
 import { restApiMethod } from './methods/restApi';
 import { nvpApiMethod } from './methods/nvpApi';
+import { medusaMethod } from './methods/medusa';
 import { methodContent } from '../content';
 import { referenceFamilyById, methodReferenceFamilyIds } from '../content/reference';
 import { parseApiExamplesFromMarkdown } from '../lib/markdownParser';
@@ -32,6 +33,7 @@ export const methods = [
   { id: 'soapApi', name: 'SOAP API' },
   { id: 'restApi', name: 'REST / Webhooks' },
   { id: 'nvpApi', name: 'AIM / NVP API' },
+  { id: 'medusa', name: 'Medusa Commerce' },
 ];
 
 // Build comparison cards from MethodData for single source of truth (only one declaration)
@@ -84,6 +86,8 @@ export async function loadMethodModule(name: string) {
       case 'nvpapi':
       case 'nvpApi':
         return { nvpApiMethod } as any;
+      case 'medusa':
+        return { medusaMethod } as any;
       default:
         // No dynamic fallback to avoid bundling the same method modules both
         // statically and dynamically. If you add method modules beyond the
@@ -220,6 +224,7 @@ export const methodData: Record<string, MethodData> = {
   soapApi: soapApiMethod,
   restApi: restApiMethod,
   nvpApi: nvpApiMethod,
+  medusa: medusaMethod,
 };
 
 // Build comparison cards from MethodData for single source of truth

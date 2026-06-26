@@ -6,7 +6,7 @@ import guide04 from '../reference/anet-api/04-examples.md?raw';
 import guide05 from '../reference/anet-api/05-troubleshooting.md?raw';
 
 export const xmlJsonApiContent = {
-  apiExamples: [] as string[],
+  apiExamples: [guide04],
   aiPrompt: '',
   aiSpecs: '',
   aiPrompts: [] as string[],

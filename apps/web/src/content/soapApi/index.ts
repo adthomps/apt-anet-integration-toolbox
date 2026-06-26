@@ -6,7 +6,7 @@ import guide04 from '../reference/soap-api/04-examples.md?raw';
 import guide05 from '../reference/soap-api/05-troubleshooting.md?raw';
 
 export const soapApiContent = {
-  apiExamples: [] as string[],
+  apiExamples: [guide04],
   aiPrompt: '',
   aiSpecs: '',
   aiPrompts: [] as string[],

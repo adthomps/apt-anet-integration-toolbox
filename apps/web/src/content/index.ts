@@ -11,6 +11,7 @@ import { xmlJsonApiContent } from './xmlJsonApi';
 import { soapApiContent } from './soapApi';
 import { restApiContent } from './restApi';
 import { nvpApiContent } from './nvpApi';
+import { medusaContent } from './medusa';
 
 export interface MethodContent {
   apiExamples: string[] | Record<string, string>;
@@ -34,6 +35,7 @@ export const methodContent: Record<string, MethodContent> = {
   soapApi: soapApiContent,
   restApi: restApiContent,
   nvpApi: nvpApiContent,
+  medusa: medusaContent,
 };
 
 // Re-export individual method content
@@ -49,3 +51,4 @@ export { xmlJsonApiContent } from './xmlJsonApi';
 export { soapApiContent } from './soapApi';
 export { restApiContent } from './restApi';
 export { nvpApiContent } from './nvpApi';
+export { medusaContent } from './medusa';
