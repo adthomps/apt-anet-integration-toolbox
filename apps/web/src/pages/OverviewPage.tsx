@@ -134,7 +134,7 @@ const OverviewPage: React.FC = () => {
               <span className="text-sm font-medium text-muted-foreground">Supports:</span>
               <div className="flex gap-2 flex-wrap">
                 {data.integrationArchitecture.supports.map(item => (
-                  <Badge key={item} variant="outline" className={`text-xs ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}>
+                  <Badge key={item} variant="outline" className={`text-xs ${badgeClass}`}>
                     {item}
                   </Badge>
                 ))}

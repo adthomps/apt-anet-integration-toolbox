@@ -47,7 +47,7 @@ const MatrixTable: React.FC<TableProps> = ({ cols }) => {
   const renderCell = (row: MatrixRow, colKey: string) => (
     <td
       key={colKey}
-      className="px-3 py-2 border-b border-border text-muted-foreground align-top text-sm"
+      className="px-3 py-2 border-b border-border text-muted-foreground align-top text-sm leading-snug"
     >
       {row[colKey] ?? '—'}
     </td>
@@ -55,16 +55,16 @@ const MatrixTable: React.FC<TableProps> = ({ cols }) => {
 
   return (
     <div className="w-full overflow-x-auto rounded-lg border border-border">
-      <table className="min-w-full bg-background">
-        <thead className="bg-muted sticky top-0 z-20">
+      <table className="w-full bg-background table-fixed">
+        <thead className="bg-muted">
           <tr>
-            <th className="px-3 py-2 font-semibold text-primary border-b border-border text-left whitespace-nowrap sticky left-0 bg-muted z-30 min-w-[180px]">
+            <th className="px-3 py-2 font-semibold text-primary border-b border-border text-left sticky left-0 bg-muted z-10 w-[200px]">
               Feature
             </th>
             {cols.map((col) => (
               <th
                 key={col.key}
-                className="px-3 py-2 font-semibold text-primary border-b border-border text-left whitespace-nowrap min-w-[160px] text-sm"
+                className="px-3 py-2 font-semibold text-primary border-b border-border text-left text-sm"
               >
                 {col.label}
               </th>
@@ -74,7 +74,7 @@ const MatrixTable: React.FC<TableProps> = ({ cols }) => {
         <tbody>
           {rows.map((row) => (
             <tr key={row.feature} className="even:bg-muted/30 hover:bg-primary/10 transition-colors">
-              <td className="px-3 py-2 border-b border-border font-medium text-foreground whitespace-nowrap align-top text-sm sticky left-0 bg-background z-10 min-w-[180px]">
+              <td className="px-3 py-2 border-b border-border font-medium text-foreground align-top text-sm sticky left-0 bg-background z-10 w-[200px]">
                 {row.feature}
               </td>
               {cols.map((col) => renderCell(row, col.key))}
@@ -99,10 +99,10 @@ const TableSection: React.FC<SectionProps & { children: React.ReactNode }> = ({
   title, description, badge, badgeClass = 'bg-primary/10 text-primary border-primary/20', children,
 }) => (
   <div className="space-y-3">
-    <div className="flex items-center gap-3 flex-wrap">
-      <h3 className="text-base font-semibold text-foreground">{title}</h3>
+    <div className="flex items-center gap-2 flex-wrap">
+      <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{title}</h3>
       {badge && (
-        <span className={`text-xs font-medium px-2 py-0.5 rounded border ${badgeClass}`}>{badge}</span>
+        <span className={`text-xs font-medium px-2 py-0.5 rounded-full border ${badgeClass}`}>{badge}</span>
       )}
     </div>
     <p className="text-sm text-muted-foreground">{description}</p>

@@ -20,17 +20,16 @@ const FeatureMatrixPage: React.FC = () => {
     }
   };
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-accent/5 p-4">
-      <div className="w-full">
-        <div className="flex items-center gap-2 mb-4 max-w-7xl mx-auto">
-          <Button variant="ghost" size="sm" onClick={handleBack} className="px-2">
-            <ArrowLeft className="h-4 w-4 mr-1" />
+    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-accent/5 p-6">
+      <div className="max-w-5xl mx-auto space-y-6">
+        <div className="flex items-center gap-2 -ml-2">
+          <Button variant="ghost" size="sm" onClick={handleBack} className="gap-1">
+            <ArrowLeft className="h-4 w-4" />
             Back
           </Button>
-          <span className="text-lg font-semibold text-primary/80">Feature Matrix</span>
         </div>
         <Card className="border-primary/20 shadow-md">
-          <CardContent className="p-4">
+          <CardContent className="p-6">
             <FeatureMatrixTable />
           </CardContent>
         </Card>
