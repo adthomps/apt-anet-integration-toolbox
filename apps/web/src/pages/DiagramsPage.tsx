@@ -17,7 +17,7 @@ const DiagramsPage: React.FC = () => {
   const isSaqA = method?.badge?.type === 'saq-a';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-accent/5 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-primary/5 p-6">
       <div className="max-w-5xl mx-auto space-y-6">
         <MethodTopNav activeTab="diagrams" />
 

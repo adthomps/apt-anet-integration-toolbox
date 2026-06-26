@@ -13,7 +13,7 @@ const OrderDetails: React.FC = () => {
   const handleCopy = () => {};
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-accent/5 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-primary/5 p-6">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
