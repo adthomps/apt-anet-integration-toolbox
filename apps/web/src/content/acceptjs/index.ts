@@ -12,6 +12,10 @@ import projectAssistant from './ai-prompts/01-project-assistant.md?raw';
 import jumpstartAddon from './ai-prompts/02-jumpstart-addon.md?raw';
 import troubleshooter from './ai-prompts/03-troubleshooter.md?raw';
 
+// Audience guides (registered from other/)
+import guideMerchant from './other/merchant.md?raw';
+import guideDeveloper from './other/developer.md?raw';
+
 // Guides - raw markdown imports
 import guideOverview from './guides/01-overview.md?raw';
 import guideQuickstart from './guides/02-quickstart.md?raw';
@@ -30,6 +34,6 @@ export const acceptjsContent = {
   aiPrompt: projectAssistant,
   aiSpecs: jumpstartAddon,
   aiPrompts: [projectAssistant, jumpstartAddon, troubleshooter],
-  guides: [guideOverview, guideQuickstart, guideImplementation, guideTesting, guideSecurity, guideErrors, guideFaqs, guideApiReference],
+  guides: [guideMerchant, guideDeveloper, guideOverview, guideQuickstart, guideImplementation, guideTesting, guideSecurity, guideErrors, guideFaqs, guideApiReference],
   diagrams: [diagramIntegrationFlow],
 };

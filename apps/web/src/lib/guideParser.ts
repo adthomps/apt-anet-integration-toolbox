@@ -3,10 +3,34 @@
  * Preserves raw markdown for full rendering.
  */
 
+export type GuideCategory = 'audience' | 'technical' | 'operations';
+
+/** Strip YAML front-matter and return { body, frontMatter } */
+function splitFrontMatter(markdown: string): { body: string; type?: string } {
+  const fm = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!fm) return { body: markdown };
+  const typeMatch = fm[1].match(/^type:\s*["']?(\w+)["']?/m);
+  return { body: markdown.slice(fm[0].length), type: typeMatch?.[1] };
+}
+
+/** Infer category from YAML type field or guide title. */
+function inferCategory(title: string, fmType?: string): GuideCategory {
+  const type = (fmType ?? '').toLowerCase();
+  const t = title.toLowerCase();
+  const audienceTypes = ['merchant', 'user', 'business', 'bank', 'partner', 'acquirer', 'stakeholder'];
+  const operationsTypes = ['operations', 'launch', 'checklist', 'support', 'monitoring'];
+  if (audienceTypes.some(k => type === k)) return 'audience';
+  if (operationsTypes.some(k => type === k)) return 'operations';
+  if (/merchant|user guide|business guide|bank|acquirer|partner guide|stakeholder/.test(t)) return 'audience';
+  if (/troubleshoot|faq|faqs|errors?|operations|launch readiness|checklist|support|monitoring/.test(t)) return 'operations';
+  return 'technical';
+}
+
 export interface ParsedGuide {
   title: string;
   description: string;
   rawMarkdown: string; // Full raw markdown content for rendering
+  category: GuideCategory;
   sections?: {
     whenToUse?: string[];
     whatYouMustDo?: string[];
@@ -53,7 +77,9 @@ function getContentAfterTitle(markdown: string): string {
 /**
  * Parse a single markdown file into a guide object.
  */
-export function parseGuideMarkdown(markdown: string): ParsedGuide {
+export function parseGuideMarkdown(raw: string): ParsedGuide {
+  const { body: stripped, type: fmType } = splitFrontMatter(raw);
+  const markdown = stripped;
   const lines = markdown.trim().split('\n');
   
   // Extract title (first # heading)
@@ -157,6 +183,7 @@ export function parseGuideMarkdown(markdown: string): ParsedGuide {
     title,
     description,
     rawMarkdown,
+    category: inferCategory(title, fmType),
     sections: Object.keys(sections).length > 0 ? sections : undefined,
   };
 }
