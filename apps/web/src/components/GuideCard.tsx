@@ -12,7 +12,7 @@ interface GuideCardProps {
 }
 
 const GuideCard: React.FC<GuideCardProps> = ({ guide, stepNumber, isLast }) => {
-  const [expanded, setExpanded] = useState(stepNumber === 1); // First guide expanded by default
+  const [expanded, setExpanded] = useState(false);
   const hasContent = guide.rawMarkdown && guide.rawMarkdown.trim().length > 0;
   const isPlaceholder = guide.rawMarkdown?.trim() === 'Content coming soon.';
 

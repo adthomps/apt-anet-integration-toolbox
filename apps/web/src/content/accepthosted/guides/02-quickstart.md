@@ -4,6 +4,9 @@ type: "technical"
 
 # Accept Hosted – Quickstart (15-Minute Success)
 
+Get Accept Hosted running in sandbox in 15 minutes: request a form token, host the iFrameCommunicator page, embed the form, handle `transactResponse`, and verify the transaction server-side.
+
+
 ## Prerequisites
 
 - Authorize.net sandbox account

@@ -1,5 +1,8 @@
 # Accept Hosted – Testing
 
+How to test Accept Hosted in sandbox — sandbox test cards, AVS trigger values, iFrameCommunicator verification, and common configuration issues that cause blank or broken forms.
+
+
 ## Sandbox URLs
 https://test.authorize.net/payment/payment
 

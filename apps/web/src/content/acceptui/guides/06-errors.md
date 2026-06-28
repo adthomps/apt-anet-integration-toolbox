@@ -1,5 +1,8 @@
 # AcceptUI – Common Mistakes and Error Handling
 
+Reference for AcceptUI error codes returned in `responseHandler`, common integration mistakes, AVS/ZIP decline scenarios, and debugging the hosted popup.
+
+
 ## 1) Using the wrong script URL
 - Sandbox: `https://jstest.authorize.net/v3/AcceptUI.js`
 - Prod: `https://js.authorize.net/v3/AcceptUI.js` 

@@ -4,6 +4,9 @@ type: "technical"
 
 # Accept Customer – Implementation Details
 
+Full implementation reference: profile and payment profile data model, all CIM create/update/delete patterns, hosted profile page settings, action URLs, validation modes, and GDPR data lifecycle.
+
+
 ## Profile Data Model
 
 ```

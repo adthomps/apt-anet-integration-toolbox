@@ -4,6 +4,9 @@ type: "technical"
 
 # Migrating to Accept UI
 
+Migration paths to AcceptUI v3 from SIM, AIM/DPM, AcceptUI v2, and AcceptUI v1 — with side-by-side code comparisons showing what changes and what stays the same.
+
+
 ## Who This Guide Is For
 
 Developers migrating from:

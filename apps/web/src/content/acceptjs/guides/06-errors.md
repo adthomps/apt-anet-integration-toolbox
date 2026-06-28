@@ -1,5 +1,8 @@
 # Accept.js – Common Mistakes and Error Handling
 
+Reference for `dispatchData` error codes (E_WC_*), tokenization failure patterns, common integration mistakes, and how to surface clear messages to users.
+
+
 ## 1) Wrong environment (script or credentials)
 Sandbox vs production mismatches are the top cause of “invalid authentication values” errors.
 

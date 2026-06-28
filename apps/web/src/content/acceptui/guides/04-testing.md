@@ -1,5 +1,8 @@
 # AcceptUI – Testing
 
+How to test AcceptUI integrations in sandbox — triggering the hosted popup, test card and eCheck values, AVS/CVV scenarios, and common sandbox-specific issues.
+
+
 ## Environment correctness
 - Sandbox uses `jstest.authorize.net` and sandbox credentials
 - Production uses `js.authorize.net` and production credentials

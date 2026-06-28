@@ -9,6 +9,9 @@ draft: false
 
 # Merchant Guide — Accept Customer (CIM)
 
+Business-level overview of Accept Customer (CIM): what stored profiles enable, subscription and one-click checkout use cases, Account Updater, GDPR deletion, and compliance posture.
+
+
 ## What It Is
 
 Accept Customer, powered by Authorize.net's Customer Information Manager (CIM), lets you securely store customer payment methods and addresses on Authorize.net's servers. Instead of customers re-entering card details on every purchase, you store a token and charge it whenever needed.

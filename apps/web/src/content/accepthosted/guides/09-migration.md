@@ -4,6 +4,9 @@ type: "technical"
 
 # Migrating to Accept Hosted
 
+Migration paths to Accept Hosted from SIM (HMAC-MD5 fingerprint → token, relay URL → iFrameCommunicator), AIM, and DPM — with rollback guidance and post-migration testing steps.
+
+
 ## Who This Guide Is For
 
 Merchants currently using SIM (Server Integration Method), AIM (Advanced Integration Method), or DPM (Direct Post Method) who want to modernize their payment integration and reduce PCI scope.

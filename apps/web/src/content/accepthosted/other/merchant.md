@@ -9,6 +9,9 @@ draft: false
 
 # Merchant Guide — Accept Hosted
 
+Business-level overview of Accept Hosted: what it is, why it reduces PCI burden to SAQ A, how the payment flow works non-technically, card type support, and next steps for your team.
+
+
 ## What It Is
 
 Accept Hosted is Authorize.net's fully managed checkout solution. Authorize.net handles the entire payment form — your customers enter card details on Authorize.net's servers, not yours. You never see raw card data.

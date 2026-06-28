@@ -1,5 +1,8 @@
 # Accept.js – Testing
 
+How to test Accept.js integrations in sandbox — test card numbers, eCheck routing numbers, AVS/CVV trigger values, and common test-specific gotchas to watch for.
+
+
 ## Environment correctness (most common failure)
 - Sandbox library: `https://jstest.authorize.net/v1/Accept.js`
 - Production library: `https://js.authorize.net/v1/Accept.js`

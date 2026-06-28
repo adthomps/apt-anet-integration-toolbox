@@ -1,5 +1,8 @@
 # AcceptUI – Security
 
+Security and PCI compliance for AcceptUI: SAQ A scope, Public Client Key handling, Content Security Policy headers required for the hosted iframe, and what not to log.
+
+
 ## What AcceptUI protects you from
 - Your site does not receive card number/exp/cvv fields (hosted form collects them) 
 

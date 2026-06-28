@@ -1,5 +1,8 @@
 # Accept.js – Security
 
+Security requirements and PCI-scope implications for Accept.js: what SAQ A-EP means in practice, client-key handling, nonce reuse prevention, and HTTPS requirements.
+
+
 ## Non-negotiables
 - Serve checkout pages over HTTPS.
 - Do not log or persist raw payment fields.

@@ -9,6 +9,9 @@ draft: false
 
 # Developer Guide — Accept Hosted
 
+Technical integration reference for Accept Hosted: architecture summary, environment URLs, token request with all `hostedPaymentSettings`, iFrameCommunicator code, message events, response verification, and common pitfalls.
+
+
 ## Architecture Summary
 
 Accept Hosted uses a server-side token exchange to load a fully hosted payment form. Your server requests a `formToken` via `getHostedPaymentPageRequest`, passes it to the browser, and the browser POSTs it to Authorize.net's payment URL to render the form. Card data never touches your server.

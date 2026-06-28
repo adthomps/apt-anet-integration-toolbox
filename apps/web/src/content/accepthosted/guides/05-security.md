@@ -1,5 +1,8 @@
 # Accept Hosted – Security Considerations
 
+Security requirements for Accept Hosted: SAQ A scope, iFrameCommunicator HTTPS and same-domain requirements, token handling rules, and webhook verification.
+
+
 ## Non-Negotiables
 - Never attempt to intercept card or bank data
 - Always use HTTPS

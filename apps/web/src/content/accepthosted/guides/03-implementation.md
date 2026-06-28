@@ -4,6 +4,9 @@ type: "technical"
 
 # Accept Hosted – Implementation Details
 
+Full implementation reference: all `hostedPaymentSettings` options, iFrame vs redirect display modes, message events, CIM integration, and token security rules.
+
+
 ## Token Generation
 
 The form token is obtained via `getHostedPaymentPageRequest` and is valid for 15 minutes. Always request it immediately before displaying the form — do not cache tokens.

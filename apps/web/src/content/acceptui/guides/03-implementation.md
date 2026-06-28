@@ -4,6 +4,9 @@ type: "technical"
 
 # Accept UI – Implementation Details
 
+Full implementation reference for AcceptUI v3: `data-*` attribute contract, `responseHandler` shape, server-side `createTransactionRequest` with `opaqueData`, eCheck config, error codes, and CSP.
+
+
 ## How It Works
 
 Accept UI v3 uses a hosted iframe popup triggered by a button with `class="AcceptUI"`. When clicked, AcceptUI.js launches a secure iframe hosted on Authorize.net's servers. The customer enters card data inside the hosted iframe — it never passes through your page's JavaScript. After tokenization, the configured `responseHandler` function receives `opaqueData` containing a one-time-use nonce.

@@ -1,5 +1,8 @@
 # High-Level Upgrade Outline: SIM to Accept Hosted
 
+High-level outline for migrating from SIM to Accept Hosted — covering what changes (HMAC fingerprint → token, relay URL → iFrameCommunicator), what to preserve, and how to validate after cutover.
+
+
 ## 1. Assessment & Planning
 - **Review Current SIM Implementation**
   - Identify all SIM endpoints, fingerprint logic, Silent Post handling, and relay response usage.

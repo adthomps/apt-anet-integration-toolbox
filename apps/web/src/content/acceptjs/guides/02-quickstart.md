@@ -1,5 +1,8 @@
 # Accept.js – Quickstart
 
+Get Accept.js running end-to-end in under 15 minutes: load the library, collect card or bank data, call `dispatchData`, and process the returned `opaqueData` nonce from your server.
+
+
 ## Prereqs
 - API Login ID (used client-side for tokenization auth)
 - Public Client Key (used client-side)

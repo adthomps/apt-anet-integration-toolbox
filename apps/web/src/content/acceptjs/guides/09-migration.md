@@ -4,6 +4,9 @@ type: "technical"
 
 # Migrating to Accept.js
 
+Step-by-step migration paths from AIM, DPM, and SIM to Accept.js, plus the one-line CDN change needed to upgrade from Accept.js v1 to v2.
+
+
 ## Who This Guide Is For
 
 Developers migrating from:

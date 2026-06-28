@@ -9,6 +9,9 @@ draft: false
 
 # Developer Guide — Accept Customer (CIM)
 
+Technical integration reference for Accept Customer (CIM): profile data model, `createCustomerProfileRequest` with `opaqueData`, `getHostedProfilePageRequest` settings, iFrame messages, and common pitfalls.
+
+
 ## Architecture Summary
 
 Accept Customer (CIM) is a two-layer system:

@@ -1,5 +1,8 @@
 # Accept.js – FAQ
 
+Answers to common Accept.js questions covering nonce TTL, eCheck support, browser compatibility, duplicate-nonce prevention, and sandbox vs production differences.
+
+
 ## Does Accept.js support both cards and eCheck?
 Yes. Accept.js can tokenize cardData or bankData and return opaqueData.
 

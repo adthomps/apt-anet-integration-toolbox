@@ -1,5 +1,8 @@
 # Accept.js – Implementation Details
 
+Covers the full Accept.js integration contract: `dispatchData` call shape, `cardData` vs `bankData` objects, response handling, environment switching, and CSP requirements.
+
+
 ## Client credentials
 - `apiLoginID` and `clientKey` are used in the browser to request tokenization.
 - `transactionKey` stays server-side.
