@@ -30,9 +30,6 @@ Core rule: only `opaqueData` (the Accept.js nonce) is sent to your backend — P
 Security baseline (summary): TLS everywhere, strict CSP for Accept.js script, no PAN/CVV logging, backend-side amount verification, and idempotency for transaction requests.
 
 ## Implementation Walkthrough
-
-<a id="implementation-walkthrough"></a>
-
 ### 1) Payment Form (HTML example)
 
 ```html
@@ -124,9 +121,6 @@ await fetch('/api/payments/authorize', {
 ```
 
 ## Error Handling Strategy
-
-<a id="error-handling-strategy"></a>
-
 Errors occur in two places:
 - Tokenization (Accept.js)
 - Transaction processing (backend / gateway)
@@ -175,9 +169,6 @@ Mapping principles
 - Timeouts/network errors often are
 
 ## Tiny QA / Support Test Harness
-
-<a id="tiny-qa-support-test-harness"></a>
-
 Purpose
 
 A standalone HTML page to:
@@ -550,9 +541,6 @@ Quick isolation:
 A repeatable artifact Support can attach to escalations (“here's the correlation id + tokenization code”)
 
 ## CSP Considerations
-
-<a id="csp-considerations"></a>
-
 Minimum CSP allowance:
 
 ```text
@@ -562,9 +550,6 @@ script-src 'self' https://jstest.authorize.net https://js.authorize.net;
 If Accept.js fails silently, CSP is often the cause.
 
 ## Production Checklist
-
-<a id="production-checklist"></a>
-
 - Correct Accept.js script per environment
 - Client uses only `apiLoginID` + `clientKey`
 - Backend uses `transactionKey` only
