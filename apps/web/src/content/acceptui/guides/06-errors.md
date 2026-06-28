@@ -2,16 +2,16 @@
 
 ## 1) Using the wrong script URL
 - Sandbox: `https://jstest.authorize.net/v3/AcceptUI.js`
-- Prod: `https://js.authorize.net/v3/AcceptUI.js` fileciteturn2file0
+- Prod: `https://js.authorize.net/v3/AcceptUI.js` 
 
 ## 2) Loading AcceptUI.js before the button exists
-AcceptUI must load after the AcceptUI button is defined in the DOM. fileciteturn2file0
+AcceptUI must load after the AcceptUI button is defined in the DOM. 
 
 ## 3) Not serving your page over HTTPS
-Accept.js requires HTTPS. fileciteturn2file0
+Accept.js requires HTTPS. 
 
 ## 4) Missing required fields / bad auth data
-Common Accept.js/AcceptUI error codes include: fileciteturn2file0
+Common Accept.js/AcceptUI error codes include: 
 - E_WC_01 (library not loaded from CDN)
 - E_WC_02 (HTTPS required)
 - E_WC_04 (missing mandatory fields)
@@ -19,4 +19,4 @@ Common Accept.js/AcceptUI error codes include: fileciteturn2file0
 - E_WC_21 (invalid authentication values)
 
 ## 5) Forgetting server-side transaction creation
-AcceptUI only returns a nonce. You still must call createTransactionRequest (or ARB/CIM flows) using opaqueData. fileciteturn2file0
+AcceptUI only returns a nonce. You still must call createTransactionRequest (or ARB/CIM flows) using opaqueData. 

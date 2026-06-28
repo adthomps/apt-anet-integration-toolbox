@@ -7,7 +7,7 @@
 
 ## Iframe-Specific Requirements
 - iframe communicator must be hosted on the same domain
-- communicator URL must use HTTPS :contentReference[oaicite:7]{index=7}
+- communicator URL must use HTTPS
 
 ## Recommended Enhancements
 - Enable Webhooks for transaction status

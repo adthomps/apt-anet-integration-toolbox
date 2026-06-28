@@ -12,4 +12,4 @@ https://test.authorize.net/payment/payment
 
 ## Sandbox Gotchas
 - Required fields configured in the Merchant Interface can override your API payload
-- Declines are displayed inline to the customer :contentReference[oaicite:5]{index=5}
+- Declines are displayed inline to the customer

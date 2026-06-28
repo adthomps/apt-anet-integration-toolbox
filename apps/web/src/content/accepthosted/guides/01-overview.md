@@ -1,6 +1,6 @@
 # Accept Hosted – Overview
 
-Accept Hosted is a mobile-optimized payment form hosted by Authorize.net that allows merchants to accept payments while maintaining **SAQ-A PCI compliance** :contentReference[oaicite:1]{index=1}.
+Accept Hosted is a mobile-optimized payment form hosted by Authorize.net that allows merchants to accept payments while maintaining **SAQ-A PCI compliance**.
 
 ## When to Use Accept Hosted
 Use Accept Hosted if you want:

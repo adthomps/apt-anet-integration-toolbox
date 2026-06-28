@@ -3,14 +3,14 @@
 ## Environment correctness
 - Sandbox uses `jstest.authorize.net` and sandbox credentials
 - Production uses `js.authorize.net` and production credentials
-Mixing these causes auth failures (common). fileciteturn2file0
+Mixing these causes auth failures (common). 
 
 ## Tests to run
 - Successful tokenization (Ok)
-- Tokenization errors (Error) and error-code display fileciteturn2file0
-- Nonce usage before expiration (~15 minutes) fileciteturn2file0
+- Tokenization errors (Error) and error-code display 
+- Nonce usage before expiration (~15 minutes) 
 - createTransactionRequest success/failure using opaqueData
-- AVS ZIP precedence test (ZIP in nonce vs ZIP in API call) fileciteturn2file0
+- AVS ZIP precedence test (ZIP in nonce vs ZIP in API call) 
 - Bank-account toggle if enabled
 
 ## Debug tip

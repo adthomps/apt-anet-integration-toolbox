@@ -1,12 +1,12 @@
 # AcceptUI – Security
 
 ## What AcceptUI protects you from
-- Your site does not receive card number/exp/cvv fields (hosted form collects them) fileciteturn2file0
+- Your site does not receive card number/exp/cvv fields (hosted form collects them) 
 
 ## What you must still do
 - Keep API Login ID + Transaction Key on the server only
-- Public Client Key can be safely embedded client-side (it cannot initiate transactions) fileciteturn2file0
-- Use HTTPS everywhere fileciteturn2file0
+- Public Client Key can be safely embedded client-side (it cannot initiate transactions) 
+- Use HTTPS everywhere 
 - Ensure your server validates amounts/order IDs and uses the nonce only once
 
 ## Logging/telemetry guardrails
