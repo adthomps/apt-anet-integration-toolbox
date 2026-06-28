@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import TestInfoCard from './TestInfoCard';
+import DemoEnvironmentBanner from './DemoEnvironmentBanner';
 import { AUTHORIZE_NET_TEST_CARDS, AUTHORIZE_NET_TEST_ACH, AUTHORIZE_NET_SCENARIO_NOTES } from './testInfoData';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -437,53 +438,15 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
           </div>
         )}
 
-        {/* Debug mode and gateway environment selection */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Card className="border-primary/20 bg-gradient-card shadow-card">
-            <CardHeader>
-              <CardTitle className="text-sm flex items-center gap-2">Debug Mode</CardTitle>
-              <CardDescription className="text-xs">Toggle debug panels for this demo</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2">
-                  <Switch id="debug-mode" checked={debugMode} onCheckedChange={setDebugMode} />
-                  <Label htmlFor="debug-mode" className="flex items-center gap-2 cursor-pointer">
-                    <Code className="h-4 w-4 text-primary" />
-                    Debug Mode - View API request/response details
-                  </Label>
-                </div>
-                {debugMode && <Badge variant="outline">Debug Mode Active</Badge>}
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-primary/20 bg-gradient-card shadow-card">
-            <CardHeader>
-              <CardTitle className="text-sm flex items-center gap-2">Gateway Environment</CardTitle>
-              <CardDescription className="text-xs">Select one of four environment options</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-3">
-                  <Label htmlFor="accepthosted-gateway-selection" className="text-sm">Environment</Label>
-                  <Badge variant="outline">{gatewaySelectionLabel}</Badge>
-                </div>
-                <Select value={gatewaySelection} onValueChange={(value) => setGatewaySelection(value as GatewaySelection)}>
-                  <SelectTrigger id="accepthosted-gateway-selection">
-                    <SelectValue placeholder="Select environment" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="sandbox-general">Sandbox - General</SelectItem>
-                    <SelectItem value="sandbox-vap">Sandbox - VAP</SelectItem>
-                    <SelectItem value="production-general">Production - General</SelectItem>
-                    <SelectItem value="production-vap">Production - VAP</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        {/* Environment banner — sandbox/production selector + debug toggle */}
+        <DemoEnvironmentBanner
+          gatewaySelection={gatewaySelection}
+          gatewaySelectionLabel={gatewaySelectionLabel}
+          environmentName={environmentName}
+          setGatewaySelection={setGatewaySelection}
+          debugMode={debugMode}
+          onDebugModeChange={setDebugMode}
+        />
 
         {/* Display Method Selector */}
         <Card className="border-primary/20 bg-gradient-card shadow-card">
@@ -1025,13 +988,8 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
           </Card>
         </div>
 
-        {/* Testing Information */}
-        <TestInfoCard
-          sandboxInfo="Use these test cards and ACH info in sandbox mode."
-          testCards={AUTHORIZE_NET_TEST_CARDS}
-          testACH={AUTHORIZE_NET_TEST_ACH}
-          additionalScenarios={AUTHORIZE_NET_SCENARIO_NOTES}
-        />
+        {/* Test data — sandbox only */}
+        {environmentName === 'sandbox' && <TestInfoCard />}
 
         {/* Embedded iFrame Display */}
         {showIframe && generatedToken && (

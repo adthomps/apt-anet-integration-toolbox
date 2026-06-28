@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import TestInfoCard from './TestInfoCard';
+import DemoEnvironmentBanner from './DemoEnvironmentBanner';
 import { AUTHORIZE_NET_TEST_CARDS, AUTHORIZE_NET_TEST_ACH, AUTHORIZE_NET_SCENARIO_NOTES } from './testInfoData';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -408,43 +409,15 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 						 </div>
 					 </div>
 				 )}
-				{/* Debug mode and gateway environment selection */}
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-					<Card className="border-primary/20 bg-gradient-card shadow-card">
-						<CardHeader><CardTitle className="text-sm flex items-center gap-2">Debug Mode</CardTitle><CardDescription className="text-xs">Toggle debug panels for this demo</CardDescription></CardHeader>
-						<CardContent>
-							<div className="flex items-center justify-between">
-								<div className="flex items-center space-x-2">
-									<Switch id="debug-mode" checked={debugMode} onCheckedChange={setDebugMode} />
-									<Label htmlFor="debug-mode" className="flex items-center gap-2 cursor-pointer"><Code className="h-4 w-4 text-primary" />Debug Mode - View API request/response details</Label>
-								</div>
-								{debugMode && <Badge variant="outline">Debug Mode Active</Badge>}
-							</div>
-						</CardContent>
-					</Card>
-					<Card className="border-primary/20 bg-gradient-card shadow-card">
-						<CardHeader><CardTitle className="text-sm flex items-center gap-2">Gateway Environment</CardTitle><CardDescription className="text-xs">Select one of four environment options</CardDescription></CardHeader>
-						<CardContent>
-							<div className="space-y-2">
-								<div className="flex items-center justify-between gap-3">
-									<Label htmlFor="acceptjs-gateway-selection" className="text-sm">Environment</Label>
-									<Badge variant="outline">{gatewaySelectionLabel}</Badge>
-								</div>
-								<Select value={gatewaySelection} onValueChange={(value) => setGatewaySelection(value as GatewaySelection)}>
-									<SelectTrigger id="acceptjs-gateway-selection">
-										<SelectValue placeholder="Select environment" />
-									</SelectTrigger>
-									<SelectContent>
-										<SelectItem value="sandbox-general">Sandbox - General</SelectItem>
-										<SelectItem value="sandbox-vap">Sandbox - VAP</SelectItem>
-										<SelectItem value="production-general">Production - General</SelectItem>
-										<SelectItem value="production-vap">Production - VAP</SelectItem>
-									</SelectContent>
-								</Select>
-							</div>
-						</CardContent>
-					</Card>
-				</div>
+				{/* Environment banner — sandbox/production selector + debug toggle */}
+				<DemoEnvironmentBanner
+					gatewaySelection={gatewaySelection}
+					gatewaySelectionLabel={gatewaySelectionLabel}
+					environmentName={environmentName}
+					setGatewaySelection={setGatewaySelection}
+					debugMode={debugMode}
+					onDebugModeChange={setDebugMode}
+				/>
 				{/* Debug Info Panel */}
 				{debugMode && debugInfo && (
 					<Collapsible open={showDebug} onOpenChange={setShowDebug}>
@@ -540,13 +513,8 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 				{paymentToken && (<Card className="shadow-card bg-gradient-card"><CardHeader><CardTitle className="flex items-center justify-between"><span className="flex items-center gap-2"><Eye className="h-5 w-5 text-muted-foreground" />Payment Token (Testing View)</span><Button variant="outline" size="sm" onClick={() => setShowTokenDetails(!showTokenDetails)}>{showTokenDetails ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}{showTokenDetails ? 'Hide' : 'Show'} Details</Button></CardTitle><CardDescription>Review the payment token before processing the transaction</CardDescription></CardHeader><CardContent className="space-y-6">{showTokenDetails && (<div className="space-y-4"><div className="grid sm:grid-cols-3 gap-4"><div className="space-y-1"><Label>Result Code</Label><Input value={paymentToken.messages?.resultCode || ''} readOnly /></div><div className="space-y-1"><Label>Message Code</Label><Input value={(paymentToken.messages?.message?.map((m: any) => m.code).join(', ')) || ''} readOnly /></div><div className="space-y-1"><Label>Message</Label><Input value={(paymentToken.messages?.message?.map((m: any) => m.text).join(' | ')) || ''} readOnly /></div></div><div className="space-y-2"><Label>Data Type (Data Descriptor)</Label><Textarea value={paymentToken.opaqueData.dataDescriptor} readOnly className="font-mono text-sm" /></div><div className="space-y-2"><Label>Payment Nonce (Data Value)</Label><Textarea value={paymentToken.opaqueData.dataValue} readOnly className="font-mono text-sm" rows={4} /></div></div>)}<Alert><ShieldCheck className="h-4 w-4" /><AlertDescription>Payment token generated successfully. This token can be used to process the payment securely without storing credit card information.</AlertDescription></Alert><Button onClick={processPayment} disabled={isProcessing} className="w-full shadow-button bg-gradient-primary" size="lg">{isProcessing ? 'Processing Payment...' : 'Process Payment'}</Button></CardContent></Card>)}
 				{/* Payment Response Display */}
 				{paymentResponse && showResponseDetails && (<PaymentResponseDisplay response={paymentResponse} onDismiss={() => { setPaymentResponse(null); setShowResponseDetails(false); setResponseType(null); }} />)}
-								{/* Testing Information */}
-								<TestInfoCard
-									sandboxInfo="Use these test cards and ACH info in sandbox mode."
-									testCards={AUTHORIZE_NET_TEST_CARDS}
-									testACH={AUTHORIZE_NET_TEST_ACH}
-									additionalScenarios={AUTHORIZE_NET_SCENARIO_NOTES}
-								/>
+				{/* Test data — sandbox only */}
+				{environmentName === 'sandbox' && <TestInfoCard />}
 			</div>
 		</div>
 	);
