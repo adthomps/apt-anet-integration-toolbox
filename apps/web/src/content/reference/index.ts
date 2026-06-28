@@ -22,7 +22,6 @@ import restImplementation from './rest-api/03-implementation.md?raw';
 import restExamples from './rest-api/04-examples.md?raw';
 import restTroubleshooting from './rest-api/05-troubleshooting.md?raw';
 
-import authOverview from './auth/01-overview.md?raw';
 import authAuthentication from './auth/02-authentication.md?raw';
 import authImplementation from './auth/03-implementation.md?raw';
 import authExamples from './auth/04-examples.md?raw';
@@ -84,7 +83,7 @@ export const referenceFamilies: ReferenceFamily[] = [
     description: 'Server-side credential, OAuth, public client key, and debug redaction guidance.',
     tags: ['Transaction Key', 'OAuth', 'Client Key', 'Secrets'],
     relatedMethods: ['acceptjs', 'acceptui', 'accepthosted', 'acceptcustomer', 'sim', 'dpm', 'invoicing'],
-    guides: [authOverview, authAuthentication, authImplementation, authExamples, authTroubleshooting],
+    guides: [authAuthentication, authImplementation, authExamples, authTroubleshooting],
   },
 ];
 

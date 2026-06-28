@@ -1,5 +1,8 @@
 # REST API Troubleshooting
 
+Diagnostic checklist for REST API and webhook integration failures: OAuth token refresh, endpoint routing, webhook signature verification, and common mistakes with merchant boarding and closure flows.
+
+
 ## Checks
 
 - Confirm OAuth scopes or partner permissions match the operation.

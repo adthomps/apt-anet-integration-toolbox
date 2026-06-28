@@ -1,5 +1,8 @@
 # Authentication Troubleshooting
 
+Diagnostic checklist for authentication failures: verifying credentials are in Worker runtime secrets, confirming correct environment suffix per request, and avoiding common mistakes like exposing Transaction Keys in debug output.
+
+
 ## Checks
 
 - Confirm credentials are set in Worker runtime variables and secrets, not only build variables.

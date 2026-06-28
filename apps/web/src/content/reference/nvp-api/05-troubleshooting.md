@@ -1,5 +1,8 @@
 # Name Value Pair API Troubleshooting
 
+Diagnostic checklist for NVP API authentication and integration failures: credential scoping, HMAC-MD5 fingerprint issues, field encoding, and common mistakes with AIM, SIM, and DPM implementations.
+
+
 ## Checks
 
 - Confirm timestamps, sequences, and hashes are generated server-side.

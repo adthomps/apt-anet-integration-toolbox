@@ -1,5 +1,8 @@
 # SOAP API Troubleshooting
 
+Diagnostic checklist for SOAP API failures: credential handling for CIM and ARB calls, duplicate profile errors (E00039), profile ID scoping, and common mistakes with subscription and reporting flows.
+
+
 ## Checks
 
 - Confirm profile IDs belong to the selected sandbox or production account.
