@@ -53,7 +53,7 @@ Only `opaqueData` is sent to your backend. PAN, expiration, and CVV never leave 
 <script src="https://js.authorize.net/v1/Accept.js"></script>
 ```
 
-#### Hard Rule
+### Hard Rule
 - Sandbox keys + sandbox script
 - Production keys + production script
 - Never mix them.
