@@ -258,6 +258,115 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
       continue;
     }
 
+    // Markdown table: collect consecutive pipe-starting lines
+    if (trimmedLine.startsWith('|')) {
+      const tableLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        tableLines.push(lines[i].trim());
+        i++;
+      }
+
+      // Parse cells from a row string
+      const parseCells = (row: string): string[] =>
+        row
+          .split('|')
+          .slice(1, -1) // drop leading/trailing empty strings
+          .map(c => c.trim());
+
+      // Identify separator row (cells are only dashes/colons)
+      const isSeparator = (row: string) =>
+        parseCells(row).every(c => /^:?-+:?$/.test(c));
+
+      // Split into header / separator / body
+      let headerRow: string[] = [];
+      const bodyRows: string[][] = [];
+      let pastSeparator = false;
+
+      for (const row of tableLines) {
+        if (!pastSeparator && isSeparator(row)) {
+          pastSeparator = true;
+          continue;
+        }
+        if (!pastSeparator) {
+          headerRow = parseCells(row);
+        } else {
+          bodyRows.push(parseCells(row));
+        }
+      }
+
+      // If no separator was found, treat first row as header anyway
+      if (!pastSeparator && tableLines.length > 0) {
+        headerRow = parseCells(tableLines[0]);
+        tableLines.slice(1).forEach(r => bodyRows.push(parseCells(r)));
+      }
+
+      elements.push(
+        <div key={key++} className="my-3 overflow-x-auto rounded-lg border border-border">
+          <table className="w-full text-sm border-collapse">
+            {headerRow.length > 0 && (
+              <thead>
+                <tr className="bg-muted/60">
+                  {headerRow.map((cell, ci) => (
+                    <th
+                      key={ci}
+                      className="px-3 py-2 text-left text-xs font-semibold text-foreground border-b border-border whitespace-nowrap"
+                    >
+                      {renderInlineMarkdown(cell)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+            )}
+            <tbody>
+              {bodyRows.map((row, ri) => (
+                <tr
+                  key={ri}
+                  className={ri % 2 === 0 ? 'bg-background' : 'bg-muted/20'}
+                >
+                  {row.map((cell, ci) => (
+                    <td
+                      key={ci}
+                      className="px-3 py-2 text-muted-foreground border-b border-border last:border-b-0 align-top"
+                    >
+                      {renderInlineMarkdown(cell)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
+
+    // Horizontal rule
+    if (trimmedLine === '---' || trimmedLine === '***' || trimmedLine === '___') {
+      elements.push(<hr key={key++} className="my-4 border-border" />);
+      i++;
+      continue;
+    }
+
+    // Blockquote: > text
+    if (trimmedLine.startsWith('> ')) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('> ')) {
+        quoteLines.push(lines[i].trim().slice(2));
+        i++;
+      }
+      elements.push(
+        <blockquote
+          key={key++}
+          className="my-2 pl-3 border-l-2 border-primary/40 text-sm text-muted-foreground italic"
+        >
+          {quoteLines.map((ql, qi) => (
+            <p key={qi}>{renderInlineMarkdown(ql)}</p>
+          ))}
+        </blockquote>
+      );
+      continue;
+    }
+
     // Regular paragraph
     elements.push(
       <p key={key++} className="my-2 text-sm text-muted-foreground">
