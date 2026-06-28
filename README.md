@@ -2,7 +2,7 @@
 
 APT-style monorepo for Authorize.net integration documentation, demos, and sandbox Worker routes.
 
-This repo applies APT principles in **Apply** mode. The canonical source is the sibling `../apt-principles` repo, matching https://github.com/adthomps/apt-principles. Local adoption records live in `docs/apt/`.
+This repo applies APT principles in **Apply** mode. The canonical source is the sibling `../apt-principles-agents` repo, matching https://github.com/adthomps/apt-principles-agents. Local adoption records live in `docs/apt/`.
 
 This repo combines the retained Accept Suite flows with hosted/legacy method references:
 
@@ -69,7 +69,7 @@ Cloudflare KV and D1 bindings are configured in `apps/worker/wrangler.toml`. Con
 - Agent rules: `AGENTS.md`
 - Latest audit report: `docs/apt/reports/2026-06-13-apt-alignment-audit.md`
 
-This repo keeps APT doctrine in `../apt-principles` and stores only project-specific adoption evidence locally.
+This repo keeps APT doctrine and reusable agent workflows in `../apt-principles-agents` and stores only project-specific adoption evidence locally.
 
 ## Cloudflare Build And Deploy
 

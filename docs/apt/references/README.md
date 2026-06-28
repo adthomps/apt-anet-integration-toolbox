@@ -2,7 +2,7 @@
 
 This directory stores local, project-specific reference data for APT validation and audit evidence.
 
-Canonical doctrine, templates, and validators remain in `../apt-principles`.
+Canonical doctrine, templates, and validators remain in `../apt-principles-agents`.
 
 Current local references:
 

@@ -1,93 +1,210 @@
+---
+type: "technical"
+---
 
 # Accept Customer – Implementation Details
 
-This guide provides implementation details and best practices for integrating Accept Customer hosted forms. It is intended for developers building or maintaining customer profile flows.
+## Profile Data Model
 
-## Overview
-- Explains how to securely map customer identity
-- Covers token retrieval, hosted form actions, and conditional POST fields
-- Details validation modes and required field configuration
+```
+Authorize.net
+  └── Customer Profile (customerProfileId)
+        ├── Payment Profiles (customerPaymentProfileId × up to 10)
+        │     ├── Credit card (masked)
+        │     ├── Bank account (masked)
+        │     └── billTo address
+        └── Shipping Addresses (customerAddressId × up to 100)
+```
 
-## When to use
-- When implementing Accept Customer hosted forms for profile management
-- When configuring integration modes (redirect, iframe, lightbox)
-- When troubleshooting profile creation or editing issues
+Map `customerProfileId` 1:1 to your internal user ID. Store `customerPaymentProfileId` per saved card — display these at checkout for one-click selection.
 
-## Prerequisites
-- Authorize.net account (sandbox or production)
-- API Login ID and Transaction Key
-- Customer Profile ID for each user
+## Profile Creation Patterns
 
-## Quickstart
-1. Map your application's user/login to a unique customerProfileId
-2. Use getHostedProfilePageRequest with the correct customerProfileId
-3. Choose the appropriate hosted form action URL for your flow (manage, add, edit)
-4. For edit flows, include paymentProfileId or shippingAddressId as needed
-5. Set hostedProfileValidationMode to match your requirements (liveMode or testMode)
+### First-Time Customer — Tokenize then Profile
 
-## Common mistakes
-- Unreliable user-to-customerProfileId mapping, leading to cross-customer access
-- Omitting customerProfileId in token requests
-- Using the wrong hosted form action URL for the intended flow
-- Not including required ID fields for edit flows
-- Setting liveMode without collecting billing address (causes profile creation to fail)
-- Assuming required fields are enforced by API settings instead of Merchant Interface
+Use Accept.js or Accept UI to get `opaqueData`, then create the profile server-side:
 
-## See also
-- [Accept Customer Integration Guide](./overview.md)
-- [Errors and Edge Cases](./errors.md)
-- [API Examples](../api-examples/)
-- [Authorize.net Customer Profiles API Reference](https://developer.authorize.net/api/reference/index.html#customer-profiles)
+```json
+{
+  "createCustomerProfileRequest": {
+    "merchantAuthentication": { "name": "...", "transactionKey": "..." },
+    "profile": {
+      "merchantCustomerId": "INTERNAL_USER_ID",
+      "email": "customer@example.com",
+      "paymentProfiles": [{
+        "customerType": "individual",
+        "payment": {
+          "opaqueData": {
+            "dataDescriptor": "COMMON.ACCEPT.INAPP.PAYMENT",
+            "dataValue": "<NONCE>"
+          }
+        },
+        "billTo": { "firstName": "Jane", "lastName": "Doe", "zip": "10001" }
+      }]
+    },
+    "validationMode": "testMode"
+  }
+}
+```
 
-## Detailed Guide
-### Customer profile identity (critical)
-Your login/user mapping must be reliable to prevent cross-customer access.
+### Existing Customer — Add a New Payment Profile
 
-### Token retrieval: getHostedProfilePageRequest
-- Must include `customerProfileId`
-- Configure hosted profile settings depending on integration mode (redirect vs iframe/lightbox)
+```json
+{
+  "createCustomerPaymentProfileRequest": {
+    "merchantAuthentication": { "name": "...", "transactionKey": "..." },
+    "customerProfileId": "123456789",
+    "paymentProfile": {
+      "payment": {
+        "opaqueData": { "dataDescriptor": "...", "dataValue": "<NONCE>" }
+      },
+      "billTo": { "zip": "10001" }
+    },
+    "validationMode": "liveMode"
+  }
+}
+```
 
-### Hosted form actions (choose one)
-Production URLs:
-- Manage Profiles: https://accept.authorize.net/customer/manage
-- Add Payment Profile: https://accept.authorize.net/customer/addPayment
-- Add Shipping Profile: https://accept.authorize.net/customer/addShipping
-- Edit Payment Profile: https://accept.authorize.net/customer/editPayment
-- Edit Shipping Profile: https://accept.authorize.net/customer/editShipping
+### Update Existing Payment Profile
 
-Sandbox: replace `accept.authorize.net` with `test.authorize.net`
+```json
+{
+  "updateCustomerPaymentProfileRequest": {
+    "merchantAuthentication": { "name": "...", "transactionKey": "..." },
+    "customerProfileId": "123456789",
+    "paymentProfile": {
+      "customerPaymentProfileId": "987654321",
+      "payment": {
+        "opaqueData": { "dataDescriptor": "...", "dataValue": "<NEW_NONCE>" }
+      },
+      "billTo": { "zip": "10001" }
+    },
+    "validationMode": "liveMode"
+  }
+}
+```
 
-### Conditional POST fields (edit flows)
-To edit only one item, include the relevant ID field:
-- `paymentProfileId`
-- `shippingAddressId`
+## Charging Stored Profiles
 
-### Validation mode (biggest gotcha)
-`hostedProfileValidationMode` controls how card validation happens:
-- `liveMode`: performs an auth/void validation (0.01 or 0.00); **requires billing address**
-- `testMode`: field validation only; use if you do not want to collect billing address
+### Basic Charge
 
-If you set liveMode and do not collect billing address, profile creation can fail.
+```json
+{
+  "createTransactionRequest": {
+    "merchantAuthentication": { "name": "...", "transactionKey": "..." },
+    "transactionRequest": {
+      "transactionType": "authCaptureTransaction",
+      "amount": "29.99",
+      "profile": {
+        "customerProfileId": "123456789",
+        "paymentProfile": { "paymentProfileId": "987654321" }
+      }
+    }
+  }
+}
+```
 
-### Required fields are configured in Merchant Interface
-Marking fields as required is configured in Account > Payment Form > Form Fields, not automatically enforced by settings alone.
+### Charge with Shipping Address from Profile
 
-## Tips
-- Always use a secure, one-to-one mapping between your users and customerProfileId
-- Test all flows in both sandbox and production
-- Validate all required fields before submitting forms
-- Use browser dev tools to inspect network requests and responses
+```json
+"profile": {
+  "customerProfileId": "123456789",
+  "paymentProfile": { "paymentProfileId": "987654321" },
+  "shippingProfileId": "555444333"
+}
+```
 
-## Troubleshooting
-- If profile creation fails, check for missing customerProfileId or required fields
-- If edit flows do not work, ensure the correct ID field is included
-- For validation errors, confirm hostedProfileValidationMode and billing address requirements
-- For field enforcement, review Merchant Interface settings
+## Hosted Profile Page — Complete Setup
 
-## FAQ
-- **Q: Why does profile creation fail in liveMode?**
-	- A: liveMode requires billing address fields; ensure they are collected and included.
-- **Q: How do I edit only one payment or shipping profile?**
-	- A: Include the relevant ID field (`paymentProfileId` or `shippingAddressId`) in your POST request.
-- **Q: Are required fields enforced by API settings?**
-	- A: No, required fields are configured in the Merchant Interface (Account > Payment Form > Form Fields).
+### Token Request with All Settings
+
+```json
+{
+  "getHostedProfilePageRequest": {
+    "merchantAuthentication": { "name": "...", "transactionKey": "..." },
+    "customerProfileId": "123456789",
+    "hostedProfileSettings": {
+      "setting": [
+        { "settingName": "hostedProfileReturnUrl",
+          "settingValue": "https://yoursite.com/account/updated" },
+        { "settingName": "hostedProfileReturnUrlText",
+          "settingValue": "Return to my account" },
+        { "settingName": "hostedProfilePageBorderVisible",
+          "settingValue": "false" },
+        { "settingName": "hostedProfileIFrameCommunicatorUrl",
+          "settingValue": "https://yoursite.com/iFrameCommunicator.html" },
+        { "settingName": "hostedProfileValidationMode",
+          "settingValue": "liveMode" },
+        { "settingName": "hostedProfilePaymentOptions",
+          "settingValue": "showAll" },
+        { "settingName": "hostedProfileBillingAddressRequired",
+          "settingValue": "true" },
+        { "settingName": "hostedProfileCardCodeRequired",
+          "settingValue": "true" }
+      ]
+    }
+  }
+}
+```
+
+### Action URL Selection
+
+| Customer Action | POST to (Sandbox) |
+|---|---|
+| Manage all profiles | `https://test.authorize.net/customer/manage` |
+| Add new payment method | `https://test.authorize.net/customer/addPayment` |
+| Edit specific payment method | `https://test.authorize.net/customer/editPayment` + `paymentProfileId` hidden input |
+| Add new shipping address | `https://test.authorize.net/customer/addShipping` |
+| Edit specific shipping address | `https://test.authorize.net/customer/editShipping` + `shippingAddressId` hidden input |
+
+For edit flows, include the relevant ID as a hidden input:
+
+```html
+<form method="post" action="https://test.authorize.net/customer/editPayment" target="profileFrame">
+  <input type="hidden" name="token" value="TOKEN" />
+  <input type="hidden" name="paymentProfileId" value="987654321" />
+</form>
+```
+
+### iFrame Messages
+
+| Message | Meaning |
+|---|---|
+| `action=resizeWindow&height=NNN` | Resize iframe to avoid scrollbars |
+| `action=changesSaved` | Customer saved a change — refresh profiles |
+| `action=requestCancelled` | Customer exited without saving |
+
+Use the same `iFrameCommunicator.html` pattern as Accept Hosted (relay postMessage from iframe to parent page).
+
+## Validation Modes
+
+| Mode | What Triggers | Requires |
+|---|---|---|
+| `testMode` | Field format validation only | Nothing extra |
+| `liveMode` | $0 auth/void on the card | Billing address (`billTo.zip` at minimum) |
+
+Use `testMode` for development and free trial signups. Use `liveMode` in production to validate cards are real and chargeable before storing them.
+
+## Duplicate Profile Handling (E00039)
+
+Authorize.net rejects `createCustomerProfileRequest` if a profile already exists for the same email or `merchantCustomerId`. Catch this and look up the existing profile:
+
+```javascript
+// Pseudocode
+try {
+  const result = await createCustomerProfile(email, opaqueData);
+  await saveProfile(userId, result.customerProfileId, result.paymentProfileId);
+} catch (err) {
+  if (err.code === 'E00039') {
+    const existing = await getCustomerProfileByMerchantId(userId);
+    await saveProfile(userId, existing.customerProfileId, existing.paymentProfiles[0].id);
+  }
+}
+```
+
+## Data Lifecycle
+
+- **Update card:** call `updateCustomerPaymentProfileRequest` with new `opaqueData`
+- **Delete a payment method:** `deleteCustomerPaymentProfileRequest`
+- **Delete entire account:** `deleteCustomerProfileRequest` — removes all payment/shipping profiles from Authorize.net
+- **GDPR/account deletion:** always call `deleteCustomerProfileRequest` when a customer requests data deletion

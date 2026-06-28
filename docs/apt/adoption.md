@@ -12,7 +12,7 @@ status: active
 
 Apply.
 
-`apt-anet-integration-toolbox` uses `../apt-principles` as the canonical source for principles, checklists, templates, and AI-readiness validation. Local files document only the decisions, evidence, and constraints needed for this Authorize.net integration toolbox.
+`apt-anet-integration-toolbox` uses `../apt-principles-agents` as the canonical source for principles, checklists, templates, and AI-readiness validation. Local files document only the decisions, evidence, and constraints needed for this Authorize.net integration toolbox.
 
 ## Purpose
 
@@ -23,7 +23,7 @@ Provide a unified sandbox/reference toolbox for retained Authorize.net integrati
 - Think before building: architectural intent and consolidation decisions are captured before broad rewrites.
 - Design complete behavior: each retained method is expected to support overview, demo, guides, API, AI, and diagrams routes.
 - Structure before speed: web, Worker, content, scripts, and shared packages remain separated by responsibility.
-- One canonical source per topic: APT doctrine stays in `../apt-principles`; local adoption evidence stays in `docs/apt/`.
+- One canonical source per topic: APT doctrine stays in `../apt-principles-agents`; local adoption evidence stays in `docs/apt/`.
 - API-first where functionality matters: Worker endpoints are documented and validated as `/api/*` contracts.
 - Security built in: sandbox-only examples, no committed secrets, and no plaintext card data handling.
 - AI must follow the system: Codex/project agents use `AGENTS.md`, GitHub Copilot uses `.github/`, and Claude uses `.claude/`; each active surface points agents to project context and validation rules.

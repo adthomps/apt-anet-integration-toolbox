@@ -5,7 +5,7 @@ import path from "node:path";
 import process from "node:process";
 
 const repoRoot = process.cwd();
-const aptValidator = path.resolve(repoRoot, "../apt-principles/scripts/validate-ai-readiness.mjs");
+const aptValidator = path.resolve(repoRoot, "../apt-principles-agents/scripts/validate-ai-readiness.mjs");
 
 const commands = [
   ["pnpm", ["lint"]],
@@ -14,7 +14,7 @@ const commands = [
   ["pnpm", ["test"]],
   ["pnpm", ["build"]],
   ["pnpm", ["--filter", "@apt-anet-integration/worker", "build"]],
-  ["node", [path.resolve(repoRoot, "../apt-principles/scripts/validate-project-profile.mjs"), "--repo-root", repoRoot]],
+  ["node", [path.resolve(repoRoot, "../apt-principles-agents/scripts/validate-project-profile.mjs"), "--repo-root", repoRoot]],
   ["node", [aptValidator, "--repo-root", repoRoot, "--json"]]
 ];
 

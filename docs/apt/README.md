@@ -1,6 +1,6 @@
 # APT Adoption
 
-This directory records how `apt-anet-integration-toolbox` applies the APT principles from `../apt-principles`.
+This directory records how `apt-anet-integration-toolbox` applies the APT principles from `../apt-principles-agents`.
 
 ## Files
 
@@ -13,6 +13,6 @@ This directory records how `apt-anet-integration-toolbox` applies the APT princi
 
 ## Canonical Source
 
-The canonical source is `../apt-principles`, matching https://github.com/adthomps/apt-principles.
+The canonical source is `../apt-principles-agents`, matching https://github.com/adthomps/apt-principles-agents.
 
 This project uses Apply mode: APT principles guide the local structure, but the repo keeps only project-specific adoption records and selected portable AI assets.

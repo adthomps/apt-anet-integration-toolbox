@@ -26,6 +26,7 @@ import guideSecurity from './guides/05-security.md?raw';
 import guideErrors from './guides/06-errors.md?raw';
 import guideFaqs from './guides/07-faqs.md?raw';
 import guideApiReference from './guides/08-api-reference.md?raw';
+import guideMigration from './guides/09-migration.md?raw';
 
 // Diagrams - raw markdown imports
 import diagramIntegrationFlow from './diagrams/01-integration-flow.md?raw';
@@ -35,6 +36,6 @@ export const acceptuiContent = {
   aiPrompt: projectAssistant,
   aiSpecs: jumpstartAddon,
   aiPrompts: [projectAssistant, jumpstartAddon, troubleshooter],
-  guides: [guideMerchant, guideDeveloper, guideOverview, guideQuickstart, guideImplementation, guideTesting, guideSecurity, guideErrors, guideFaqs, guideApiReference],
+  guides: [guideMerchant, guideDeveloper, guideOverview, guideQuickstart, guideImplementation, guideTesting, guideSecurity, guideErrors, guideFaqs, guideApiReference, guideMigration],
   diagrams: [diagramIntegrationFlow],
 };
