@@ -4,6 +4,7 @@ import type { MethodData } from '../types';
 export const xmlJsonApiMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   id: 'xmlJsonApi',
   name: 'XML / JSON API',
+  category: 'direct-api',
   badge: { type: 'api-protocol', text: 'Server API' },
   description: 'The core Authorize.net server API for programmatic payments, CIM profile management, ARB subscriptions, reporting, and fraud management.',
   hasDemo: false,

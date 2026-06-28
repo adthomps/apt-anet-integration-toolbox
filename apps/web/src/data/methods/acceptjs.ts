@@ -3,6 +3,7 @@ import type { MethodData, ApiExamples, ComparisonCard, AIStarterContent } from '
 
 export const acceptjsMethod: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   name: 'AcceptJS',
+  category: 'hosted',
   badge: { type: 'saq-aep', text: 'SAQ A-EP' },
   description: 'Client-side tokenization for custom payment form integration. Card data enters your page before tokenization.',
   tags: ['Custom Forms', 'Tokenization'],

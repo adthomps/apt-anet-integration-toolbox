@@ -12,6 +12,7 @@ const dpmMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatu
   ],
   id: 'dpm',
   name: 'Direct Post Method (DPM)',
+  category: 'hosted',
   badge: { type: 'saq-aep', text: 'SAQ A-EP' },
   description: 'Merchant-hosted payment form that posts directly to Authorize.net. Offers more control over UI but increases PCI scope and complexity.',
   tags: ['merchant-hosted', 'legacy', 'PCI-increased'],

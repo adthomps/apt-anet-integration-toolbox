@@ -232,12 +232,13 @@ export const comparisonCards: ComparisonCard[] = Object.entries(methodData).map(
   id,
   name: data.name,
   badge: data.badge,
+  category: data.category,
   pciScope: (data as any).pciScope || data.badge?.text || '',
   description: data.description,
   displayMethods: (data as any).displayMethods || [],
   keyFeatures: (data as any).keyFeatures || [],
   bestUseCases: data.bestUseCases || [],
-  hasDemo: (data as any).hasDemo !== false,
+  hasDemo: data.hasDemo !== false,
 }));
 
 // Parse API examples, AI prompts, and guides from raw markdown content
@@ -279,12 +280,16 @@ export const guidesContent: Record<string, any> = Object.fromEntries(
     } else if (content.guides && typeof content.guides === 'object') {
       guidesArr = Object.values(content.guides);
     }
-    // Auto-append auth reference guides for methods that use auth
+    // Auto-append all reference family guides (non-auth first, auth last for grouping)
     const relatedFamilyIds = methodReferenceFamilyIds[key] || [];
-    if (relatedFamilyIds.includes('auth')) {
-      const authFamily = referenceFamilyById['auth'];
-      if (authFamily) {
-        guidesArr = [...guidesArr, ...authFamily.guides];
+    const orderedFamilyIds = [
+      ...relatedFamilyIds.filter(id => id !== 'auth'),
+      ...relatedFamilyIds.filter(id => id === 'auth'),
+    ];
+    for (const familyId of orderedFamilyIds) {
+      const family = referenceFamilyById[familyId];
+      if (family) {
+        guidesArr = [...guidesArr, ...family.guides];
       }
     }
     const guides = parseGuidesFromMarkdown(guidesArr);

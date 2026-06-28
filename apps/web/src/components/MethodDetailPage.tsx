@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, ShieldCheck, ShieldAlert, ArrowRight, Ban, Code, Copy, Check, Sparkles, FileText, Clipboard, BookOpen, GitBranch, Monitor } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, ShieldAlert, ArrowRight, Ban, Code, Code2, Copy, Check, Sparkles, FileText, Clipboard, BookOpen, GitBranch, Monitor } from 'lucide-react';
+import type { MethodBadge } from '@/data/types';
 import { useToast } from '@/hooks/use-toast';
 import { methodData, apiExamples, aiStarterContent, aiPromptsContent, guidesContent } from '@/data';
 import { methodContent } from '@/content';
@@ -11,6 +12,22 @@ import ApiExampleCard from './ApiExampleCard';
 import AIPromptCard from './AIPromptCard';
 import GuideCard from './GuideCard';
 import DiagramCard from './DiagramCard';
+
+// ── Badge helper (mirrors HomePage) ──────────────────────────────────────────
+
+const getBadgeConfig = (badge: MethodBadge) => {
+  switch (badge.type) {
+    case 'saq-a':
+      return { Icon: ShieldCheck, className: 'bg-success/10 text-success border-success/30' };
+    case 'saq-aep':
+      return { Icon: ShieldAlert, className: 'bg-warning/10 text-warning border-warning/30' };
+    case 'api-protocol':
+      return { Icon: Code2, className: 'bg-primary/10 text-primary border-primary/30' };
+    case 'legacy':
+    default:
+      return { Icon: Ban, className: 'bg-muted text-muted-foreground border-muted-foreground/30' };
+  }
+};
 
 // Props for MethodDetailPage component
 interface MethodDetailPageProps {
@@ -182,7 +199,8 @@ const MethodDetailPage: React.FC<MethodDetailPageProps> = ({ method, onBack, onD
 
   if (!data) return null;
 
-  const isSaqA = data.badge.type === 'saq-a';
+  const { Icon: BadgeIcon, className: badgeClassName } = getBadgeConfig(data.badge);
+  const hasDemo = data.hasDemo !== false;
 
   const handleTabChange = (tab: TabType) => {
     if (tab === 'demo') {
@@ -251,15 +269,17 @@ const MethodDetailPage: React.FC<MethodDetailPageProps> = ({ method, onBack, onD
                 <GitBranch className="h-3 w-3" />
                 Diagrams
               </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => handleTabChange('demo')}
-                className="rounded-md gap-1"
-              >
-                <Monitor className="h-3 w-3" />
-                Demo
-              </Button>
+              {hasDemo && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => handleTabChange('demo')}
+                  className="rounded-md gap-1"
+                >
+                  <Monitor className="h-3 w-3" />
+                  Demo
+                </Button>
+              )}
             </div>
           </div>
 
@@ -270,11 +290,8 @@ const MethodDetailPage: React.FC<MethodDetailPageProps> = ({ method, onBack, onD
                 {data.name}
                 {activeTab === 'api' && ' – API Examples'}
               </h1>
-              <Badge 
-                variant="outline" 
-                className={`gap-1 ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}
-              >
-                {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
+              <Badge variant="outline" className={`gap-1 ${badgeClassName}`}>
+                <BadgeIcon className="h-3 w-3" />
                 {data.badge.text}
               </Badge>
             </div>
@@ -378,7 +395,7 @@ const MethodDetailPage: React.FC<MethodDetailPageProps> = ({ method, onBack, onD
                   <span className="text-sm font-medium text-muted-foreground">Supports:</span>
                   <div className="flex gap-2 flex-wrap">
                     {data.integrationArchitecture.supports.map(item => (
-                      <Badge key={item} variant="outline" className={`text-xs ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}>
+                      <Badge key={item} variant="outline" className={`text-xs ${badgeClassName}`}>
                         {item}
                       </Badge>
                     ))}
@@ -562,32 +579,6 @@ const MethodDetailPage: React.FC<MethodDetailPageProps> = ({ method, onBack, onD
           </>
         )}
 
-        {activeTab === 'demo' && (
-          <div className="space-y-2">
-            <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-3xl font-bold">
-                {data.name} Demo
-              </h1>
-              <Badge
-                variant="outline"
-                className={`gap-1 ${isSaqA ? 'bg-success/10 text-success border-success/30' : 'bg-warning/10 text-warning border-warning/30'}`}
-              >
-                {isSaqA ? <ShieldCheck className="h-3 w-3" /> : <ShieldAlert className="h-3 w-3" />}
-                {data.badge.text}
-              </Badge>
-            </div>
-            <p className="text-muted-foreground max-w-2xl">
-              {`Interactive demo for ${data.name} integration. Test payment flows and debug in sandbox mode.`}
-            </p>
-            {data.tags && (
-              <div className="flex gap-2 pt-2">
-                {data.tags.map(tag => (
-                  <Badge key={tag} variant="outline" className="text-xs">{tag}</Badge>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
       </div>
     </div>
   );

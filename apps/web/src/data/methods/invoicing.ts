@@ -5,6 +5,7 @@ import { User, Lock, CreditCard, Mail } from 'lucide-react';
 const invoicingMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   id: 'invoicing',
   name: 'Invoicing',
+  category: 'hosted',
   badge: { type: 'saq-a', text: 'SAQ A' },
   description: 'Send invoices and accept payments online. Authorize.net handles the invoice delivery, payment collection, and notifications.',
   displayMethods: ['Merchant portal, email invoice, hosted payment page'],

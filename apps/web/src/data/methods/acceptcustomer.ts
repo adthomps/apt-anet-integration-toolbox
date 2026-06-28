@@ -3,6 +3,7 @@ import type { MethodData, ApiExamples, ComparisonCard, AIStarterContent } from '
 
 export const acceptcustomerMethod: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   name: 'Accept Customer (CIM)',
+  category: 'hosted',
   badge: { type: 'saq-a', text: 'SAQ-A' },
   description: 'Secure stored payment profiles with hosted forms (SAQ-A) + Direct API for charging. No card data touches your servers.',
   tags: ['CIM', 'Profiles'],

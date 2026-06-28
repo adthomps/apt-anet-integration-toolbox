@@ -7,19 +7,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen, Code2, Ban } from 'lucide-react';
 import { comparisonCards, type ComparisonCard } from '@/data';
 
-// ── ID sets for tab filtering ────────────────────────────────────────────────
+// ── Category filtering (driven by MethodData.category, not hardcoded IDs) ────
 
-const HOSTED_IDS = new Set([
-  'acceptjs', 'acceptui', 'accepthosted', 'acceptcustomer',
-  'sim', 'dpm', 'simpleCheckout', 'invoicing',
-]);
-
-const DIRECT_IDS = new Set(['xmlJsonApi', 'soapApi', 'restApi', 'nvpApi']);
-const ISV_IDS = new Set(['medusa']);
-
-const hostedCards = comparisonCards.filter(c => HOSTED_IDS.has(c.id));
-const directCards = comparisonCards.filter(c => DIRECT_IDS.has(c.id));
-const isvCards = comparisonCards.filter(c => ISV_IDS.has(c.id));
+const hostedCards = comparisonCards.filter(c => c.category === 'hosted');
+const directCards = comparisonCards.filter(c => c.category === 'direct-api');
+const isvCards    = comparisonCards.filter(c => c.category === 'isv');
 
 // ── Badge helper ─────────────────────────────────────────────────────────────
 

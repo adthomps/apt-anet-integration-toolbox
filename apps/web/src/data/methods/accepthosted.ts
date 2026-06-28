@@ -3,6 +3,7 @@ import type { MethodData, ApiExamples, ComparisonCard, AIStarterContent } from '
 
 export const accepthostedMethod: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   name: 'Accept Hosted',
+  category: 'hosted',
   badge: { type: 'saq-a', text: 'SAQ-A' },
   description: 'Flexible hosted payment with multiple display methods and customer profile support. No card data touches your servers.',
   tags: ['Hosted Page', 'Profiles'],

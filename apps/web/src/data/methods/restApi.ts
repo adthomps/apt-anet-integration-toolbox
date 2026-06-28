@@ -4,6 +4,7 @@ import type { MethodData } from '../types';
 export const restApiMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   id: 'restApi',
   name: 'REST / Webhooks',
+  category: 'direct-api',
   badge: { type: 'api-protocol', text: 'Event-Driven' },
   description: 'Event-driven webhooks for authoritative payment notifications and OAuth 2.0 for ISV/partner authorization and merchant boarding.',
   hasDemo: false,

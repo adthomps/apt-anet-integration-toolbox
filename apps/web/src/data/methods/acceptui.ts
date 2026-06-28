@@ -3,6 +3,7 @@ import type { MethodData, ApiExamples, ComparisonCard, AIStarterContent } from '
 
 export const acceptuiMethod: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   name: 'AcceptUI',
+  category: 'hosted',
   badge: { type: 'saq-a', text: 'SAQ-A' },
   description: 'Hosted modal lightbox for quick and secure payment integration. No card data touches your page.',
   tags: ['Lightbox', 'Hosted UI'],

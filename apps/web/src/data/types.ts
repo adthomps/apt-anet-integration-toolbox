@@ -42,9 +42,14 @@ export interface ApiSupport {
   rest: string;             // REST Webhooks usage
 }
 
+/** Top-level grouping used by HomePage tabs and any future category filtering. */
+export type MethodCategory = 'hosted' | 'direct-api' | 'isv';
+
 export interface MethodData {
   name: string;
   badge: MethodBadge;
+  /** Top-level grouping: 'hosted' (Accept Suite + legacy), 'direct-api' (server APIs), 'isv' (platforms). */
+  category: MethodCategory;
   description: string;
   tags: string[];
   /** Whether this method has an interactive demo page. Defaults to true when absent. */
@@ -70,6 +75,7 @@ export interface ComparisonCard {
   id: string;
   name: string;
   badge: MethodBadge;
+  category: MethodCategory;
   pciScope: string;
   description: string;
   displayMethods: string[];

@@ -60,12 +60,12 @@ const ApiExampleCard: React.FC<ApiExampleCardProps> = ({ example, stepNumber, is
   // Language color for badge
   const languageColorClass =
     example.language === 'json'
-      ? 'bg-success/100/10 text-success border-success/30'
+      ? 'bg-success/10 text-success border-success/30'
       : example.language === 'html'
       ? 'bg-secondary text-secondary-foreground border-border'
       : example.language === 'xml'
       ? 'bg-secondary text-secondary-foreground border-border'
-      : 'bg-primary/100/10 text-primary border-primary/30';
+      : 'bg-primary/10 text-primary border-primary/30';
 
   return (
     <div className="relative flex gap-4 pb-6 last:pb-0">

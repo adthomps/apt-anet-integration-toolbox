@@ -4,6 +4,7 @@ import type { MethodData } from '../types';
 export const soapApiMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   id: 'soapApi',
   name: 'SOAP API',
+  category: 'direct-api',
   badge: { type: 'legacy', text: 'Legacy' },
   description: 'Legacy WSDL-based API for CIM profile management, ARB subscriptions, and reporting. Supported but receives no new features — use XML/JSON API for all new development.',
   hasDemo: false,

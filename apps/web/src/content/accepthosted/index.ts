@@ -24,6 +24,7 @@ import guideErrors from './guides/06-errors.md?raw';
 import guideFaqs from './guides/07-faqs.md?raw';
 import guideApiReference from './guides/08-api-reference.md?raw';
 import guideMigration from './guides/09-migration.md?raw';
+import guideWebhooks from './guides/10-webhooks.md?raw';
 
 // Diagrams - raw markdown imports
 import diagramIntegrationFlow from './diagrams/01-integration-flow.md?raw';
@@ -34,6 +35,6 @@ export const accepthostedContent = {
   aiPrompt: projectAssistant,
   aiSpecs: jumpstartAddon,
   aiPrompts: [projectAssistant, jumpstartAddon, troubleshooter],
-  guides: [guideMerchant, guideDeveloper, guideOverview, guideQuickstart, guideImplementation, guideTesting, guideSecurity, guideErrors, guideFaqs, guideApiReference, guideMigration],
+  guides: [guideMerchant, guideDeveloper, guideOverview, guideQuickstart, guideImplementation, guideTesting, guideSecurity, guideErrors, guideFaqs, guideApiReference, guideMigration, guideWebhooks],
   diagrams: [diagramIntegrationFlow, diagramIframeVsRedirect],
 };
