@@ -543,9 +543,8 @@ A repeatable artifact Support can attach to escalations (“here's the correlati
 ## CSP Considerations
 Minimum CSP allowance:
 
-```text
 script-src 'self' https://jstest.authorize.net https://js.authorize.net;
-```
+
 
 If Accept.js fails silently, CSP is often the cause.
 
