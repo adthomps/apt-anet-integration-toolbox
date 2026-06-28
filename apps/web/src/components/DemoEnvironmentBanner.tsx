@@ -52,8 +52,8 @@ const DemoEnvironmentBanner: React.FC<DemoEnvironmentBannerProps> = ({
                 </CardTitle>
                 <CardDescription className="text-xs mt-0.5">
                   {isSandbox
-                    ? 'Test transactions only — no real charges or funds moved'
-                    : 'Live environment — transactions charge real cards and move real funds'}
+                    ? 'Sandbox — test transactions that may approve, decline, or error depending on the card and data used'
+                    : 'Production — transactions route to a real account but will not authorize successfully in this demo'}
                 </CardDescription>
               </div>
             </div>
@@ -121,17 +121,17 @@ const DemoEnvironmentBanner: React.FC<DemoEnvironmentBannerProps> = ({
             <div className="flex items-start gap-2 text-xs text-success/90 bg-success/10 rounded-md px-3 py-2 border border-success/20">
               <FlaskConical className="h-3.5 w-3.5 shrink-0 mt-0.5" />
               <span>
-                Sandbox test cards and ACH numbers are shown below the form. Use only those — real card numbers will be rejected by the sandbox.
+                Sandbox transactions may approve, decline, or return specific error responses depending on the test card or ACH number used — see the test data reference below the form. Real card numbers will be rejected.
               </span>
             </div>
           )}
 
-          {/* Production: prominent warning */}
+          {/* Production: corrected warning */}
           {!isSandbox && (
             <Alert className="border-warning/40 bg-warning/5 text-warning">
               <AlertTriangle className="h-4 w-4" />
               <AlertDescription className="text-sm">
-                <strong>Real transactions:</strong> Any payment submitted in this mode will charge an actual card or bank account using your production credentials. Do not use test card numbers — they will be declined or may cause errors.
+                <strong>Production credentials active.</strong> Transactions submitted here will route to a real Authorize.net production account, but will not result in a successful authorization in this demo. Do not submit real payment data for testing purposes.
               </AlertDescription>
             </Alert>
           )}
