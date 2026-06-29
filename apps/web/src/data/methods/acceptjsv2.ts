@@ -1,12 +1,12 @@
 import { Code, CreditCard, ArrowRight, ShieldCheck, Globe, Monitor, Server, Lock } from 'lucide-react';
 import type { MethodData } from '../types';
 
-export const acceptjsv1Method: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
+export const acceptjsv2Method: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   name: 'AcceptJS v2',
   category: 'hosted',
   badge: { type: 'saq-aep', text: 'SAQ A-EP' },
-  description: 'Minimal AcceptJS v1 integration using Accept.dispatchData() directly. Demonstrates bare tokenization with full cardData fields and bank account support.',
-  tags: ['v1 CDN', 'Minimal Example', 'dispatchData'],
+  description: 'Enhanced AcceptJS v2 integration with Accept.showForm() modal support, real-time card formatting, and field validation. Demonstrates the full AcceptUI-based tokenization flow.',
+  tags: ['v2 CDN', 'Enhanced Form', 'showForm', 'AcceptUI'],
   hasDemo: true,
   displayMethods: ['Custom Form (minimal)'],
   keyFeatures: [
