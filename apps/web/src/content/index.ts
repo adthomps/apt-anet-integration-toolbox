@@ -24,6 +24,7 @@ export interface MethodContent {
 
 export const methodContent: Record<string, MethodContent> = {
   acceptjs: acceptjsContent,
+  acceptjsv2: acceptjsContent,
   acceptui: acceptuiContent,
   accepthosted: accepthostedContent,
   acceptcustomer: acceptcustomerContent,

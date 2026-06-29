@@ -9,6 +9,7 @@ import AcceptCustomerForm from '@/components/AcceptCustomerForm';
 import AcceptJSForm from '@/components/AcceptJSForm';
 import AcceptUIForm from '@/components/AcceptUIForm';
 import AcceptHostedForm from '@/components/AcceptHostedForm';
+import AcceptJSFormV2 from '@/components/AcceptJSFormV2';
 
 import NotFound from './NotFound';
 
@@ -180,6 +181,7 @@ const DemoPage: React.FC = () => {
     acceptcustomer: AcceptCustomerForm,
     acceptui: AcceptUIForm,
     acceptjs: AcceptJSForm,
+    acceptjsv2: AcceptJSFormV2,
     accepthosted: AcceptHostedForm,
   };
 
