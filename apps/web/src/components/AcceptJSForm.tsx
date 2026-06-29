@@ -205,7 +205,6 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 	const [debugMode, setDebugMode] = useState(false);
 	const [debugInfo, setDebugInfo] = useState<any>(null);
 	const [showDebug, setShowDebug] = useState(false);
-	const [version, setVersion] = useState<'v1' | 'v2'>('v2');
 
 	// Load AcceptJS
 	useEffect(() => {
@@ -222,7 +221,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 				const existingScript = document.querySelector('script[src*="Accept.js"]');
 				if (existingScript) existingScript.remove();
 				const script = document.createElement('script');
-				script.src = `${config.environment.jsUrl}/${version === 'v2' ? 'v2' : 'v1'}/Accept.js`;
+				script.src = `${config.environment.jsUrl}/v2/Accept.js`;
 				script.charset = 'utf-8';
 				script.onload = () => { setIsAcceptJSLoaded(true); setAcceptJSError(null); };
 				script.onerror = () => { setAcceptJSError('Failed to load payment library'); setIsAcceptJSLoaded(false); };
@@ -239,16 +238,8 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 			setIsAcceptJSLoaded(false);
 			setAcceptJSError(null);
 		};
-	}, [environmentName, gatewayFlavor, version]);
+	}, [environmentName, gatewayFlavor]);
 
-	// Reset payment state when version changes
-	useEffect(() => {
-		setPaymentToken(null);
-		setPaymentResponse(null);
-		setResponseType(null);
-		setCardFields({ cardNumber: '', expMonth: '', expYear: '', cvv: '', zip: '', fullName: '' });
-		setCardTouched({ cardNumber: false, expMonth: false, expYear: false, cvv: false });
-	}, [version]);
 
 	// ── Card field handlers ──
 
@@ -438,7 +429,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 
 	// ── Readiness summary ──
 
-	const readyToSubmit = version === 'v1' || (paymentType === 'card' ? allCardValid : allBankValid);
+	const readyToSubmit = paymentType === 'card' ? allCardValid : allBankValid;
 	const completedCount = paymentType === 'card'
 		? Object.values(cardValid).filter(Boolean).length
 		: Object.values(bankValid).filter(Boolean).length;
@@ -569,204 +560,17 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 					{/* Payment Information */}
 					<Card className="shadow-card bg-gradient-card">
 						<CardHeader>
-							<div className="flex items-center justify-between flex-wrap gap-2">
-								<CardTitle className="flex items-center gap-2">
-									<CreditCard className="h-5 w-5 text-primary" />
-									Payment Information
-								</CardTitle>
-								<div className="flex items-center gap-2">
-									<span className="text-xs text-muted-foreground">AcceptJS</span>
-									<div className="flex rounded-md border border-border overflow-hidden">
-										<Button type="button" variant={version === 'v1' ? 'default' : 'ghost'} size="sm" className="rounded-none h-7 px-3 text-xs" onClick={() => setVersion('v1')}>v1</Button>
-										<Button type="button" variant={version === 'v2' ? 'default' : 'ghost'} size="sm" className="rounded-none h-7 px-3 text-xs" onClick={() => setVersion('v2')}>v2</Button>
-									</div>
-								</div>
-							</div>
-							<CardDescription>
-								{version === 'v1'
-									? 'Minimal integration — Accept.dispatchData() only, no UX enhancements (CDN: /v1/Accept.js)'
-									: 'Enhanced integration with card formatting, type detection, and real-time validation (CDN: /v2/Accept.js)'}
-							</CardDescription>
+							<CardTitle className="flex items-center gap-2">
+								{paymentType === 'card' ? <CreditCard className="h-5 w-5 text-primary" /> : <Landmark className="h-5 w-5 text-primary" />}
+								Payment Information
+							</CardTitle>
+							<CardDescription>Secure payment processing via Authorize.net AcceptJS v2</CardDescription>
 						</CardHeader>
 						<CardContent>
 							<form onSubmit={handlePaymentSubmit} className="space-y-6">
 
-								{/* ── v1: complete minimal example (all cardData fields + bank) ── */}
-								{version === 'v1' && (
-									<div className="space-y-5">
-										<Alert className="border-border bg-muted/30">
-											<AlertDescription className="text-xs text-muted-foreground">
-												v1 loads <code className="font-mono text-xs bg-muted px-1 rounded">/v1/Accept.js</code> and calls <code className="font-mono text-xs bg-muted px-1 rounded">Accept.dispatchData()</code> directly. No AcceptUI modal — use <strong>v2</strong> if you need <code className="font-mono text-xs bg-muted px-1 rounded">Accept.showForm()</code>.
-											</AlertDescription>
-										</Alert>
-
-										<Tabs value={paymentType} onValueChange={v => setPaymentType(v as 'card' | 'bank')}>
-											<TabsList className="grid w-full grid-cols-2">
-												<TabsTrigger value="card" className="flex items-center gap-2"><CreditCard className="h-4 w-4" />Credit Card</TabsTrigger>
-												<TabsTrigger value="bank" className="flex items-center gap-2"><Landmark className="h-4 w-4" />Bank Account</TabsTrigger>
-											</TabsList>
-
-											{/* v1 card fields */}
-											<TabsContent value="card" className="space-y-4 mt-5">
-												<div className="space-y-1.5">
-													<Label htmlFor="v1-fullName">Full Name</Label>
-													<Input
-														id="v1-fullName"
-														placeholder="John Doe"
-														value={cardFields.fullName}
-														onChange={e => setCardFields(prev => ({ ...prev, fullName: e.target.value }))}
-														autoComplete="cc-name"
-													/>
-												</div>
-												<div className="space-y-1.5">
-													<Label htmlFor="v1-cardNumber">Card Number</Label>
-													<Input
-														id="v1-cardNumber"
-														placeholder="4111111111111111"
-														value={cardFields.cardNumber}
-														onChange={e => setCardFields(prev => ({ ...prev, cardNumber: e.target.value.replace(/\D/g, '').slice(0, 16) }))}
-														inputMode="numeric"
-														maxLength={16}
-														className="font-mono"
-														autoComplete="cc-number"
-													/>
-												</div>
-												<div className="grid grid-cols-3 gap-3">
-													<div className="space-y-1.5">
-														<Label htmlFor="v1-expMonth">Month</Label>
-														<Input
-															id="v1-expMonth"
-															placeholder="MM"
-															value={cardFields.expMonth}
-															onChange={e => setCardFields(prev => ({ ...prev, expMonth: e.target.value.replace(/\D/g, '').slice(0, 2) }))}
-															maxLength={2}
-															inputMode="numeric"
-															className="text-center font-mono"
-															autoComplete="cc-exp-month"
-														/>
-													</div>
-													<div className="space-y-1.5">
-														<Label htmlFor="v1-expYear">Year</Label>
-														<Input
-															id="v1-expYear"
-															placeholder="YYYY"
-															value={cardFields.expYear}
-															onChange={e => setCardFields(prev => ({ ...prev, expYear: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
-															maxLength={4}
-															inputMode="numeric"
-															className="text-center font-mono"
-															autoComplete="cc-exp-year"
-														/>
-													</div>
-													<div className="space-y-1.5">
-														<Label htmlFor="v1-cvv">Card Code</Label>
-														<Input
-															id="v1-cvv"
-															type="password"
-															placeholder="000"
-															value={cardFields.cvv}
-															onChange={e => setCardFields(prev => ({ ...prev, cvv: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
-															maxLength={4}
-															inputMode="numeric"
-															className="text-center font-mono"
-															autoComplete="cc-csc"
-														/>
-													</div>
-												</div>
-												<div className="space-y-1.5">
-													<Label htmlFor="v1-zip">ZIP / Postal Code</Label>
-													<Input
-														id="v1-zip"
-														placeholder="12345"
-														value={cardFields.zip}
-														onChange={e => setCardFields(prev => ({ ...prev, zip: e.target.value.slice(0, 10) }))}
-														maxLength={10}
-														className="font-mono w-36"
-														autoComplete="postal-code"
-													/>
-												</div>
-											</TabsContent>
-
-											{/* v1 bank fields */}
-											<TabsContent value="bank" className="space-y-4 mt-5">
-												<div className="space-y-1.5">
-													<Label htmlFor="v1-accountType">Account Type</Label>
-													<Select value={bankFields.accountType} onValueChange={v => handleBankFieldChange('accountType', v)}>
-														<SelectTrigger id="v1-accountType">
-															<SelectValue placeholder="Select account type" />
-														</SelectTrigger>
-														<SelectContent>
-															<SelectItem value="checking">Checking</SelectItem>
-															<SelectItem value="savings">Savings</SelectItem>
-														</SelectContent>
-													</Select>
-												</div>
-												<div className="grid grid-cols-2 gap-4">
-													<div className="space-y-1.5">
-														<Label htmlFor="v1-routingNumber">Routing Number</Label>
-														<Input
-															id="v1-routingNumber"
-															placeholder="111000025"
-															value={bankFields.routingNumber}
-															onChange={e => handleBankFieldChange('routingNumber', e.target.value.replace(/\D/g, '').slice(0, 9))}
-															maxLength={9}
-															inputMode="numeric"
-															className="font-mono"
-														/>
-													</div>
-													<div className="space-y-1.5">
-														<Label htmlFor="v1-accountNumber">Account Number</Label>
-														<Input
-															id="v1-accountNumber"
-															placeholder="123456789"
-															value={bankFields.accountNumber}
-															onChange={e => handleBankFieldChange('accountNumber', e.target.value.replace(/\D/g, '').slice(0, 17))}
-															maxLength={17}
-															inputMode="numeric"
-															className="font-mono"
-														/>
-													</div>
-												</div>
-												<div className="space-y-1.5">
-													<Label htmlFor="v1-nameOnAccount">Name on Account</Label>
-													<Input
-														id="v1-nameOnAccount"
-														placeholder="John Doe"
-														value={bankFields.nameOnAccount}
-														onChange={e => handleBankFieldChange('nameOnAccount', e.target.value)}
-													/>
-												</div>
-												<div className="space-y-1.5">
-													<Label htmlFor="v1-bankName">Bank Name <span className="text-muted-foreground">(optional)</span></Label>
-													<Input
-														id="v1-bankName"
-														placeholder="First National Bank"
-														value={bankFields.bankName}
-														onChange={e => handleBankFieldChange('bankName', e.target.value)}
-													/>
-												</div>
-												<Alert>
-													<Landmark className="h-4 w-4" />
-													<AlertDescription className="text-xs">ACH payments take 1-3 business days. Use test routing number <strong>111000025</strong> in sandbox.</AlertDescription>
-												</Alert>
-											</TabsContent>
-										</Tabs>
-
-										<div className="space-y-2">
-											<Button type="submit" className="w-full shadow-button" disabled={!isAcceptJSLoaded}>
-												{!isAcceptJSLoaded ? 'Loading payment library…' : `Generate ${paymentType === 'card' ? 'Card' : 'Bank'} Payment Token`}
-											</Button>
-											{!isAcceptJSLoaded && (
-												<Alert>
-													<AlertDescription>{acceptJSError || 'Loading Authorize.net Accept.js v1 library…'}</AlertDescription>
-												</Alert>
-											)}
-										</div>
-									</div>
-								)}
-
 								{/* ── v2: enhanced form with tabs, formatting, and validation ── */}
-								{version === 'v2' && <Tabs value={paymentType} onValueChange={v => setPaymentType(v as 'card' | 'bank')}>
+								<Tabs value={paymentType} onValueChange={v => setPaymentType(v as 'card' | 'bank')}>
 									<TabsList className="grid w-full grid-cols-2">
 										<TabsTrigger value="card" className="flex items-center gap-2"><CreditCard className="h-4 w-4" />Credit Card</TabsTrigger>
 										<TabsTrigger value="bank" className="flex items-center gap-2"><Landmark className="h-4 w-4" />Bank Account</TabsTrigger>
@@ -1017,30 +821,28 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 											<AlertDescription>ACH payments take 1-3 business days. Use test routing number <strong>111000025</strong> in sandbox.</AlertDescription>
 										</Alert>
 									</TabsContent>
-								</Tabs>}
+								</Tabs>
 
 								{/* v2 submit button */}
-								{version === 'v2' && (
-									<div className="space-y-2">
-										<Button
-											type="submit"
-											className="w-full shadow-button"
-											disabled={!isAcceptJSLoaded || !readyToSubmit}
-										>
-											{!isAcceptJSLoaded
-												? 'Loading payment library…'
-												: !readyToSubmit
-													? `Complete all fields to generate token (${completedCount}/${totalCount})`
-													: `Generate ${paymentType === 'card' ? 'Card' : 'Bank'} Payment Token`
-											}
-										</Button>
-										{!isAcceptJSLoaded && (
-											<Alert>
-												<AlertDescription>{acceptJSError || 'Loading Authorize.net AcceptJS library…'}</AlertDescription>
-											</Alert>
-										)}
-									</div>
-								)}
+								<div className="space-y-2">
+									<Button
+										type="submit"
+										className="w-full shadow-button"
+										disabled={!isAcceptJSLoaded || !readyToSubmit}
+									>
+										{!isAcceptJSLoaded
+											? 'Loading payment library…'
+											: !readyToSubmit
+												? `Complete all fields to generate token (${completedCount}/${totalCount})`
+												: `Generate ${paymentType === 'card' ? 'Card' : 'Bank'} Payment Token`
+										}
+									</Button>
+									{!isAcceptJSLoaded && (
+										<Alert>
+											<AlertDescription>{acceptJSError || 'Loading Authorize.net AcceptJS library…'}</AlertDescription>
+										</Alert>
+									)}
+								</div>
 							</form>
 						</CardContent>
 					</Card>
@@ -1100,3 +902,4 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 };
 
 export default AcceptJSForm;
+

@@ -12,6 +12,7 @@ import { soapApiMethod } from './methods/soapApi';
 import { restApiMethod } from './methods/restApi';
 import { nvpApiMethod } from './methods/nvpApi';
 import { medusaMethod } from './methods/medusa';
+import { acceptjsv1Method } from './methods/acceptjsv1';
 import { methodContent } from '../content';
 import { referenceFamilyById, methodReferenceFamilyIds } from '../content/reference';
 import { parseApiExamplesFromMarkdown } from '../lib/markdownParser';
@@ -45,6 +46,8 @@ export async function loadMethodModule(name: string) {
   // bundlers to keep the module in the vendor chunk and emit warnings).
   try {
     switch (name) {
+      case 'acceptjsv1':
+        return { acceptjsv1Method } as any;
       case 'acceptjs':
         return {
           acceptjsMethod,
@@ -211,8 +214,12 @@ export async function getMethodDoc(name: string): Promise<string | null> {
 export type { MethodData, ApiExamples, AIStarterContent, ComparisonCard } from './types';
 
 // Build methodData: lightweight metadata per method (used by MethodDetailPage)
+// Methods excluded from homepage comparisonCards (demo variants of existing methods)
+const DEMO_VARIANTS = new Set(['acceptjsv1']);
+
 export const methodData: Record<string, MethodData> = {
   acceptjs: acceptjsMethod,
+  acceptjsv1: acceptjsv1Method,
   acceptui: acceptuiMethod,
   accepthosted: accepthostedMethod,
   acceptcustomer: acceptcustomerMethod,
@@ -227,8 +234,10 @@ export const methodData: Record<string, MethodData> = {
   medusa: medusaMethod,
 };
 
-// Build comparison cards from MethodData for single source of truth
-export const comparisonCards: ComparisonCard[] = Object.entries(methodData).map(([id, data]) => ({
+// Build comparison cards from MethodData for single source of truth (exclude demo variants)
+export const comparisonCards: ComparisonCard[] = Object.entries(methodData)
+  .filter(([id]) => !DEMO_VARIANTS.has(id))
+  .map(([id, data]) => ({
   id,
   name: data.name,
   badge: data.badge,
