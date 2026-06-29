@@ -1,0 +1,72 @@
+import { Code, CreditCard, ArrowRight, ShieldCheck, Globe, Monitor, Server, Lock } from 'lucide-react';
+import type { MethodData } from '../types';
+
+export const acceptjsv1Method: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
+  name: 'AcceptJS v2',
+  category: 'hosted',
+  badge: { type: 'saq-aep', text: 'SAQ A-EP' },
+  description: 'Minimal AcceptJS v1 integration using Accept.dispatchData() directly. Demonstrates bare tokenization with full cardData fields and bank account support.',
+  tags: ['v1 CDN', 'Minimal Example', 'dispatchData'],
+  hasDemo: true,
+  displayMethods: ['Custom Form (minimal)'],
+  keyFeatures: [
+    'Accept.dispatchData() only',
+    'No AcceptUI modal',
+    'Full cardData fields (zip, fullName)',
+    'Credit card & eCheck',
+  ],
+  pciScope: 'Card data enters your page (higher PCI scope)',
+  howItWorks: {
+    steps: [
+      { icon: Code, label: 'Load /v1/Accept.js' },
+      { icon: CreditCard, label: 'Collect Card Data' },
+      { icon: ArrowRight, label: '' },
+      { icon: ShieldCheck, label: 'dispatchData()' },
+      { icon: ArrowRight, label: '' },
+      { icon: Globe, label: 'Process Payment (API)' },
+    ],
+  },
+  integrationDetails: [
+    'Load Accept.js v1 from /v1/Accept.js CDN path',
+    'Build your own payment form with all cardData fields',
+    'Call Accept.dispatchData() to tokenize (no UI modal)',
+    'v1 does not support Accept.showForm() — use v2 for AcceptUI',
+    'Supports zip (AVS) and fullName in cardData',
+    'Send opaqueData nonce to your server for processing',
+  ],
+  integrationArchitecture: {
+    flow: 'Browser → /v1/Accept.js → Accept.dispatchData() → opaqueData → Your Server → Authorize.net',
+    components: [
+      { name: 'Client (Browser)', icon: Monitor, description: 'Loads v1 Accept.js and collects full cardData' },
+      { name: 'Accept.js v1', icon: Code, description: 'Tokenizes via dispatchData() only — no modal support' },
+      { name: 'Your Server', icon: Server, description: 'Receives opaqueData nonce and processes transaction' },
+      { name: 'Authorize.net API', icon: Lock, description: 'Validates and settles payment' },
+    ],
+    dataFlow: 'Card data enters your page, is tokenized client-side via dispatchData(), and only the nonce travels to your server.',
+    supports: ['Credit Cards', 'Debit Cards', 'eCheck/ACH'],
+  },
+  availableOptions: [
+    'Credit/Debit card payments with full cardData',
+    'eCheck/ACH bank transfers',
+    'AVS (zip code) field',
+    'Cardholder name field',
+    'Custom form styling',
+  ],
+  bestUseCases: [
+    'Minimal integration reference',
+    'Learning Accept.dispatchData() flow',
+    'Custom forms that do not need AcceptUI modal',
+    'v1 → v2 migration baseline',
+  ],
+  securityCompliance: [
+    'SAQ A-EP applies — card data enters your page',
+    'Card data is tokenized client-side before leaving the browser',
+    'Only opaqueData nonce is sent to your server',
+    'TLS required for all payment pages',
+  ],
+  warnings: [
+    'v1 CDN (/v1/Accept.js) does not support Accept.showForm()',
+    'Use v2 (/v2/Accept.js) if you need the AcceptUI hosted modal',
+    'SAQ A-EP compliance required — your page touches card data',
+  ],
+};

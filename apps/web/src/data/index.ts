@@ -12,7 +12,7 @@ import { soapApiMethod } from './methods/soapApi';
 import { restApiMethod } from './methods/restApi';
 import { nvpApiMethod } from './methods/nvpApi';
 import { medusaMethod } from './methods/medusa';
-import { acceptjsv1Method } from './methods/acceptjsv1';
+import { acceptjsv2Method } from './methods/acceptjsv2';
 import { methodContent } from '../content';
 import { referenceFamilyById, methodReferenceFamilyIds } from '../content/reference';
 import { parseApiExamplesFromMarkdown } from '../lib/markdownParser';
@@ -46,8 +46,8 @@ export async function loadMethodModule(name: string) {
   // bundlers to keep the module in the vendor chunk and emit warnings).
   try {
     switch (name) {
-      case 'acceptjsv1':
-        return { acceptjsv1Method } as any;
+      case 'acceptjsv2':
+        return { acceptjsv2Method } as any;
       case 'acceptjs':
         return {
           acceptjsMethod,
@@ -215,11 +215,11 @@ export type { MethodData, ApiExamples, AIStarterContent, ComparisonCard } from '
 
 // Build methodData: lightweight metadata per method (used by MethodDetailPage)
 // Methods excluded from homepage comparisonCards (demo variants of existing methods)
-const DEMO_VARIANTS = new Set(['acceptjsv1']);
+const DEMO_VARIANTS = new Set(['acceptjsv2']);
 
 export const methodData: Record<string, MethodData> = {
   acceptjs: acceptjsMethod,
-  acceptjsv1: acceptjsv1Method,
+  acceptjsv2: acceptjsv2Method,
   acceptui: acceptuiMethod,
   accepthosted: accepthostedMethod,
   acceptcustomer: acceptcustomerMethod,
