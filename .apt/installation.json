@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": {
     "repository": "apt-principles-agents",
-    "version": "0.1.0",
-    "commit": "4cc8a31ecfa1112111dbf7acc05ce8853d1501e9"
+    "version": "1.0.0",
+    "commit": "9d310885d6f2691167d5a56eddb08e46ed2499d9"
   },
   "manifests": [
     "core",
@@ -407,7 +407,7 @@
       "source": "context/cloudflare/README.md",
       "target": ".apt/context/cloudflare/README.md",
       "kind": "canonical",
-      "sha256": "7f9b0d55f7ad1c4dcbbb28967773de0c4db96c36d3e23f53978e5937a6cb64cb"
+      "sha256": "11acffb57cd9db32fa94f9bf93422901a4b76cd903cdbf3ca64238bbc3e843f8"
     },
     {
       "source": "context/documentation/README.md",
@@ -503,7 +503,7 @@
       "source": "platforms/codex/source/skills/api-review/SKILL.md",
       "target": ".apt/platforms/codex/source/skills/api-review/SKILL.md",
       "kind": "canonical",
-      "sha256": "2779c1ba0e76576c9f506f890eabdf517fbad201e6578bccfeb280af671e1706"
+      "sha256": "b575323569472f75ae6de1126d6398b228adaf726c87c41e8e792675e6a349b6"
     },
     {
       "source": "platforms/codex/source/skills/apt-readiness-audit/SKILL.md",
@@ -515,13 +515,13 @@
       "source": "platforms/codex/source/skills/cloudflare-modernization/SKILL.md",
       "target": ".apt/platforms/codex/source/skills/cloudflare-modernization/SKILL.md",
       "kind": "canonical",
-      "sha256": "47f002a93f4eae8e01dbe7c9ae13fe8db2df81cc5d278cbe0119e3d780740d5c"
+      "sha256": "c1c04bbc6f4e23dfbfa27ea7d5dd9d959cf40a588d7807c9e4b85d9824e8201f"
     },
     {
       "source": "platforms/codex/source/skills/cloudflare-react-hono/SKILL.md",
       "target": ".apt/platforms/codex/source/skills/cloudflare-react-hono/SKILL.md",
       "kind": "canonical",
-      "sha256": "6cd2040b5df054abb47b2e7040fb26a0d9d95a6e0dbca2c071efe8efa15d9228"
+      "sha256": "ebee7b344f1d8b3a398bca69b89958a7a6565202fee5dbfe03ec58c9cdb1f624"
     },
     {
       "source": "platforms/codex/source/skills/repo-standardization/SKILL.md",
@@ -533,7 +533,7 @@
       "source": "platforms/codex/source/skills/ux-review/SKILL.md",
       "target": ".apt/platforms/codex/source/skills/ux-review/SKILL.md",
       "kind": "canonical",
-      "sha256": "41d6b7498dfa1e2bab61260096a44d9e2266bdb553ae835c5a758905f5457e4a"
+      "sha256": "698d0bbd325463c87788ea03791e7b6e20780b4ae22fa3ba69139e24c32ed675"
     },
     {
       "source": "platforms/gemini/README.md",
@@ -1289,7 +1289,7 @@
       "source": "references/agent-standards-contract.json",
       "target": ".apt/references/agent-standards-contract.json",
       "kind": "canonical",
-      "sha256": "d04e0d4d1c47258dc7ce3597a3656c444529052249293eafccd82bade417af97"
+      "sha256": "a9c48595321321dfd72437e94656282210370441f07068dafc448b0ed4d5cd3d"
     },
     {
       "source": "references/ai-harness-contract.json",
@@ -1328,6 +1328,12 @@
       "sha256": "879993a514cbc7b5a31c99f016356aeea4912a3d856209c2c2b721a9dce0a81d"
     },
     {
+      "source": "references/installation.schema.json",
+      "target": ".apt/references/installation.schema.json",
+      "kind": "canonical",
+      "sha256": "2bea5aef8dcf98b8586712024f3c8c18b18ad5a09bb08cfbe886de0bcdea69c1"
+    },
+    {
       "source": "references/knowledge-contracts.json",
       "target": ".apt/references/knowledge-contracts.json",
       "kind": "canonical",
@@ -1344,6 +1350,12 @@
       "target": ".apt/references/project-profile.schema.json",
       "kind": "canonical",
       "sha256": "2eded24db6e4d163c344cb288d54eec3ca4e3a0454be7afd0bfa00990552d894"
+    },
+    {
+      "source": "references/workspace-consumers.json",
+      "target": ".apt/references/workspace-consumers.json",
+      "kind": "canonical",
+      "sha256": "fdf46f30ba4ca3fd9ab5dd3815224ce3b843e54d7fcc86e15f95fc42b6142579"
     },
     {
       "source": "skills/api/ai-consumable-api-design/SKILL.md",
@@ -1949,7 +1961,7 @@
       "source": "standards/README.md",
       "target": ".apt/standards/README.md",
       "kind": "canonical",
-      "sha256": "317c997988720c4e1bb82038609d3ff2cedc735e5125b11a9c9555aa50d5178c"
+      "sha256": "fc34afb907b3715e58662c16fe0f4a10c377b555b042e9c00ebe1194cb1ad0a8"
     },
     {
       "source": "standards/testing/testing-standards.md",
@@ -2231,7 +2243,7 @@
       "source": "platforms/codex/source/skills/api-review/SKILL.md",
       "target": ".claude/skills/api-review/SKILL.md",
       "kind": "platform",
-      "sha256": "2779c1ba0e76576c9f506f890eabdf517fbad201e6578bccfeb280af671e1706"
+      "sha256": "b575323569472f75ae6de1126d6398b228adaf726c87c41e8e792675e6a349b6"
     },
     {
       "source": "skills/api/ai-consumable-api-design/SKILL.md",
@@ -2351,13 +2363,13 @@
       "source": "platforms/codex/source/skills/cloudflare-modernization/SKILL.md",
       "target": ".claude/skills/cloudflare-modernization/SKILL.md",
       "kind": "platform",
-      "sha256": "47f002a93f4eae8e01dbe7c9ae13fe8db2df81cc5d278cbe0119e3d780740d5c"
+      "sha256": "c1c04bbc6f4e23dfbfa27ea7d5dd9d959cf40a588d7807c9e4b85d9824e8201f"
     },
     {
       "source": "platforms/codex/source/skills/cloudflare-react-hono/SKILL.md",
       "target": ".claude/skills/cloudflare-react-hono/SKILL.md",
       "kind": "platform",
-      "sha256": "6cd2040b5df054abb47b2e7040fb26a0d9d95a6e0dbca2c071efe8efa15d9228"
+      "sha256": "ebee7b344f1d8b3a398bca69b89958a7a6565202fee5dbfe03ec58c9cdb1f624"
     },
     {
       "source": "skills/design/customer-journey-mapping/SKILL.md",
@@ -2819,13 +2831,13 @@
       "source": "platforms/codex/source/skills/ux-review/SKILL.md",
       "target": ".claude/skills/ux-review/SKILL.md",
       "kind": "platform",
-      "sha256": "41d6b7498dfa1e2bab61260096a44d9e2266bdb553ae835c5a758905f5457e4a"
+      "sha256": "698d0bbd325463c87788ea03791e7b6e20780b4ae22fa3ba69139e24c32ed675"
     },
     {
       "source": "platforms/codex/source/skills/api-review/SKILL.md",
       "target": ".codex/skills/api-review/SKILL.md",
       "kind": "platform",
-      "sha256": "2779c1ba0e76576c9f506f890eabdf517fbad201e6578bccfeb280af671e1706"
+      "sha256": "b575323569472f75ae6de1126d6398b228adaf726c87c41e8e792675e6a349b6"
     },
     {
       "source": "skills/api/ai-consumable-api-design/SKILL.md",
@@ -2945,13 +2957,13 @@
       "source": "platforms/codex/source/skills/cloudflare-modernization/SKILL.md",
       "target": ".codex/skills/cloudflare-modernization/SKILL.md",
       "kind": "platform",
-      "sha256": "47f002a93f4eae8e01dbe7c9ae13fe8db2df81cc5d278cbe0119e3d780740d5c"
+      "sha256": "c1c04bbc6f4e23dfbfa27ea7d5dd9d959cf40a588d7807c9e4b85d9824e8201f"
     },
     {
       "source": "platforms/codex/source/skills/cloudflare-react-hono/SKILL.md",
       "target": ".codex/skills/cloudflare-react-hono/SKILL.md",
       "kind": "platform",
-      "sha256": "6cd2040b5df054abb47b2e7040fb26a0d9d95a6e0dbca2c071efe8efa15d9228"
+      "sha256": "ebee7b344f1d8b3a398bca69b89958a7a6565202fee5dbfe03ec58c9cdb1f624"
     },
     {
       "source": "skills/design/customer-journey-mapping/SKILL.md",
@@ -3413,7 +3425,7 @@
       "source": "platforms/codex/source/skills/ux-review/SKILL.md",
       "target": ".codex/skills/ux-review/SKILL.md",
       "kind": "platform",
-      "sha256": "41d6b7498dfa1e2bab61260096a44d9e2266bdb553ae835c5a758905f5457e4a"
+      "sha256": "698d0bbd325463c87788ea03791e7b6e20780b4ae22fa3ba69139e24c32ed675"
     },
     {
       "source": "prompts/apply-apt-principles.md",
@@ -3809,7 +3821,7 @@
       "source": "platforms/codex/source/skills/api-review/SKILL.md",
       "target": ".github/skills/api-review/SKILL.md",
       "kind": "platform",
-      "sha256": "2779c1ba0e76576c9f506f890eabdf517fbad201e6578bccfeb280af671e1706"
+      "sha256": "b575323569472f75ae6de1126d6398b228adaf726c87c41e8e792675e6a349b6"
     },
     {
       "source": "skills/api/ai-consumable-api-design/SKILL.md",
@@ -3929,13 +3941,13 @@
       "source": "platforms/codex/source/skills/cloudflare-modernization/SKILL.md",
       "target": ".github/skills/cloudflare-modernization/SKILL.md",
       "kind": "platform",
-      "sha256": "47f002a93f4eae8e01dbe7c9ae13fe8db2df81cc5d278cbe0119e3d780740d5c"
+      "sha256": "c1c04bbc6f4e23dfbfa27ea7d5dd9d959cf40a588d7807c9e4b85d9824e8201f"
     },
     {
       "source": "platforms/codex/source/skills/cloudflare-react-hono/SKILL.md",
       "target": ".github/skills/cloudflare-react-hono/SKILL.md",
       "kind": "platform",
-      "sha256": "6cd2040b5df054abb47b2e7040fb26a0d9d95a6e0dbca2c071efe8efa15d9228"
+      "sha256": "ebee7b344f1d8b3a398bca69b89958a7a6565202fee5dbfe03ec58c9cdb1f624"
     },
     {
       "source": "skills/design/customer-journey-mapping/SKILL.md",
@@ -4397,30 +4409,30 @@
       "source": "platforms/codex/source/skills/ux-review/SKILL.md",
       "target": ".github/skills/ux-review/SKILL.md",
       "kind": "platform",
-      "sha256": "41d6b7498dfa1e2bab61260096a44d9e2266bdb553ae835c5a758905f5457e4a"
+      "sha256": "698d0bbd325463c87788ea03791e7b6e20780b4ae22fa3ba69139e24c32ed675"
     },
     {
       "source": "CLAUDE.md",
       "target": "CLAUDE.md",
       "kind": "instruction",
-      "sha256": "d372ec17278dc5985e26af30e87d9008ef89c67706e6a4510dabfb728e6d81ab"
+      "sha256": "c6c34c1c5da94e59c46aad2e1a21e45869125923230f8a49cd8b44d92b921b06"
     },
     {
       "source": "CODEX.md",
       "target": "CODEX.md",
       "kind": "instruction",
-      "sha256": "a972a3796516236507f973e6a8f7adc82e61620855b75de0b54c526e9a917a05"
+      "sha256": "45fe0380ce8376d689e59c7d4768203d38989ac371753ceb56c3ffef80164dfc"
     },
     {
       "source": "GEMINI.md",
       "target": "GEMINI.md",
       "kind": "instruction",
-      "sha256": "5326230a362c84dff39c3b7be7e8514ff0b2f6311b5e8c30c06d8b4a8b8bb97a"
+      "sha256": "86bf9a43158f4400aa09d4caba98f2551d841725d30c3e7b6c939981330449a0"
     }
   ],
   "localContext": "docs/project-context.md",
   "lastOperation": {
     "type": "repair",
-    "at": "2026-06-28T18:28:55.708Z"
+    "at": "2026-06-29T01:34:34.412Z"
   }
 }
