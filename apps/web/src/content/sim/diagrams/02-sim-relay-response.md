@@ -1,58 +1,42 @@
+# SIM Relay Response Flow
 
-# SIM Relay Response and Webhook Flow
-
-A step-by-step sequence showing how Authorize.net SIM processes payments using a server-generated fingerprint, legacy relay response (UX only), and modern webhook fulfillment (authoritative).
+SIM's relay response is a browser-mediated callback used for UX navigation after payment. Authorize.net POSTs the transaction result to your `x_relay_url`, and your handler must respond with HTML that redirects the customer. This is **not** suitable for order fulfillment — use webhooks for that.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Customer
-    participant Browser
-    participant Merchant as Merchant Server/Site
-    participant Anet as Authorize.net SIM (Hosted UI)
-    participant Webhook as Authorize.net Webhooks
+    participant C as Customer
+    participant B as Browser
+    participant M as Merchant Server
+    participant A as Authorize.net
 
-    Customer->>Browser: Start checkout
-    Browser->>Merchant: Request checkout page
-    Merchant->>Merchant: Generate fingerprint (HMAC-SHA512)
-    Merchant-->>Browser: Render SIM HTML form (x_login, x_amount, x_fp_hash, etc.)
-    Browser->>Anet: POST SIM form to transact.dll
-
-    Anet-->>Browser: Display hosted payment page
-    Customer->>Anet: Enter payment details (hosted page)
-    Anet->>Anet: Process transaction
-
-    Anet-->>Browser: Display result/receipt page (Approved/Declined/Error)
-    Customer->>Browser: Review result and click Continue/Return (if configured)
-
-    %% Relay Response (Legacy Path) — browser-mediated
-    Note over Anet,Merchant: Relay Response (Legacy): informational / UX only
-    Anet-->>Browser: Relay Response HTML/redirect payload
-    Browser->>Merchant: Load relay URL (browser-mediated)
-    Merchant-->>Browser: Show merchant confirmation/pending page (UX only)
-
-    %% Webhooks (Modern Path) — authoritative
-    Note over Anet,Webhook: Webhooks (Modern): authoritative confirmation
-    Anet-->>Webhook: Emit payment event (authcapture/authorization/etc.)
-    Webhook->>Merchant: Deliver webhook event (JSON, retryable)
-    Merchant->>Merchant: Verify signature + dedupe (notificationId)
-    Merchant->>Merchant: Reconcile + fulfill order (authoritative)
-
-    Merchant-->>Browser: Update receipt/status page (Confirmed/Failed/Processing)
-    Browser-->>Customer: Display final merchant status
+    C->>M: Loads checkout page
+    M->>M: Generate fingerprint (HMAC-SHA512)
+    M-->>B: SIM HTML form (x_login, x_fp_hash, x_relay_url, etc.)
+    B->>A: POST form to transact.dll
+    A-->>B: Hosted payment page
+    C->>A: Enters card data
+    A->>A: Processes transaction
+    A->>M: POST relay response to x_relay_url<br/>(transaction result fields)
+    M-->>A: HTML redirect response<br/>(&lt;html&gt;&lt;script&gt;window.location='...';&lt;/script&gt;&lt;/html&gt;)
+    A-->>B: Renders redirect HTML in browser
+    B->>M: Customer lands on receipt/error page
 ```
 
 ## Key Points
 
-- Payment data is collected only on Authorize.net–hosted pages; sensitive fields never touch your site.
-- A server-generated fingerprint (HMAC-SHA512 using your Signature Key) is required for each transaction.
-- Relay Response is browser-mediated and for UX/navigation only—not for fulfillment.
-- Webhooks are the authoritative source for transaction status and order fulfillment.
-- Always use HTTPS for all payment, return, and webhook endpoints.
+- The relay POST goes from Authorize.net **to your server** — not from the browser directly
+- Your handler must respond with HTML containing a JavaScript redirect (not HTTP 302)
+- Must respond within **10 seconds** or Authorize.net shows an error page
+- Validate `x_SHA2_Hash` in the relay POST before trusting any field values
+- The relay response is for **UX navigation only** — use webhooks for authoritative order fulfillment
 
-## When to Use
+## Relay Response vs. Webhooks
 
-- Maintaining a legacy SIM integration
-- PCI scope must be minimized with a hosted payment page
-- You need receipt/return navigation (Link, GET, or POST)
-- You want to support legacy relay response for UX, but use webhooks for fulfillment
+| | Relay Response | Webhooks |
+|---|---|---|
+| Initiated by | Authorize.net → your server (sync, during transaction) | Authorize.net → your server (async, after authorization) |
+| Response required | Yes — HTML redirect within 10s | HTTP 200 within 5s |
+| Signed | `x_SHA2_Hash` (HMAC-SHA512 over field list) | `X-ANET-Signature` header |
+| Retry on failure | No | Yes — automatic retry |
+| Use for fulfillment | No — unreliable | Yes — authoritative |

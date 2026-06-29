@@ -1,57 +1,144 @@
+# Webhook Notification — Accept Hosted
 
-# API Example – Accept Hosted: Webhook Notification
+Webhooks deliver authoritative server-to-server notification when an Accept Hosted payment is authorized. Use them alongside the `iFrameCommunicator` response for the complete event feedback loop:
 
-This example demonstrates how to use webhooks with Accept Hosted to receive authoritative transaction notifications, even if the customer closes the browser or the redirect flow does not return transaction details.
+| Signal | When | Use For |
+|---|---|---|
+| `iFrameCommunicator` `transactResponse` | Synchronous, in-browser | Showing customer success/failure |
+| `communicator_url` continue redirect | Synchronous, after payment | Closing iFrame, navigation |
+| **Webhook** | Async, after authorization | Order fulfillment, audit, idempotency |
 
-## When to use
-- When you need to confirm payment status server-side for Accept Hosted transactions
-- When using redirect flows (full-page hosted form) that do not return transaction details
-- When you want to be notified of all transaction events (approved, declined, held, etc.)
+Never rely solely on the browser-side signal for order fulfillment — if the customer closes the window, that signal is lost. The webhook always fires.
 
-## Common mistakes
-- Not registering a webhook endpoint with Authorize.net
-- Expecting transaction details in the redirect flow (use webhooks instead)
-- Not validating webhook signatures for security
-- Not handling all event types (e.g., declined, held, refunded)
+## Register a Webhook Subscription
 
-## See also
-- [transaction response handling example](./transaction-response-handling.md)
-- [getHostedPaymentPageRequest API example](./getHostedPaymentPageRequest.json.md)
-- Accept Hosted [integration guide](../guides/overview.md)
+```bash
+# Sandbox
+curl -X POST https://apitest.authorize.net/rest/v1/webhooks \
+  -H "Authorization: Basic $(echo -n 'YOUR_API_LOGIN_ID:YOUR_TRANSACTION_KEY' | base64)" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Accept Hosted Payment Events",
+    "url": "https://yourserver.com/webhooks/anet",
+    "eventTypes": [
+      "net.authorize.payment.authcapture.created",
+      "net.authorize.payment.capture.created",
+      "net.authorize.payment.void.created",
+      "net.authorize.payment.refund.created"
+    ],
+    "status": "active"
+  }'
+```
 
-## What this does
-Webhooks notify your server of transaction events (auth, capture, refund, etc.) for Accept Hosted payments. This is the authoritative way to confirm payment status, especially for redirect flows where no transaction details are returned to the browser.
+## Webhook Payload (auth + capture)
 
-## Tips
-- Always validate webhook signatures to ensure authenticity
-- Store and reconcile transactions using the `notificationId` and `transId`
-- Handle all relevant event types, not just successful payments
-- Use webhooks for both sandbox and production environments
-
-## Endpoint
-POST [your webhook endpoint URL] (configured in the Authorize.net Merchant Interface)
-
-## Minimal Request
-N/A (Authorize.net sends webhook notifications to your endpoint; you do not initiate the request)
-
-## Optional/Advanced Request Additions
-- You can register multiple webhook endpoints for different event types
-- Use the Authorize.net Merchant Interface to configure which events trigger webhooks
-
-## Response (example)
 ```json
 {
-  "notificationId": "abc123-def456",
+  "notificationId": "ntf_abc123",
   "eventType": "net.authorize.payment.authcapture.created",
-  "eventDate": "2024-01-15T10:30:00Z",
-  "webhookId": "webhook-id-123",
+  "eventDate": "2024-03-28T14:32:01.000Z",
+  "webhookId": "wh_abc123",
   "payload": {
     "responseCode": 1,
     "authCode": "ABC123",
-    "transId": "123456789",
-    "invoiceNumber": "INV-001",
-    "accountType": "Visa",
-    "accountNumber": "XXXX1111"
+    "avsResponse": "Y",
+    "authAmount": 49.95,
+    "entityName": "transaction",
+    "id": "60123456789"
   }
 }
 ```
+
+## Express Handler (Node.js)
+
+```js
+const crypto  = require('crypto');
+const express = require('express');
+
+function verifySignature(rawBody, signature, signatureKey) {
+  const hash     = crypto.createHmac('sha512', signatureKey).update(rawBody).digest('hex');
+  const expected = 'sha512=' + hash;
+  try {
+    return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature));
+  } catch { return false; }
+}
+
+app.post('/webhooks/anet', express.raw({ type: 'application/json' }), async (req, res) => {
+  const sig = req.headers['x-anet-signature'];
+
+  if (!verifySignature(req.body, sig, process.env.ANET_SIGNATURE_KEY)) {
+    return res.status(401).send('Invalid signature');
+  }
+
+  const event   = JSON.parse(req.body);
+  const transId = event.payload?.id;
+  if (!transId) return res.sendStatus(200);
+
+  // Idempotency — skip if already processed
+  const seen = await db.webhookLog.findOne({ transId });
+  if (seen) return res.sendStatus(200);
+  await db.webhookLog.create({ transId, processedAt: new Date() });
+
+  switch (event.eventType) {
+    case 'net.authorize.payment.authcapture.created':
+      await fulfillOrder(transId);
+      break;
+    case 'net.authorize.payment.void.created':
+      await cancelOrder(transId);
+      break;
+    case 'net.authorize.payment.refund.created':
+      await processRefund(transId);
+      break;
+  }
+
+  res.sendStatus(200); // Respond within 5s or Authorize.net retries
+});
+```
+
+## PHP Handler
+
+```php
+<?php
+function verifySignature(string $body, string $sig, string $key): bool {
+    $expected = 'sha512=' . hash_hmac('sha512', $body, $key);
+    return hash_equals(strtolower($expected), strtolower($sig));
+}
+
+$body = file_get_contents('php://input');
+$sig  = $_SERVER['HTTP_X_ANET_SIGNATURE'] ?? '';
+
+if (!verifySignature($body, $sig, getenv('ANET_SIGNATURE_KEY'))) {
+    http_response_code(401); exit;
+}
+
+$event   = json_decode($body, true);
+$transId = $event['payload']['id'] ?? null;
+
+if ($transId) {
+    // Idempotency check
+    $stmt = $pdo->prepare('SELECT id FROM webhook_log WHERE trans_id = ?');
+    $stmt->execute([$transId]);
+    if (!$stmt->fetch()) {
+        $pdo->prepare('INSERT INTO webhook_log (trans_id) VALUES (?)')->execute([$transId]);
+        fulfillOrder($transId, $event['eventType']);
+    }
+}
+
+http_response_code(200);
+```
+
+## Event Types Reference
+
+| Event | Meaning |
+|---|---|
+| `net.authorize.payment.authcapture.created` | Auth + capture — money captured, fulfill order |
+| `net.authorize.payment.authorization.created` | Auth only — hold placed, not yet captured |
+| `net.authorize.payment.capture.created` | Prior auth captured |
+| `net.authorize.payment.void.created` | Transaction voided |
+| `net.authorize.payment.refund.created` | Refund issued |
+| `net.authorize.payment.priorAuthCapture.created` | Prior auth captured |
+
+## Verify Signature Key Source
+
+The `X-ANET-Signature` is signed with your **Signature Key**, not your Transaction Key. Find it in:
+**Merchant Interface → Account → API Credentials & Keys → Signature Key**

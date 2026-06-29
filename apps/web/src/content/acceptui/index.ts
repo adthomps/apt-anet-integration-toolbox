@@ -5,6 +5,7 @@ import responseHandler from './api-examples/03-response-handler.md?raw';
 import createTransactionJson from './api-examples/04-createTransactionRequest-json.md?raw';
 import createTransactionXml from './api-examples/05-createTransactionRequest-xml.md?raw';
 import commonErrorCodes from './api-examples/06-common-error-codes.md?raw';
+import webhookNotification from './api-examples/07-webhook-notification.md?raw';
 
 // AI Prompts - new structured format
 
@@ -33,7 +34,7 @@ import guideWebhooks from './guides/10-webhooks.md?raw';
 import diagramIntegrationFlow from './diagrams/01-integration-flow.md?raw';
 
 export const acceptuiContent = {
-  apiExamples: [loadAcceptui, buttonAndForm, responseHandler, createTransactionJson, createTransactionXml, commonErrorCodes],
+  apiExamples: [loadAcceptui, buttonAndForm, responseHandler, createTransactionJson, createTransactionXml, commonErrorCodes, webhookNotification],
   aiPrompt: projectAssistant,
   aiSpecs: jumpstartAddon,
   aiPrompts: [projectAssistant, jumpstartAddon, troubleshooter],

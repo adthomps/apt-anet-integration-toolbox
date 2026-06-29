@@ -6,6 +6,7 @@ import responseHandler from './api-examples/04-response-handler.md?raw';
 import createTransaction from './api-examples/05-createTransactionRequest.md?raw';
 import getMerchantDetails from './api-examples/06-getMerchantDetails.md?raw';
 import commonErrorCodes from './api-examples/07-common-error-codes.md?raw';
+import webhookNotification from './api-examples/08-webhook-notification.md?raw';
 
 // AI Prompts - new structured format
 import projectAssistant from './ai-prompts/01-project-assistant.md?raw';
@@ -32,7 +33,7 @@ import guideWebhooks from './guides/10-webhooks.md?raw';
 import diagramIntegrationFlow from './diagrams/01-integration-flow.md?raw';
 
 export const acceptjsContent = {
-  apiExamples: [loadAcceptjs, dispatchDataCard, dispatchDataBank, responseHandler, createTransaction, getMerchantDetails, commonErrorCodes],
+  apiExamples: [loadAcceptjs, dispatchDataCard, dispatchDataBank, responseHandler, createTransaction, getMerchantDetails, commonErrorCodes, webhookNotification],
   aiPrompt: projectAssistant,
   aiSpecs: jumpstartAddon,
   aiPrompts: [projectAssistant, jumpstartAddon, troubleshooter],
