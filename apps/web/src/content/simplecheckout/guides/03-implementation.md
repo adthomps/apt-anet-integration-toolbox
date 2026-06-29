@@ -1,17 +1,69 @@
-# Simple Checkout Implementation Guide
+# Simple Checkout Implementation
 
-Detailed instructions for implementing Authorize.net Simple Checkout on your website.
+## Button Configuration Reference
 
-## 1. Create Payment Button
-Use the Merchant Interface to create a new Simple Checkout button for your product or service.
+All configuration is done in the Merchant Interface (**Account → Settings → Payment Form → Simple Checkout → Add New Button**). There is no server-side code to write.
 
-## 2. Customize Button
-Set item name, price, quantity, and optional recurring billing.
+| Setting | Description |
+|---|---|
+| **Button name** | Internal label — not shown to customers |
+| **Item name** | Shown on the Authorize.net payment form |
+| **Price** | Fixed amount for this button — cannot be changed per transaction |
+| **Currency** | Defaults to the merchant account currency |
+| **Quantity** | Fixed or customer-selectable |
+| **Recurring** | Enable to set up automatic recurring charges on a schedule |
+| **Button image** | Choose from Authorize.net defaults or upload a custom image |
+| **Redirect URL** | Where to send the customer after payment (optional) |
+| **Receipt email** | Authorize.net sends a receipt email to the customer automatically |
 
-## 3. Add to Website
-Copy the generated HTML code and paste it into your site where you want the button to appear.
+## Generated HTML Snippet
 
-## 4. Test and Go Live
-Test the button in sandbox mode, then switch to live mode when ready.
+```html
+<form method="post" action="https://secure2.authorize.net/order/simple">
+  <input type="hidden" name="x_login"            value="YOUR_API_LOGIN_ID" />
+  <input type="hidden" name="x_show_form"        value="PAYMENT_FORM" />
+  <input type="hidden" name="x_amount"           value="25.00" />
+  <input type="hidden" name="x_description"      value="Item Name" />
+  <input type="hidden" name="x_receipt_link_url" value="https://yoursite.com/thank-you" />
+  <input type="image"
+         src="https://secure2.authorize.net/order/image?x_login=YOUR_API_LOGIN_ID"
+         alt="Buy Now" />
+</form>
+```
 
----
+### Sandbox vs Production Endpoint
+
+| Environment | Form Action URL |
+|---|---|
+| Production | `https://secure2.authorize.net/order/simple` |
+| Sandbox | `https://test.authorize.net/order/simple` |
+
+## Multiple Buttons
+
+Create one button per item or price point. Each button is an independent configuration in the Merchant Interface with its own snippet. There is no way to dynamically set the amount at runtime — use Accept Hosted for that.
+
+## Post-Payment Redirect
+
+Set `x_receipt_link_url` in the button configuration to redirect customers to your site after payment. Requirements:
+- Must be an **HTTPS** URL
+- Authorize.net appends no transaction data to the URL (it's a simple redirect)
+- To get the transaction result programmatically, use the [Reporting API](https://developer.authorize.net/api/reference/index.html#reporting) to query for the transaction
+
+## Custom Button Image
+
+1. In button configuration, select **Upload Custom Image**
+2. Upload a PNG or GIF (recommended: 150 × 50 px)
+3. Authorize.net replaces the default button image with yours in the generated snippet
+
+## Recurring Billing Setup
+
+1. In button configuration, enable **Recurring billing**
+2. Set billing interval (weekly, monthly, annually) and number of occurrences
+3. Authorize.net creates an ARB (Automatic Recurring Billing) subscription after the first payment
+4. Subscription management must be done through the Merchant Interface or the ARB XML/JSON API
+
+> For programmatic subscription control — mid-cycle changes, webhooks, prorating — use the [ARB XML/JSON API](https://developer.authorize.net/api/reference/index.html#recurring-billing) directly.
+
+## Security Notes
+
+The generated snippet includes your API Login ID in the page source. This is expected — the API Login ID is not secret on its own. **Never add your Transaction Key or Signature Key to this form.** Simple Checkout uses session-based verification on Authorize.net's side; no fingerprint is required.
