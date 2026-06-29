@@ -1,31 +1,23 @@
-# Invoicing Error Flow Diagram
-
-A diagram showing how errors are handled in Authorize.net Invoicing integrations.
+# Invoice Error and Retry Flow
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Customer
-    participant Browser
-    participant Anet as Authorize.net
-    participant Merchant as Merchant Site
+    participant C as Customer
+    participant A as Authorize.net
+    participant M as Merchant (MI Dashboard)
 
-    Customer->>Browser: Click invoice payment link
-    Browser->>Anet: Open hosted payment page
-    Customer->>Anet: Enter payment details
-    Anet-->>Customer: Display error (declined, invalid, etc.)
-    Anet-->>Merchant: Notify of failed payment
-    Customer->>Browser: Retry or exit
+    C->>A: Opens invoice payment link
+    C->>A: Enters payment details
+    A-->>C: Error displayed (card declined, invalid data, etc.)
+    note over C,A: Customer can retry on the same hosted form
+    C->>A: Retries with corrected details
+    A->>A: Payment approved
+    A-->>C: Confirmation email
+    A-->>M: Notification email
+
+    note over M: Invoice status updates to Paid
+    note over M: Declined attempts are visible in<br/>Search & Reports → Transaction Search
 ```
 
-## Key Points
-- Errors can occur due to declined cards, invalid details, or network issues.
-- Customers are notified immediately on the hosted payment page.
-- Merchants receive notifications of failed payments for follow-up.
-
-## When to Use
-- Testing error handling and user experience.
-- Training support staff on common payment issues.
-- Monitoring and improving payment reliability.
-
----
+**Note:** Your server receives no notification of failed payment attempts. Monitor for overdue invoices by checking for invoices still in **Sent** status past their due date.
