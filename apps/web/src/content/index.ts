@@ -26,6 +26,7 @@ export const methodContent: Record<string, MethodContent> = {
   acceptjs: acceptjsContent,
   acceptjsv2: acceptjsContent,
   acceptui: acceptuiContent,
+  acceptuiv2: acceptuiContent,
   accepthosted: accepthostedContent,
   acceptcustomer: acceptcustomerContent,
   sim: simContent,

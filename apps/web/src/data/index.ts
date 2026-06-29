@@ -13,6 +13,7 @@ import { restApiMethod } from './methods/restApi';
 import { nvpApiMethod } from './methods/nvpApi';
 import { medusaMethod } from './methods/medusa';
 import { acceptjsv2Method } from './methods/acceptjsv2';
+import { acceptuiv2Method } from './methods/acceptuiv2';
 import { methodContent } from '../content';
 import { referenceFamilyById, methodReferenceFamilyIds } from '../content/reference';
 import { parseApiExamplesFromMarkdown } from '../lib/markdownParser';
@@ -48,6 +49,8 @@ export async function loadMethodModule(name: string) {
     switch (name) {
       case 'acceptjsv2':
         return { acceptjsv2Method } as any;
+      case 'acceptuiv2':
+        return { acceptuiv2Method } as any;
       case 'acceptjs':
         return {
           acceptjsMethod,
@@ -215,11 +218,12 @@ export type { MethodData, ApiExamples, AIStarterContent, ComparisonCard } from '
 
 // Build methodData: lightweight metadata per method (used by MethodDetailPage)
 // Methods excluded from homepage comparisonCards (demo variants of existing methods)
-const DEMO_VARIANTS = new Set(['acceptjsv2']);
+const DEMO_VARIANTS = new Set(['acceptjsv2', 'acceptuiv2']);
 
 export const methodData: Record<string, MethodData> = {
   acceptjs: acceptjsMethod,
   acceptjsv2: acceptjsv2Method,
+  acceptuiv2: acceptuiv2Method,
   acceptui: acceptuiMethod,
   accepthosted: accepthostedMethod,
   acceptcustomer: acceptcustomerMethod,
