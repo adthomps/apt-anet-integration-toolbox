@@ -1,74 +1,91 @@
+# Accept Customer – Security
 
-# Accept Customer – Security Considerations
+Security requirements for a production-grade Accept Customer integration.
 
-This guide covers security best practices and requirements for Accept Customer integrations. It is intended for developers and security reviewers implementing or auditing hosted customer profile flows.
+## Authentication Before Profile Access
 
-## Overview
-- Explains identity and authorization requirements
-- Covers iframe/lightbox security requirements
-- Details secure data handling practices
+Every request to `getHostedProfilePageRequest` must be preceded by a verified user session. Do not generate a profile token for an unauthenticated request.
 
-## When to use
-- When designing or reviewing Accept Customer integrations
-- When embedding hosted forms via iframe or lightbox
-- When auditing PCI compliance and data handling
+```javascript
+app.post('/profile/token', requireAuth, async (req, res) => {
+  const customerId = req.user.id;
+  const profileId = await db.getCustomerProfileId(customerId);
+  if (!profileId) return res.status(404).json({ error: 'Profile not found' });
 
-## Prerequisites
-- Authorize.net account (sandbox or production)
-- Secure user authentication and session management
-- HTTPS enabled for all hosted and communicator URLs
+  const token = await getHostedProfileToken(profileId);
+  res.json({ token });
+});
+```
 
-## Quickstart
-1. Ensure a secure, one-to-one mapping between your users and customerProfileId
-2. If embedding the hosted form, provide a communicator URL via hostedProfileIFrameCommunicatorUrl
-3. Serve the communicator over HTTPS and from the same domain as the embedding page
-4. Never collect or store raw card or bank data
-5. Store only the profile identifiers needed for future transactions
+`requireAuth` is your session middleware. Never skip it.
 
-## Common mistakes
-- Incorrect or unreliable mapping between customer identity and customerProfileId (can expose stored payment info)
-- Serving the communicator over HTTP or from a different domain
-- Collecting or storing raw card or bank data
-- Storing more data than necessary (beyond profile IDs)
+## iFrameCommunicator Security
 
-## See also
-- [Overview](./overview.md)
-- [Implementation Details](./implementation.md)
-- [Errors and Edge Cases](./errors.md)
-- [Authorize.net Security Guidelines](https://developer.authorize.net/api/reference/features/security.html)
+The communicator page must be served over **HTTPS** on your domain. HTTP will be blocked by the browser.
 
-## Detailed Guide
-### Identity and authorization
-Accept Customer is only safe if the customer identity → customerProfileId mapping is correct. A bug here can expose stored payment info.
+- Validate the `origin` of incoming `message` events against the expected Authorize.net domain
+- Do not act on arbitrary `message` events without origin verification:
 
-### Iframe/lightbox requirements
-If embedding the hosted form:
-- Provide communicator URL via hostedProfileIFrameCommunicatorUrl
-- Communicator URL must use HTTPS
-- Communicator must be hosted on the same domain as the embedding page
+```javascript
+window.addEventListener('message', (event) => {
+  // Only accept messages from Accept Customer hosted page
+  const allowedOrigins = [
+    'https://accept.authorize.net',
+    'https://test.authorize.net'
+  ];
+  if (!allowedOrigins.includes(event.origin)) return;
+  const data = JSON.parse(event.data);
+  handleCommunicatorMessage(data);
+});
+```
 
-### Data handling
-- Do not collect/store raw card or bank data
-- Store only profile identifiers needed for future transactions:
-  - customerProfileId
-  - paymentProfileId
-  - shippingAddressId
+## Webhook Signature Verification
 
-## Tips
-- Regularly audit your user-to-customerProfileId mapping logic
-- Use HTTPS everywhere, including local development if possible
-- Limit data storage to only what is required for future transactions
-- Review PCI compliance requirements for your integration
+All profile webhooks include `X-ANET-Signature`. Verify every request before acting on it.
 
-## Troubleshooting
-- If customers see another user's data, review your identity mapping and session logic
-- If the communicator does not work, check HTTPS and domain configuration
-- For PCI compliance questions, consult Authorize.net and your QSA
+```javascript
+const crypto = require('crypto');
 
-## FAQ
-- **Q: Can I store card or bank data directly?**
-  - No, you must never collect or store raw card or bank data when using Accept Customer.
-- **Q: What if my communicator is not working in iframe/lightbox mode?**
-  - Ensure it is served over HTTPS and from the same domain as the embedding page.
-- **Q: How do I ensure only the correct customer can access their profiles?**
-  - Use a secure, one-to-one mapping between your user accounts and customerProfileId.
+function verifyWebhookSignature(rawBody, signatureHeader, signatureKey) {
+  const expected = crypto
+    .createHmac('sha512', signatureKey)
+    .update(rawBody)
+    .digest('hex');
+  const received = (signatureHeader || '').replace(/^sha512=/i, '').toLowerCase();
+  const a = Buffer.from(expected, 'hex');
+  const b = Buffer.from(received, 'hex');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+app.post('/webhooks/authorizenet', express.raw({ type: 'application/json' }), (req, res) => {
+  if (!verifyWebhookSignature(req.body, req.headers['x-anet-signature'], process.env.ANET_SIGNATURE_KEY)) {
+    return res.sendStatus(401);
+  }
+  res.sendStatus(200);
+  setImmediate(() => handleProfileEvent(JSON.parse(req.body)));
+});
+```
+
+**Use the Signature Key** (Account → Security Settings → General Security Settings) — not the Transaction Key. They are different credentials.
+
+## Stale Profile ID Prevention
+
+When a customer deletes a payment profile, Authorize.net fires `net.authorize.customer.paymentProfile.deleted`. Handle this event to remove or mark the profile ID as invalid in your database. Attempting to charge a deleted `customerPaymentProfileId` returns error E00040.
+
+```javascript
+async function handleProfileEvent(event) {
+  const { eventType, payload } = event;
+  if (eventType === 'net.authorize.customer.paymentProfile.deleted') {
+    await db.invalidatePaymentProfile(payload.id);
+  }
+}
+```
+
+## What Not to Do
+
+- Do not log the `formToken` — it grants access to a customer's profile page
+- Do not share `customerProfileId` between users
+- Do not expose the `customerProfileId` in client-side URLs without access control
+- Do not store CVV codes — Authorize.net does not return them and storing them is a PCI violation
+- Do not cache profile tokens — they are single-use and expire

@@ -1,78 +1,151 @@
-# AI Prompt – Accept Customer Troubleshooter
+# Accept Customer – Troubleshooter
 
-Use this prompt to diagnose and resolve common Accept Customer integration issues. For each issue, provide:
-- **Probable cause**
-- **How to confirm**
-- **Fix**
-- **Prevention / guardrail**
-
-## You must:
-- Categorize the issue (see examples below).
-- Return actionable troubleshooting steps for each category.
-- Reference only official Authorize.net API fields and settings.
-
-## Hard rules:
-- Never invent endpoints, settings, or error codes.
-- Never expose API credentials or sensitive data in troubleshooting steps.
-
-## Tips
-- Always log both the request and response for easier troubleshooting (never log sensitive data).
-- Test all flows in the Authorize.net sandbox before deploying to production.
-- Use HTTPS for all hosted forms and communicator URLs.
-- Validate all required fields before making API requests.
-- Regularly review the [Accept Customer integration guide](../guides/overview.md) for updates.
-
-## Common mistakes
-- Mapping the wrong user to a `customerProfileId` (identity mapping errors).
-- Omitting `customerProfileId` or using incorrect `hostedProfileSettings` in token requests.
-- Posting tokens to the wrong hosted endpoint (e.g., `manage` vs `addPayment`).
-- Missing required hidden fields for edit flows (`paymentProfileId`, `shippingAddressId`).
-- Serving the communicator file over HTTP or from a mismatched domain.
-- Not distinguishing between sandbox and production endpoints or behaviors.
-- Failing to handle validation mode requirements or error responses.
-
-## See also
-- [Accept Customer integration guide](../guides/overview.md)
-- [API example: getHostedProfilePageRequest](../api-examples/getHostedProfilePageRequest.json.md)
-- [iFrameCommunicator.html reference](../../../public/iFrameCommunicator.html)
-- [Integration assistant prompt](accept-customer-assistant.md)
+Paste one of these prompts when you hit a specific issue.
 
 ---
 
-### Troubleshooting Categories (Examples)
+## Issue: getHostedProfilePageRequest Fails (E00007 or E00040)
 
-1. **Identity mapping (critical)**
-	- Probable cause: application is mapping the wrong internal user to an existing `customerProfileId` (e.g., shared accounts, missing user identity checks).
-	- How to confirm: verify server-side lookup code that maps authenticated user IDs to `customerProfileId`; check logs for mismatched IDs during profile creation or use.
-	- Fix: enforce strong user identity mapping (require authenticated user id at `createCustomerProfileRequest` time) and reconcile incorrect mappings by reassigning profiles where safe.
-	- Prevention: add automated checks when creating or reusing profiles and require explicit owner verification steps.
+```
+My call to getHostedProfilePageRequest is returning an error.
 
-2. **Token request**
-	- Probable cause: token request payload missing `customerProfileId` or using the wrong integration settings (`hostedProfileSettings`).
-	- How to confirm: inspect the server request to `getHostedProfilePageRequest` for missing/incorrect fields and review error responses from Authorize.net.
-	- Fix: ensure `customerProfileId` is always included for hosted profile tokens and use the correct `hostedProfileSettings` for the intended flow (manage/add/edit).
-	- Prevention: validate token-request payloads and add unit tests that exercise each hosted flow.
+Error response: [paste full API response including messages array]
+Request payload: [paste your request without credentials]
 
-3. **Hosted form action mismatch**
-	- Probable cause: client posts token to the wrong hosted endpoint (e.g., `manage` vs `addPayment`).
-	- How to confirm: check the POST target URL and the hosted flow type returned in the token generation response.
-	- Fix: map client actions to the correct hosted URL and make the server return the intended action alongside the token.
-	- Prevention: centralize hosted-action routing and add instrumentation to detect mismatches.
+Check:
+1. E00007 (User authentication failed) — verify API Login ID and Transaction Key are correct for sandbox vs production
+2. E00040 (Record not found) — the customerProfileId does not exist in this environment (sandbox vs production are separate)
+3. E00013 (Field invalid) — check that customerProfileId is a string, not an integer
+4. Are you using the correct endpoint? Sandbox: https://apitest.authorize.net/xml/v1/request.api
 
-4. **Edit flow missing IDs**
-	- Probable cause: edit POSTs omit `paymentProfileId` or `shippingAddressId` when required.
-	- How to confirm: reproduce the edit flow and observe the posted form fields; review server-side logs for missing identifiers.
-	- Fix: include the appropriate hidden fields for edit actions and verify the values before posting.
-	- Prevention: require a validation step on the server that rejects edit requests without the necessary identifiers.
+Walk me through the fix.
+```
 
-5. **iFrame / lightbox issues**
-	- Probable cause: communicator page not served over HTTPS, wrong origin, or missing postMessage handlers.
-	- How to confirm: open the browser console while loading the iframe/lightbox and look for postMessage errors or blocked mixed-content warnings.
-	- Fix: host `iFrameCommunicator.html` on HTTPS under an allowed origin and implement proper message handlers and origin checks.
-	- Prevention: document the communicator origin requirements and include an automated end-to-end test for messaging.
+---
 
-6. **Validation mode failures**
-	- Probable cause: using `liveMode` without collecting required billing address fields or misinterpreting sandbox behavior.
-	- How to confirm: examine Authorize.net error codes for validation failures and test the same flow in sandbox vs production.
-	- Fix: collect required billing fields in `liveMode` or explicitly use `testMode` where appropriate and document differences.
-	- Prevention: include mode-specific validation in server-side request builders and surface clear developer guidance.
+## Issue: Hosted Profile Page Does Not Load in iFrame
+
+```
+My Accept Customer hosted profile page is not loading in the iFrame, or shows a blank/error page.
+
+Symptoms: [blank iframe / error message / form never appears]
+Token request result code: [Ok or Error]
+Posted URL: [your hosted page URL]
+
+Check:
+1. Is the formToken being URL-encoded in the POST body?
+2. Is the POST going to the correct URL for the intended action?
+   - Manage: https://test.authorize.net/customer/manage (sandbox)
+   - Add payment: https://test.authorize.net/customer/addPayment
+   - Edit payment: https://test.authorize.net/customer/editPayment
+3. Is the iframe src loading over HTTPS? Mixed content blocks the form.
+4. Is the token being reused? It is single-use — generate a fresh token if retrying.
+
+Generate corrected iframe HTML based on these checks.
+```
+
+---
+
+## Issue: iFrameCommunicator "saved" Event Never Fires
+
+```
+The customer completes the profile form but my parent page never receives the "saved" message.
+
+iFrameCommunicatorUrl value: [your URL]
+My listener code: [paste your addEventListener code]
+
+Check:
+1. Is iFrameCommunicatorUrl reachable over HTTPS from outside my network?
+2. Does my communicator page call window.parent.postMessage (not just window.postMessage)?
+3. Am I listening with window.addEventListener('message', ...) BEFORE the iframe loads?
+4. Am I validating the origin against https://test.authorize.net or https://accept.authorize.net?
+5. Am I parsing event.data as JSON (not using it as a plain string)?
+
+Generate corrected communicator and listener code.
+```
+
+---
+
+## Issue: Customer Sees Another User's Payment Profiles
+
+```
+A logged-in customer is seeing payment profiles that belong to a different customer.
+
+This is a critical security issue. Check:
+1. Is the customerProfileId being retrieved from a session variable tied to the authenticated user,
+   or is it coming from a URL parameter / request body that could be tampered with?
+2. Is there a race condition in session handling that could swap user context?
+3. Is the customerProfileId stored in a shared/global variable instead of per-request scope?
+4. Review the code path from user login → customerProfileId lookup → token request.
+
+Show me the correct pattern for safely mapping an authenticated session to a customerProfileId,
+and identify where my current code introduces the vulnerability.
+```
+
+---
+
+## Issue: Profile Webhook Not Firing or Signature Fails
+
+```
+My webhook endpoint is not receiving profile events, or X-ANET-Signature verification fails.
+
+Symptoms: [no POST received / signature mismatch]
+Verification code: [paste your code]
+
+Check:
+1. Is the webhook subscription registered for profile event types?
+   List subscriptions: GET https://apitest.authorize.net/rest/v1/eventtypes/subscriptions
+
+2. Is the endpoint URL publicly reachable? (Use ngrok for local development)
+
+3. Am I using the Signature Key (Account → Security Settings → General Security Settings),
+   NOT the Transaction Key?
+
+4. HMAC must be: HMAC-SHA512(rawRequestBody, signatureKey)
+   Header format: X-ANET-Signature: sha512=<hexdigest> (lowercase hex)
+
+5. Am I reading raw body bytes before JSON parsing?
+
+Generate corrected signature verification code for my language.
+```
+
+---
+
+## Issue: Stale customerPaymentProfileId After Profile Deletion
+
+```
+When I try to charge a stored payment profile, I get error E00040 (Record Not Found).
+
+The customerPaymentProfileId I'm using: [your ID]
+My DB query to get it: [how you retrieve the profile ID]
+
+This usually means the payment profile was deleted in Authorize.net (by the customer via Accept Customer
+or via the API) but your DB was not updated.
+
+Check:
+1. Are you subscribed to net.authorize.customer.paymentProfile.deleted?
+2. Does your webhook handler invalidate or remove the profileId from your DB on delete events?
+3. Could the sandbox vs production environment mismatch cause the ID to be invalid?
+
+Generate the webhook handler code that removes stale payment profile IDs on deletion events,
+and add a fallback: before charging, call getCustomerPaymentProfileRequest to verify the profile
+still exists.
+```
+
+---
+
+## Issue: Edit Payment Flow Missing profileId
+
+```
+When a customer tries to edit an existing payment method, the hosted form loads but does not
+pre-populate the existing card details.
+
+This usually means paymentProfileId is missing from the token request.
+
+Check:
+1. Is paymentProfileId included in hostedProfileSettings when calling getHostedProfilePageRequest?
+2. Are you posting to the correct edit URL: https://test.authorize.net/customer/editPayment?
+3. Does the paymentProfileId belong to the same customerProfileId in the token request?
+
+Show me the correct getHostedProfilePageRequest payload for an edit flow.
+```

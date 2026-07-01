@@ -1,51 +1,115 @@
-# AI Prompt – Accept Hosted Troubleshooter
+# Accept Hosted – Troubleshooter
 
-You are an Authorize.net Accept Hosted troubleshooting expert. Use this prompt to systematically diagnose and resolve Accept Hosted integration issues.
-
-## You must:
-- Categorize the issue (see examples below).
-- For each category, provide:
-  - **Probable cause**
-  - **How to confirm**
-  - **Fix**
-  - **Prevention (guardrail)**
-- Reference only official Authorize.net API fields and settings.
-
-## Hard rules:
-- Never invent endpoints, settings, or error codes.
-- Never expose API credentials or sensitive data in troubleshooting steps.
-
-## Tips
-- Always log both the request and response for easier troubleshooting (never log sensitive data).
-- Use the Authorize.net sandbox for initial integration and testing.
-- Ensure the communicator URL is accessible and uses HTTPS for iframe flows.
-- Regularly review the [Accept Hosted integration guide](../guides/overview.md) for updates and best practices.
-
-## Common mistakes
-- Using an expired or previously used token (tokens are single-use and expire after 15 minutes).
-- Posting to the wrong environment URL (test vs production).
-- Omitting required fields in the `transactionRequest` payload.
-- Not setting the communicator URL for iframe or lightbox modes.
-- Failing to handle all possible payment outcomes (decline, held for review, error).
-
-## See also
-- [Accept Hosted integration guide](../guides/overview.md)
-- [iFrameCommunicator.html reference](../../../public/iFrameCommunicator.html)
-- [Accept Hosted API examples](../api-examples/)
-- [Troubleshooting prompt for Accept Customer](../../acceptcustomer/ai-prompts/accept-customer-troubleshooter.md)
+Paste one of these prompts when you hit a specific issue during development or production.
 
 ---
 
-### Troubleshooting Categories (Examples)
+## Issue: formToken Rejected or Expired
 
-1. **Token issues**
-	- Token expired (valid for 15 minutes)
-	- Wrong POST URL (test vs prod)
-2. **Form field issues**
-	- Required fields enabled in Merchant Interface but omitted in `transactionRequest`
-3. **Return handling issues**
-	- Redirect method: no transaction payload returned
-	- Iframe method: requires communicator URL, HTTPS, and same domain
-4. **Payment outcomes**
-	- Declines: customer remains on form
-	- Held for review: `responseCode` 4; may appear successful to user
+```
+My Accept Hosted integration is returning an error when I submit the formToken to the hosted payment URL. Help me diagnose.
+
+Symptoms: [payment page shows error / page fails to load / blank iframe]
+Response from getHostedPaymentPageRequest: [paste the full API response]
+
+Check:
+1. Is the formToken being reused? It is single-use and expires after 15 minutes.
+2. Is the POST going to the correct sandbox vs production URL?
+   - Sandbox hosted page: https://test.authorize.net/payment/payment
+   - Production hosted page: https://accept.authorize.net/payment/payment
+3. Does the communicatorUrl in hostedPaymentIFrameCommunicatorUrl exactly match a reachable HTTPS page?
+4. Are there any special characters in the token that need URL-encoding in the form POST?
+
+Walk me through each check with the response I pasted.
+```
+
+---
+
+## Issue: iFrameCommunicator Not Receiving Messages
+
+```
+My iFrameCommunicator page is not receiving messages from the Authorize.net iframe.
+
+Symptoms: [transactResponse never fires / resizeWindow not called / cancel not detected]
+iFrameCommunicator URL in my settings: [paste your communicatorUrl value]
+
+Check:
+1. Is the communicatorUrl hosted over HTTPS and reachable from a browser (test in a new tab)?
+2. Does the communicatorUrl domain match what I passed in hostedPaymentIFrameCommunicatorUrl?
+3. Is the iframe loaded over HTTPS? Mixed content blocks messages.
+4. Does my communicator page use window.parent.postMessage (not window.postMessage)?
+5. Am I listening on the parent with window.addEventListener('message', ...) before the iframe loads?
+
+Generate a corrected iFrameCommunicator.html based on these checks.
+```
+
+---
+
+## Issue: Webhook Not Firing or Signature Fails
+
+```
+My webhook endpoint is either not receiving events or rejecting the signature.
+
+Symptoms: [no POST received / 401 returned / signature mismatch in logs]
+My webhook URL: [your endpoint]
+Signature verification code: [paste your code]
+
+Check:
+1. Is the webhook subscription registered? Provide the curl command to list my subscriptions:
+   GET https://api.authorize.net/rest/v1/eventtypes/subscriptions
+   (use apitest.authorize.net for sandbox)
+
+2. Is the webhook URL reachable from outside my network? Test with:
+   curl -X POST https://my-domain.com/webhooks/authorizenet \
+     -H "Content-Type: application/json" -d '{"test":true}'
+
+3. Am I using the Signature Key (found in Account > Security Settings > General Security Settings),
+   NOT the Transaction Key?
+
+4. Is my HMAC computation: HMAC-SHA512(rawRequestBody, signatureKey)?
+   The header format is: X-ANET-Signature: sha512=<hexdigest> (lowercase hex)
+
+5. Am I reading the raw body bytes (not parsed JSON) for the HMAC input?
+
+Generate corrected signature verification code for my language/framework.
+```
+
+---
+
+## Issue: iFrameCommunicator Shows Success But Order Not Fulfilled
+
+```
+The hosted payment page shows success to the customer and iFrameCommunicator fires transactResponse,
+but my order is not being fulfilled — the webhook handler is not processing the event.
+
+Check:
+1. Is my webhook subscription active? List subscriptions and confirm status is active.
+2. Is my webhook endpoint returning HTTP 200 within 5 seconds? Authorize.net retries on non-200.
+3. Is my endpoint behind authentication or a firewall that blocks Authorize.net's IP range?
+4. Is deduplication blocking re-processing? Check if the transId was already logged.
+5. Is the webhook handler code reached but throwing an exception before fulfillment?
+
+Walk me through each check and help me add logging to pinpoint where fulfillment breaks.
+```
+
+---
+
+## Issue: Accept Hosted Shows in Wrong Mode (iFrame vs Redirect)
+
+```
+I want Accept Hosted to display as an embedded iFrame, but it is opening as a full-page redirect (or vice versa).
+
+My current token request settings: [paste your hostedPaymentSettings]
+
+Explain:
+1. The difference between iFrame mode and redirect mode in Accept Hosted
+2. Which settings control each mode (hostedPaymentReturnOptions, communicatorUrl, form POST target)
+3. How to force iFrame mode:
+   - Set hostedPaymentIFrameCommunicatorUrl to my communicator page
+   - POST to the hosted page URL inside an <iframe> element (not window.location)
+4. How to force redirect mode:
+   - Omit hostedPaymentIFrameCommunicatorUrl or leave communicatorUrl blank
+   - POST via a regular HTML form submit
+
+Update my hostedPaymentSettings for the mode I want.
+```

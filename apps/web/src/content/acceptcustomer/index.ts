@@ -3,6 +3,7 @@ import getHostedProfilePage from './api-examples/01-getHostedProfilePage.md?raw'
 import hostedProfileSettings from './api-examples/02-hostedProfileSettings.md?raw';
 import hostedFormActions from './api-examples/03-hosted-form-actions.md?raw';
 import iframeCommunicator from './api-examples/04-iframe-communicator.md?raw';
+import webhookNotification from './api-examples/05-webhook-notification.md?raw';
 
 // AI Prompts - new structured format
 import projectAssistant from './ai-prompts/01-project-assistant.md?raw';
@@ -27,7 +28,7 @@ import guideApiReference from './guides/08-api-reference.md?raw';
 import diagramIntegrationFlow from './diagrams/01-integration-flow.md?raw';
 
 export const acceptcustomerContent = {
-  apiExamples: [getHostedProfilePage, hostedProfileSettings, hostedFormActions, iframeCommunicator],
+  apiExamples: [getHostedProfilePage, hostedProfileSettings, hostedFormActions, iframeCommunicator, webhookNotification],
   aiPrompt: projectAssistant,
   aiSpecs: jumpstartAddon,
   aiPrompts: [projectAssistant, jumpstartAddon, troubleshooter],

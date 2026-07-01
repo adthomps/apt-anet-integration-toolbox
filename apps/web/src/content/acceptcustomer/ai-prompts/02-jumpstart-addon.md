@@ -1,36 +1,64 @@
-# AI Prompt Add-on – Accept Customer Project Jumpstart
+# Accept Customer – Jumpstart Add-On
 
-Practical checklist for scaffolding a repository and integrating Accept Customer with Authorize.net Customer Profiles API.
+Use this prompt to extend an existing Accept Customer integration with additional features.
 
-## You must:
-- Add a server endpoint to create and retrieve `customerProfileId` (map to your user identity).
-- Add a server endpoint that calls `getHostedProfilePageRequest` and returns the hosted token.
-- On the client, POST the returned token to the appropriate hosted URL for the action (`manage`, `addPayment`, `editPayment`, `editShipping`).
-- For edit flows, include conditional hidden fields when posting (e.g., `paymentProfileId`, `shippingAddressId`).
-- Include an `iFrameCommunicator.html` page and implement wiring for resize/saved/cancel messages and `postMessage` handling.
-- After save, when the hosted UI returns a saved event, fetch profiles via the Customer Profiles API and persist relevant IDs.
-- Add production gating, secrets management, and environment-specific config by default.
+---
 
-## Hard rules:
-- Do not invent endpoints, settings, or API fields; use only official Authorize.net API requests and hosted settings.
-- Never expose API credentials or sensitive data in client-side code or public repos.
+```
+I have a working Accept Customer integration. My server generates profile tokens and handles
+iFrameCommunicator events. Help me extend it with the following:
 
-## Tips
-- Use environment variables for all secrets and environment-specific configuration.
-- Scaffold both sandbox and production config from the start.
-- Log all API requests and responses for troubleshooting, but never log sensitive data.
-- Test all flows in the Authorize.net sandbox before deploying to production.
-- Regularly update dependencies and review Authorize.net API docs for changes.
+## Server-Side Checklist (verify before adding features)
 
-## Common mistakes
-- Omitting required hidden fields for edit flows (e.g., missing `paymentProfileId` or `shippingAddressId`).
-- Not handling or relaying hosted UI events (resize, saved, cancel) from the iframe communicator.
-- Posting tokens to the wrong hosted URL for the intended action.
-- Failing to separate sandbox and production configuration.
-- Exposing secrets or credentials in the repository.
+- [ ] Profile token generated only for authenticated users
+- [ ] formToken generated fresh per session (not cached)
+- [ ] Webhook endpoint registered for paymentProfile.created, updated, deleted
+- [ ] X-ANET-Signature verified using HMAC-SHA512 with Signature Key
+- [ ] paymentProfile.deleted handler invalidates stale IDs in my DB
+- [ ] Webhook responds HTTP 200 within 5 seconds
 
-## See also
-- [Accept Customer integration guide](../guides/overview.md)
-- [API example: getHostedProfilePageRequest](../api-examples/getHostedProfilePageRequest.json.md)
-- [iFrameCommunicator.html reference](../../../public/iFrameCommunicator.html)
-- [Troubleshooting prompt](accept-customer-troubleshooter.md)
+## Feature Requests
+
+### 1. Charge a Saved Profile (One-Click Purchase)
+
+Generate a `createTransactionRequest` that charges a stored `customerPaymentProfileId`:
+- Use customerProfileId + customerPaymentProfileId from my DB
+- Sandbox endpoint: https://apitest.authorize.net/xml/v1/request.api
+- Include transactionType: authCaptureTransaction
+- Also receives net.authorize.payment.authcapture.created webhook — wire same handler
+
+### 2. Let Customers Choose a Default Payment Method
+
+- After paymentProfile.created webhook, store the new profileId
+- Add a UI endpoint that returns the customer's saved profiles (via getCustomerPaymentProfileListRequest)
+- Add a "Make Default" action that stores the preferred profileId in my DB
+- Use the preferred profileId automatically for one-click purchases
+
+### 3. Card Expiry Detection
+
+Generate code that:
+- Periodically queries getCustomerPaymentProfileRequest for each stored profile
+- Detects profiles where expirationDate is within 30 days
+- Sends a "card expiring soon" email to the customer with a link to update their profile
+
+### 4. Shipping Address Sync
+
+After the customer saves a shipping address via Accept Customer:
+- Subscribe to net.authorize.customer.shippingAddress.created and updated
+- Extract address from webhook payload and sync to my DB shipping_addresses table
+- Map Authorize.net's addressId to my internal address record
+
+### 5. Profile Deletion on Account Close
+
+When a customer closes their account:
+- Call deleteCustomerProfileRequest with their customerProfileId
+- Authorize.net fires net.authorize.customer.deleted — handle to remove all references from DB
+- Remove all associated customerPaymentProfileIds from any checkout flows
+
+## Guardrails
+
+- Never log raw card data or profile tokens
+- Deduplication required — Authorize.net may retry webhooks up to 5 times
+- Always verify customer owns the profileId before charging (authorization check in your DB)
+- Signature Key verification is required on every webhook — never skip it
+```

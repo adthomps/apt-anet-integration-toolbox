@@ -1,36 +1,62 @@
-# AI Prompt Add-on – Accept Hosted Project Jumpstart
+# Accept Hosted – Jumpstart Add-On
 
-Practical checklist for scaffolding a repository and integrating Accept Hosted with Authorize.net.
+Use this prompt to add features on top of an existing Accept Hosted implementation.
 
-## You must:
-- Add a server endpoint that calls `getHostedPaymentPageRequest`.
-- Add a client page that posts the returned token to the hosted URL (support both redirect and iframe variants).
-- Implement environment gating:
-  - Default SANDBOX_URL to test.authorize.net
-  - Require explicit enable flag for production calls
-- Add a verification step documenting how to confirm success in the Merchant Interface.
-- Enforce logging rules: never log PAN/CVV; log only transactionId/responseCode.
+---
 
-## Hard rules:
-- Never expose API credentials or sensitive data in client-side code or public repos.
-- Do not invent endpoints, settings, or API fields; use only official Authorize.net API requests and hosted settings.
-- Always separate sandbox and production config/URLs and require explicit production enablement.
+```
+I have a working Accept Hosted integration. My server generates formTokens and handles the iFrameCommunicator. Help me extend it with the following:
 
-## Tips
-- Always request a new token for each hosted session (tokens are single-use).
-- Log both the request and response for easier troubleshooting (never log PAN/CVV).
-- Handle error responses gracefully and surface clear messages to users.
-- Scaffold both sandbox and production config from the start.
-- Regularly review the [Accept Hosted integration guide](../guides/overview.md) for updates.
+## Server-Side Checklist (verify before adding features)
 
-## Common mistakes
-- Omitting environment gating or allowing production calls without explicit enablement.
-- Logging sensitive data (PAN/CVV) instead of only transactionId/responseCode.
-- Not handling error responses or surfacing clear messages to users.
-- Posting tokens to the wrong hosted URL for the intended flow (redirect vs iframe).
-- Failing to document or verify success in the Merchant Interface.
+Before extending, confirm:
+- [ ] formToken generated fresh per checkout (not cached across sessions)
+- [ ] Webhook endpoint registered for net.authorize.payment.authcapture.created
+- [ ] X-ANET-Signature verified on every webhook using HMAC-SHA512 with Signature Key
+- [ ] Webhook deduplication by transId (idempotency table or Redis set)
+- [ ] Webhook responds HTTP 200 within 5 seconds; heavy work runs async
 
-## See also
-- [Accept Hosted API example](../../acceptcustomer/api-examples/getHostedProfilePageRequest.json.md)
-- [Troubleshooting prompt](../../acceptcustomer/ai-prompts/accept-customer-troubleshooter.md)
-- [Accept Hosted integration guide](../guides/overview.md)
+## Feature Requests
+
+### 1. Customer Profile (Save Payment Method)
+
+Add `createProfile: true` to `getHostedPaymentPageRequest` so customers can save their payment method:
+- Add `customerProfileId` lookup: if returning customer, pass existing profile ID in the token request
+- On webhook receipt, extract `customerProfileId` from the payload and persist it in my DB
+- Show a UI checkbox for "Save payment method" that controls whether I include the profile request
+
+### 2. Tokenized Re-order (Charge Saved Profile)
+
+Generate a `createTransactionRequest` that charges a saved `customerPaymentProfileId` without showing Accept Hosted:
+- Use existing `customerProfileId` and `customerPaymentProfileId`
+- Include CVV re-entry prompt if required by my account settings
+- Still receives webhook confirmation — wire the same webhook handler
+
+### 3. Line Items and Order Metadata
+
+Add line items to `getHostedPaymentPageRequest`:
+- Array of `lineItem` objects (itemId, name, description, quantity, unitPrice)
+- Set `hostedPaymentOrderOptions.show: true` so items display on the hosted page
+- Map these line items from my cart/order model
+
+### 4. Shipping Address Collection
+
+Enable address collection on the hosted page:
+- Add `hostedPaymentShippingAddressOptions: { show: true, required: false }` to the settings
+- Parse the shipping address from `transactResponse` payload
+- Also extract it from the webhook payload for permanent storage
+
+### 5. Webhook Retry Resilience
+
+My webhook endpoint sometimes goes down. Add:
+- Idempotency table schema (transId, processedAt, status) to track processed events
+- Startup reconciliation: on server start, query the Reporting API for recent unsettled transactions and process any missed webhooks
+- Alert if a transaction appears in Reporting API but not in the idempotency table
+
+## Guardrails
+
+- Never log raw card data or formToken values
+- Deduplication is required — Authorize.net may retry webhooks up to 5 times
+- Customer profile creation requires explicit customer consent — surface this in the UI
+- All Signature Key verification must use HMAC-SHA512, not HMAC-SHA256
+```

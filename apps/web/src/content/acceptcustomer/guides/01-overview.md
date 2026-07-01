@@ -1,74 +1,68 @@
-
 # Accept Customer – Overview
 
-This overview introduces Accept Customer, a hosted solution for capturing and managing payment and shipping profile information. It is intended for developers integrating customer profile management with Authorize.net while maintaining SAQ‑A PCI compliance.
+Accept Customer is Authorize.net's hosted profile management page — a PCI-compliant UX for customers to add, edit, and manage stored payment methods and shipping addresses. Card data never touches your server (SAQ A).
 
-## Overview
-- Hosted UX for customer profile management (add, edit, manage payment and shipping profiles)
-- Leverages Customer Profiles API without handling sensitive data on your site
-- Supports both redirect and iframe/lightbox integration modes
+## When to Use Accept Customer
 
-## When to use
-- When you need to let customers manage stored payment methods and shipping addresses
-- When you want to create customer profiles for first-time users
-- When you require PCI-compliant profile management without handling card data directly
+- Let returning customers manage stored payment methods from their account dashboard
+- Capture a new customer's card for future charges without touching card data on your server
+- Provide a CIM (Customer Information Manager) profile management UI without building one yourself
 
-## Prerequisites
-- Authorize.net account (sandbox or production)
-- API Login ID and Transaction Key
-- User authentication system to reliably identify customers
+## Core Flow
 
-## Quickstart
-1. Authenticate the customer and create or retrieve their `customerProfileId`
-2. Call `getHostedProfilePageRequest` with the `customerProfileId` to get a token
-3. POST the token to the appropriate Accept Customer hosted URL (manage/add/edit)
-4. For iframe/lightbox, set up an iFrameCommunicator page to receive messages (resize/saved/cancelled)
-5. After a "saved" event, fetch updated profiles via the Customer Profiles API and persist IDs
+```
+1. Authenticate the customer — identify them reliably before any profile action
+2. Create or retrieve their customerProfileId (createCustomerProfileRequest or your DB)
+3. Server calls getHostedProfilePageRequest with customerProfileId → receives a short-lived token
+4. Client POSTs token to Accept Customer hosted URL (manage/add/edit action)
+5. Customer adds/updates payment or shipping profile on the hosted page
+6. iFrameCommunicator fires "saved" or "cancelled" event
+7. Server fetches updated profiles via Customer Profiles API and persists payment profile IDs
+8. Webhook fires net.authorize.customer.paymentProfile.created (or updated/deleted)
+9. Server verifies X-ANET-Signature and syncs profile changes to DB
+```
 
-## Common mistakes
-- Failing to reliably identify customers (risk of cross-customer access)
-- Not using the correct hosted URL for the intended flow (manage/add/edit)
-- Not handling iFrameCommunicator messages in iframe/lightbox mode
-- Forgetting to fetch updated profiles after a "saved" event
+## Event Feedback: Two Signals
 
-## See also
-- [Implementation Details](./implementation.md)
-- [Errors and Edge Cases](./errors.md)
-- [API Examples](../api-examples/)
-- [Authorize.net Customer Profiles API Reference](https://developer.authorize.net/api/reference/index.html#customer-profiles)
+| Signal | Timing | Use For |
+|---|---|---|
+| `iFrameCommunicator` `saved` / `cancelled` | Synchronous, in-browser | Close modal, refresh UI |
+| **Webhook** `paymentProfile.created/updated/deleted` | Async, server-side | Authoritative sync of profile IDs to your DB |
 
-## Detailed Guide
-### What Accept Customer is for
-- Returning customers manage stored payment methods and shipping addresses
-- First-time customers create a customer profile and add payment/shipping profiles
-- Hosted UX (redirect or iframe/lightbox) without your site handling sensitive data
+The iFrameCommunicator tells you the customer finished interacting. The webhook tells you exactly what changed on Authorize.net's side. Use both: the browser signal for UX, the webhook for persistent data sync.
 
-### Non‑negotiable: identify the customer
-You must reliably identify returning customers (typically via login) so one customer cannot access another customer’s stored payment information.
+## Webhooks for Accept Customer
 
-### High-level flow
-1. Create or retrieve `customerProfileId`
-2. Call `getHostedProfilePageRequest` to retrieve a token (requires `customerProfileId`)
-3. POST the token to the appropriate hosted Accept Customer URL (manage/add/edit)
-4. (iframe/lightbox) Use an iFrameCommunicator page to receive basic messages (resize/saved/cancelled)
-5. Fetch updated profiles via Customer Profiles API after “saved” and persist IDs
+Accept Customer fires profile-specific webhook events — not payment events. Register for:
 
-### Key difference vs Accept Hosted
-- Accept Hosted is for **payments** (transaction checkout)
-- Accept Customer is for **profile management** (CIM profile UX)
+| Event | When it fires |
+|---|---|
+| `net.authorize.customer.created` | New customer profile created |
+| `net.authorize.customer.paymentProfile.created` | Customer adds a new payment method |
+| `net.authorize.customer.paymentProfile.updated` | Customer updates an existing payment method |
+| `net.authorize.customer.paymentProfile.deleted` | Customer removes a payment method |
+| `net.authorize.customer.shippingAddress.created` | Customer adds a shipping address |
+| `net.authorize.customer.shippingAddress.updated` | Customer updates a shipping address |
 
-## Tips
-- Always authenticate users before showing profile management
-- Use sandbox for development and testing; switch to production only after full validation
-- Log all API requests and responses for easier troubleshooting
+**When charging a saved profile**, the resulting transaction fires `net.authorize.payment.authcapture.created` — that's a payment event, not a profile event.
 
-## Troubleshooting
-- If customers see another user's data, review your authentication and mapping logic
-- If the hosted form does not load, check token validity and hosted URL
-- For iframe/lightbox issues, verify iFrameCommunicator setup and domain/HTTPS requirements
+## Non-Negotiable: Identify the Customer
 
-## FAQ
-- **Q: Can I use Accept Customer for one-time payments?**
-	- No, Accept Customer is for profile management. Use Accept Hosted for one-time payments.
-- **Q: What if a customer forgets their login?**
-	- Integrate with your site's account recovery or support process to restore access.
+You must reliably authenticate customers (via login) before requesting a hosted profile token. A `customerProfileId` from a logged-out or misidentified user exposes one customer's payment data to another.
+
+## Accept Customer vs Accept Hosted
+
+| | Accept Customer | Accept Hosted |
+|---|---|---|
+| **Purpose** | Manage stored profiles | One-time payment |
+| **Fires payment webhook** | No (profile webhooks only) | Yes |
+| **Token request** | `getHostedProfilePageRequest` | `getHostedPaymentPageRequest` |
+| **PCI scope** | SAQ A | SAQ A |
+| **Charges card** | No (manages stored data) | Yes |
+
+## Common Mistakes
+
+- Not verifying `X-ANET-Signature` on profile webhooks
+- Using the "saved" iFrameCommunicator event alone to sync profile IDs (not durable — can miss if browser closes)
+- Misidentifying users — always authenticate before requesting a profile token
+- Not handling `paymentProfile.deleted` webhooks — can leave stale profile IDs in your DB
