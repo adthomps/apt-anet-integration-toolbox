@@ -1,39 +1,42 @@
-# Accept.js UI Integration Flow
-
-A visual workflow showing how Accept.js UI provides a pre-built payment form modal.
-
-## Diagram
+# AcceptUI Integration Flow
 
 ```mermaid
 sequenceDiagram
     autonumber
     participant Customer
     participant Page as Your Page
-    participant Modal as Accept.js Modal
-    participant Anet as Authorize.net
+    participant Modal as AcceptUI Modal<br/>(Authorize.net hosted)
     participant Server as Your Server
+    participant Anet as Authorize.net
 
-    Customer->>Page: Click "Pay Now" button
-    Page->>Modal: Open secure payment modal
-    Customer->>Modal: Enter card details
+    Customer->>Page: Click Pay Now button
+    Page->>Modal: Open Authorize.net hosted modal
+    Customer->>Modal: Enter card or bank details
     Modal->>Anet: Tokenize payment data (HTTPS)
-    Anet-->>Modal: Payment nonce + descriptor
-    Modal-->>Page: responseHandler callback
-    Page->>Server: Send nonce via form POST
-    Server->>Anet: createTransactionRequest with nonce
-    Anet-->>Server: Transaction result
-    Server-->>Page: Redirect to confirmation
+    Anet-->>Modal: opaqueData nonce (~15 min TTL)
+    Modal-->>Page: responseHandler callback (opaqueData)
+    Page->>Server: POST opaqueData (never raw card data)
+    Server->>Anet: createTransactionRequest with opaqueData
+    Anet-->>Server: Synchronous transaction result
+    Server-->>Page: Show customer success or error
+    Anet-->>Server: Webhook — net.authorize.payment.authcapture.created
+    Server->>Server: Verify X-ANET-Signature, fulfill order
 ```
+
+## Three Confirmation Signals
+
+| Step | Signal | Use For |
+|---|---|---|
+| Step 6 | `responseHandler` callback | Close modal, show loading state |
+| Step 9 | `createTransactionRequest` response | Immediate checkout UI feedback |
+| Step 11 | Webhook `authcapture.created` | Authoritative order fulfillment |
+
+The webhook fires even if the customer closes the browser at step 10. Use it for fulfillment, not the browser-side signals.
 
 ## Key Points
 
-- **Pre-Built Modal**: No custom form styling needed
-- **PCI DSS SAQ A**: Lowest compliance scope
-- **Authorize.net Hosted**: Payment form served from Authorize.net
-- **Button Integration**: Simple data attributes on payment button
-
-## When to Use
-
-- Quick integration with minimal development
-- Standard checkout flows
-- When PCI SAQ A compliance is required
+- Card data never reaches your server — tokenized inside the hosted modal (step 3–4)
+- PCI scope: SAQ A (Authorize.net hosts the card fields)
+- Verify `X-ANET-Signature` on every webhook before processing
+- Enforce nonce single-use server-side
+- Use `jstest.authorize.net/v3/AcceptUI.js` for sandbox, `js.authorize.net/v3/AcceptUI.js` for production

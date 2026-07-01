@@ -1,37 +1,41 @@
 # AI Prompt Add-on – AcceptUI Project Jumpstart
 
-Practical checklist for scaffolding a repository and integrating AcceptUI with Authorize.net.
+Practical checklist for scaffolding an AcceptUI integration from scratch.
 
-## You must:
-- Add a client `/checkout` page that renders the AcceptUI button and responseHandler.
-- Add a server `/api/charge` endpoint that receives `dataDescriptor` and `dataValue` and calls `createTransactionRequest`.
-- Implement config for sandbox/production switching that controls AcceptUI.js URL and API endpoint base.
-- Log only createTransactionResponse IDs and result codes; never log `opaqueData.value` or sensitive data.
-- Add guardrails:
-	- Validate amount and order server-side
-	- Reject missing descriptor/value
-	- Reject stale timestamps (>10 minutes)
+## You Must Build:
 
-## Hard rules:
-- Never expose API credentials or sensitive data in client-side code or public repos.
-- Do not invent endpoints, settings, or API fields; use only official Authorize.net API requests and settings.
-- Always separate sandbox and production config/URLs and require explicit production enablement.
+### Client Side
+- `/checkout` page that loads AcceptUI.js from the correct CDN for the environment
+- AcceptUI button with `data-apiLoginID`, `data-clientKey`, `data-responseHandler`
+- `responseHandler(response)` — on `Ok`: POST `dataDescriptor` + `dataValue` to server; on `Error`: display message
 
-## Tips
-- Always use HTTPS for all AcceptUI integrations, including local development.
-- Scaffold both sandbox and production config from the start.
-- Log only non-sensitive data; never log card or bank details.
-- Test all flows in the Authorize.net sandbox before deploying to production.
-- Regularly review the [AcceptUI documentation](https://developer.authorize.net/api/reference/features/acceptjs.html#AcceptUI) for updates.
+### Server Side
+- `POST /api/charge` — validates amount/order, calls `createTransactionRequest` with `opaqueData`, returns result to browser
+- `POST /webhooks/anet` — verifies `X-ANET-Signature` (HMAC-SHA512 with Signature Key), deduplicates by `transId`, fulfills order, responds 200 within 5s
+- Environment config for sandbox vs production (AcceptUI.js URL + API endpoint)
 
-## Common mistakes
-- Logging sensitive data (opaqueData.value) instead of only IDs and result codes.
-- Not handling error responses or surfacing clear messages to users.
-- Failing to implement environment switching for script and API URLs.
-- Allowing stale or reused nonces by not checking timestamps or single-use.
+### Webhook Registration
+- Register `net.authorize.payment.authcapture.created` at startup or via setup script
+- Store `webhookId` for management
 
-## See also
+## Guardrails (Required)
+- Validate amount and order ID server-side — never trust browser-supplied values
+- Reject missing `dataDescriptor` or `dataValue`
+- Enforce nonce single-use: hash + store `dataValue` for 20 minutes, reject duplicates
+- Verify `X-ANET-Signature` before processing any webhook — reject without it
+- Deduplicate webhooks by `transId` — Authorize.net retries on delivery failure
+
+## Hard Rules:
+- `transactionKey` and `signatureKey` in server environment variables only — never client-side
+- Log only `resultCode`, message codes, `transId` — never log `opaqueData.dataValue`
+- Separate sandbox and production config; require explicit opt-in to production
+
+## Environment URLs
+- Sandbox AcceptUI.js: `https://jstest.authorize.net/v3/AcceptUI.js`
+- Production AcceptUI.js: `https://js.authorize.net/v3/AcceptUI.js`
+- Sandbox API: `https://apitest.authorize.net/xml/v1/request.api`
+- Production API: `https://api2.authorize.net/xml/v1/request.api`
+
+## See Also
 - [AcceptUI documentation](https://developer.authorize.net/api/reference/features/acceptjs.html#AcceptUI)
-- [Accept.js sample code](https://github.com/AuthorizeNet/accept-sample-app)
-- [PCI compliance guide](https://developer.authorize.net/api/reference/features/pci_dss.html)
-- [AcceptUI troubleshooting prompt](accept-ui-troubleshooter.md)
+- [Webhooks API documentation](https://developer.authorize.net/api/reference/features/webhooks.html)
