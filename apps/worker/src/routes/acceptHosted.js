@@ -119,6 +119,9 @@ export function registerAcceptHostedRoutes(app) {
       const transactionRequest = {
         transactionType: 'authCaptureTransaction',
         amount: String(amount),
+        order: {
+          invoiceNumber: referenceId,
+        },
       };
 
       if (customerProfileId) {

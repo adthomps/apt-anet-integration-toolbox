@@ -691,22 +691,22 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
         {/* Main Content Tabs */}
         <div className="mt-6" />
         <Tabs value={selectedTab} onValueChange={setSelectedTab}>
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="create" className="flex flex-col gap-1 py-3">
+          <TabsList className="grid h-auto w-full grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-4">
+            <TabsTrigger value="create" className="flex h-auto min-h-14 flex-col gap-1 px-2 py-2 text-xs md:py-3 md:text-sm">
               <span>Create Profile</span>
-              <Badge variant="outline" className="text-[10px] px-1.5 py-0">Direct API</Badge>
+              <Badge variant="outline" className="w-fit whitespace-nowrap text-[8px] px-1 py-0 md:text-[10px] md:px-1.5">Direct API</Badge>
             </TabsTrigger>
-            <TabsTrigger value="get-profile" className="flex flex-col gap-1 py-3">
+            <TabsTrigger value="get-profile" className="flex h-auto min-h-14 flex-col gap-1 px-2 py-2 text-xs md:py-3 md:text-sm">
               <span>Get Profile</span>
-              <Badge variant="outline" className="text-[10px] px-1.5 py-0">Direct API</Badge>
+              <Badge variant="outline" className="w-fit whitespace-nowrap text-[8px] px-1 py-0 md:text-[10px] md:px-1.5">Direct API</Badge>
             </TabsTrigger>
-            <TabsTrigger value="manage" className="flex flex-col gap-1 py-3">
+            <TabsTrigger value="manage" className="flex h-auto min-h-14 flex-col gap-1 px-2 py-2 text-xs md:py-3 md:text-sm">
               <span>Hosted Page</span>
-              <Badge variant="default" className="text-[10px] px-1.5 py-0">Hosted Form</Badge>
+              <Badge variant="default" className="w-fit whitespace-nowrap text-[8px] px-1 py-0 md:text-[10px] md:px-1.5">Hosted Form</Badge>
             </TabsTrigger>
-            <TabsTrigger value="charge" className="flex flex-col gap-1 py-3">
+            <TabsTrigger value="charge" className="flex h-auto min-h-14 flex-col gap-1 px-2 py-2 text-xs md:py-3 md:text-sm">
               <span>Charge Profile</span>
-              <Badge variant="outline" className="text-[10px] px-1.5 py-0">Direct API</Badge>
+              <Badge variant="outline" className="w-fit whitespace-nowrap text-[8px] px-1 py-0 md:text-[10px] md:px-1.5">Direct API</Badge>
             </TabsTrigger>
           </TabsList>
 
@@ -724,7 +724,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="firstName">First Name</Label>
                     <Input
@@ -767,7 +767,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                     onChange={(e) => setCustomerInfo({ ...customerInfo, address: e.target.value })}
                   />
                 </div>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                   <div className="space-y-2">
                     <Label htmlFor="city">City</Label>
                     <Input

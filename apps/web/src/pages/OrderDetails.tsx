@@ -1,16 +1,115 @@
-import React from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, Receipt } from 'lucide-react';
 import CopyButton from '@/components/ui/copy-button';
+import { getJSON } from '@/lib/api';
+
+type OrderStatus = 'idle' | 'loading' | 'ready' | 'not-found' | 'error';
+
+type OrderData = {
+  referenceId?: string | null;
+  transId?: string | null;
+  status?: string | null;
+  amount?: string | number | null;
+  authCode?: string | null;
+  accountNumber?: string | null;
+  accountType?: string | null;
+  transactionStatus?: string | null;
+  responseCode?: string | null;
+};
 
 const OrderDetails: React.FC = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const [loadStatus, setLoadStatus] = useState<OrderStatus>('idle');
+  const [loadError, setLoadError] = useState<string>('');
+  const [orderData, setOrderData] = useState<OrderData>({ referenceId: id || null });
 
-  const handleCopy = () => {};
+  const transIdFromQuery = useMemo(() => searchParams.get('transId'), [searchParams]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const load = async () => {
+      if (!id) {
+        setLoadStatus('not-found');
+        return;
+      }
+      setLoadStatus('loading');
+      setLoadError('');
+
+      try {
+        let resolvedTransId = transIdFromQuery;
+        let paymentStatusResp: any = null;
+
+        if (!resolvedTransId) {
+          paymentStatusResp = await getJSON(`/payment-status?referenceId=${encodeURIComponent(id)}`);
+          if (paymentStatusResp?.success) {
+            resolvedTransId = paymentStatusResp.gateway_transaction_id || paymentStatusResp.transId || paymentStatusResp.transactionId || null;
+          }
+        }
+
+        if (!resolvedTransId) {
+          if (!cancelled) {
+            setOrderData({
+              referenceId: id,
+              transId: null,
+              status: paymentStatusResp?.status || 'pending',
+            });
+            setLoadStatus('not-found');
+          }
+          return;
+        }
+
+        const detailsResp = await getJSON(`/transaction-details?transId=${encodeURIComponent(resolvedTransId)}`);
+        if (!detailsResp?.success) {
+          if (!cancelled) {
+            setLoadError(detailsResp?.error || 'Unable to load transaction details');
+            setLoadStatus('error');
+          }
+          return;
+        }
+
+        if (!cancelled) {
+          setOrderData({
+            referenceId: detailsResp.referenceId || id,
+            transId: detailsResp.transId || resolvedTransId,
+            status: detailsResp.status || paymentStatusResp?.status || 'pending',
+            amount: detailsResp.amount || null,
+            authCode: detailsResp.authCode || null,
+            accountNumber: detailsResp.accountNumber || null,
+            accountType: detailsResp.accountType || null,
+            transactionStatus: detailsResp.transactionStatus || null,
+            responseCode: detailsResp.responseCode || null,
+          });
+          setLoadStatus('ready');
+        }
+      } catch (err: any) {
+        if (!cancelled) {
+          setLoadError(err?.message || 'Failed to load order details');
+          setLoadStatus('error');
+        }
+      }
+    };
+
+    load();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [id, transIdFromQuery]);
+
+  const statusBadge = (() => {
+    const normalized = (orderData.status || '').toLowerCase();
+    if (normalized === 'approved') return <Badge className="bg-success/100">Approved</Badge>;
+    if (normalized === 'declined') return <Badge variant="destructive">Declined</Badge>;
+    if (normalized === 'held') return <Badge variant="outline">Under Review</Badge>;
+    return <Badge variant="outline">Pending</Badge>;
+  })();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-primary/5 p-6">
@@ -32,7 +131,7 @@ const OrderDetails: React.FC = () => {
               <Receipt className="h-5 w-5 text-primary" />
               Order Details
             </CardTitle>
-            <CardDescription>Reference ID and basic metadata</CardDescription>
+            <CardDescription>Authoritative transaction details from direct gateway lookup</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
@@ -43,6 +142,59 @@ const OrderDetails: React.FC = () => {
               </div>
               <p className="text-xs text-muted-foreground">Use this ID to look up the order in your system.</p>
             </div>
+
+            {loadStatus === 'loading' && (
+              <p className="text-sm text-muted-foreground">Loading transaction details...</p>
+            )}
+
+            {loadStatus === 'not-found' && (
+              <p className="text-sm text-muted-foreground">
+                Transaction details are not available yet. If payment just completed, refresh in a few seconds.
+              </p>
+            )}
+
+            {loadStatus === 'error' && (
+              <p className="text-sm text-destructive">{loadError || 'Failed to load order details.'}</p>
+            )}
+
+            {(loadStatus === 'ready' || loadStatus === 'not-found') && (
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                {orderData.transId && (
+                  <div>
+                    <p className="text-xs text-muted-foreground">Transaction ID</p>
+                    <p className="font-mono text-sm">{orderData.transId}</p>
+                  </div>
+                )}
+                <div>
+                  <p className="text-xs text-muted-foreground">Status</p>
+                  <div className="mt-1">{statusBadge}</div>
+                </div>
+                {orderData.amount && (
+                  <div>
+                    <p className="text-xs text-muted-foreground">Amount</p>
+                    <p className="font-semibold">${orderData.amount}</p>
+                  </div>
+                )}
+                {orderData.authCode && (
+                  <div>
+                    <p className="text-xs text-muted-foreground">Auth Code</p>
+                    <p className="font-mono text-sm">{orderData.authCode}</p>
+                  </div>
+                )}
+                {orderData.accountNumber && (
+                  <div>
+                    <p className="text-xs text-muted-foreground">Payment Method</p>
+                    <p className="text-sm">{orderData.accountType || 'Card'} ending in {orderData.accountNumber}</p>
+                  </div>
+                )}
+                {orderData.transactionStatus && (
+                  <div>
+                    <p className="text-xs text-muted-foreground">Gateway Status</p>
+                    <p className="text-sm">{orderData.transactionStatus}</p>
+                  </div>
+                )}
+              </div>
+            )}
           </CardContent>
           <CardFooter>
             <Button onClick={() => navigate('/')}>Return to Home</Button>

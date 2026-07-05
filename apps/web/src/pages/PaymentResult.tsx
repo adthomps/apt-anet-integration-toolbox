@@ -6,10 +6,24 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { CheckCircle, XCircle, AlertCircle, ArrowLeft } from 'lucide-react';
 
+const FINAL_STATUSES = new Set(['approved', 'declined', 'cancelled', 'error']);
+
+function normalizeStatus(rawStatus?: string | null, responseCode?: string | null) {
+  const status = (rawStatus || '').toLowerCase();
+  if (status === 'approved' || status === 'declined' || status === 'cancelled' || status === 'error' || status === 'held' || status === 'pending') {
+    return status;
+  }
+  if (responseCode === '1') return 'approved';
+  if (responseCode === '2') return 'declined';
+  if (responseCode === '3') return 'error';
+  if (responseCode === '4') return 'held';
+  return 'pending';
+}
+
 const PaymentResult = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const [status, setStatus] = useState<string>('');
+  const [status, setStatus] = useState<string>('pending');
   type TransactionDetails = {
     transactionId?: string | null;
     transId?: string | null;
@@ -30,8 +44,9 @@ const PaymentResult = () => {
   const [transactionDetails, setTransactionDetails] = useState<TransactionDetails>({});
 
   useEffect(() => {
-    const statusParam = searchParams.get('status') || '';
-    setStatus(statusParam);
+    const statusParam = searchParams.get('status');
+    const responseCodeParam = searchParams.get('responseCode');
+    setStatus(normalizeStatus(statusParam, responseCodeParam));
 
     // Extract all transaction details from URL params
     const details = {
@@ -50,44 +65,67 @@ const PaymentResult = () => {
 
     setTransactionDetails(details);
 
-    // If a referenceId is present, fetch authoritative status from the worker
-    const referenceId = searchParams.get('referenceId')
-    const transId = searchParams.get('transId')
-    if (transId) {
-      (async () => {
-        try {
-          const { getJSON } = await import('@/lib/api')
-          const resp = await getJSON(`/payment-status?transId=${encodeURIComponent(transId)}`)
-          if (resp && resp.success) {
-            setStatus((resp.status as string) || 'pending')
-            setTransactionDetails((prev: TransactionDetails) => ({ ...prev, ...(resp as Record<string, unknown>) }))
-          } else {
-            if (resp && resp.error === 'not_found') setStatus('pending')
-          }
-        } catch (err) {
-          console.warn('Failed to fetch payment status by transId', err)
+    // If a referenceId is present, fetch authoritative status from the worker.
+    const referenceId = searchParams.get('referenceId');
+    const transId = searchParams.get('transId');
+    let cancelled = false;
+
+    const mergeWorkerResult = (resp: Record<string, unknown>) => {
+      const gatewayResponseCode = (resp.gateway_response_code as string | undefined) || (resp.responseCode as string | undefined) || null;
+      const mergedTransId = (resp.gateway_transaction_id as string | undefined) || (resp.transId as string | undefined) || (resp.transactionId as string | undefined) || null;
+      const nextStatus = normalizeStatus(resp.status as string | undefined, gatewayResponseCode);
+      if (!cancelled) {
+        setStatus(nextStatus);
+        setTransactionDetails((prev: TransactionDetails) => ({
+          ...prev,
+          ...(resp as Record<string, unknown>),
+          transId: mergedTransId || prev.transId || null,
+          responseCode: gatewayResponseCode || prev.responseCode || null,
+        }));
+      }
+      return { nextStatus, mergedTransId };
+    };
+
+    const fetchStatusByTransaction = async (transactionId: string) => {
+      try {
+        const { getJSON } = await import('@/lib/api');
+        const resp = await getJSON(`/payment-status?transId=${encodeURIComponent(transactionId)}`);
+        if (resp && resp.success) {
+          mergeWorkerResult(resp as Record<string, unknown>);
         }
-      })()
-    } else if (referenceId) {
-      (async () => {
-        try {
-          const { getJSON } = await import('@/lib/api')
-          const resp = await getJSON(`/payment-status?referenceId=${encodeURIComponent(referenceId)}`)
+      } catch (err) {
+        console.warn('Failed to fetch payment status by transId', err);
+      }
+    };
+
+    const fetchStatusByReferenceWithPolling = async (refId: string) => {
+      try {
+        const { getJSON } = await import('@/lib/api');
+        for (let attempt = 0; attempt < 8; attempt += 1) {
+          if (cancelled) return;
+          const resp = await getJSON(`/payment-status?referenceId=${encodeURIComponent(refId)}`);
           if (resp && resp.success) {
-            setStatus((resp.status as string) || 'pending')
-            // merge returned fields into transaction details
-            setTransactionDetails((prev: TransactionDetails) => ({ ...prev, ...(resp as Record<string, unknown>) }))
-          } else {
-            // if not found, leave URL params as fallback
-            if (resp && resp.error === 'not_found') {
-              setStatus('pending')
+            const { nextStatus, mergedTransId } = mergeWorkerResult(resp as Record<string, unknown>);
+            if (mergedTransId || FINAL_STATUSES.has(nextStatus)) {
+              return;
             }
           }
-        } catch (err) {
-          console.warn('Failed to fetch payment status', err)
+          await new Promise((resolve) => setTimeout(resolve, 1500));
         }
-      })()
+      } catch (err) {
+        console.warn('Failed to fetch payment status', err);
+      }
+    };
+
+    if (transId) {
+      fetchStatusByTransaction(transId);
+    } else if (referenceId) {
+      fetchStatusByReferenceWithPolling(referenceId);
     }
+
+    return () => {
+      cancelled = true;
+    };
   }, [searchParams]);
 
   const getStatusIcon = () => {
@@ -97,6 +135,8 @@ const PaymentResult = () => {
       case 'declined':
         return <XCircle className="h-16 w-16 text-destructive" />;
       case 'pending':
+        return <AlertCircle className="h-16 w-16 text-warning" />;
+      case 'held':
         return <AlertCircle className="h-16 w-16 text-warning" />;
       case 'cancelled':
         return <AlertCircle className="h-16 w-16 text-warning" />;
@@ -111,6 +151,8 @@ const PaymentResult = () => {
         return <Badge className="bg-success/100">Payment Successful</Badge>;
       case 'pending':
         return <Badge variant="outline">Payment Processing</Badge>;
+      case 'held':
+        return <Badge variant="outline">Payment Under Review</Badge>;
       case 'declined':
         return <Badge variant="destructive">Payment Declined</Badge>;
       case 'cancelled':
@@ -126,6 +168,8 @@ const PaymentResult = () => {
         return 'Your payment has been processed successfully.';
       case 'pending':
         return 'Your payment is being processed. If you completed the payment, it may take a moment to confirm. Check your email for confirmation.';
+      case 'held':
+        return 'Your payment is under review. Please wait for confirmation before retrying.';
       case 'declined':
         return 'Your payment was declined. Please try again with a different payment method.';
       case 'cancelled':
@@ -286,7 +330,12 @@ const PaymentResult = () => {
             {transactionDetails.referenceId && (
               <Button
                 variant="outline"
-                onClick={() => navigate(`/orders/${transactionDetails.referenceId}`)}
+                onClick={() => {
+                  const referenceId = String(transactionDetails.referenceId);
+                  const resolvedTransId = transactionDetails.transId || transactionDetails.transactionId;
+                  const query = resolvedTransId ? `?transId=${encodeURIComponent(String(resolvedTransId))}` : '';
+                  navigate(`/orders/${referenceId}${query}`);
+                }}
               >
                 View Order
               </Button>
