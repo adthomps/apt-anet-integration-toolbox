@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -31,77 +31,63 @@ const OrderDetails: React.FC = () => {
 
   const transIdFromQuery = useMemo(() => searchParams.get('transId'), [searchParams]);
 
-  useEffect(() => {
-    let cancelled = false;
+  const loadOrderDetails = useCallback(async () => {
+    if (!id) {
+      setLoadStatus('not-found');
+      return;
+    }
+    setLoadStatus('loading');
+    setLoadError('');
 
-    const load = async () => {
-      if (!id) {
+    try {
+      let resolvedTransId = transIdFromQuery || orderData.transId || null;
+      let paymentStatusResp: any = null;
+
+      if (!resolvedTransId) {
+        paymentStatusResp = await getJSON(`/payment-status?referenceId=${encodeURIComponent(id)}`);
+        if (paymentStatusResp?.success) {
+          resolvedTransId = paymentStatusResp.gateway_transaction_id || paymentStatusResp.transId || paymentStatusResp.transactionId || null;
+        }
+      }
+
+      if (!resolvedTransId) {
+        setOrderData({
+          referenceId: id,
+          transId: null,
+          status: paymentStatusResp?.status || orderData.status || 'pending',
+        });
         setLoadStatus('not-found');
         return;
       }
-      setLoadStatus('loading');
-      setLoadError('');
 
-      try {
-        let resolvedTransId = transIdFromQuery;
-        let paymentStatusResp: any = null;
-
-        if (!resolvedTransId) {
-          paymentStatusResp = await getJSON(`/payment-status?referenceId=${encodeURIComponent(id)}`);
-          if (paymentStatusResp?.success) {
-            resolvedTransId = paymentStatusResp.gateway_transaction_id || paymentStatusResp.transId || paymentStatusResp.transactionId || null;
-          }
-        }
-
-        if (!resolvedTransId) {
-          if (!cancelled) {
-            setOrderData({
-              referenceId: id,
-              transId: null,
-              status: paymentStatusResp?.status || 'pending',
-            });
-            setLoadStatus('not-found');
-          }
-          return;
-        }
-
-        const detailsResp = await getJSON(`/transaction-details?transId=${encodeURIComponent(resolvedTransId)}`);
-        if (!detailsResp?.success) {
-          if (!cancelled) {
-            setLoadError(detailsResp?.error || 'Unable to load transaction details');
-            setLoadStatus('error');
-          }
-          return;
-        }
-
-        if (!cancelled) {
-          setOrderData({
-            referenceId: detailsResp.referenceId || id,
-            transId: detailsResp.transId || resolvedTransId,
-            status: detailsResp.status || paymentStatusResp?.status || 'pending',
-            amount: detailsResp.amount || null,
-            authCode: detailsResp.authCode || null,
-            accountNumber: detailsResp.accountNumber || null,
-            accountType: detailsResp.accountType || null,
-            transactionStatus: detailsResp.transactionStatus || null,
-            responseCode: detailsResp.responseCode || null,
-          });
-          setLoadStatus('ready');
-        }
-      } catch (err: any) {
-        if (!cancelled) {
-          setLoadError(err?.message || 'Failed to load order details');
-          setLoadStatus('error');
-        }
+      const detailsResp = await getJSON(`/transaction-details?transId=${encodeURIComponent(resolvedTransId)}`);
+      if (!detailsResp?.success) {
+        setLoadError(detailsResp?.error || 'Unable to load transaction details');
+        setLoadStatus('error');
+        return;
       }
-    };
 
-    load();
+      setOrderData({
+        referenceId: detailsResp.referenceId || id,
+        transId: detailsResp.transId || resolvedTransId,
+        status: detailsResp.status || paymentStatusResp?.status || orderData.status || 'pending',
+        amount: detailsResp.amount || null,
+        authCode: detailsResp.authCode || null,
+        accountNumber: detailsResp.accountNumber || null,
+        accountType: detailsResp.accountType || null,
+        transactionStatus: detailsResp.transactionStatus || null,
+        responseCode: detailsResp.responseCode || null,
+      });
+      setLoadStatus('ready');
+    } catch (err: any) {
+      setLoadError(err?.message || 'Failed to load order details');
+      setLoadStatus('error');
+    }
+  }, [id, transIdFromQuery, orderData.transId, orderData.status]);
 
-    return () => {
-      cancelled = true;
-    };
-  }, [id, transIdFromQuery]);
+  useEffect(() => {
+    void loadOrderDetails();
+  }, [loadOrderDetails]);
 
   const statusBadge = (() => {
     const normalized = (orderData.status || '').toLowerCase();
@@ -193,6 +179,22 @@ const OrderDetails: React.FC = () => {
                     <p className="text-sm">{orderData.transactionStatus}</p>
                   </div>
                 )}
+              </div>
+            )}
+
+            {(loadStatus === 'not-found' || loadStatus === 'error' || (orderData.status || '').toLowerCase() === 'pending') && (
+              <div className="rounded-md border bg-muted/30 p-3">
+                <p className="text-sm text-muted-foreground mb-2">
+                  If this order is still pending, you can recheck now. The page will attempt a direct transaction lookup when a transaction ID is available.
+                </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={loadStatus === 'loading'}
+                  onClick={() => void loadOrderDetails()}
+                >
+                  {loadStatus === 'loading' ? 'Checking...' : 'Check Transaction Now'}
+                </Button>
               </div>
             )}
           </CardContent>
