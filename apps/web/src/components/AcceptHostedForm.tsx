@@ -543,7 +543,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                   {debugInfo.requestPayload && (
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-sm font-semibold">Edge Function Request Payload</Label>
+                        <Label className="text-sm font-semibold">Request Payload</Label>
                         <Button
                           variant="outline"
                           size="sm"
@@ -609,9 +609,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                   {debugInfo.responseData && (
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label className="text-sm font-semibold text-success dark:text-success">
-                          Edge Function Response
-                        </Label>
+                        <Label className="text-sm font-semibold text-success dark:text-success">Raw Response</Label>
                         <Button
                           variant="outline"
                           size="sm"

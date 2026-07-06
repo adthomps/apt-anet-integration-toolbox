@@ -83,6 +83,9 @@ export function registerPaymentStatusRoutes(app) {
 
       const referenceId = parsedQuery.data.referenceId;
       const transIdQuery = parsedQuery.data.transId || parsedQuery.data.transactionId;
+      let d1LookupError = null;
+      let kvFallbackAttempted = false;
+      let kvLookupError = null;
 
       // If transIdQuery provided, prefer lookup by gateway_transaction_id
         if (transIdQuery && c.env.APT_ANET_INTEGRATION_D1) {
@@ -94,7 +97,7 @@ export function registerPaymentStatusRoutes(app) {
           return fail(c, 'NOT_FOUND', 'Payment status not found', 404);
         } catch (dbErr) {
           logWarn('payment-status', 'D1 lookup by transaction id failed', { error: String(dbErr) });
-          return fail(c, 'DB_ERROR', 'D1 lookup failed', 500);
+          d1LookupError = dbErr;
         }
       }
 
@@ -108,21 +111,40 @@ export function registerPaymentStatusRoutes(app) {
           return fail(c, 'NOT_FOUND', 'Payment status not found', 404);
         } catch (dbErr) {
           logWarn('payment-status', 'D1 lookup by reference id failed', { error: String(dbErr) });
-          return fail(c, 'DB_ERROR', 'D1 lookup failed', 500);
+          d1LookupError = dbErr;
         }
       }
 
       // Fallback to KV
         if (c.env.APT_ANET_INTEGRATION_KV) {
+        kvFallbackAttempted = true;
         try {
           const key = `pending:${referenceId}`;
               const val = await c.env.APT_ANET_INTEGRATION_KV.get(key);
           if (val) return ok(c, normalizeDbPayment(JSON.parse(val)));
           return fail(c, 'NOT_FOUND', 'Payment status not found', 404);
         } catch (kvErr) {
+          kvLookupError = kvErr;
           logWarn('payment-status', 'KV lookup failed', { error: String(kvErr) });
-          return fail(c, 'KV_ERROR', 'KV lookup failed', 500);
+          return fail(c, 'KV_ERROR', 'KV lookup failed', 500, {
+            diagnostics: {
+              d1Failed: Boolean(d1LookupError),
+              kvFallbackAttempted,
+              kvFailed: true,
+            },
+          });
         }
+      }
+
+      if (d1LookupError) {
+        return fail(c, 'DB_ERROR', 'D1 lookup failed', 500, {
+          cause: String(d1LookupError),
+          diagnostics: {
+            d1Failed: true,
+            kvFallbackAttempted,
+            kvFailed: Boolean(kvLookupError),
+          },
+        });
       }
 
       return fail(c, 'NO_STORAGE', 'No payment status storage binding is configured', 500);

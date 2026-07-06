@@ -118,6 +118,45 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
   const [selectedCustomerId, setSelectedCustomerId] = useState('');
   const selectedCustomerProfileStorageKey = `selectedCustomerProfileId:${environmentName}:${gatewayFlavor}`;
 
+  const captureDiagnostics = ({
+    request,
+    response,
+    error,
+  }: {
+    request?: any;
+    response?: any;
+    error?: any;
+  }) => {
+    if (debugMode && response?.debug) {
+      setDebugInfo(response.debug);
+      return;
+    }
+
+    const isFailure = Boolean(error) || response?.success === false;
+    if (!isFailure) {
+      return;
+    }
+
+    const fallbackError = error
+      ? {
+          name: error.name,
+          message: error.message,
+          stack: error.stack,
+        }
+      : (response?.success === false
+        ? {
+            message: response?.error || 'Request failed',
+            details: response?.details,
+          }
+        : undefined);
+
+    setDebugInfo({
+      request,
+      response,
+      error: fallbackError,
+    });
+  };
+
   const saveSelectedCustomerProfileId = (profileId: string) => {
     setSelectedCustomerId(profileId);
     localStorage.setItem(selectedCustomerProfileStorageKey, profileId);
@@ -205,17 +244,16 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
     setLoading(true);
     setDebugInfo(null);
 
-    try {
-      const data = await postJSON('/create-customer-profile', {
-        customerInfo,
-        debug: debugMode,
-        gatewayFlavor,
-        environmentName,
-      });
+    const requestPayload = {
+      customerInfo,
+      debug: debugMode,
+      gatewayFlavor,
+      environmentName,
+    };
 
-      if (debugMode && data?.debug) {
-        setDebugInfo(data.debug);
-      }
+    try {
+      const data = await postJSON('/create-customer-profile', requestPayload);
+      captureDiagnostics({ request: requestPayload, response: data });
 
       if (data?.success) {
         const newProfileId = data.customerProfileId;
@@ -232,6 +270,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
         throw new Error(data.error || 'Failed to create customer profile');
       }
     } catch (error: any) {
+      captureDiagnostics({ request: requestPayload, error });
       console.error('Error creating customer profile:', error);
       toast({
         title: "Error",
@@ -260,17 +299,16 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
     setLoading(true);
     setDebugInfo(null);
 
-    try {
-      const data = await postJSON('/get-customer-profile', {
-        customerProfileId: profileId,
-        debug: debugMode,
-        gatewayFlavor,
-        environmentName,
-      });
+    const requestPayload = {
+      customerProfileId: profileId,
+      debug: debugMode,
+      gatewayFlavor,
+      environmentName,
+    };
 
-      if (debugMode && data?.debug) {
-        setDebugInfo(data.debug);
-      }
+    try {
+      const data = await postJSON('/get-customer-profile', requestPayload);
+      captureDiagnostics({ request: requestPayload, response: data });
 
       if (data?.success && data.profile) {
         setFetchedProfile(data.profile);
@@ -282,6 +320,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
         throw new Error(data.error || 'Failed to fetch profile');
       }
     } catch (error: any) {
+      captureDiagnostics({ request: requestPayload, error });
       console.error('Error fetching profile:', error);
       const msg = (error?.name === 'FunctionsHttpError')
         ? `Profile not found in Authorize.net. Verify the ID${profileId ? ` (${profileId})` : ''} or create a new profile.`
@@ -350,10 +389,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
       }
 
       const data = await postJSON('/get-hosted-profile-token', requestBody);
-
-      if (debugMode && data?.debug) {
-        setDebugInfo(data.debug);
-      }
+      captureDiagnostics({ request: requestBody, response: data });
 
       if (data?.success && data.token) {
         setGeneratedToken(data.token);
@@ -394,6 +430,26 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
         throw new Error(data.error || 'Failed to get hosted page token');
       }
     } catch (error: any) {
+      const failedRequestBody: any = {
+        customerProfileId: selectedCustomerId,
+        pageType: pageType,
+        paymentProfileId: paymentProfileId || undefined,
+        shippingAddressId: shippingAddressId || undefined,
+        displayMode: displayMode,
+        debug: debugMode,
+        gatewayFlavor,
+        environmentName,
+      };
+
+      if (displayMode === 'redirect') {
+        failedRequestBody.returnUrl = window.location.href;
+      }
+
+      if (displayMode === 'iframe' || displayMode === 'lightbox') {
+        failedRequestBody.iframeCommunicatorUrl = getIframeCommunicatorUrl();
+      }
+
+      captureDiagnostics({ request: failedRequestBody, error });
       console.error('Error opening hosted page:', error);
       const msg = (error?.name === 'FunctionsHttpError')
         ? `Profile not found in Authorize.net. Verify the ID${selectedCustomerId ? ` (${selectedCustomerId})` : ''} or create a new profile.`
@@ -423,19 +479,18 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
     setLoading(true);
     setDebugInfo(null);
 
-    try {
-      const data = await postJSON('/charge-customer-profile', {
-        customerProfileId: selectedCustomerId,
-        customerPaymentProfileId: chargePaymentProfileId || undefined,
-        amount: parseFloat(paymentAmount),
-        debug: debugMode,
-        gatewayFlavor,
-        environmentName,
-      });
+    const requestPayload = {
+      customerProfileId: selectedCustomerId,
+      customerPaymentProfileId: chargePaymentProfileId || undefined,
+      amount: parseFloat(paymentAmount),
+      debug: debugMode,
+      gatewayFlavor,
+      environmentName,
+    };
 
-      if (debugMode && data?.debug) {
-        setDebugInfo(data.debug);
-      }
+    try {
+      const data = await postJSON('/charge-customer-profile', requestPayload);
+      captureDiagnostics({ request: requestPayload, response: data });
 
       if (data?.success) {
         toast({
@@ -446,6 +501,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
         throw new Error(data?.error || 'Payment failed');
       }
     } catch (error: any) {
+      captureDiagnostics({ request: requestPayload, error });
       console.error('Error charging customer profile:', error);
       toast({
         title: "Error",
@@ -631,7 +687,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
         )}
 
         {/* Debug Info Panel */}
-        {debugMode && debugInfo && (
+        {debugInfo && (
           <Collapsible defaultOpen>
             <Card className="border-warning/50 bg-warning/5">
               <CollapsibleTrigger asChild>
@@ -679,6 +735,23 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
                       </div>
                       <pre className="bg-muted p-4 rounded-lg text-xs overflow-x-auto border max-h-48">
                         {JSON.stringify(debugInfo.response, null, 2)}
+                      </pre>
+                    </div>
+                  )}
+                  {debugInfo.error && (
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <Label className="text-sm font-semibold">Error Details</Label>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => copyToClipboard(JSON.stringify(debugInfo.error, null, 2))}
+                        >
+                          Copy
+                        </Button>
+                      </div>
+                      <pre className="bg-muted p-4 rounded-lg text-xs overflow-x-auto border max-h-48">
+                        {JSON.stringify(debugInfo.error, null, 2)}
                       </pre>
                     </div>
                   )}

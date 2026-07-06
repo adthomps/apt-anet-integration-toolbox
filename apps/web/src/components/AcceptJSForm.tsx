@@ -10,9 +10,10 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import {
   ShieldAlert, CreditCard, User, MapPin, ArrowLeft,
-  Landmark, Code, FileText, BookOpen, Sparkles, GitBranch, Monitor,
+  Landmark, Code, FileText, BookOpen, Sparkles, GitBranch, Monitor, ChevronDown, Copy,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useFlavor } from '@/hooks/use-flavor';
@@ -30,6 +31,27 @@ interface AcceptJSFormV1Props {
   activeTab?: 'overview' | 'guides' | 'api' | 'ai' | 'diagram' | 'demo';
   hideHero?: boolean;
 }
+
+const REDACTED = '[REDACTED]';
+
+const redactOpaqueData = (opaqueData: any) => opaqueData
+  ? { ...opaqueData, dataValue: opaqueData.dataValue ? REDACTED : opaqueData.dataValue }
+  : opaqueData;
+
+const buildProcessDebugInfo = (data: any, requestBody: any, tokenizationResponse: any) => {
+  const workerDebug = data?.debugInfo || data?.details?.debugInfo || {};
+  const parsedGateway = workerDebug.apiResponseParsed || data?.gatewayResponse || data?.details?.gatewayResponse || null;
+  const apiResponseRaw = workerDebug.apiResponseRaw || data?.rawResponse || data?.details?.rawResponse || parsedGateway;
+
+  return {
+    tokenizationResponse,
+    requestBody,
+    apiResponseParsed: parsedGateway,
+    apiResponseRaw,
+    rawResponse: apiResponseRaw,
+    error: data?.error || workerDebug.error || null,
+  };
+};
 
 const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, onDemo, activeTab, hideHero }: AcceptJSFormV1Props) => {
   const { toast } = useToast();
@@ -71,6 +93,19 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
   const [paymentResponse, setPaymentResponse] = useState<any>(null);
   const [showResponseDetails, setShowResponseDetails] = useState(true);
   const [responseType, setResponseType] = useState<'success' | 'failure' | null>(null);
+  const [debugMode, setDebugMode] = useState(false);
+  const [debugInfo, setDebugInfo] = useState<any>(null);
+  const [showDebug, setShowDebug] = useState(false);
+
+  const copyDebugSection = async (label: string, value: any) => {
+    try {
+      const text = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+      await navigator.clipboard.writeText(text || '');
+      toast({ title: 'Copied', description: `${label} copied to clipboard.` });
+    } catch {
+      toast({ title: 'Copy failed', description: 'Unable to copy diagnostics.', variant: 'destructive' });
+    }
+  };
 
   // Load AcceptJS v1
   useEffect(() => {
@@ -136,11 +171,24 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
       };
     }
     (window as any).Accept.dispatchData(secureData, (response: any) => {
+      const tokenizationResponse = {
+        messages: response?.messages,
+        opaqueData: redactOpaqueData(response?.opaqueData),
+      };
+      setDebugInfo((prev: any) => ({
+        ...prev,
+        tokenizationResponse,
+      }));
+      if (debugMode) {
+        setShowDebug(true);
+      }
+
       if (response.messages.resultCode === 'Error') {
         let msg = '';
         for (let i = 0; i < response.messages.message.length; i++) {
           msg += response.messages.message[i].code + ': ' + response.messages.message[i].text;
         }
+        setDebugInfo((prev: any) => ({ ...prev, error: msg }));
         toast({ title: 'Tokenization Error', description: msg, variant: 'destructive' });
       } else {
         setPaymentToken({ opaqueData: response.opaqueData, messages: response.messages });
@@ -163,21 +211,51 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
           country: 'US', amount: parseFloat(customerInfo.amount),
         },
       };
+      const safeRequestBody = {
+        ...requestBody,
+        opaqueData: redactOpaqueData(requestBody.opaqueData),
+      };
       const base = `/process-payment?gatewayFlavor=${encodeURIComponent(gatewayFlavor)}&environmentName=${encodeURIComponent(environmentName)}`;
-      const data = await postJSON(base, requestBody);
+      const processUrl = debugMode ? `${base}&debugMode=true` : base;
+      const data = await postJSON(processUrl, requestBody);
+
+      const shouldCaptureDiagnostics = debugMode || !data?.success;
+      if (shouldCaptureDiagnostics) {
+        setDebugInfo((prev: any) => {
+          const next = buildProcessDebugInfo(data, safeRequestBody, prev?.tokenizationResponse);
+          return next;
+        });
+        setShowDebug(true);
+      }
+
       if (data?.success) {
-        setPaymentResponse({ ...data, rawResponse: data.gatewayResponse || data });
+        setPaymentResponse({
+          ...data,
+          rawResponse: data.gatewayResponse || data,
+          parsedGateway: data.gatewayResponse || data,
+        });
         setResponseType('success');
         setShowResponseDetails(true);
         toast({ title: 'Payment Processed', description: `Transaction ID: ${data.transactionId}` });
         setPaymentToken(null);
       } else {
-        setPaymentResponse({ ...data, rawResponse: data.gatewayResponse || data });
+        setPaymentResponse({
+          ...data,
+          rawResponse: data.gatewayResponse || data.details?.gatewayResponse || data,
+          parsedGateway: data.gatewayResponse || data.details?.gatewayResponse || data,
+        });
         setResponseType('failure');
         setShowResponseDetails(true);
         toast({ title: 'Payment Failed', description: data?.error || 'Payment could not be processed', variant: 'destructive' });
       }
     } catch (err: any) {
+      if (debugMode) {
+        setDebugInfo((prev: any) => ({
+          ...prev,
+          error: err.message,
+        }));
+        setShowDebug(true);
+      }
       toast({ title: 'Error', description: err.message, variant: 'destructive' });
     } finally {
       setIsProcessing(false);
@@ -234,9 +312,67 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
           gatewaySelectionLabel={gatewaySelectionLabel}
           environmentName={environmentName}
           setGatewaySelection={setGatewaySelection}
-          debugMode={false}
-          onDebugModeChange={() => {}}
+          debugMode={debugMode}
+          onDebugModeChange={setDebugMode}
         />
+
+        {(debugMode || paymentResponse?.success === false) && debugInfo && (
+          <Collapsible open={showDebug} onOpenChange={setShowDebug}>
+            <Card className="border-primary/60 bg-primary/10">
+              <CollapsibleTrigger asChild>
+                <CardHeader className="cursor-pointer hover:bg-primary/15 transition-colors">
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-sm flex items-center gap-2 text-primary font-semibold">
+                      <Code className="h-4 w-4 text-primary" />
+                      Technical Details
+                    </CardTitle>
+                    <ChevronDown className={`h-4 w-4 transition-transform ${showDebug ? 'rotate-180' : ''}`} />
+                  </div>
+                  <CardDescription className="text-primary">
+                    Tokenization and process diagnostics for troubleshooting
+                  </CardDescription>
+                </CardHeader>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <CardContent className="space-y-4">
+                  {[
+                    { key: 'tokenizationResponse', label: 'Tokenization Response', value: debugInfo?.tokenizationResponse },
+                    { key: 'requestBody', label: 'Request Body', value: debugInfo?.requestBody },
+                    { key: 'apiResponseParsed', label: 'API Response Parsed', value: debugInfo?.apiResponseParsed },
+                    { key: 'apiResponseRaw', label: 'API Response Raw / Raw Response', value: debugInfo?.apiResponseRaw ?? debugInfo?.rawResponse },
+                    { key: 'error', label: 'Error', value: debugInfo?.error },
+                  ].map(section => (
+                    <div className="space-y-2" key={section.key}>
+                      <div className="flex items-center justify-between gap-2">
+                        <Label className={`text-sm font-semibold${section.key === 'error' ? ' text-destructive' : ''}`}>
+                          {section.label}
+                        </Label>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          className="h-7 gap-1"
+                          onClick={() => copyDebugSection(section.label, section.value)}
+                          disabled={section.value === null || section.value === undefined}
+                        >
+                          <Copy className="h-3.5 w-3.5" />
+                          Copy
+                        </Button>
+                      </div>
+                      <pre className={`bg-muted p-4 rounded-lg text-xs overflow-x-auto border max-h-64${section.key === 'error' ? ' text-destructive' : ''}`}>
+                        {section.value === null || section.value === undefined
+                          ? 'No data captured.'
+                          : typeof section.value === 'string'
+                            ? section.value
+                            : JSON.stringify(section.value, null, 2)}
+                      </pre>
+                    </div>
+                  ))}
+                </CardContent>
+              </CollapsibleContent>
+            </Card>
+          </Collapsible>
+        )}
 
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Customer Information */}
@@ -485,8 +621,13 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
         {/* Payment response */}
         {paymentResponse && showResponseDetails && (
           <PaymentResponseDisplay
-            response={paymentResponse}
+            response={{
+              ...paymentResponse,
+              rawResponse: debugInfo?.apiResponseRaw || debugInfo?.rawResponse || paymentResponse?.rawResponse,
+              parsedGateway: debugInfo?.apiResponseParsed || paymentResponse?.parsedGateway,
+            }}
             onDismiss={() => { setPaymentResponse(null); setShowResponseDetails(false); setResponseType(null); }}
+            debugInfo={debugInfo}
           />
         )}
 
