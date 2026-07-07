@@ -29,6 +29,7 @@ The Worker serves retained Accept Suite API helpers plus hosted-method receipt a
 - `POST /api/receipt-post`
 - `POST /api/relay`
 - `POST /api/silent-post`
+- `GET /api/oauth-callback`
 - `GET /health`
 
 Unified Checkout and Visa webhook routes are intentionally not present in this consolidation pass.

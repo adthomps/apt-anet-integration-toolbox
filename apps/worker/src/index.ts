@@ -13,6 +13,7 @@ import { handleRequest as handleReceiptGet } from './receipt-get.js';
 import { handleRequest as handleReceiptPost } from './receipt-post.js';
 import { handleRequest as handleRelay } from './relay.js';
 import { handleRequest as handleSilent } from './silent.js';
+import { handleRequest as handleOauthCallback } from './oauth-callback.js';
 import { getAuthorizeNetJsUrl, resolveAuthorizeNetCredentials } from './utils/authorizeNetCredentials.js';
 import { fail } from './utils/httpResponse.js';
 
@@ -67,7 +68,8 @@ registerTestAuthRoute(api);
 api.get('/receipt-get', (c) => handleReceiptGet(c.req.raw));
 api.post('/receipt-post', (c) => handleReceiptPost(c.req.raw));
 api.post('/relay', (c) => handleRelay(c.req.raw));
-api.post('/silent-post', (c) => handleSilent(c.req.raw));
+api.post('/silent-post', (c) => handleSilent(c.req.raw, c.env));
+api.all('/oauth-callback', (c) => handleOauthCallback(c.req.raw));
 
 api.get('/get-auth-config', async (c) => {
   const flavor = c.req.query('gatewayFlavor') || 'general';

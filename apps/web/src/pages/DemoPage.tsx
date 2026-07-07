@@ -79,6 +79,21 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
         linkId: '575b9479-2ed3-4535-befc-022dc1fc48b8',
       },
     },
+    {
+      title: 'Simple Checkout - Receipt Link Demo',
+      description: 'Merchant receipt page in link mode for return-flow testing.',
+      href: '/receipt/simplecheckout/link',
+    },
+    {
+      title: 'Simple Checkout - Receipt Get Demo',
+      description: 'Merchant receipt page for query-string callback testing.',
+      href: '/receipt/simplecheckout/get?x_trans_id=demo_sc_get_001&x_response_code=1&x_amount=10.00&x_invoice_num=INV-SC-GET-001',
+    },
+    {
+      title: 'Simple Checkout - Receipt Post Demo',
+      description: 'Merchant receipt page for post-style status rendering simulation.',
+      href: '/receipt/simplecheckout/post?x_trans_id=demo_sc_post_001&x_response_code=1&x_amount=10.00&x_invoice_num=INV-SC-POST-001',
+    },
   ],
   invoicing: [
     {
@@ -92,17 +107,17 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
     {
       title: 'SIM - Receipt Link Demo',
       description: 'Receipt link flow where the customer opens a merchant-hosted receipt view.',
-      href: '/dpm-sim/link.html',
+      href: '/receipt/sim/link',
     },
     {
       title: 'SIM - Receipt Post Demo',
       description: 'Receipt data posted back to a merchant endpoint after payment completion.',
-      href: '/dpm-sim/post.html',
+      href: '/receipt/sim/post?x_trans_id=demo_sim_post_001&x_response_code=1&x_amount=10.00&x_invoice_num=INV-SIM-POST-001',
     },
     {
       title: 'SIM - Receipt Get Demo',
       description: 'Receipt data returned to a merchant endpoint by query string.',
-      href: '/dpm-sim/get.html',
+      href: '/receipt/sim/get?x_trans_id=demo_sim_get_001&x_response_reason_code=1&x_amount=10.00&x_invoice_num=INV-SIM-GET-001',
     },
     {
       title: 'SIM - Relay Response Demo',
@@ -115,6 +130,21 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
       title: 'DPM - Hosted Payment Demo',
       description: 'Direct Post Method demo with a merchant-hosted form posting to Authorize.net.',
       href: '/dpm-sim/dpm.html',
+    },
+    {
+      title: 'DPM - Receipt Link Demo',
+      description: 'Link-style receipt rendering simulation in toolbox UI.',
+      href: '/receipt/dpm/link',
+    },
+    {
+      title: 'DPM - Receipt Get Demo',
+      description: 'Get-style receipt rendering simulation in toolbox UI.',
+      href: '/receipt/dpm/get?x_trans_id=demo_dpm_get_001&x_response_reason_code=1&x_amount=10.00&x_invoice_num=INV-DPM-GET-001',
+    },
+    {
+      title: 'DPM - Receipt Post Demo',
+      description: 'Post-style receipt rendering simulation in toolbox UI.',
+      href: '/receipt/dpm/post?x_trans_id=demo_dpm_post_001&x_response_code=1&x_amount=10.00&x_invoice_num=INV-DPM-POST-001',
     },
   ],
 };

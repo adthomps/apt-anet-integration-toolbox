@@ -1,13 +1,123 @@
-export async function handleRequest(request) {
-  if (request.method === "POST") {
-    // Parse the POST request's body as form data
-    const formData = await request.formData();
-    const data = {};
-    for (const entry of formData.entries()) {
-      data[entry[0]] = entry[1];
+import { logWarn } from './utils/safeLogger.js';
+
+function deriveStatusFromResponseCode(responseCode, currentStatus = 'pending') {
+  const code = typeof responseCode === 'string' ? responseCode.trim() : responseCode;
+  if (code === '1') return 'approved';
+  if (code === '2') return 'declined';
+  if (code === '3') return 'error';
+  if (code === '4') return 'held';
+  return currentStatus || 'pending';
+}
+
+function readCandidateReference(payload = {}) {
+  return (
+    payload.x_invoice_num ||
+    payload.invoiceNumber ||
+    payload.referenceId ||
+    payload.refId ||
+    payload.x_po_num ||
+    null
+  );
+}
+
+async function persistSilentPost(env, payload, normalized) {
+  const { referenceId, transId, responseCode, authCode, accountNumber, accountType, status } = normalized;
+  if (!env) return;
+
+  if (env.APT_ANET_INTEGRATION_D1) {
+    try {
+      if (referenceId) {
+        const updateByReference = `UPDATE pending_payments SET status = ?, gateway_response = ?, gateway_transaction_id = COALESCE(?, gateway_transaction_id), gateway_response_code = COALESCE(?, gateway_response_code), gateway_auth_code = COALESCE(?, gateway_auth_code), gateway_account_number = COALESCE(?, gateway_account_number), gateway_account_type = COALESCE(?, gateway_account_type), updated_at = ? WHERE reference_id = ?`;
+        await env.APT_ANET_INTEGRATION_D1
+          .prepare(updateByReference)
+          .bind(
+            status,
+            JSON.stringify(payload),
+            transId,
+            responseCode,
+            authCode,
+            accountNumber,
+            accountType,
+            new Date().toISOString(),
+            referenceId
+          )
+          .run();
+        return;
+      }
+
+      if (transId) {
+        const updateByTransId = `UPDATE pending_payments SET status = ?, gateway_response = ?, gateway_response_code = COALESCE(?, gateway_response_code), gateway_auth_code = COALESCE(?, gateway_auth_code), gateway_account_number = COALESCE(?, gateway_account_number), gateway_account_type = COALESCE(?, gateway_account_type), updated_at = ? WHERE gateway_transaction_id = ?`;
+        await env.APT_ANET_INTEGRATION_D1
+          .prepare(updateByTransId)
+          .bind(
+            status,
+            JSON.stringify(payload),
+            responseCode,
+            authCode,
+            accountNumber,
+            accountType,
+            new Date().toISOString(),
+            transId
+          )
+          .run();
+      }
+      return;
+    } catch (dbErr) {
+      logWarn('silent-post', 'D1 update failed', { error: String(dbErr), referenceId, transId });
     }
-    // Optionally: log or process data here
-    // Respond to Authorize.net to acknowledge receipt of the Silent Post
+  }
+
+  if (env.APT_ANET_INTEGRATION_KV && referenceId) {
+    try {
+      const key = `pending:${referenceId}`;
+      const existing = await env.APT_ANET_INTEGRATION_KV.get(key);
+      const parsedExisting = existing ? JSON.parse(existing) : {};
+      parsedExisting.status = status;
+      parsedExisting.gateway_response = payload;
+      parsedExisting.gateway_transaction_id = transId || parsedExisting.gateway_transaction_id || null;
+      parsedExisting.gateway_response_code = responseCode || parsedExisting.gateway_response_code || null;
+      parsedExisting.gateway_auth_code = authCode || parsedExisting.gateway_auth_code || null;
+      parsedExisting.gateway_account_number = accountNumber || parsedExisting.gateway_account_number || null;
+      parsedExisting.gateway_account_type = accountType || parsedExisting.gateway_account_type || null;
+      parsedExisting.updated_at = new Date().toISOString();
+      await env.APT_ANET_INTEGRATION_KV.put(key, JSON.stringify(parsedExisting));
+    } catch (kvErr) {
+      logWarn('silent-post', 'KV update failed', { error: String(kvErr), referenceId, transId });
+    }
+  }
+}
+
+export async function handleRequest(request, env = {}) {
+  if (request.method === "POST") {
+    try {
+      const formData = await request.formData();
+      const payload = {};
+      for (const entry of formData.entries()) {
+        payload[entry[0]] = entry[1];
+      }
+
+      const referenceId = readCandidateReference(payload);
+      const transId = payload.x_trans_id || payload.transId || payload.transactionId || null;
+      const responseCode = payload.x_response_code || payload.responseCode || payload.x_response_reason_code || null;
+      const authCode = payload.x_auth_code || payload.authCode || null;
+      const accountNumber = payload.x_account_number || payload.accountNumber || null;
+      const accountType = payload.x_account_type || payload.accountType || null;
+      const status = deriveStatusFromResponseCode(responseCode, 'pending');
+
+      await persistSilentPost(env, payload, {
+        referenceId,
+        transId,
+        responseCode,
+        authCode,
+        accountNumber,
+        accountType,
+        status,
+      });
+    } catch (err) {
+      logWarn('silent-post', 'Failed to process silent-post payload', { error: String(err) });
+    }
+
+    // Always acknowledge to Authorize.net after processing attempt.
     return new Response('Silent Post received', {
       status: 200,
       headers: { 'Content-Type': 'text/plain' }

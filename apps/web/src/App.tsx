@@ -16,6 +16,7 @@ import SiteFooter from "./components/SiteFooter";
 
 import NotFound from "./pages/NotFound";
 import PaymentResult from "./pages/PaymentResult";
+import ReceiptMethodsPage from "./pages/ReceiptMethodsPage";
 
 import OrderDetails from "./pages/OrderDetails";
 
@@ -38,6 +39,7 @@ const App = () => (
           <Route path="/diagrams/:methodId" element={<DiagramsPage />} />
           <Route path="/feature-matrix" element={<FeatureMatrixPage />} />
           <Route path="/payment-result" element={<PaymentResult />} />
+          <Route path="/receipt/:methodId/:mode" element={<ReceiptMethodsPage />} />
           <Route path="/orders/:id" element={<OrderDetails />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

@@ -1,4 +1,5 @@
 import app from '../src/index.ts';
+import { vi } from 'vitest';
 
 const env = {
   CORS_ORIGINS: 'http://localhost:8081,https://apt-anet-integration-toolbox.pages.dev,https://anet.appliedpracticalthinking.com',
@@ -195,5 +196,86 @@ describe('Integration toolbox Worker app', () => {
     });
     expect(res.status).toBe(200);
     await expect(res.text()).resolves.toBe('Silent Post received');
+  });
+
+  it('serves OAuth callback diagnostic page for GET', async () => {
+    const res = await request('/api/oauth-callback?code=oauth_code_123&state=state_abc');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('text/html');
+    const body = await res.text();
+    expect(body).toContain('OAuth Callback Result');
+    expect(body).toContain('oauth_code_123');
+    expect(body).toContain('state_abc');
+  });
+
+  it('returns 405 for non-GET OAuth callback methods', async () => {
+    const res = await request('/api/oauth-callback', { method: 'POST' });
+    expect(res.status).toBe(405);
+    await expect(res.text()).resolves.toBe('Method Not Allowed');
+  });
+
+  it('persists silent-post updates to D1 when reference id is present', async () => {
+    const run = vi.fn(async () => ({ success: true }));
+    const bind = vi.fn(() => ({ run }));
+    const prepare = vi.fn(() => ({ bind }));
+
+    const res = await request(
+      '/api/silent-post',
+      {
+        method: 'POST',
+        body: new URLSearchParams({
+          x_invoice_num: 'silent-ref-1',
+          x_trans_id: 'silent-tx-1',
+          x_response_code: '1',
+        }),
+      },
+      {
+        ...env,
+        APT_ANET_INTEGRATION_D1: { prepare },
+      }
+    );
+
+    expect(res.status).toBe(200);
+    expect(prepare).toHaveBeenCalledTimes(1);
+    expect(bind).toHaveBeenCalled();
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it('falls back to KV when silent-post D1 update fails', async () => {
+    const put = vi.fn(async () => undefined);
+    const get = vi.fn(async () => JSON.stringify({ reference_id: 'silent-ref-2', status: 'pending' }));
+
+    const res = await request(
+      '/api/silent-post',
+      {
+        method: 'POST',
+        body: new URLSearchParams({
+          x_invoice_num: 'silent-ref-2',
+          x_trans_id: 'silent-tx-2',
+          x_response_code: '2',
+        }),
+      },
+      {
+        ...env,
+        APT_ANET_INTEGRATION_D1: {
+          prepare() {
+            return {
+              bind() {
+                return {
+                  async run() {
+                    throw new Error('D1 unavailable');
+                  },
+                };
+              },
+            };
+          },
+        },
+        APT_ANET_INTEGRATION_KV: { get, put },
+      }
+    );
+
+    expect(res.status).toBe(200);
+    expect(get).toHaveBeenCalledWith('pending:silent-ref-2');
+    expect(put).toHaveBeenCalledTimes(1);
   });
 });
