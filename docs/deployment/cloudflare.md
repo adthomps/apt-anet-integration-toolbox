@@ -304,10 +304,10 @@ powershell -File scripts/smoke-suite-local.ps1 -WorkerBase http://127.0.0.1:8787
 Production Worker smoke suite:
 
 ```powershell
-powershell -File scripts/smoke-suite-prod.ps1 -WorkerBase https://apt-anet-integration-toolbox-worker.<workers-subdomain>.workers.dev
+powershell -File scripts/smoke-suite-prod.ps1 -WorkerBase https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/
 ```
 
-Replace `<workers-subdomain>` with the actual deployed Worker subdomain.
+Use your deployed Worker domain in `-WorkerBase` when running production smoke checks.
 
 ## Rollback And Operations
 
