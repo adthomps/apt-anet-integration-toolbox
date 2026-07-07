@@ -20,6 +20,12 @@ const MODE_LABELS: Record<string, string> = {
   post: 'Post',
 };
 
+const MODE_DESCRIPTIONS: Record<string, string> = {
+  link: 'Link receipt flow endpoint. This route is intended for Link-mode returns and can be used as a branded receipt destination.',
+  get: 'GET receipt flow endpoint. This route parses return values from query parameters.',
+  post: 'POST receipt flow endpoint. This route is used with POST-style receipt and relay return workflows.',
+};
+
 function normalizeStatus(raw: string | null): ReceiptStatus {
   const value = (raw || '').trim().toLowerCase();
   if (value === 'approved') return 'approved';
@@ -82,6 +88,9 @@ const ReceiptMethodsPage: React.FC = () => {
 
   const methodLabel = METHOD_LABELS[normalizedMethod] || methodId;
   const modeLabel = MODE_LABELS[normalizedMode] || mode;
+  const modeDescription =
+    MODE_DESCRIPTIONS[normalizedMode] ||
+    'Receipt flow endpoint. This route normalizes status output and displays callback payload details.';
   const receipt = parseReceiptData(location.search);
 
   const hasPayload = Boolean(
@@ -102,13 +111,11 @@ const ReceiptMethodsPage: React.FC = () => {
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-3xl font-bold">Receipt Method Demo</h1>
+              <h1 className="text-3xl font-bold">{`${methodLabel} ${modeLabel} Receipt`}</h1>
               <Badge variant="outline">{methodLabel}</Badge>
               <Badge variant="secondary">{modeLabel}</Badge>
             </div>
-            <p className="text-muted-foreground">
-              This page renders return payloads for Link/Get/Post flows and normalizes status output.
-            </p>
+            <p className="text-muted-foreground">{modeDescription}</p>
           </div>
           <Button variant="outline" onClick={() => navigate(`/demo/${normalizedMethod}`)}>
             <ArrowLeft className="h-4 w-4 mr-2" />
@@ -134,6 +141,8 @@ const ReceiptMethodsPage: React.FC = () => {
             <CardDescription>
               {hasPayload
                 ? 'Transaction details parsed from URL parameters.'
+                : normalizedMode === 'link'
+                ? 'No return payload detected yet. Link mode may return without query payload depending on gateway settings.'
                 : 'No return payload detected yet. Append query params to simulate callback data.'}
             </CardDescription>
           </CardHeader>
