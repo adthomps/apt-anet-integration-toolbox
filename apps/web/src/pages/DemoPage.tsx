@@ -119,11 +119,6 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
       description: 'Receipt data returned to a merchant endpoint by query string.',
       href: '/receipt/sim/get?x_trans_id=demo_sim_get_001&x_response_reason_code=1&x_amount=10.00&x_invoice_num=INV-SIM-GET-001',
     },
-    {
-      title: 'SIM - Relay Response Demo',
-      description: 'Relay response flow that returns the customer to the merchant site.',
-      href: '/dpm-sim/relay.html',
-    },
   ],
   dpm: [
     {
@@ -145,6 +140,11 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
       title: 'DPM - Receipt Post Demo',
       description: 'Post-style receipt rendering simulation in toolbox UI.',
       href: '/receipt/dpm/post?x_trans_id=demo_dpm_post_001&x_response_code=1&x_amount=10.00&x_invoice_num=INV-DPM-POST-001',
+    },
+    {
+      title: 'DPM - Relay Response Demo',
+      description: 'Relay response flow that returns the customer to the merchant site.',
+      href: '/dpm-sim/relay.html',
     },
   ],
 };
