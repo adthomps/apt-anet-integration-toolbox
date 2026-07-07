@@ -143,7 +143,7 @@ const ReceiptMethodsPage: React.FC = () => {
                 ? 'Transaction details parsed from URL parameters.'
                 : normalizedMode === 'link'
                 ? 'No return payload detected yet. Link mode may return without query payload depending on gateway settings.'
-                : 'No return payload detected yet. Append query params to simulate callback data.'}
+                : 'No return payload detected yet. Submit through the SIM flow first to populate this receipt.'}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">

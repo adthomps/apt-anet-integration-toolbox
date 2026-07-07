@@ -50,8 +50,8 @@ All application routes are exposed under `/api/*` unless noted.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| GET | `/api/receipt-get` | Renders receipt response for GET return flows. |
-| POST | `/api/receipt-post` | Renders receipt response for POST return flows. |
+| GET | `/api/receipt-get` | Accepts GET return-flow payload and redirects to the unified web receipt page (`/receipt/sim/get`). |
+| POST | `/api/receipt-post` | Accepts POST return-flow payload and redirects to the unified web receipt page (`/receipt/sim/post`). |
 | POST | `/api/relay` | Renders relay response return page. |
 
 ## OAuth Callback Example

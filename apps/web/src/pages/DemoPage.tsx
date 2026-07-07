@@ -112,12 +112,12 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
     {
       title: 'SIM - Receipt Post Demo',
       description: 'Receipt data posted back to a merchant endpoint after payment completion.',
-      href: '/receipt/sim/post?x_trans_id=demo_sim_post_001&x_response_code=1&x_amount=10.00&x_invoice_num=INV-SIM-POST-001',
+      href: '/receipt/sim/post',
     },
     {
       title: 'SIM - Receipt Get Demo',
       description: 'Receipt data returned to a merchant endpoint by query string.',
-      href: '/receipt/sim/get?x_trans_id=demo_sim_get_001&x_response_reason_code=1&x_amount=10.00&x_invoice_num=INV-SIM-GET-001',
+      href: '/receipt/sim/get',
     },
   ],
   dpm: [

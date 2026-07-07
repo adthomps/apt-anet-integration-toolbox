@@ -168,9 +168,11 @@ describe('Integration toolbox Worker app', () => {
 
   it('serves the hosted receipt GET endpoint', async () => {
     const res = await request('/api/receipt-get?x_trans_id=abc123&x_amount=10.00');
-    expect(res.status).toBe(200);
-    expect(res.headers.get('content-type')).toContain('text/html');
-    await expect(res.text()).resolves.toContain('abc123');
+    expect(res.status).toBe(302);
+    const location = res.headers.get('location') || '';
+    expect(location).toContain('/receipt/sim/get');
+    expect(location).toContain('x_trans_id=abc123');
+    expect(location).toContain('x_amount=10.00');
   });
 
   it('serves hosted receipt and relay POST endpoints', async () => {
@@ -181,8 +183,12 @@ describe('Integration toolbox Worker app', () => {
     });
 
     const receipt = await request('/api/receipt-post', { method: 'POST', body });
-    expect(receipt.status).toBe(200);
-    await expect(receipt.text()).resolves.toContain('abc123');
+    expect(receipt.status).toBe(303);
+    const location = receipt.headers.get('location') || '';
+    expect(location).toContain('/receipt/sim/post');
+    expect(location).toContain('x_trans_id=abc123');
+    expect(location).toContain('x_response_code=1');
+    expect(location).toContain('x_amount=10.00');
 
     const relay = await request('/api/relay', { method: 'POST', body: new URLSearchParams(body) });
     expect(relay.status).toBe(200);
