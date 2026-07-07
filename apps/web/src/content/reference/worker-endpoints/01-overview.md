@@ -1,0 +1,28 @@
+# Worker Endpoints Overview
+
+Use this reference to understand the current Cloudflare Worker API surface for the toolbox.
+
+## Scope
+
+- Endpoint inventory across payment, receipt, webhook, and diagnostics routes.
+- Method and path expectations.
+- Practical guidance for using these routes from the web app and external callbacks.
+
+## Base URL Pattern
+
+- Local: `http://127.0.0.1:8787`
+- Deployed: `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/`
+- Route namespace: `/api/*` (except `/health` and `/`).
+
+## Endpoint Families
+
+- Auth/public configuration: `/api/get-auth-config`
+- Accept method helpers: `/api/acceptjs`, `/api/acceptui`, `/api/accept-hosted-token`, customer profile routes
+- Status and persistence: `/api/payment-status`, `/api/save-gateway-response`, `/api/transaction-details`
+- Callback ingestion: `/api/accept-webhook`, `/api/silent-post`
+- Return flows: `/api/receipt-get`, `/api/receipt-post`, `/api/relay`
+- OAuth diagnostics: `/api/oauth-callback`
+
+## Why This Matters
+
+A single inventory reduces routing drift between frontend demos, callback URLs, smoke tests, and deployment runbooks.

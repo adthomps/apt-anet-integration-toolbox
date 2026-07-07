@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Grid2X2, Menu, ShieldCheck, X } from "lucide-react";
+import { BookOpen, Grid2X2, Menu, ShieldCheck, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -19,6 +19,12 @@ const navigation = [
     to: "/feature-matrix",
     icon: ShieldCheck,
     isActive: (pathname: string) => pathname === "/feature-matrix",
+  },
+  {
+    label: "Reference Library",
+    to: "/reference",
+    icon: BookOpen,
+    isActive: (pathname: string) => pathname === "/reference" || pathname.startsWith('/reference/'),
   },
 ];
 

@@ -11,6 +11,7 @@ import ApiExamplesPage from "./pages/ApiExamplesPage";
 import AIExamplesPage from "./pages/AIExamplesPage";
 import DiagramsPage from "./pages/DiagramsPage";
 import FeatureMatrixPage from "./pages/FeatureMatrixPage";
+import ReferencePage from "./pages/ReferencePage";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 
@@ -38,6 +39,8 @@ const App = () => (
           <Route path="/ai/:methodId" element={<AIExamplesPage />} />
           <Route path="/diagrams/:methodId" element={<DiagramsPage />} />
           <Route path="/feature-matrix" element={<FeatureMatrixPage />} />
+          <Route path="/reference" element={<ReferencePage />} />
+          <Route path="/reference/:familyId" element={<ReferencePage />} />
           <Route path="/payment-result" element={<PaymentResult />} />
           <Route path="/receipt/:methodId/:mode" element={<ReceiptMethodsPage />} />
           <Route path="/orders/:id" element={<OrderDetails />} />

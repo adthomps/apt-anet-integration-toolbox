@@ -13,6 +13,7 @@ const iconByFamily: Record<ReferenceFamilyId, React.ElementType> = {
   'soap-api': Network,
   'nvp-api': Landmark,
   'rest-api': BookOpen,
+  'worker-endpoints': Network,
   auth: KeyRound,
 };
 

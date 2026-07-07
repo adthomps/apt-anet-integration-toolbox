@@ -126,6 +126,8 @@ Do not commit real secrets, `.dev.vars`, generated build output, or local Wrangl
 
 The frontend should call the Worker through `apps/web/src/lib/api.ts`, which normalizes app calls to `/api/*`.
 
+Detailed endpoint inventory and purpose mapping live in `docs/worker-endpoints.md`.
+
 Retained JSON/demo endpoints include:
 
 - `POST /api/acceptjs`

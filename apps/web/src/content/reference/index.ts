@@ -22,12 +22,18 @@ import restImplementation from './rest-api/03-implementation.md?raw';
 import restExamples from './rest-api/04-examples.md?raw';
 import restTroubleshooting from './rest-api/05-troubleshooting.md?raw';
 
+import workerEndpointsOverview from './worker-endpoints/01-overview.md?raw';
+import workerEndpointsRoutes from './worker-endpoints/02-routes.md?raw';
+import workerEndpointsContract from './worker-endpoints/03-contract.md?raw';
+import workerEndpointsExamples from './worker-endpoints/04-examples.md?raw';
+import workerEndpointsTroubleshooting from './worker-endpoints/05-troubleshooting.md?raw';
+
 import authAuthentication from './auth/02-authentication.md?raw';
 import authImplementation from './auth/03-implementation.md?raw';
 import authExamples from './auth/04-examples.md?raw';
 import authTroubleshooting from './auth/05-troubleshooting.md?raw';
 
-export type ReferenceFamilyId = 'anet-api' | 'soap-api' | 'nvp-api' | 'rest-api' | 'auth';
+export type ReferenceFamilyId = 'anet-api' | 'soap-api' | 'nvp-api' | 'rest-api' | 'worker-endpoints' | 'auth';
 
 export interface ReferenceFamily {
   id: ReferenceFamilyId;
@@ -75,6 +81,21 @@ export const referenceFamilies: ReferenceFamily[] = [
     tags: ['Boarding', 'Closure', 'Webhooks', 'OAuth'],
     relatedMethods: [],
     guides: [restOverview, restAuthentication, restImplementation, restExamples, restTroubleshooting],
+  },
+  {
+    id: 'worker-endpoints',
+    title: 'Worker Endpoints',
+    shortTitle: 'Worker Endpoints',
+    description: 'Current Cloudflare Worker route inventory with callback, receipt, status, and OAuth endpoint guidance.',
+    tags: ['Worker', 'Routes', 'Callbacks', 'Receipts', 'OAuth'],
+    relatedMethods: ['acceptjs', 'acceptui', 'accepthosted', 'acceptcustomer', 'sim', 'dpm', 'simplecheckout', 'invoicing'],
+    guides: [
+      workerEndpointsOverview,
+      workerEndpointsRoutes,
+      workerEndpointsContract,
+      workerEndpointsExamples,
+      workerEndpointsTroubleshooting,
+    ],
   },
   {
     id: 'auth',
