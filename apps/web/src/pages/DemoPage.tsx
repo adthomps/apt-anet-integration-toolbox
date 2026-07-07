@@ -104,6 +104,11 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
       description: 'Pre-submit sandbox form that simulates get-style receipt callback setup.',
       href: '/dpm-sim/get.html',
     },
+    {
+      title: 'SIM - Relay Response Demo',
+      description: 'Pre-submit sandbox form for relay response return-flow testing before posting to Authorize.net.',
+      href: '/dpm-sim/relay.html',
+    },
   ],
   dpm: [
     {
