@@ -108,7 +108,7 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
       title: 'SIM - Relay Response Demo',
       description: 'Pre-submit sandbox form for relay response return-flow testing before posting to Authorize.net.',
       href: '/dpm-sim/relay.html',
-    },
+    },    
   ],
   dpm: [
     {
