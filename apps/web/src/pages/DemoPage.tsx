@@ -79,21 +79,6 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
         linkId: '575b9479-2ed3-4535-befc-022dc1fc48b8',
       },
     },
-    {
-      title: 'Simple Checkout - Receipt Link Demo',
-      description: 'Merchant receipt page in link mode for return-flow testing.',
-      href: '/receipt/simplecheckout/link',
-    },
-    {
-      title: 'Simple Checkout - Receipt Get Demo',
-      description: 'Merchant receipt page for query-string callback testing.',
-      href: '/receipt/simplecheckout/get?x_trans_id=demo_sc_get_001&x_response_code=1&x_amount=10.00&x_invoice_num=INV-SC-GET-001',
-    },
-    {
-      title: 'Simple Checkout - Receipt Post Demo',
-      description: 'Merchant receipt page for post-style status rendering simulation.',
-      href: '/receipt/simplecheckout/post?x_trans_id=demo_sc_post_001&x_response_code=1&x_amount=10.00&x_invoice_num=INV-SC-POST-001',
-    },
   ],
   invoicing: [
     {
