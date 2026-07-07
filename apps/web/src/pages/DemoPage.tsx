@@ -106,44 +106,24 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
   sim: [
     {
       title: 'SIM - Receipt Link Demo',
-      description: 'Receipt link flow where the customer opens a merchant-hosted receipt view.',
-      href: '/receipt/sim/link',
+      description: 'Pre-submit sandbox form for receipt link flow testing before posting to Authorize.net.',
+      href: '/dpm-sim/link.html',
     },
     {
       title: 'SIM - Receipt Post Demo',
-      description: 'Receipt data posted back to a merchant endpoint after payment completion.',
-      href: '/receipt/sim/post',
+      description: 'Pre-submit sandbox form that simulates post-style receipt callback setup.',
+      href: '/dpm-sim/post.html',
     },
     {
       title: 'SIM - Receipt Get Demo',
-      description: 'Receipt data returned to a merchant endpoint by query string.',
-      href: '/receipt/sim/get',
+      description: 'Pre-submit sandbox form that simulates get-style receipt callback setup.',
+      href: '/dpm-sim/get.html',
     },
   ],
   dpm: [
     {
-      title: 'DPM - Hosted Payment Demo',
-      description: 'Direct Post Method demo with a merchant-hosted form posting to Authorize.net.',
-      href: '/dpm-sim/dpm.html',
-    },
-    {
-      title: 'DPM - Receipt Link Demo',
-      description: 'Link-style receipt rendering simulation in toolbox UI.',
-      href: '/receipt/dpm/link',
-    },
-    {
-      title: 'DPM - Receipt Get Demo',
-      description: 'Get-style receipt rendering simulation in toolbox UI.',
-      href: '/receipt/dpm/get?x_trans_id=demo_dpm_get_001&x_response_reason_code=1&x_amount=10.00&x_invoice_num=INV-DPM-GET-001',
-    },
-    {
-      title: 'DPM - Receipt Post Demo',
-      description: 'Post-style receipt rendering simulation in toolbox UI.',
-      href: '/receipt/dpm/post?x_trans_id=demo_dpm_post_001&x_response_code=1&x_amount=10.00&x_invoice_num=INV-DPM-POST-001',
-    },
-    {
       title: 'DPM - Relay Response Demo',
-      description: 'Relay response flow that returns the customer to the merchant site.',
+      description: 'Pre-submit sandbox form for relay response return-flow testing before posting to Authorize.net.',
       href: '/dpm-sim/relay.html',
     },
   ],
