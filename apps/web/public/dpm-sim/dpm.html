@@ -111,12 +111,14 @@
     <div class="container">
         <h2>Authorize.net SIM Simple Form</h2>
         <div style="margin-bottom: 1em;">
-            <label for="sandboxSelect"><strong>Sandbox Environment:</strong></label>
+            <label for="sandboxSelect"><strong>Environment Selection:</strong></label>
             <select id="sandboxSelect" style="margin-left: 0.5em;">
-                <option value="standard">Standard</option>
-                <option value="vap">VAP</option>
+                <option value="sandbox-general">Sandbox - General</option>
+                <option value="sandbox-vap">Sandbox - VAP</option>
+                <option value="production-general">Production - General</option>
+                <option value="production-vap">Production - VAP</option>
             </select>
-            <div class="hint">Pick the sandbox before submit. Login ID, gateway action, and fingerprint key update automatically.</div>
+            <div class="hint">Pick the environment before submit. Login ID, gateway action, and fingerprint key update automatically.</div>
         </div>
         <div class="summary" aria-live="polite">
             <h3>Pre-submit Summary</h3>
@@ -184,25 +186,16 @@
     <script src="scripts/md5.modern.js"></script>
     <script src="scripts/sha.modern.js"></script>
     <script src="scripts/slinklib.js"></script>
+    <script src="environment-config.js"></script>
 
     <script>
         // -------------------------------------------------------------------------
         // Minimal field definitions for SIM form
         // -------------------------------------------------------------------------
-        const SANDBOXES = {
-            standard: {
-                apiLogin: "QOAA0OCC$aP94Nn8t528",
-                tranKey: "5SaT35b9D4h7kZP6",
-                action: "https://test.Authorize.net/gateway/transact.dll"
-            },
-            vap: {
-                apiLogin: "8q57jTU8u",
-                tranKey: "246N2eh26UrE95cp",
-                action: "https://test.Authorize.net/gateway/transact.dll"
-            }
-        };
-        let currentSandbox = 'standard';
-        let TRAN_KEY = SANDBOXES[currentSandbox].tranKey;
+        const environmentConfig = window.APTGatewayEnvironments;
+        let currentEnvironmentKey = environmentConfig.defaultSelection;
+        let currentEnvironment = environmentConfig.getOption(currentEnvironmentKey);
+        let TRAN_KEY = currentEnvironment.tranKey;
 
         function readFieldValue(fieldId) {
             const input = document.getElementById(fieldId);
@@ -215,7 +208,7 @@
             const gatewayEndpoint = document.getElementById('gatewayEndpoint');
             const callbackTarget = document.getElementById('callbackTarget');
 
-            if (selectedEnvironment) selectedEnvironment.textContent = currentSandbox === 'vap' ? 'VAP' : 'Standard';
+            if (selectedEnvironment) selectedEnvironment.textContent = currentEnvironment.label;
             if (gatewayEndpoint) gatewayEndpoint.textContent = form.action;
 
             const relayUrl = readFieldValue('x_relay_url');
@@ -224,7 +217,7 @@
         }
 
         let fields = [
-            { id: "x_login", label: "Login ID", value: SANDBOXES[currentSandbox].apiLogin },
+            { id: "x_login", label: "Login ID", value: currentEnvironment.apiLogin },
             { id: "x_fp_sequence", label: "Sequence", value: "1" },
             { id: "x_fp_timestamp", label: "Timestamp", value: "" },
             { id: "x_fp_hash", label: "Fingerprint Hash", value: "" },
@@ -278,13 +271,16 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             renderFields();
+            document.getElementById('sandboxSelect').value = currentEnvironmentKey;
+            document.getElementById('transactTestForm').action = currentEnvironment.action;
             updatePreview();
             // Listen for sandbox switch
             document.getElementById('sandboxSelect').addEventListener('change', function (e) {
-                currentSandbox = this.value;
-                TRAN_KEY = SANDBOXES[currentSandbox].tranKey;
-                fields[0].value = SANDBOXES[currentSandbox].apiLogin;
-                document.getElementById('transactTestForm').action = SANDBOXES[currentSandbox].action;
+                currentEnvironmentKey = this.value;
+                currentEnvironment = environmentConfig.getOption(currentEnvironmentKey);
+                TRAN_KEY = currentEnvironment.tranKey;
+                fields[0].value = currentEnvironment.apiLogin;
+                document.getElementById('transactTestForm').action = currentEnvironment.action;
                 renderFields();
                 updatePreview();
             });
