@@ -36,9 +36,9 @@ After a test payment:
 - Merchant receives a confirmation email to the account's notification address
 - Transaction appears in the sandbox Merchant Interface under **Search & Reports → Transaction Search**
 
-## Toolbox Placeholder Matrix Validation
+## Toolbox Demo Card Validation
 
-The toolbox now includes a Simple Checkout placeholder matrix that is validated via smoke script.
+The toolbox now includes a Simple Checkout configuration matrix that is validated via smoke script.
 
 Matrix under test:
 
@@ -47,10 +47,10 @@ Matrix under test:
 
 Each matrix entry is validated for:
 
-- HTML button placeholder LinkId token
+- HTML button configuration LinkId value
 - Environment-specific form action endpoint (`test.authorize.net` or `secure2.authorize.net`)
-- Direct link placeholder URL
-- QR image placeholder URL token
+- Direct link configuration URL
+- QR image configuration URL
 
 Run the focused smoke check:
 

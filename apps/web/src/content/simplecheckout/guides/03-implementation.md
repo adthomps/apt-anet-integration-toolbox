@@ -38,26 +38,26 @@ All configuration is done in the Merchant Interface (**Account → Settings → 
 | Production | `https://secure2.authorize.net/order/simple` |
 | Sandbox | `https://test.authorize.net/order/simple` |
 
-## Demo Placeholder Matrix (Toolbox UI)
+## Demo Card Matrix (Toolbox UI)
 
-The Simple Checkout demo page now includes environment-specific placeholder sections in the Demo tab:
+The Simple Checkout demo page now includes environment-specific configuration sections in the Demo tab:
 
 - Sandbox (toggle selection): Dummy Product, Dummy Service, Dummy Donate
 - Production (toggle selection): Dummy Product, Dummy Service, Dummy Donate
 
-Each checkout card exposes three interaction placeholders that you can replace with your own values:
+Each checkout card exposes three interaction configurations that you can replace with your own values:
 
-1. HTML button placeholder (`action` + `LinkId`)
-2. Direct link placeholder (`href`)
-3. QR image URL placeholder (`imageUrl`)
+1. HTML button configuration (`action` + `LinkId`)
+2. Direct link configuration (`href`)
+3. QR image URL configuration (`imageUrl`)
 
-### Placeholder Update Checklist
+### Configuration Update Checklist
 
 For each environment and checkout type, replace:
 
-- `*_LINK_ID_PLACEHOLDER` with the button LinkId generated from Merchant Interface
-- `https://example.com/...-link-placeholder` with your actual hosted link URL
-- `https://placehold.co/...` with your real QR image URL
+- HTML button configuration values with the LinkId generated from Merchant Interface
+- Direct link configuration values with your actual hosted link URL
+- QR image URL configuration values with your real QR image URL
 
 Recommended naming alignment:
 

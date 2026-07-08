@@ -18,7 +18,7 @@ function Assert-Contains($content, $needle, $testName) {
 
 $demoPagePath = Join-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath '..') -ChildPath 'apps/web/src/pages/DemoPage.tsx'
 
-Write-Host "Validating Simple Checkout placeholder matrix in $demoPagePath"
+Write-Host "Validating Simple Checkout configuration matrix in $demoPagePath"
 Write-Host "Worker base parameter is accepted for smoke suite compatibility: $WorkerBase"
 
 if (-not (Test-Path $demoPagePath)) {
@@ -54,10 +54,10 @@ $cases = @(
 )
 
 foreach ($case in $cases) {
-  Assert-Contains $content $case.LinkId "$($case.Name) HTML button placeholder"
+  Assert-Contains $content $case.LinkId "$($case.Name) HTML button configuration"
   Assert-Contains $content $case.Action "$($case.Name) action endpoint"
-  Assert-Contains $content $case.Link "$($case.Name) link placeholder"
-  Assert-Contains $content $case.Qr "$($case.Name) QR placeholder"
+  Assert-Contains $content $case.Link "$($case.Name) link configuration"
+  Assert-Contains $content $case.Qr "$($case.Name) QR configuration"
 }
 
 Write-Host "`nSimple Checkout Smoke Summary"

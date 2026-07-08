@@ -547,7 +547,7 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
           <Card className="border-primary/20 bg-gradient-card shadow-card">
             <CardHeader>
               <CardTitle className="text-sm flex items-center gap-2">Gateway Environment</CardTitle>
-              <CardDescription className="text-xs">Select one of four environment options</CardDescription>
+              <CardDescription className="text-xs">Select sandbox or production</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
@@ -561,9 +561,7 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="sandbox-general">Sandbox - General</SelectItem>
-                    <SelectItem value="sandbox-vap">Sandbox - VAP</SelectItem>
                     <SelectItem value="production-general">Production - General</SelectItem>
-                    <SelectItem value="production-vap">Production - VAP</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

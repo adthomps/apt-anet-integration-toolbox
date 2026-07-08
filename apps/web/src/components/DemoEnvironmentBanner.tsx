@@ -7,7 +7,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { ShieldCheck, AlertTriangle, Code, FlaskConical } from 'lucide-react';
 import type { GatewaySelection } from '@/hooks/use-flavor';
-import { GATEWAY_SELECTION_OPTIONS } from '@/hooks/use-flavor';
 
 interface DemoEnvironmentBannerProps {
   gatewaySelection: GatewaySelection;
@@ -90,9 +89,7 @@ const DemoEnvironmentBanner: React.FC<DemoEnvironmentBannerProps> = ({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="sandbox-general">Sandbox — General</SelectItem>
-                <SelectItem value="sandbox-vap">Sandbox — VAP</SelectItem>
                 <SelectItem value="production-general">Production — General</SelectItem>
-                <SelectItem value="production-vap">Production — VAP</SelectItem>
               </SelectContent>
             </Select>
 

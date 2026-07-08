@@ -33,9 +33,7 @@ export function HeaderControls({ debugMode, onDebugChange, gatewaySelection, onG
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="sandbox-general">Sandbox - General</SelectItem>
-              <SelectItem value="sandbox-vap">Sandbox - VAP</SelectItem>
               <SelectItem value="production-general">Production - General</SelectItem>
-              <SelectItem value="production-vap">Production - VAP</SelectItem>
             </SelectContent>
           </Select>
         </div>

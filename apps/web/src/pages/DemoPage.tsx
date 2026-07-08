@@ -91,16 +91,6 @@ const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
         linkId: 'a6247877-00b6-4ea6-b5a6-028025000d15',
       },
     },
-    {
-      title: 'Simple Checkout Demo - VAP (Legacy)',
-      description: 'Legacy hosted VAP simple checkout demo retained for backward compatibility.',
-      href: 'https://scotest.Authorize.net/payment/CatalogPayment.aspx',
-      external: true,
-      form: {
-        action: 'https://scotest.Authorize.net/payment/CatalogPayment.aspx',
-        linkId: '575b9479-2ed3-4535-befc-022dc1fc48b8',
-      },
-    },
   ],
   invoicing: [
     {
@@ -153,7 +143,7 @@ const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
 const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
   {
     title: 'Dummy Product',
-    description: 'Sandbox placeholder setup for a fixed-price product checkout.',
+    description: 'Sandbox configuration setup for a fixed-price product checkout.',
     href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx',
     environment: 'sandbox',
     checkoutType: 'dummyProduct',
@@ -168,12 +158,12 @@ const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
     },
     qr: {
       imageUrl: '/qr/simple-checkout/sandbox-dummy-product.png',
-      alt: 'Sandbox dummy product QR placeholder',
+      alt: 'Sandbox dummy product QR configuration',
     },
   },
   {
     title: 'Dummy Service',
-    description: 'Sandbox placeholder setup for a service-style checkout button.',
+    description: 'Sandbox configuration setup for a service-style checkout button.',
     href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx',
     environment: 'sandbox',
     checkoutType: 'dummyService',
@@ -188,12 +178,12 @@ const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
     },
     qr: {
       imageUrl: '/qr/simple-checkout/sandbox-dummy-service.png',
-      alt: 'Sandbox dummy service QR placeholder',
+      alt: 'Sandbox dummy service QR configuration',
     },
   },
   {
     title: 'Dummy Donate',
-    description: 'Sandbox placeholder setup for a donation checkout button.',
+    description: 'Sandbox configuration setup for a donation checkout button.',
     href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx',
     environment: 'sandbox',
     checkoutType: 'dummyDonate',
@@ -208,12 +198,12 @@ const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
     },
     qr: {
       imageUrl: '/qr/simple-checkout/sandbox-dummy-donate.png',
-      alt: 'Sandbox dummy donate QR placeholder',
+      alt: 'Sandbox dummy donate QR configuration',
     },
   },
   {
     title: 'Dummy Product',
-    description: 'Production placeholder setup for a fixed-price product checkout.',
+    description: 'Production configuration setup for a fixed-price product checkout.',
     href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
     environment: 'production',
     checkoutType: 'dummyProduct',
@@ -228,12 +218,12 @@ const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
     },
     qr: {
       imageUrl: '/qr/simple-checkout/production-dummy-product.png',
-      alt: 'Production dummy product QR placeholder',
+      alt: 'Production dummy product QR configuration',
     },
   },
   {
     title: 'Dummy Service',
-    description: 'Production placeholder setup for a service-style checkout button.',
+    description: 'Production configuration setup for a service-style checkout button.',
     href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
     environment: 'production',
     checkoutType: 'dummyService',
@@ -248,12 +238,12 @@ const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
     },
     qr: {
       imageUrl: '/qr/simple-checkout/production-dummy-service.png',
-      alt: 'Production dummy service QR placeholder',
+      alt: 'Production dummy service QR configuration',
     },
   },
   {
     title: 'Dummy Donate',
-    description: 'Production placeholder setup for a donation checkout button.',
+    description: 'Production configuration setup for a donation checkout button.',
     href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
     environment: 'production',
     checkoutType: 'dummyDonate',
@@ -268,7 +258,7 @@ const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
     },
     qr: {
       imageUrl: '/qr/simple-checkout/production-dummy-donate.png',
-      alt: 'Production dummy donate QR placeholder',
+      alt: 'Production dummy donate QR configuration',
     },
   },
 ];
@@ -339,9 +329,9 @@ const SimpleCheckoutDemoGrid: React.FC<{ cards: SimpleCheckoutDemoCard[]; enviro
 }) => (
   <div className="mt-8 space-y-4">
     <div className="rounded-lg border border-primary/20 bg-primary/5 p-4">
-      <div className="font-semibold text-primary">{environmentName === 'sandbox' ? 'Sandbox placeholders' : 'Production placeholders'}</div>
+      <div className="font-semibold text-primary">{environmentName === 'sandbox' ? 'Sandbox configuration' : 'Production configuration'}</div>
       <p className="text-sm text-muted-foreground mt-1">
-        Each checkout card includes three placeholders for you to replace with your real HTML button data, direct link, and QR image URL.
+        Each checkout card is configured with HTML button, link, and QR image URL values.
       </p>
     </div>
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -355,7 +345,7 @@ const SimpleCheckoutDemoGrid: React.FC<{ cards: SimpleCheckoutDemoCard[]; enviro
           <div className="rounded-md border border-muted p-3 space-y-2">
             <div className="flex items-center gap-2 text-sm font-medium">
               <MousePointerClick className="w-4 h-4" />
-              HTML Button Placeholder
+              HTML Button Configuration
             </div>
             <form name="PrePage" method="post" action={card.htmlButton.action} target="_blank" className="inline-block w-full">
               <input type="hidden" name="LinkId" value={card.htmlButton.linkId} />
@@ -369,7 +359,7 @@ const SimpleCheckoutDemoGrid: React.FC<{ cards: SimpleCheckoutDemoCard[]; enviro
           <div className="rounded-md border border-muted p-3 space-y-2">
             <div className="flex items-center gap-2 text-sm font-medium">
               <LinkIcon className="w-4 h-4" />
-              Link Placeholder
+              Link Configuration
             </div>
             <a
               className="bg-muted text-foreground px-3 py-1 rounded font-semibold shadow hover:bg-muted/80 text-center block"
@@ -385,7 +375,7 @@ const SimpleCheckoutDemoGrid: React.FC<{ cards: SimpleCheckoutDemoCard[]; enviro
           <div className="rounded-md border border-muted p-3 space-y-2">
             <div className="flex items-center gap-2 text-sm font-medium">
               <QrCode className="w-4 h-4" />
-              QR Image URL Placeholder
+              QR Image URL Configuration
             </div>
             <img
               src={card.qr.imageUrl}
