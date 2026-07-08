@@ -36,6 +36,35 @@ After a test payment:
 - Merchant receives a confirmation email to the account's notification address
 - Transaction appears in the sandbox Merchant Interface under **Search & Reports → Transaction Search**
 
+## Toolbox Placeholder Matrix Validation
+
+The toolbox now includes a Simple Checkout placeholder matrix that is validated via smoke script.
+
+Matrix under test:
+
+- Sandbox: Dummy Product, Dummy Service, Dummy Donate
+- Production: Dummy Product, Dummy Service, Dummy Donate
+
+Each matrix entry is validated for:
+
+- HTML button placeholder LinkId token
+- Environment-specific form action endpoint (`test.authorize.net` or `secure2.authorize.net`)
+- Direct link placeholder URL
+- QR image placeholder URL token
+
+Run the focused smoke check:
+
+```powershell
+powershell -NoLogo -NonInteractive -ExecutionPolicy Bypass -File .\scripts\smoke-simple-checkout.ps1
+```
+
+Run full suites (includes Simple Checkout matrix check):
+
+```powershell
+powershell -NoLogo -NonInteractive -ExecutionPolicy Bypass -File .\scripts\smoke-suite-local.ps1
+powershell -NoLogo -NonInteractive -ExecutionPolicy Bypass -File .\scripts\smoke-suite-prod.ps1
+```
+
 ## Sandbox Limitations
 
 - The sandbox payment form looks identical to production

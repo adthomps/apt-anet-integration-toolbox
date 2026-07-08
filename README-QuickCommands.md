@@ -7,6 +7,7 @@ pnpm lint
 pnpm typecheck
 pnpm build
 pnpm test
+powershell -NoLogo -NonInteractive -ExecutionPolicy Bypass -File .\scripts\smoke-simple-checkout.ps1
 ```
 
 ```powershell

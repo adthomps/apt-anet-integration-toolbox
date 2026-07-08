@@ -55,6 +55,9 @@ if (Test-Path .\scripts\smoke-hosted-profile-token.ps1) {
 $null = powershell -NoLogo -NonInteractive -ExecutionPolicy Bypass -File .\scripts\smoke-hosted-return-routes.ps1 -WorkerBase $WorkerBase | Out-Null
 if ($LASTEXITCODE -eq 0) { Add-Result 'Hosted Return Routes' $true 'OK' } else { Add-Result 'Hosted Return Routes' $false "ExitCode=$LASTEXITCODE" }
 
+$null = powershell -NoLogo -NonInteractive -ExecutionPolicy Bypass -File .\scripts\smoke-simple-checkout.ps1 -WorkerBase $WorkerBase | Out-Null
+if ($LASTEXITCODE -eq 0) { Add-Result 'Simple Checkout Matrix' $true 'OK' } else { Add-Result 'Simple Checkout Matrix' $false "ExitCode=$LASTEXITCODE" }
+
 Write-Host "\nSmoke Summary"
 $script:results | Sort-Object Test | Format-Table @{Label='Test';Expression={$_.Test}}, @{Label='Status';Expression={ if ($_.Success) { 'PASS' } else { 'FAIL' } }}, @{Label='Detail';Expression={$_.Detail}} -AutoSize
 

@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ShieldCheck, ShieldAlert, PlayCircle, ExternalLink } from 'lucide-react';
+import { ShieldCheck, ShieldAlert, PlayCircle, ExternalLink, QrCode, Link as LinkIcon, MousePointerClick } from 'lucide-react';
 
 import { methodData } from '@/data';
 import MethodTopNav from '@/components/MethodTopNav';
@@ -9,6 +9,8 @@ import AcceptCustomerForm from '@/components/AcceptCustomerForm';
 import AcceptJSForm from '@/components/AcceptJSForm';
 import AcceptUIForm from '@/components/AcceptUIForm';
 import AcceptHostedForm from '@/components/AcceptHostedForm';
+import DemoEnvironmentBanner from '@/components/DemoEnvironmentBanner';
+import { useFlavor, type GatewayEnvironment } from '@/hooks/use-flavor';
 
 import NotFound from './NotFound';
 
@@ -57,11 +59,31 @@ const DemoHero: React.FC<DemoHeroProps> = ({ method }) => (
   </div>
 );
 
-const hostedDemoCards: Record<string, Array<{ title: string; description: string; href: string; external?: boolean; form?: { action: string; linkId: string } }>> = {
+type BaseHostedDemoCard = {
+  title: string;
+  description: string;
+  href: string;
+  hrefByEnvironment?: { sandbox: string; production: string };
+  external?: boolean;
+  form?: { action: string; linkId: string };
+  qr?: { sandbox: string; production: string; alt: string };
+};
+
+type SimpleCheckoutType = 'dummyProduct' | 'dummyService' | 'dummyDonate';
+
+type SimpleCheckoutDemoCard = BaseHostedDemoCard & {
+  environment: GatewayEnvironment;
+  checkoutType: SimpleCheckoutType;
+  htmlButton: { action: string; linkId: string; buttonText: string };
+  link: { href: string; label: string };
+  qr: { imageUrl: string; alt: string };
+};
+
+const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
   simpleCheckout: [
     {
-      title: 'Simple Checkout Demo - Product',
-      description: 'Hosted product checkout using a sandbox Simple Checkout payment button.',
+      title: 'Simple Checkout Demo - Product (Legacy)',
+      description: 'Legacy hosted product checkout demo retained for backward compatibility.',
       href: 'https://scotest.Authorize.net/payment/CatalogPayment.aspx',
       external: true,
       form: {
@@ -70,8 +92,8 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
       },
     },
     {
-      title: 'Simple Checkout Demo - VAP',
-      description: 'Hosted Simple Checkout payment button for a second sandbox catalog item.',
+      title: 'Simple Checkout Demo - VAP (Legacy)',
+      description: 'Legacy hosted VAP simple checkout demo retained for backward compatibility.',
       href: 'https://scotest.Authorize.net/payment/CatalogPayment.aspx',
       external: true,
       form: {
@@ -85,7 +107,16 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
       title: 'Invoicing Demo',
       description: 'Sandbox invoice payment page showing the customer view-and-pay experience.',
       href: 'https://invoicetest.authorize.net/Invoicing/UI/#/viewandpay/gIxybnoRK7yPZuREPOXstwztuzy4r2NF5l1ozIJy7KPEBYu8DhCMHnvM7Rj424q7',
+      hrefByEnvironment: {
+        sandbox: 'https://invoicetest.authorize.net/Invoicing/UI/#/viewandpay/gIxybnoRK7yPZuREPOXstwztuzy4r2NF5l1ozIJy7KPEBYu8DhCMHnvM7Rj424q7',
+        production: 'https://invoice.authorize.net:443/Invoicing/UI/#/viewandpay/Crw0VMgzL1NA9m03MKdfG5Q2o70tkl9kEkWzbxEktycudYitJIS0tl5rxTV5Mj2n',
+      },
       external: true,
+      qr: {
+        sandbox: '/qr/invoicing/sandbox-dummy-invoice.png',
+        production: '/qr/invoicing/production-dummy-invoice.png',
+        alt: 'Invoicing QR code',
+      },
     },
   ],
   sim: [
@@ -119,9 +150,140 @@ const hostedDemoCards: Record<string, Array<{ title: string; description: string
   ],
 };
 
-const HostedDemoGrid: React.FC<{ cards: typeof hostedDemoCards[string] }> = ({ cards }) => (
+const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
+  {
+    title: 'Dummy Product',
+    description: 'Sandbox placeholder setup for a fixed-price product checkout.',
+    href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx',
+    environment: 'sandbox',
+    checkoutType: 'dummyProduct',
+    htmlButton: {
+      action: 'https://scotest.authorize.net/payment/CatalogPayment.aspx',
+      linkId: 'b158b188-9316-4979-bffa-b394a1405b08',
+      buttonText: 'Buy Now!',
+    },
+    link: {
+      href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx?LinkId=b158b188-9316-4979-bffa-b394a1405b08',
+      label: 'Sandbox Dummy Product Link',
+    },
+    qr: {
+      imageUrl: '/qr/simple-checkout/sandbox-dummy-product.png',
+      alt: 'Sandbox dummy product QR placeholder',
+    },
+  },
+  {
+    title: 'Dummy Service',
+    description: 'Sandbox placeholder setup for a service-style checkout button.',
+    href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx',
+    environment: 'sandbox',
+    checkoutType: 'dummyService',
+    htmlButton: {
+      action: 'https://scotest.authorize.net/payment/CatalogPayment.aspx',
+      linkId: 'd38fe8fe-2356-475b-83bc-d455bf28edae',
+      buttonText: 'Sample Link Text',
+    },
+    link: {
+      href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx?LinkId=d38fe8fe-2356-475b-83bc-d455bf28edae',
+      label: 'Sandbox Dummy Service Link',
+    },
+    qr: {
+      imageUrl: '/qr/simple-checkout/sandbox-dummy-service.png',
+      alt: 'Sandbox dummy service QR placeholder',
+    },
+  },
+  {
+    title: 'Dummy Donate',
+    description: 'Sandbox placeholder setup for a donation checkout button.',
+    href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx',
+    environment: 'sandbox',
+    checkoutType: 'dummyDonate',
+    htmlButton: {
+      action: 'https://scotest.authorize.net/payment/CatalogPayment.aspx',
+      linkId: 'a1485738-849b-45cc-89ab-29c3231a2548',
+      buttonText: 'Sample Link Text',
+    },
+    link: {
+      href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx?LinkId=a1485738-849b-45cc-89ab-29c3231a2548',
+      label: 'Sandbox Dummy Donate Link',
+    },
+    qr: {
+      imageUrl: '/qr/simple-checkout/sandbox-dummy-donate.png',
+      alt: 'Sandbox dummy donate QR placeholder',
+    },
+  },
+  {
+    title: 'Dummy Product',
+    description: 'Production placeholder setup for a fixed-price product checkout.',
+    href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
+    environment: 'production',
+    checkoutType: 'dummyProduct',
+    htmlButton: {
+      action: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
+      linkId: '9e2eb953-45ba-4295-a8d3-2f49bb5dce94',
+      buttonText: 'Buy Dummy Product (Production)',
+    },
+    link: {
+      href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx?LinkId=9e2eb953-45ba-4295-a8d3-2f49bb5dce94',
+      label: 'Production Dummy Product Link',
+    },
+    qr: {
+      imageUrl: '/qr/simple-checkout/production-dummy-product.png',
+      alt: 'Production dummy product QR placeholder',
+    },
+  },
+  {
+    title: 'Dummy Service',
+    description: 'Production placeholder setup for a service-style checkout button.',
+    href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
+    environment: 'production',
+    checkoutType: 'dummyService',
+    htmlButton: {
+      action: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
+      linkId: 'e875d0ba-beee-48b2-ad67-c79ddbfa6edc',
+      buttonText: 'Buy Dummy Service (Production)',
+    },
+    link: {
+      href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx?LinkId=e875d0ba-beee-48b2-ad67-c79ddbfa6edc',
+      label: 'Production Dummy Service Link',
+    },
+    qr: {
+      imageUrl: '/qr/simple-checkout/production-dummy-service.png',
+      alt: 'Production dummy service QR placeholder',
+    },
+  },
+  {
+    title: 'Dummy Donate',
+    description: 'Production placeholder setup for a donation checkout button.',
+    href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
+    environment: 'production',
+    checkoutType: 'dummyDonate',
+    htmlButton: {
+      action: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
+      linkId: '65a1ba01-6dc3-46a9-90ed-aa9698eeb792',
+      buttonText: 'Donate to Dummy Cause (Production)',
+    },
+    link: {
+      href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx?LinkId=65a1ba01-6dc3-46a9-90ed-aa9698eeb792',
+      label: 'Production Dummy Donate Link',
+    },
+    qr: {
+      imageUrl: '/qr/simple-checkout/production-dummy-donate.png',
+      alt: 'Production dummy donate QR placeholder',
+    },
+  },
+];
+
+const HostedDemoGrid: React.FC<{ cards: BaseHostedDemoCard[]; environmentName?: GatewayEnvironment }> = ({
+  cards,
+  environmentName = 'sandbox',
+}) => (
   <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-    {cards.map((card) => (
+    {cards.map((card) => {
+      const resolvedHref = card.hrefByEnvironment
+        ? (environmentName === 'sandbox' ? card.hrefByEnvironment.sandbox : card.hrefByEnvironment.production)
+        : card.href;
+
+      return (
       <div key={card.title} className="border rounded-lg bg-card p-4 flex flex-col gap-2 shadow">
         <div className="font-semibold text-primary">{card.title}</div>
         <div className="text-muted-foreground text-sm mb-2">{card.description}</div>
@@ -135,21 +297,115 @@ const HostedDemoGrid: React.FC<{ cards: typeof hostedDemoCards[string] }> = ({ c
         ) : (
           <a
             className="bg-muted text-foreground px-3 py-1 rounded font-semibold shadow hover:bg-muted/80 text-center"
-            href={card.href}
+            href={resolvedHref}
             target="_blank"
             rel="noopener noreferrer"
           >
             Try Demo <ExternalLink className="inline align-text-bottom ml-1 w-4 h-4" aria-label="Opens external site" />
           </a>
         )}
+        {card.qr && (
+          <div className="rounded-md border border-muted p-3 space-y-2 mt-2">
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <QrCode className="w-4 h-4" />
+              {environmentName === 'sandbox' ? 'Sandbox QR' : 'Production QR'}
+            </div>
+            <img
+              src={environmentName === 'sandbox' ? card.qr.sandbox : card.qr.production}
+              alt={card.qr.alt}
+              className="w-36 h-36 object-cover rounded border border-muted mx-auto"
+              loading="lazy"
+            />
+            <div className="text-xs text-muted-foreground break-words text-center">
+              {environmentName === 'sandbox' ? card.qr.sandbox : card.qr.production}
+            </div>
+          </div>
+        )}
       </div>
-    ))}
+      );
+    })}
+  </div>
+);
+
+const checkoutTypeLabels: Record<SimpleCheckoutType, string> = {
+  dummyProduct: 'Dummy Product',
+  dummyService: 'Dummy Service',
+  dummyDonate: 'Dummy Donate',
+};
+
+const SimpleCheckoutDemoGrid: React.FC<{ cards: SimpleCheckoutDemoCard[]; environmentName: GatewayEnvironment }> = ({
+  cards,
+  environmentName,
+}) => (
+  <div className="mt-8 space-y-4">
+    <div className="rounded-lg border border-primary/20 bg-primary/5 p-4">
+      <div className="font-semibold text-primary">{environmentName === 'sandbox' ? 'Sandbox placeholders' : 'Production placeholders'}</div>
+      <p className="text-sm text-muted-foreground mt-1">
+        Each checkout card includes three placeholders for you to replace with your real HTML button data, direct link, and QR image URL.
+      </p>
+    </div>
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      {cards.map((card) => (
+        <div key={`${card.environment}-${card.checkoutType}`} className="border rounded-lg bg-card p-4 flex flex-col gap-3 shadow">
+          <div>
+            <div className="font-semibold text-primary">{checkoutTypeLabels[card.checkoutType]}</div>
+            <div className="text-muted-foreground text-sm mt-1">{card.description}</div>
+          </div>
+
+          <div className="rounded-md border border-muted p-3 space-y-2">
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <MousePointerClick className="w-4 h-4" />
+              HTML Button Placeholder
+            </div>
+            <form name="PrePage" method="post" action={card.htmlButton.action} target="_blank" className="inline-block w-full">
+              <input type="hidden" name="LinkId" value={card.htmlButton.linkId} />
+              <button type="submit" className="bg-muted text-foreground px-3 py-1 rounded font-semibold shadow hover:bg-muted/80 text-center w-full">
+                {card.htmlButton.buttonText}
+              </button>
+            </form>
+            <div className="text-xs text-muted-foreground break-words">LinkId: {card.htmlButton.linkId}</div>
+          </div>
+
+          <div className="rounded-md border border-muted p-3 space-y-2">
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <LinkIcon className="w-4 h-4" />
+              Link Placeholder
+            </div>
+            <a
+              className="bg-muted text-foreground px-3 py-1 rounded font-semibold shadow hover:bg-muted/80 text-center block"
+              href={card.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {card.link.label} <ExternalLink className="inline align-text-bottom ml-1 w-4 h-4" aria-label="Opens external site" />
+            </a>
+            <div className="text-xs text-muted-foreground break-words">{card.link.href}</div>
+          </div>
+
+          <div className="rounded-md border border-muted p-3 space-y-2">
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <QrCode className="w-4 h-4" />
+              QR Image URL Placeholder
+            </div>
+            <img
+              src={card.qr.imageUrl}
+              alt={card.qr.alt}
+              className="w-36 h-36 object-cover rounded border border-muted mx-auto"
+              loading="lazy"
+            />
+            <div className="text-xs text-muted-foreground break-words text-center">{card.qr.imageUrl}</div>
+          </div>
+        </div>
+      ))}
+    </div>
   </div>
 );
 
 const DemoPage: React.FC = () => {
   const { methodId } = useParams<{ methodId?: string }>();
   const navigate = useNavigate();
+  const [debugMode, setDebugMode] = useState(false);
+  const { gatewaySelection, gatewaySelectionLabel, environmentName, setGatewaySelection } = useFlavor();
 
   const rawMethodKey = methodId ?? '';
   const methodKey = rawMethodKey.toLowerCase() === 'simplecheckout' ? 'simpleCheckout' : rawMethodKey.toLowerCase();
@@ -208,14 +464,56 @@ const DemoPage: React.FC = () => {
     );
   }
 
+  if (methodKey === 'simpleCheckout') {
+    const environmentCards = simpleCheckoutCards.filter((card) => card.environment === environmentName);
+
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
+        <div className="max-w-6xl mx-auto space-y-8">
+          <MethodTopNav activeTab="demo" />
+          <DemoHero method={method} />
+          <DemoEnvironmentBanner
+            gatewaySelection={gatewaySelection}
+            gatewaySelectionLabel={gatewaySelectionLabel}
+            environmentName={environmentName}
+            setGatewaySelection={setGatewaySelection}
+            debugMode={debugMode}
+            onDebugModeChange={setDebugMode}
+          />
+          <SimpleCheckoutDemoGrid cards={environmentCards} environmentName={environmentName} />
+        </div>
+      </div>
+    );
+  }
+
   const cards = hostedDemoCards[methodKey];
   if (cards) {
+    if (methodKey === 'invoicing') {
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
+          <div className="max-w-6xl mx-auto space-y-8">
+            <MethodTopNav activeTab="demo" />
+            <DemoHero method={method} />
+            <DemoEnvironmentBanner
+              gatewaySelection={gatewaySelection}
+              gatewaySelectionLabel={gatewaySelectionLabel}
+              environmentName={environmentName}
+              setGatewaySelection={setGatewaySelection}
+              debugMode={debugMode}
+              onDebugModeChange={setDebugMode}
+            />
+            <HostedDemoGrid cards={cards} environmentName={environmentName} />
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
         <div className="max-w-5xl mx-auto space-y-8">
           <MethodTopNav activeTab="demo" />
           <DemoHero method={method} />
-          <HostedDemoGrid cards={cards} />
+          <HostedDemoGrid cards={cards} environmentName={environmentName} />
         </div>
       </div>
     );
