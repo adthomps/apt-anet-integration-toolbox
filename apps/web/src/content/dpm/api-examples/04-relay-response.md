@@ -2,6 +2,13 @@
 
 When Authorize.net processes a transaction it POSTs the result to your `x_relay_url`. Your handler must validate the signature, save the result, and return HTML that redirects the customer.
 
+## Callback Contract Notes
+
+- Primary relay flow is `POST` with form-encoded fields.
+- Keep relay URL static and exactly matched to configured Response/Receipt URLs.
+- Avoid callback URLs with query parameters.
+- For SIM compatibility, ensure the relay endpoint does not return `404` on non-POST probe methods (GET/HEAD). A `405 Method Not Allowed` response is acceptable and helps avoid URL validation failures.
+
 ## PHP Handler
 
 ```php

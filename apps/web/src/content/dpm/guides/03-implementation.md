@@ -207,6 +207,21 @@ The `x_relay_url` you submit must exactly match a URL configured in **Merchant I
 - You can configure multiple relay URLs.
 - For sandbox testing, whitelist your local tunnel URL (e.g., ngrok).
 
+### SIM URL Validation Notes (Error 14)
+
+For SIM-style relay/receipt flows, Authorize.net may validate callback URLs before the transaction flow completes. In practice this means:
+
+- Keep callback URLs static and exact (scheme, host, path, and trailing slash).
+- Do not use parameterized callback URLs.
+- Ensure configured callback routes are reachable and do not return `404` for validator probes.
+- Prefer callback endpoints that return non-`404` for non-POST checks (for example `405` for GET/HEAD and `200`/`303` for POST flows).
+
+Toolbox sandbox callback examples:
+
+- Relay URL: `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/relay`
+- Receipt URL (POST): `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/receipt-post`
+- Receipt URL (GET): `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/receipt-get`
+
 ## Order Fulfillment
 
 > **Use webhooks for fulfillment** — the relay response is browser-mediated and can be interrupted (browser closed, network error). Do not trigger fulfillment logic (shipping, provisioning, email) from the relay page.

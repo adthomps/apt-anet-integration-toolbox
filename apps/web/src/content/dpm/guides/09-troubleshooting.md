@@ -26,6 +26,25 @@ echo "Unix: " . time() . "\n";
 5. **Confirm public reachability** — use `curl -X POST https://yourdomain.com/relay` from outside your network.
 6. **Check firewall rules** — Authorize.net's IP ranges must be able to reach your server on port 80/443.
 
+## SIM Error 14 (Invalid referrer, relay response, or receipt URL)
+
+If SIM returns error code 14, Authorize.net rejected one of your callback URLs before completing the flow.
+
+1. **Check exact callback URL values** in both places:
+  - Submitted form fields (`x_relay_url`, `x_receipt_link_url`)
+  - Merchant Interface → Settings → Response/Receipt URLs
+2. **Match URL exactly** (scheme, host, path, trailing slash).
+3. **Do not use parameterized callback URLs**.
+4. **Check both relay and receipt URLs** — a valid relay URL alone is not enough if receipt URL is invalid.
+5. **Check validator probe behavior** — callback URLs should not return `404` for GET/HEAD probes.
+6. **Isolate quickly** — test with relay fields only, then add receipt URL back.
+
+Toolbox sandbox examples:
+
+- Relay: `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/relay`
+- Receipt POST: `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/receipt-post`
+- Receipt GET: `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/receipt-get`
+
 ## Relay Page Shows Authorize.net Error Page
 
 This usually means the fingerprint was invalid (Authorize.net rejects before calling relay) or the relay URL wasn't whitelisted. See above.
