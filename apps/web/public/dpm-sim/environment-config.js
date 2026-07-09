@@ -2,8 +2,8 @@
   var gatewayOptions = {
     'sandbox-general': {
       label: 'Sandbox - General',
-      apiLogin: 'QOAA0OCC$aP94Nn8t528',
-      tranKey: '5SaT35b9D4h7kZP6',
+      apiLogin: '2Xtw46Lzg',
+      tranKey: '2faN6rM4nSX7767K',
       action: 'https://test.authorize.net/gateway/transact.dll'
     },
     'sandbox-vap': {
@@ -14,8 +14,8 @@
     },
     'production-general': {
       label: 'Production - General',
-      apiLogin: 'REPLACE_WITH_PROD_GENERAL_API_LOGIN_ID',
-      tranKey: 'REPLACE_WITH_PROD_GENERAL_TRANSACTION_KEY',
+      apiLogin: '59DhDt5HRM',
+      tranKey: '2j35ZTY93thy729w',
       action: 'https://secure.authorize.net/gateway/transact.dll'
     },
     'production-vap': {
