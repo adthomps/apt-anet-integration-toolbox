@@ -133,9 +133,9 @@ const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
   ],
   dpm: [
     {
-      title: 'DPM - Relay Response Demo',
-      description: 'Pre-submit sandbox form for relay response return-flow testing before posting to Authorize.net.',
-      href: '/dpm-sim/relay.html',
+      title: 'DPM Demo',
+      description: 'Pre-submit sandbox form for DPM flow testing before posting to Authorize.net.',
+      href: '/dpm-sim/dpm.html',
     },
   ],
 };
