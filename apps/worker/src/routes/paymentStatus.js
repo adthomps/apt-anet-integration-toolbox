@@ -88,13 +88,13 @@ export function registerPaymentStatusRoutes(app) {
       let kvLookupError = null;
 
       // If transIdQuery provided, prefer lookup by gateway_transaction_id
-        if (transIdQuery && c.env.APT_ANET_INTEGRATION_D1) {
+      if (transIdQuery && c.env.APT_ANET_INTEGRATION_D1) {
         try {
           const q = 'SELECT * FROM pending_payments WHERE gateway_transaction_id = ? LIMIT 1';
-              const res = await c.env.APT_ANET_INTEGRATION_D1.prepare(q).bind(transIdQuery).all();
+          const res = await c.env.APT_ANET_INTEGRATION_D1.prepare(q).bind(transIdQuery).all();
           const rows = res && res.results ? res.results : res;
           if (rows && rows.length > 0) return ok(c, normalizeDbPayment(rows[0]));
-          return fail(c, 'NOT_FOUND', 'Payment status not found', 404);
+          if (!referenceId) return fail(c, 'NOT_FOUND', 'Payment status not found', 404);
         } catch (dbErr) {
           logWarn('payment-status', 'D1 lookup by transaction id failed', { error: String(dbErr) });
           d1LookupError = dbErr;
@@ -102,13 +102,12 @@ export function registerPaymentStatusRoutes(app) {
       }
 
       // Try D1 lookup first by referenceId
-        if (c.env.APT_ANET_INTEGRATION_D1) {
+      if (referenceId && c.env.APT_ANET_INTEGRATION_D1) {
         try {
           const q = 'SELECT * FROM pending_payments WHERE reference_id = ? LIMIT 1';
-              const res = await c.env.APT_ANET_INTEGRATION_D1.prepare(q).bind(referenceId).all();
+          const res = await c.env.APT_ANET_INTEGRATION_D1.prepare(q).bind(referenceId).all();
           const rows = res && res.results ? res.results : res;
           if (rows && rows.length > 0) return ok(c, normalizeDbPayment(rows[0]));
-          return fail(c, 'NOT_FOUND', 'Payment status not found', 404);
         } catch (dbErr) {
           logWarn('payment-status', 'D1 lookup by reference id failed', { error: String(dbErr) });
           d1LookupError = dbErr;
@@ -116,11 +115,11 @@ export function registerPaymentStatusRoutes(app) {
       }
 
       // Fallback to KV
-        if (c.env.APT_ANET_INTEGRATION_KV) {
+      if (referenceId && c.env.APT_ANET_INTEGRATION_KV) {
         kvFallbackAttempted = true;
         try {
           const key = `pending:${referenceId}`;
-              const val = await c.env.APT_ANET_INTEGRATION_KV.get(key);
+          const val = await c.env.APT_ANET_INTEGRATION_KV.get(key);
           if (val) return ok(c, normalizeDbPayment(JSON.parse(val)));
           return fail(c, 'NOT_FOUND', 'Payment status not found', 404);
         } catch (kvErr) {

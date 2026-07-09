@@ -284,4 +284,59 @@ describe('Integration toolbox Worker app', () => {
     expect(get).toHaveBeenCalledWith('pending:silent-ref-2');
     expect(put).toHaveBeenCalledTimes(1);
   });
+
+  it('resolves payment-status from KV when D1 returns no matching row', async () => {
+    const store = new Map();
+    const get = vi.fn(async (key) => store.get(key) ?? null);
+    const put = vi.fn(async (key, value) => {
+      store.set(key, value);
+    });
+
+    const d1 = {
+      prepare(sql) {
+        return {
+          bind(...args) {
+            return {
+              async run() {
+                return { success: true, meta: { changes: 0 } };
+              },
+              async all() {
+                return { results: [] };
+              },
+            };
+          },
+        };
+      },
+    };
+
+    const requestEnv = {
+      ...env,
+      APT_ANET_INTEGRATION_D1: d1,
+      APT_ANET_INTEGRATION_KV: { get, put },
+    };
+
+    const postRes = await request(
+      '/api/silent-post',
+      {
+        method: 'POST',
+        body: new URLSearchParams({
+          x_invoice_num: 'silent-kv-ref',
+          x_trans_id: 'silent-kv-tx',
+          x_response_code: '1',
+        }),
+      },
+      requestEnv
+    );
+
+    expect(postRes.status).toBe(200);
+    expect(put).toHaveBeenCalledTimes(1);
+
+    const statusRes = await request('/api/payment-status?referenceId=silent-kv-ref', {}, requestEnv);
+    expect(statusRes.status).toBe(200);
+    const json = await statusRes.json();
+    expect(json.success).toBe(true);
+    expect(json.data.reference_id).toBe('silent-kv-ref');
+    expect(json.data.gateway_transaction_id).toBe('silent-kv-tx');
+    expect(json.data.status).toBe('approved');
+  });
 });

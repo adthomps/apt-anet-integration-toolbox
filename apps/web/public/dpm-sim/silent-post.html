@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>APT Portfolio - Silent Post Observer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f7fafc;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 2rem auto;
+            padding: 0 1rem 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        h1,
+        h2 {
+            margin-top: 0;
+        }
+
+        .grid {
+            display: grid;
+            gap: 0.75rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        button,
+        textarea {
+            font: inherit;
+            padding: 0.55rem 0.65rem;
+            border-radius: 8px;
+            border: 1px solid #9ca3af;
+        }
+
+        button {
+            background: #0a66c2;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button.secondary {
+            background: #374151;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .mono {
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            word-break: break-word;
+        }
+
+        .status {
+            padding: 0.65rem;
+            border-radius: 8px;
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+        }
+
+        .status.error {
+            background: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        .status.success {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+        }
+
+        textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .small {
+            color: #4b5563;
+            font-size: 0.92rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Silent Post Observer</h1>
+        <p class="small">Use this page to simulate a silent post callback and confirm if status is persisted and retrievable through the payment status API.</p>
+
+        <section class="card" aria-labelledby="config-title">
+            <h2 id="config-title">Configuration</h2>
+            <div class="grid">
+                <div class="form-group">
+                    <label for="workerBase">Worker Base URL</label>
+                    <input id="workerBase" type="text" value="https://apt-anet-integration-toolbox-worker.apt-account.workers.dev" />
+                </div>
+                <div class="form-group">
+                    <label for="pollSeconds">Poll Timeout (seconds)</label>
+                    <input id="pollSeconds" type="number" min="3" max="60" value="15" />
+                </div>
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="payload-title">
+            <h2 id="payload-title">Silent Post Payload</h2>
+            <div class="grid">
+                <div class="form-group">
+                    <label for="referenceId">Reference ID (x_invoice_num)</label>
+                    <input id="referenceId" type="text" />
+                </div>
+                <div class="form-group">
+                    <label for="transId">Transaction ID (x_trans_id)</label>
+                    <input id="transId" type="text" />
+                </div>
+                <div class="form-group">
+                    <label for="responseCode">Response Code (x_response_code)</label>
+                    <select id="responseCode">
+                        <option value="1">1 - Approved</option>
+                        <option value="2">2 - Declined</option>
+                        <option value="3">3 - Error</option>
+                        <option value="4">4 - Held</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="authCode">Auth Code (x_auth_code)</label>
+                    <input id="authCode" type="text" value="TEST01" />
+                </div>
+            </div>
+            <div class="actions" style="margin-top: 0.9rem;">
+                <button id="btnGenerate" type="button" class="secondary">Generate IDs</button>
+                <button id="btnSubmit" type="button">Send Silent Post + Poll Status</button>
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="result-title">
+            <h2 id="result-title">Results</h2>
+            <div id="statusMessage" class="status" role="status" aria-live="polite">Ready.</div>
+            <div class="grid" style="margin-top: 0.9rem;">
+                <div class="form-group">
+                    <label for="submittedPayload">Submitted Payload</label>
+                    <textarea id="submittedPayload" class="mono" readonly></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="resolvedStatus">Resolved Payment Status</label>
+                    <textarea id="resolvedStatus" class="mono" readonly></textarea>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function makeId(prefix) {
+            return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        }
+
+        function setStatus(message, type) {
+            const box = document.getElementById('statusMessage');
+            box.textContent = message;
+            box.className = `status${type ? ` ${type}` : ''}`;
+        }
+
+        function getWorkerBase() {
+            return (document.getElementById('workerBase').value || '').replace(/\/$/, '');
+        }
+
+        function buildPayload() {
+            const referenceId = document.getElementById('referenceId').value.trim();
+            const transId = document.getElementById('transId').value.trim();
+            const responseCode = document.getElementById('responseCode').value;
+            const authCode = document.getElementById('authCode').value.trim();
+            const reason = responseCode === '1' ? 'Approved' : responseCode === '2' ? 'Declined' : responseCode === '3' ? 'Error' : 'Held';
+
+            return {
+                x_invoice_num: referenceId,
+                x_trans_id: transId,
+                x_response_code: responseCode,
+                x_response_reason_text: reason,
+                x_auth_code: authCode,
+                x_account_number: 'XXXX1111',
+                x_account_type: 'Visa'
+            };
+        }
+
+        async function postSilent(payload) {
+            const workerBase = getWorkerBase();
+            const url = `${workerBase}/api/silent-post`;
+            const body = new URLSearchParams(payload);
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body
+            });
+            return { status: res.status, text: await res.text() };
+        }
+
+        async function pollStatus(referenceId, timeoutSeconds) {
+            const workerBase = getWorkerBase();
+            const maxAttempts = Math.max(3, Math.floor(timeoutSeconds));
+            const resultBox = document.getElementById('resolvedStatus');
+
+            for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+                const res = await fetch(`${workerBase}/api/payment-status?referenceId=${encodeURIComponent(referenceId)}`);
+                let json = null;
+                try {
+                    json = await res.json();
+                } catch {
+                    json = { success: false, error: { code: 'INVALID_JSON', message: 'Failed to parse response JSON' } };
+                }
+
+                resultBox.value = JSON.stringify({ attempt, httpStatus: res.status, ...json }, null, 2);
+
+                if (json && json.success === true) {
+                    return { ok: true, attempt };
+                }
+
+                const errorCode = json && json.error && json.error.code ? json.error.code : '';
+                if (errorCode !== 'NOT_FOUND') {
+                    return { ok: false, attempt, terminalError: errorCode || 'UNKNOWN_ERROR' };
+                }
+
+                if (attempt < maxAttempts) {
+                    await new Promise((resolve) => setTimeout(resolve, 1000));
+                }
+            }
+
+            return { ok: false, terminalError: 'TIMEOUT' };
+        }
+
+        function generateDefaults() {
+            document.getElementById('referenceId').value = makeId('silent_demo');
+            document.getElementById('transId').value = makeId('tx');
+        }
+
+        async function submitAndPoll() {
+            const referenceId = document.getElementById('referenceId').value.trim();
+            const transId = document.getElementById('transId').value.trim();
+            const timeoutSeconds = Number(document.getElementById('pollSeconds').value || 15);
+
+            if (!referenceId || !transId) {
+                setStatus('Reference ID and Transaction ID are required.', 'error');
+                return;
+            }
+
+            const payload = buildPayload();
+            document.getElementById('submittedPayload').value = JSON.stringify(payload, null, 2);
+            document.getElementById('resolvedStatus').value = '';
+
+            setStatus('Sending silent post payload...', '');
+
+            try {
+                const postResult = await postSilent(payload);
+                if (postResult.status !== 200) {
+                    setStatus(`Silent post failed: HTTP ${postResult.status}`, 'error');
+                    document.getElementById('resolvedStatus').value = postResult.text;
+                    return;
+                }
+
+                setStatus('Silent post accepted. Polling payment status...', '');
+                const pollResult = await pollStatus(referenceId, timeoutSeconds);
+
+                if (pollResult.ok) {
+                    setStatus(`Payment status resolved after ${pollResult.attempt} poll(s).`, 'success');
+                } else if (pollResult.terminalError === 'TIMEOUT') {
+                    setStatus('Timed out waiting for payment status. You can retry polling with the same reference ID.', 'error');
+                } else {
+                    setStatus(`Polling stopped due to error: ${pollResult.terminalError}`, 'error');
+                }
+            } catch (error) {
+                setStatus(`Request failed: ${String(error)}`, 'error');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            generateDefaults();
+            document.getElementById('btnGenerate').addEventListener('click', generateDefaults);
+            document.getElementById('btnSubmit').addEventListener('click', submitAndPoll);
+        });
+    </script>
+</body>
+
+</html>

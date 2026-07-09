@@ -28,7 +28,7 @@ async function persistSilentPost(env, payload, normalized) {
     try {
       if (referenceId) {
         const updateByReference = `UPDATE pending_payments SET status = ?, gateway_response = ?, gateway_transaction_id = COALESCE(?, gateway_transaction_id), gateway_response_code = COALESCE(?, gateway_response_code), gateway_auth_code = COALESCE(?, gateway_auth_code), gateway_account_number = COALESCE(?, gateway_account_number), gateway_account_type = COALESCE(?, gateway_account_type), updated_at = ? WHERE reference_id = ?`;
-        await env.APT_ANET_INTEGRATION_D1
+        const result = await env.APT_ANET_INTEGRATION_D1
           .prepare(updateByReference)
           .bind(
             status,
@@ -42,12 +42,18 @@ async function persistSilentPost(env, payload, normalized) {
             referenceId
           )
           .run();
-        return;
+        const changedRows = result && result.meta && typeof result.meta.changes === 'number'
+          ? result.meta.changes
+          : null;
+        if (changedRows === null || changedRows > 0) {
+          return;
+        }
+        logWarn('silent-post', 'D1 update found no matching reference id; falling back to KV', { referenceId });
       }
 
       if (transId) {
         const updateByTransId = `UPDATE pending_payments SET status = ?, gateway_response = ?, gateway_response_code = COALESCE(?, gateway_response_code), gateway_auth_code = COALESCE(?, gateway_auth_code), gateway_account_number = COALESCE(?, gateway_account_number), gateway_account_type = COALESCE(?, gateway_account_type), updated_at = ? WHERE gateway_transaction_id = ?`;
-        await env.APT_ANET_INTEGRATION_D1
+        const result = await env.APT_ANET_INTEGRATION_D1
           .prepare(updateByTransId)
           .bind(
             status,
@@ -60,8 +66,14 @@ async function persistSilentPost(env, payload, normalized) {
             transId
           )
           .run();
+        const changedRows = result && result.meta && typeof result.meta.changes === 'number'
+          ? result.meta.changes
+          : null;
+        if (changedRows === null || changedRows > 0) {
+          return;
+        }
+        logWarn('silent-post', 'D1 update found no matching transaction id; falling back to KV when possible', { transId });
       }
-      return;
     } catch (dbErr) {
       logWarn('silent-post', 'D1 update failed', { error: String(dbErr), referenceId, transId });
     }
@@ -72,6 +84,7 @@ async function persistSilentPost(env, payload, normalized) {
       const key = `pending:${referenceId}`;
       const existing = await env.APT_ANET_INTEGRATION_KV.get(key);
       const parsedExisting = existing ? JSON.parse(existing) : {};
+      parsedExisting.reference_id = parsedExisting.reference_id || referenceId;
       parsedExisting.status = status;
       parsedExisting.gateway_response = payload;
       parsedExisting.gateway_transaction_id = transId || parsedExisting.gateway_transaction_id || null;

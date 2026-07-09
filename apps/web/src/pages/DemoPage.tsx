@@ -129,13 +129,23 @@ const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
       title: 'SIM - Relay Response Demo',
       description: 'Pre-submit sandbox form for relay response return-flow testing before posting to Authorize.net.',
       href: '/dpm-sim/relay.html',
-    },    
+    },
+    {
+      title: 'SIM - Silent Post Observer',
+      description: 'Simulate silent post callbacks and verify status persistence through payment status lookup.',
+      href: '/dpm-sim/silent-post.html',
+    },
   ],
   dpm: [
     {
       title: 'DPM Demo',
       description: 'Pre-submit sandbox form for DPM flow testing before posting to Authorize.net.',
       href: '/dpm-sim/dpm.html',
+    },
+    {
+      title: 'DPM - Silent Post Observer',
+      description: 'Simulate DPM silent post notifications and verify backend status updates.',
+      href: '/dpm-sim/silent-post.html',
     },
   ],
 };
