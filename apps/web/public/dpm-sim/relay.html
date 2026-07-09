@@ -227,7 +227,7 @@
             { id: "x_amount", label: "Amount", value: "5" },
             { id: "x_invoice_num", label: "Invoice Number", value: "" },
             { id: "x_cust_id", label: "Customer ID", value: "A123" },
-            { id: "x_description", label: "Description", value: "SIM Test Sandbox" },
+            { id: "x_description", label: "Description", value: "Sandbox Test - RELAY" },
             { id: "x_line_item", label: "Line Item", value: "item1<|>golf balls<|><|>2<|>18.95<|>Y" },
             { id: "x_show_form", label: "Show Form", value: "payment_form" },
             { id: "x_response_format", label: "Response Format", value: "0" },
@@ -235,6 +235,9 @@
             { id: "x_return_policy_url", label: "Return Policy URL", value: "https://www.Authorize.net" },
             { id: "x_cancel_url_text", label: "Cancel URL Text", value: "Cancel Order" },
             { id: "x_cancel_url", label: "Cancel URL", value: "https://www.Authorize.net" },
+            { id: "x_receipt_link_method", label: "Receipt Link Method", value: "post" },
+            { id: "x_receipt_link_text", label: "Receipt Link Text", value: "Receipt Link" },
+            { id: "x_receipt_link_url", label: "Receipt Link URL", value: "https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/receipt-post" },
             { id: "x_relay_response", label: "Relay Response", value: "true"},
             { id: "x_relay_url", label: "Relay Response Url", value: "https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/relay" }
         ];
@@ -281,6 +284,7 @@
                 currentEnvironment = environmentConfig.getOption(currentEnvironmentKey);
                 TRAN_KEY = currentEnvironment.tranKey;
                 fields[0].value = currentEnvironment.apiLogin;
+                fields[9].value = currentEnvironmentKey.startsWith('production') ? 'Production Test - RELAY' : 'Sandbox Test - RELAY';
                 document.getElementById('transactTestForm').action = currentEnvironment.action;
                 renderFields();
                 updatePreview();

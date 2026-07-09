@@ -226,7 +226,7 @@
             { id: "x_amount", label: "Amount", value: "5" },
             { id: "x_invoice_num", label: "Invoice Number", value: "" },
             { id: "x_cust_id", label: "Customer ID", value: "A123" },
-            { id: "x_description", label: "Description", value: "SIM Test Sandbox - OCC" },
+            { id: "x_description", label: "Description", value: "Sandbox Test - GET" },
             { id: "x_line_item", label: "Line Item", value: "item1<|>golf balls<|><|>2<|>18.95<|>Y" },
             { id: "x_show_form", label: "Show Form", value: "payment_form" },
             { id: "x_response_format", label: "Response Format", value: "0" },
@@ -279,6 +279,7 @@
                 currentEnvironment = environmentConfig.getOption(currentEnvironmentKey);
                 TRAN_KEY = currentEnvironment.tranKey;
                 fields[0].value = currentEnvironment.apiLogin;
+                fields[9].value = currentEnvironmentKey.startsWith('production') ? 'Production Test - GET' : 'Sandbox Test - GET';
                 document.getElementById('transactTestForm').action = currentEnvironment.action;
                 renderFields();
                 updatePreview();

@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>APT Portfolio - SIM Simple Form</title>
+    <title>APT Portfolio - DPM Demo Form</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -109,7 +109,7 @@
 
 <body>
     <div class="container">
-        <h2>Authorize.net SIM Simple Form</h2>
+        <h2>Authorize.net DPM Demo Form</h2>
         <div style="margin-bottom: 1em;">
             <label for="sandboxSelect"><strong>Environment Selection:</strong></label>
             <select id="sandboxSelect" style="margin-left: 0.5em;">
@@ -228,7 +228,7 @@
             { id: "x_amount", label: "Amount", value: "5" },
             { id: "x_invoice_num", label: "Invoice Number", value: "" },
             { id: "x_cust_id", label: "Customer ID", value: "A123" },
-            { id: "x_description", label: "Description", value: "DPM Test Sandbox" },
+            { id: "x_description", label: "Description", value: "Sandbox Test - DPM" },
             { id: "x_line_item", label: "Line Item", value: "item1<|>golf balls<|><|>2<|>18.95<|>Y" },
             { id: "x_response_format", label: "Response Format", value: "1" },
             { id: "x_duplicate_window", label: "Duplicate Window", value: "0" },
@@ -280,6 +280,7 @@
                 currentEnvironment = environmentConfig.getOption(currentEnvironmentKey);
                 TRAN_KEY = currentEnvironment.tranKey;
                 fields[0].value = currentEnvironment.apiLogin;
+                fields[11].value = currentEnvironmentKey.startsWith('production') ? 'Production Test - DPM' : 'Sandbox Test - DPM';
                 document.getElementById('transactTestForm').action = currentEnvironment.action;
                 renderFields();
                 updatePreview();
