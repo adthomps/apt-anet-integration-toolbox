@@ -66,8 +66,8 @@ registerProcessPaymentRoute(api);
 registerTestAuthRoute(api);
 
 api.get('/receipt-get', (c) => handleReceiptGet(c.req.raw));
-api.all('/receipt-post', (c) => handleReceiptPost(c.req.raw));
-api.all('/relay', (c) => handleRelay(c.req.raw));
+api.post('/receipt-post', (c) => handleReceiptPost(c.req.raw));
+api.post('/relay', (c) => handleRelay(c.req.raw));
 api.post('/silent-post', (c) => handleSilent(c.req.raw, c.env));
 api.all('/oauth-callback', (c) => handleOauthCallback(c.req.raw));
 

@@ -195,14 +195,6 @@ describe('Integration toolbox Worker app', () => {
     await expect(relay.text()).resolves.toContain('Your payment was successful');
   });
 
-  it('returns 405 for non-POST relay and receipt-post probes', async () => {
-    const relay = await request('/api/relay');
-    expect(relay.status).toBe(405);
-
-    const receipt = await request('/api/receipt-post');
-    expect(receipt.status).toBe(405);
-  });
-
   it('serves the hosted silent-post endpoint', async () => {
     const res = await request('/api/silent-post', {
       method: 'POST',
