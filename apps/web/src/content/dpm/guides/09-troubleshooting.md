@@ -85,3 +85,15 @@ ngrok http 3000
 # Whitelist: https://abc123.ngrok.io/relay
 # Set in form: x_relay_url=https://abc123.ngrok.io/relay
 ```
+
+## Capture Raw Outbound Payload (SIM Relay Form)
+
+Use the relay simulator page payload inspector to capture exactly what will be submitted to Authorize.net.
+
+1. Open the relay simulator and set your target environment.
+2. Review the Payload Inspector section:
+  - Raw application/x-www-form-urlencoded body
+  - JSON payload
+3. Click **Refresh Payload** after changing any fields.
+4. Use **Copy Raw Payload**, **Copy JSON**, or **Download Snapshot** for support analysis.
+5. Enable **Prevent submit (debug mode)** to inspect payload without posting to Authorize.net.

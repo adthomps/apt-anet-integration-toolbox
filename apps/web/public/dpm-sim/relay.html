@@ -81,6 +81,45 @@
             font-size: 1em;
         }
 
+        .payload-tools {
+            margin-top: 1.2em;
+            border: 1px solid #d7e3f6;
+            border-radius: 8px;
+            background: #f5f9ff;
+            padding: 0.8em;
+        }
+
+        .payload-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5em;
+            margin: 0.6em 0;
+        }
+
+        .btn-secondary {
+            background: #0f766e;
+            border-color: #0f766e;
+        }
+
+        .payload-box {
+            width: 100%;
+            min-height: 120px;
+            padding: 0.5em;
+            border: 1px solid #c9d6ea;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 0.86em;
+            background: #ffffff;
+            resize: vertical;
+        }
+
+        .payload-meta {
+            font-size: 0.86em;
+            color: #334155;
+            margin-top: 0.4em;
+        }
+
         .summary-row {
             display: grid;
             grid-template-columns: 190px 1fr;
@@ -132,6 +171,26 @@
             <div id="fieldsContainer"></div>
             <button type="submit" class="btn btn-primary">Submit</button>
         </form>
+
+        <div class="payload-tools" aria-live="polite">
+            <h3>Payload Inspector (before submit)</h3>
+            <div class="hint">Use this to capture the exact form payload that will be sent to Authorize.net.</div>
+            <label style="display:flex; align-items:center; gap:0.4em; font-weight:normal; margin-bottom:0.4em;">
+                <input type="checkbox" id="preventSubmitToggle" />
+                Prevent submit (debug mode)
+            </label>
+            <div class="payload-actions">
+                <button type="button" class="btn btn-secondary" id="refreshPayloadBtn">Refresh Payload</button>
+                <button type="button" class="btn btn-secondary" id="copyRawPayloadBtn">Copy Raw Payload</button>
+                <button type="button" class="btn btn-secondary" id="copyJsonPayloadBtn">Copy JSON</button>
+                <button type="button" class="btn btn-secondary" id="downloadPayloadBtn">Download Snapshot</button>
+            </div>
+            <label for="rawPayload">Raw application/x-www-form-urlencoded body</label>
+            <textarea id="rawPayload" class="payload-box" readonly></textarea>
+            <label for="jsonPayload" style="margin-top:0.7em;">JSON payload</label>
+            <textarea id="jsonPayload" class="payload-box" readonly></textarea>
+            <div class="payload-meta" id="payloadMeta">Payload not generated yet.</div>
+        </div>
     </div>
 
     <!-- Inline fingerprint logic for HMAC-MD5 and SHA-512 -->
@@ -216,6 +275,75 @@
             if (callbackTarget) callbackTarget.textContent = relayUrl || receiptUrl || '(none)';
         }
 
+        function getPayloadSnapshot(form) {
+            const formData = new FormData(form);
+            const params = new URLSearchParams();
+            const payload = {};
+
+            for (const [key, value] of formData.entries()) {
+                const textValue = String(value);
+                params.append(key, textValue);
+                payload[key] = textValue;
+            }
+
+            return {
+                endpoint: form.action,
+                method: (form.method || 'post').toUpperCase(),
+                generatedAt: new Date().toISOString(),
+                raw: params.toString(),
+                json: payload,
+            };
+        }
+
+        function renderPayloadSnapshot(snapshot) {
+            const rawPayload = document.getElementById('rawPayload');
+            const jsonPayload = document.getElementById('jsonPayload');
+            const payloadMeta = document.getElementById('payloadMeta');
+
+            if (rawPayload) rawPayload.value = snapshot.raw;
+            if (jsonPayload) jsonPayload.value = JSON.stringify(snapshot.json, null, 2);
+            if (payloadMeta) {
+                payloadMeta.textContent = `${snapshot.method} ${snapshot.endpoint} | ${snapshot.generatedAt}`;
+            }
+
+            window.__aptRelayPayloadSnapshot = snapshot;
+        }
+
+        function refreshPayloadSnapshot() {
+            const form = document.getElementById('transactTestForm');
+            if (!form) return;
+            renderPayloadSnapshot(getPayloadSnapshot(form));
+        }
+
+        async function copyText(value) {
+            if (!value) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(value);
+                return;
+            }
+            const temp = document.createElement('textarea');
+            temp.value = value;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+        }
+
+        function downloadPayloadSnapshot(snapshot) {
+            const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const anchor = document.createElement('a');
+            const timestamp = snapshot.generatedAt.replace(/[:.]/g, '-');
+            anchor.href = url;
+            anchor.download = `sim-relay-payload-${timestamp}.json`;
+            document.body.appendChild(anchor);
+            anchor.click();
+            document.body.removeChild(anchor);
+            URL.revokeObjectURL(url);
+        }
+
         let fields = [
             { id: "x_login", label: "Login ID", value: currentEnvironment.apiLogin },
             { id: "x_fp_sequence", label: "Sequence", value: "1" },
@@ -257,13 +385,17 @@
                 if (field.id.endsWith('_url')) {
                     input.classList.add('mono');
                 }
-                input.addEventListener('input', updatePreview);
+                input.addEventListener('input', () => {
+                    updatePreview();
+                    refreshPayloadSnapshot();
+                });
                 container.appendChild(div);
             });
             // Auto-generate random invoice number
             const invoice = document.getElementById('x_invoice_num');
             if (invoice) invoice.value = Math.floor(Math.random() * 1e8).toString();
             updatePreview();
+            refreshPayloadSnapshot();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -271,6 +403,34 @@
             document.getElementById('sandboxSelect').value = currentEnvironmentKey;
             document.getElementById('transactTestForm').action = currentEnvironment.action;
             updatePreview();
+            refreshPayloadSnapshot();
+
+            const refreshPayloadBtn = document.getElementById('refreshPayloadBtn');
+            const copyRawPayloadBtn = document.getElementById('copyRawPayloadBtn');
+            const copyJsonPayloadBtn = document.getElementById('copyJsonPayloadBtn');
+            const downloadPayloadBtn = document.getElementById('downloadPayloadBtn');
+
+            if (refreshPayloadBtn) {
+                refreshPayloadBtn.addEventListener('click', refreshPayloadSnapshot);
+            }
+            if (copyRawPayloadBtn) {
+                copyRawPayloadBtn.addEventListener('click', async () => {
+                    await copyText((window.__aptRelayPayloadSnapshot || {}).raw || '');
+                });
+            }
+            if (copyJsonPayloadBtn) {
+                copyJsonPayloadBtn.addEventListener('click', async () => {
+                    const snapshot = window.__aptRelayPayloadSnapshot || {};
+                    await copyText(JSON.stringify(snapshot.json || {}, null, 2));
+                });
+            }
+            if (downloadPayloadBtn) {
+                downloadPayloadBtn.addEventListener('click', () => {
+                    const snapshot = window.__aptRelayPayloadSnapshot;
+                    if (snapshot) downloadPayloadSnapshot(snapshot);
+                });
+            }
+
             // Listen for sandbox switch
             document.getElementById('sandboxSelect').addEventListener('change', function (e) {
                 currentEnvironmentKey = this.value;
@@ -280,6 +440,7 @@
                 document.getElementById('transactTestForm').action = currentEnvironment.action;
                 renderFields();
                 updatePreview();
+                refreshPayloadSnapshot();
             });
         });
 
@@ -298,7 +459,14 @@
             const hashValue = HMAC(TRAN_KEY, strhash);
             const fpField = document.getElementById('x_fp_hash');
             if (fpField) fpField.value = hashValue;
+
             updatePreview();
+            refreshPayloadSnapshot();
+
+            const preventSubmitToggle = document.getElementById('preventSubmitToggle');
+            if (preventSubmitToggle && preventSubmitToggle.checked) {
+                e.preventDefault();
+            }
         });
     </script>
 </body>
