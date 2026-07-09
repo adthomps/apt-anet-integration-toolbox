@@ -279,7 +279,9 @@
                 currentEnvironment = environmentConfig.getOption(currentEnvironmentKey);
                 TRAN_KEY = currentEnvironment.tranKey;
                 fields[0].value = currentEnvironment.apiLogin;
-                fields[9].value = currentEnvironmentKey.startsWith('production') ? 'Production Test - LINK' : 'Sandbox Test - LINK';
+                const selectedEnvironmentText = (this.options[this.selectedIndex]?.text || '').toLowerCase();
+                const environmentName = selectedEnvironmentText.includes('production') ? 'Production' : 'Sandbox';
+                fields[9].value = `${environmentName} Test - LINK`;
                 document.getElementById('transactTestForm').action = currentEnvironment.action;
                 renderFields();
                 updatePreview();
