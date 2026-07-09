@@ -21,7 +21,7 @@ const MODE_LABELS: Record<string, string> = {
 };
 
 const MODE_DESCRIPTIONS: Record<string, string> = {
-  link: 'Link receipt flow endpoint. This route is intended for Link-mode returns and can be used as a branded receipt destination.',
+  link: 'Link receipt flow endpoint. Authorize.net typically shows its hosted receipt page first, then the Receipt Link sends users here as the branded destination.',
   get: 'GET receipt flow endpoint. This route parses return values from query parameters.',
   post: 'POST receipt flow endpoint. This route is used with POST-style receipt and relay return workflows.',
 };
@@ -147,6 +147,16 @@ const ReceiptMethodsPage: React.FC = () => {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
+            {normalizedMode === 'link' && !hasPayload && (
+              <div className="rounded-md border border-primary/30 bg-primary/5 p-3">
+                <p className="font-medium">Link-mode note</p>
+                <p className="text-muted-foreground">
+                  It is normal to see an Authorize.net hosted receipt page first in LINK mode. The "Receipt Link"
+                  on that page then routes to this branded receipt view.
+                </p>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <Field label="Transaction ID" value={receipt.transId} />
               <Field label="Response Code" value={receipt.responseCode} />

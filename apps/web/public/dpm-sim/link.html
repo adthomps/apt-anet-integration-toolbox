@@ -126,6 +126,16 @@
             font-size: 0.95em;
         }
 
+        .info-note {
+            margin: 0.75rem 0 1rem;
+            border: 1px solid #c7d9f7;
+            border-radius: 8px;
+            background: #f5f9ff;
+            padding: 0.7rem 0.8rem;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+
         .summary {
             margin: 0.75em 0 1.1em;
             border: 1px solid #c7d9f7;
@@ -204,6 +214,9 @@
                 </select>
             </div>
             <div class="hint">Pick the environment before submit. Login ID, gateway action, and fingerprint key update automatically.</div>
+            <div class="info-note" role="note">
+                LINK mode shows the hosted Authorize.net receipt page first. The receipt link on that page then takes the user to the branded route in <span class="mono">x_receipt_link_url</span>.
+            </div>
 
             <div class="summary" aria-live="polite">
                 <h3>Pre-submit Summary</h3>

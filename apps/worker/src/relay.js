@@ -30,6 +30,30 @@ function renderShell({ title, heading, lead, rows, status = 'success' }) {
     <style>
         :root {
             color-scheme: light;
+            --apt-shell-header-bg: rgba(10, 16, 31, 0.93);
+            --apt-shell-header-border: rgba(39, 52, 82, 0.35);
+            --apt-shell-brand-text: #e8eefc;
+            --apt-shell-brand-subtext: #aeb9d6;
+            --apt-shell-brand-badge-bg: rgba(42, 78, 157, 0.35);
+            --apt-shell-brand-badge-border: rgba(104, 152, 255, 0.55);
+            --apt-shell-brand-badge-text: #d8e6ff;
+            --apt-shell-surface-bg: #ffffff;
+            --apt-shell-surface-border: #d7e3f6;
+            --apt-shell-row-border: #e2e8f0;
+            --apt-shell-lead-text: #475569;
+            --apt-shell-strong-text: #0f172a;
+            --apt-shell-primary: #1d4ed8;
+            --apt-shell-danger: #dc2626;
+            --apt-shell-footer-bg: #090f1f;
+            --apt-shell-footer-border: #1e293b;
+            --apt-shell-footer-text: #b8c5de;
+            --apt-shell-content-max: 1120px;
+            --apt-shell-content-narrow: 840px;
+            --apt-shell-space-1: 0.35rem;
+            --apt-shell-space-2: 0.6rem;
+            --apt-shell-space-3: 0.8rem;
+            --apt-shell-space-4: 1rem;
+            --apt-shell-space-5: 1.5rem;
         }
 
         * {
@@ -44,25 +68,25 @@ function renderShell({ title, heading, lead, rows, status = 'success' }) {
         }
 
         .site-header {
-            border-bottom: 1px solid rgba(39, 52, 82, 0.35);
-            background: rgba(10, 16, 31, 0.93);
-            color: #e8eefc;
+            border-bottom: 1px solid var(--apt-shell-header-border);
+            background: var(--apt-shell-header-bg);
+            color: var(--apt-shell-brand-text);
         }
 
         .site-header-inner {
-            max-width: 1120px;
+            max-width: var(--apt-shell-content-max);
             margin: 0 auto;
             min-height: 64px;
-            padding: 0 1rem;
+            padding: 0 var(--apt-shell-space-4);
             display: flex;
             align-items: center;
-            gap: 0.9rem;
+            gap: var(--apt-shell-space-3);
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 0.7rem;
+            gap: var(--apt-shell-space-2);
             text-decoration: none;
             color: inherit;
         }
@@ -75,9 +99,9 @@ function renderShell({ title, heading, lead, rows, status = 'success' }) {
             place-items: center;
             font-size: 0.72rem;
             font-weight: 800;
-            color: #d8e6ff;
-            border: 1px solid rgba(104, 152, 255, 0.55);
-            background: rgba(42, 78, 157, 0.35);
+            color: var(--apt-shell-brand-badge-text);
+            border: 1px solid var(--apt-shell-brand-badge-border);
+            background: var(--apt-shell-brand-badge-bg);
         }
 
         .brand-title {
@@ -89,28 +113,28 @@ function renderShell({ title, heading, lead, rows, status = 'success' }) {
         .brand-subtitle {
             margin: 0.1rem 0 0;
             font-size: 0.72rem;
-            color: #aeb9d6;
+            color: var(--apt-shell-brand-subtext);
         }
 
         .container {
-            max-width: 840px;
-            margin: 1.4rem auto;
-            padding: 0 1rem;
+            max-width: var(--apt-shell-content-narrow);
+            margin: calc(var(--apt-shell-space-4) + var(--apt-shell-space-1)) auto;
+            padding: 0 var(--apt-shell-space-4);
         }
 
         .card {
-            background: #ffffff;
-            border: 1px solid #d7e3f6;
+            background: var(--apt-shell-surface-bg);
+            border: 1px solid var(--apt-shell-surface-border);
             border-radius: 12px;
             box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
-            padding: 1rem;
+            padding: var(--apt-shell-space-4);
         }
 
         .status-row {
             display: flex;
-            gap: 0.6rem;
+            gap: var(--apt-shell-space-2);
             align-items: center;
-            margin-bottom: 0.7rem;
+            margin-bottom: var(--apt-shell-space-2);
         }
 
         .status-badge {
@@ -121,12 +145,12 @@ function renderShell({ title, heading, lead, rows, status = 'success' }) {
             place-items: center;
             font-weight: 700;
             color: #ffffff;
-            background: #1d4ed8;
+            background: var(--apt-shell-primary);
             flex-shrink: 0;
         }
 
         .status-error .status-badge {
-            background: #dc2626;
+            background: var(--apt-shell-danger);
         }
 
         h1 {
@@ -135,14 +159,14 @@ function renderShell({ title, heading, lead, rows, status = 'success' }) {
         }
 
         .lead {
-            margin: 0 0 1rem;
-            color: #475569;
+            margin: 0 0 var(--apt-shell-space-4);
+            color: var(--apt-shell-lead-text);
             font-size: 0.95rem;
         }
 
         .details {
             display: grid;
-            gap: 0.45rem;
+            gap: var(--apt-shell-space-1);
         }
 
         .detail-row {
@@ -150,59 +174,60 @@ function renderShell({ title, heading, lead, rows, status = 'success' }) {
             justify-content: space-between;
             gap: 1rem;
             align-items: center;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 0.35rem 0;
+            border-bottom: 1px solid var(--apt-shell-row-border);
+            padding: var(--apt-shell-space-1) 0;
             font-size: 0.92rem;
         }
 
         .detail-row span {
-            color: #475569;
+            color: var(--apt-shell-lead-text);
         }
 
         .detail-row strong {
-            color: #0f172a;
+            color: var(--apt-shell-strong-text);
             text-align: right;
             overflow-wrap: anywhere;
         }
 
         .actions {
-            margin-top: 1rem;
+            margin-top: var(--apt-shell-space-4);
             display: flex;
             justify-content: flex-end;
         }
 
         .btn {
-            border: 1px solid #1d4ed8;
-            background: #1d4ed8;
+            border: 1px solid var(--apt-shell-primary);
+            background: var(--apt-shell-primary);
             color: #ffffff;
             text-decoration: none;
             border-radius: 8px;
             font-size: 0.9rem;
             font-weight: 600;
-            padding: 0.5rem 0.85rem;
+            padding: 0.5rem var(--apt-shell-space-3);
         }
 
         .site-footer {
-            margin-top: 1.2rem;
-            border-top: 1px solid #1e293b;
-            background: #090f1f;
-            color: #b8c5de;
+            margin-top: calc(var(--apt-shell-space-4) + var(--apt-shell-space-1));
+            border-top: 1px solid var(--apt-shell-footer-border);
+            background: var(--apt-shell-footer-bg);
+            color: var(--apt-shell-footer-text);
         }
 
         .site-footer-inner {
-            max-width: 1120px;
+            max-width: var(--apt-shell-content-max);
             margin: 0 auto;
-            padding: 0.8rem 1rem;
+            padding: var(--apt-shell-space-3) var(--apt-shell-space-4);
             font-size: 0.78rem;
             display: flex;
             justify-content: space-between;
-            gap: 0.7rem;
+            gap: var(--apt-shell-space-2);
             flex-wrap: wrap;
         }
 
         @media (max-width: 640px) {
             .container {
-                margin-top: 1rem;
+                margin-top: var(--apt-shell-space-4);
+                padding: 0 var(--apt-shell-space-3);
             }
 
             .detail-row {
