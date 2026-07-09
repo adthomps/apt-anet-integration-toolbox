@@ -5,22 +5,79 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>APT Portfolio - SIM Simple Form</title>
+    <title>APT Portfolio - SIM Receipt LINK Demo</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #f7f9fc;
+            margin: 0;
+            background: linear-gradient(180deg, #f4f8ff 0%, #f7fafc 38%, #ffffff 100%);
             color: #1f2937;
         }
 
         .container {
-            max-width: 860px;
-            margin: 2em auto;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 2rem;
+        }
+
+        .card {
             background: #ffffff;
-            border: 1px solid #dbe3ef;
+            border: 1px solid #d7e3f6;
             border-radius: 12px;
-            padding: 1.25em;
+            padding: 1rem;
+            margin-bottom: 1rem;
             box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+        }
+
+        .kicker {
+            margin: 0 0 0.3rem;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-top: 0;
+        }
+
+        h1 {
+            margin-bottom: 0.45rem;
+            font-size: 1.45rem;
+        }
+
+        .small {
+            color: #475569;
+            font-size: 0.94rem;
+            margin: 0;
+        }
+
+        .demo-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.95rem;
+        }
+
+        .demo-nav a {
+            display: inline-block;
+            padding: 0.35rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            background: #eff6ff;
+            font-size: 0.88rem;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .demo-nav a.active {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+            color: #ffffff;
         }
 
         .form-group {
@@ -70,7 +127,7 @@
 
         .summary {
             margin: 0.75em 0 1.1em;
-            border: 1px solid #d7e3f6;
+            border: 1px solid #c7d9f7;
             border-radius: 8px;
             background: #f5f9ff;
             padding: 0.8em;
@@ -98,10 +155,22 @@
             font-size: 0.9em;
         }
 
+        .env-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1em;
+        }
+
         @media (max-width: 640px) {
             .summary-row {
                 grid-template-columns: 1fr;
                 gap: 0.2em;
+            }
+
+            .container {
+                padding: 1rem 0.8rem 1.5rem;
             }
         }
     </style>
@@ -109,27 +178,44 @@
 
 <body>
     <div class="container">
-        <h2>Authorize.net SIM Simple Form</h2>
-        <div style="margin-bottom: 1em;">
-            <label for="sandboxSelect"><strong>Environment Selection:</strong></label>
-            <select id="sandboxSelect" style="margin-left: 0.5em;">
-                <option value="sandbox-general">Sandbox - General</option>
-                <option value="production-general">Production - General</option>
-            </select>
+        <section class="card" aria-labelledby="page-title">
+            <p class="kicker">SIM Toolkit</p>
+            <h1 id="page-title">Receipt Link Demo (LINK)</h1>
+            <p class="small">Uses <span class="mono">x_receipt_link_method=link</span> and sends customers to the site receipt landing route.</p>
+            <nav class="demo-nav" aria-label="Demo pages">
+                <a href="dpm.html">DPM</a>
+                <a href="get.html">Receipt GET</a>
+                <a href="post.html">Receipt POST</a>
+                <a href="link.html" class="active" aria-current="page">Receipt LINK</a>
+                <a href="relay.html">Relay</a>
+                <a href="silent-post.html">Silent Post Monitor</a>
+            </nav>
+        </section>
+
+        <section class="card" aria-labelledby="form-title">
+            <h2 id="form-title">Authorize.net SIM Form</h2>
+            <div class="env-row">
+                <label for="sandboxSelect"><strong>Environment Selection:</strong></label>
+                <select id="sandboxSelect">
+                    <option value="sandbox-general">Sandbox - General</option>
+                    <option value="production-general">Production - General</option>
+                </select>
+            </div>
             <div class="hint">Pick the environment before submit. Login ID, gateway action, and fingerprint key update automatically.</div>
-        </div>
-        <div class="summary" aria-live="polite">
-            <h3>Pre-submit Summary</h3>
-            <div class="summary-row"><strong>Selected Environment</strong><span id="selectedEnvironment">Standard</span></div>
-            <div class="summary-row"><strong>Gateway Endpoint</strong><span id="gatewayEndpoint" class="mono"></span></div>
-            <div class="summary-row"><strong>Callback Target</strong><span id="callbackTarget" class="mono"></span></div>
-        </div>
-        <form id="transactTestForm" name="transactTestForm" method="post"
-            action="https://test.Authorize.net/gateway/transact.dll">
-            <!-- Fields will be injected here -->
-            <div id="fieldsContainer"></div>
-            <button type="submit" class="btn btn-primary">Submit</button>
-        </form>
+
+            <div class="summary" aria-live="polite">
+                <h3>Pre-submit Summary</h3>
+                <div class="summary-row"><strong>Selected Environment</strong><span id="selectedEnvironment">Standard</span></div>
+                <div class="summary-row"><strong>Gateway Endpoint</strong><span id="gatewayEndpoint" class="mono"></span></div>
+                <div class="summary-row"><strong>Callback Target</strong><span id="callbackTarget" class="mono"></span></div>
+            </div>
+            <form id="transactTestForm" name="transactTestForm" method="post"
+                action="https://test.Authorize.net/gateway/transact.dll">
+                <!-- Fields will be injected here -->
+                <div id="fieldsContainer"></div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </section>
     </div>
 
     <!-- Inline fingerprint logic for HMAC-MD5 and SHA-512 -->

@@ -10,22 +10,57 @@
         body {
             font-family: Arial, sans-serif;
             margin: 0;
-            background: #f7fafc;
+            background: linear-gradient(180deg, #f4f8ff 0%, #f7fafc 38%, #ffffff 100%);
             color: #1f2937;
         }
 
         .container {
             max-width: 980px;
-            margin: 2rem auto;
-            padding: 0 1rem 2rem;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 2rem;
         }
 
         .card {
             background: #ffffff;
-            border: 1px solid #d1d5db;
-            border-radius: 10px;
+            border: 1px solid #d7e3f6;
+            border-radius: 12px;
             padding: 1rem;
             margin-bottom: 1rem;
+            box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+        }
+
+        .kicker {
+            margin: 0 0 0.3rem;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+
+        .demo-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.95rem;
+        }
+
+        .demo-nav a {
+            display: inline-block;
+            padding: 0.35rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            background: #eff6ff;
+            font-size: 0.88rem;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .demo-nav a.active {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+            color: #ffffff;
         }
 
         h1,
@@ -85,7 +120,7 @@
             padding: 0.65rem;
             border-radius: 8px;
             background: #eff6ff;
-            border: 1px solid #93c5fd;
+            border: 1px solid #bfdbfe;
         }
 
         .status.error {
@@ -107,13 +142,30 @@
             color: #4b5563;
             font-size: 0.92rem;
         }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem 0.8rem 1.5rem;
+            }
+        }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <h1>Silent Post Live Monitor</h1>
-        <p class="small">This page does not send synthetic payloads. It monitors live callback outcomes written by real silent-post requests at <span class="mono">/api/silent-post</span>.</p>
+        <section class="card" aria-labelledby="page-title">
+            <p class="kicker">SIM + DPM Toolkit</p>
+            <h1 id="page-title">Silent Post Live Monitor</h1>
+            <p class="small">This page does not send synthetic payloads. It monitors live callback outcomes written by real silent-post requests at <span class="mono">/api/silent-post</span>.</p>
+            <nav class="demo-nav" aria-label="Demo pages">
+                <a href="dpm.html">DPM</a>
+                <a href="get.html">Receipt GET</a>
+                <a href="post.html">Receipt POST</a>
+                <a href="link.html">Receipt LINK</a>
+                <a href="relay.html">Relay</a>
+                <a href="silent-post.html" class="active" aria-current="page">Silent Post Monitor</a>
+            </nav>
+        </section>
 
         <section class="card" aria-labelledby="config-title">
             <h2 id="config-title">Configuration</h2>
