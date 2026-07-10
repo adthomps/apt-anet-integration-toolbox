@@ -1,13 +1,6 @@
-const PAGES_HOME = 'https://apt-anet-integration-toolbox.pages.dev';
+import { escapeHtml } from './utils/escapeHtml.js';
 
-function escapeHtml(value) {
-    return String(value ?? '-')
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&#39;');
-}
+const PAGES_HOME = 'https://apt-anet-integration-toolbox.pages.dev';
 
 function renderShell({ title, heading, lead, rows, status = 'success' }) {
     const isError = status === 'error';

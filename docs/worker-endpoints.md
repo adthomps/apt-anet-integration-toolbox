@@ -50,9 +50,9 @@ All application routes are exposed under `/api/*` unless noted.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| GET | `/api/receipt-get` | Accepts GET return-flow payload and redirects to the unified web receipt page (`/receipt/sim/get`). |
-| POST | `/api/receipt-post` | Accepts POST return-flow payload and redirects to the unified web receipt page (`/receipt/sim/post`). |
-| POST | `/api/relay` | Renders relay response return page. |
+| GET | `/api/receipt-get` | Direct receipt HTML rendered from query parameters. Fields: `x_trans_id`, `x_cust_id`, `x_invoice_num`, `x_description`, `x_amount`, `x_currency_code`. |
+| POST | `/api/receipt-post` | Direct receipt HTML rendered from form POST body. Same fields as receipt-get but extracted from form data. |
+| POST | `/api/relay` | Relay response handler with success/error status detection and HTML rendering. Checks `x_response_code` to show success or failure state. |
 
 ## OAuth Callback Example
 
