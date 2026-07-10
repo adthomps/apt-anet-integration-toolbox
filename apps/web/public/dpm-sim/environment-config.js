@@ -2,8 +2,8 @@
   var gatewayOptions = {
     'sandbox-general': {
       label: 'Sandbox - General',
-      apiLogin: '2Xtw46Lzg',
-      tranKey: '2faN6rM4nSX7767K',
+      apiLogin: '8Y3q4YkmD2Fg',
+      tranKey: '4Hc23G843d7tbqS9',
       action: 'https://test.authorize.net/gateway/transact.dll'
     },
     'sandbox-vap': {
