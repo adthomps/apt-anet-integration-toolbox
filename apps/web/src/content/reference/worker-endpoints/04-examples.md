@@ -34,3 +34,20 @@ Form keys commonly observed:
 - `GET /api/receipt-get?x_trans_id=abc123&x_amount=10.00`
 - `POST /api/receipt-post`
 - `POST /api/relay`
+
+## Legacy SIM/DPM Form Signature
+
+`POST /api/legacy-form-signature`
+
+```json
+{
+  "method": "sim",
+  "amount": "10.00",
+  "currency": "USD",
+  "invoiceNumber": "inv-123",
+  "environmentName": "sandbox",
+  "gatewayFlavor": "general"
+}
+```
+
+The response includes `x_login`, `x_fp_sequence`, `x_fp_timestamp`, and `x_fp_hash` for the browser form. Signing secrets stay in Worker environment variables.

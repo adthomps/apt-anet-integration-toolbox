@@ -143,6 +143,7 @@ Retained JSON/demo endpoints include:
 - `POST /api/save-gateway-response`
 - `POST /api/accept-webhook`
 - `GET /api/get-auth-config`
+- `POST /api/legacy-form-signature`
 - `GET /api/receipt-get`
 - `POST /api/receipt-post`
 - `POST /api/relay`

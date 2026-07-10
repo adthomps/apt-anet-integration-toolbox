@@ -292,9 +292,9 @@
         // Minimal field definitions for SIM form
         // -------------------------------------------------------------------------
         const environmentConfig = window.APTGatewayEnvironments;
+        const legacyMethod = 'sim';
         let currentEnvironmentKey = environmentConfig.defaultSelection;
         let currentEnvironment = environmentConfig.getOption(currentEnvironmentKey);
-        let TRAN_KEY = currentEnvironment.tranKey;
 
         function readFieldValue(fieldId) {
             const input = document.getElementById(fieldId);
@@ -315,8 +315,36 @@
             if (callbackTarget) callbackTarget.textContent = relayUrl || receiptUrl || '(none)';
         }
 
+        async function applyServerSignature(form) {
+            const response = await fetch(`${environmentConfig.apiBase}/api/legacy-form-signature`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    method: legacyMethod,
+                    amount: readFieldValue('x_amount'),
+                    currency: readFieldValue('x_currency_code') || 'USD',
+                    invoiceNumber: readFieldValue('x_invoice_num'),
+                    referenceId: readFieldValue('x_invoice_num'),
+                    environmentName: currentEnvironment.environmentName,
+                    gatewayFlavor: currentEnvironment.gatewayFlavor
+                })
+            });
+            const payload = await response.json().catch(() => null);
+            if (!response.ok || !payload?.success) {
+                throw new Error(payload?.error?.message || 'Unable to generate a legacy form signature.');
+            }
+            Object.entries(payload.data.fields).forEach(([name, value]) => {
+                const input = form.elements[name];
+                if (input) input.value = value;
+            });
+            if (payload.data.gatewayAction) {
+                form.action = payload.data.gatewayAction;
+            }
+            updatePreview();
+        }
+
         let fields = [
-            { id: "x_login", label: "Login ID", value: currentEnvironment.apiLogin },
+            { id: "x_login", label: "Login ID", value: "" },
             { id: "x_fp_sequence", label: "Sequence", value: "1" },
             { id: "x_fp_timestamp", label: "Timestamp", value: "" },
             { id: "x_fp_hash", label: "Fingerprint Hash", value: "" },
@@ -376,8 +404,7 @@
             document.getElementById('sandboxSelect').addEventListener('change', function (e) {
                 currentEnvironmentKey = this.value;
                 currentEnvironment = environmentConfig.getOption(currentEnvironmentKey);
-                TRAN_KEY = currentEnvironment.tranKey;
-                fields[0].value = currentEnvironment.apiLogin;
+                fields[0].value = "";
                 const selectedEnvironmentText = (this.options[this.selectedIndex]?.text || '').toLowerCase();
                 const environmentName = selectedEnvironmentText.includes('production') ? 'Production' : 'Sandbox';
                 fields[9].value = `${environmentName} Test - LINK`;
@@ -387,22 +414,17 @@
             });
         });
 
-        // Generate fingerprint before form submission
-        document.getElementById('transactTestForm').addEventListener('submit', function (e) {
-            // Set timestamp
-            const tsField = document.getElementById('x_fp_timestamp');
-            if (tsField) tsField.value = GetSecondsSince1970();
-            // Build fingerprint string
-            const login = document.getElementById('x_login').value;
-            const sequence = document.getElementById('x_fp_sequence').value;
-            const timestamp = document.getElementById('x_fp_timestamp').value;
-            const amount = document.getElementById('x_amount').value;
-            const currency = document.getElementById('x_currency_code').value;
-            const strhash = `${login}^${sequence}^${timestamp}^${amount}^${currency}`;
-            const hashValue = HMAC(TRAN_KEY, strhash);
-            const fpField = document.getElementById('x_fp_hash');
-            if (fpField) fpField.value = hashValue;
-            updatePreview();
+        // Generate fingerprint server-side before form submission.
+        document.getElementById('transactTestForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            try {
+                await applyServerSignature(this);
+                logLegacyPostPayload(this);
+                this.submit();
+            } catch (error) {
+                console.error(error);
+                alert(error.message || 'Unable to generate a legacy form signature.');
+            }
         });
     </script>
     <div id="aptSiteFooter"></div>

@@ -10,6 +10,7 @@ Use these routes as the canonical callback and API references.
 ## Browser Config
 
 - `GET /api/get-auth-config`
+- `POST /api/legacy-form-signature`
 
 ## Accept Suite Flows
 

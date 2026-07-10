@@ -21,6 +21,7 @@ All application routes are exposed under `/api/*` unless noted.
 | Method | Path | Purpose |
 | --- | --- | --- |
 | GET | `/api/get-auth-config` | Returns public client auth config for selected environment/flavor. |
+| POST | `/api/legacy-form-signature` | Generates SIM/DPM form fingerprint fields server-side so static demos do not expose signing keys. |
 
 ## Accept Suite Payment Flows
 
@@ -53,6 +54,34 @@ All application routes are exposed under `/api/*` unless noted.
 | GET | `/api/receipt-get` | Direct receipt HTML rendered from query parameters. Fields: `x_trans_id`, `x_cust_id`, `x_invoice_num`, `x_description`, `x_amount`, `x_currency_code`. |
 | POST | `/api/receipt-post` | Direct receipt HTML rendered from form POST body. Same fields as receipt-get but extracted from form data. |
 | POST | `/api/relay` | Relay response handler with success/error status detection and HTML rendering. Checks `x_response_code` to show success or failure state. |
+
+## Legacy SIM/DPM Form Signature
+
+`POST /api/legacy-form-signature` accepts JSON fields:
+
+- `method`: `sim` or `dpm`
+- `amount`: positive decimal amount
+- `currency`: three-letter currency code, default `USD`
+- `invoiceNumber` or `referenceId`: optional sequence seed
+- `environmentName`: `sandbox` or `production`
+- `gatewayFlavor`: `general` or `vap`
+
+The response is a standard `success/data` envelope with public form fields only:
+
+```json
+{
+  "success": true,
+  "data": {
+    "gatewayAction": "https://test.authorize.net/gateway/transact.dll",
+    "fields": {
+      "x_login": "public-login-id",
+      "x_fp_sequence": "reference",
+      "x_fp_timestamp": "1760000000",
+      "x_fp_hash": "..."
+    }
+  }
+}
+```
 
 ## OAuth Callback Example
 

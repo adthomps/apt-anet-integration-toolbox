@@ -2,37 +2,41 @@
   var gatewayOptions = {
     'sandbox-general': {
       label: 'Sandbox - General',
-      apiLogin: '2Xtw46Lzg',
-      tranKey: '2faN6rM4nSX7767K',
+      environmentName: 'sandbox',
+      gatewayFlavor: 'general',
       action: 'https://test.authorize.net/gateway/transact.dll'
     },
     'sandbox-vap': {
       label: 'Sandbox - VAP',
-      apiLogin: '8q57jTU8u',
-      tranKey: '246N2eh26UrE95cp',
+      environmentName: 'sandbox',
+      gatewayFlavor: 'vap',
       action: 'https://test.authorize.net/gateway/transact.dll'
     },
     'production-general': {
       label: 'Production - General',
-      apiLogin: '59DhDt5HRM',
-      tranKey: '2j35ZTY93thy729w',
+      environmentName: 'production',
+      gatewayFlavor: 'general',
       action: 'https://secure.authorize.net/gateway/transact.dll'
     },
     'production-vap': {
       label: 'Production - VAP',
-      apiLogin: 'REPLACE_WITH_PROD_VAP_API_LOGIN_ID',
-      tranKey: 'REPLACE_WITH_PROD_VAP_TRANSACTION_KEY',
+      environmentName: 'production',
+      gatewayFlavor: 'vap',
       action: 'https://secure.authorize.net/gateway/transact.dll'
     }
   };
 
   var defaultSelection = 'sandbox-general';
+  var apiBase = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://127.0.0.1:8787'
+    : 'https://apt-anet-integration-toolbox-worker.apt-account.workers.dev';
 
   function getOption(selection) {
     return gatewayOptions[selection] || gatewayOptions[defaultSelection];
   }
 
   window.APTGatewayEnvironments = {
+    apiBase: apiBase,
     gatewayOptions: gatewayOptions,
     defaultSelection: defaultSelection,
     getOption: getOption

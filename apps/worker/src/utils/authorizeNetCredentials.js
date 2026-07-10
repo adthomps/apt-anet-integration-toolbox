@@ -46,6 +46,7 @@ export function resolveAuthorizeNetCredentials(env, options = {}) {
   const setName = resolveCredentialSet(environmentName);
 
   const apiLogin = pickFirst(env, buildCandidates('AUTHORIZE_NET_API_LOGIN_ID', setName, flavor));
+  const signature = pickFirst(env, buildCandidates('AUTHORIZE_NET_SIGNATURE_KEY', setName, flavor));
   const transaction = pickFirst(env, buildCandidates('AUTHORIZE_NET_TRANSACTION_KEY', setName, flavor));
   const client = pickFirst(env, buildCandidates('AUTHORIZE_NET_CLIENT_KEY', setName, flavor));
   const defaultCustomerProfile = pickFirst(env, buildCandidates('AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID', setName, flavor));
@@ -55,11 +56,13 @@ export function resolveAuthorizeNetCredentials(env, options = {}) {
     environmentName: normalizeEnvironment(environmentName),
     gatewayFlavor: flavor,
     apiLoginId: apiLogin.value,
+    signatureKey: signature.value,
     transactionKey: transaction.value,
     clientKey: client.value,
     defaultCustomerProfileId: defaultCustomerProfile.value,
     selectedKeys: {
       apiLoginId: apiLogin.key,
+      signatureKey: signature.key,
       transactionKey: transaction.key,
       clientKey: client.key,
       defaultCustomerProfileId: defaultCustomerProfile.key,

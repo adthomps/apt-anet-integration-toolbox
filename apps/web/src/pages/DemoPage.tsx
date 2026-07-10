@@ -116,14 +116,14 @@ const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
       href: '/dpm-sim/link.html',
     },
     {
-      title: 'SIM - Receipt Post Demo',
-      description: 'Pre-submit sandbox form that simulates post-style receipt callback setup.',
-      href: '/dpm-sim/post.html',
-    },
-    {
       title: 'SIM - Receipt Get Demo',
       description: 'Pre-submit sandbox form that simulates get-style receipt callback setup.',
       href: '/dpm-sim/get.html',
+    },
+    {
+      title: 'SIM - Receipt Post Demo',
+      description: 'Pre-submit sandbox form that simulates post-style receipt callback setup.',
+      href: '/dpm-sim/post.html',
     },
     {
       title: 'SIM - Relay Response Demo',

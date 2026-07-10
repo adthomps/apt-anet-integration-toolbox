@@ -9,6 +9,7 @@ import { registerAcceptUIRoutes } from './routes/acceptUI.js';
 import { registerAcceptCustomerRoutes } from './routes/acceptCustomer.js';
 import { registerProcessPaymentRoute } from './routes/processPayment.js';
 import { registerTestAuthRoute } from './routes/testAuth.js';
+import { registerLegacyFormSignatureRoute } from './routes/legacyFormSignature.js';
 import { handleRequest as handleReceiptGet } from './receipt-get.js';
 import { handleRequest as handleReceiptPost } from './receipt-post.js';
 import { handleRequest as handleRelay } from './relay.js';
@@ -64,6 +65,7 @@ registerAcceptUIRoutes(api);
 registerAcceptCustomerRoutes(api);
 registerProcessPaymentRoute(api);
 registerTestAuthRoute(api);
+registerLegacyFormSignatureRoute(api);
 
 api.get('/receipt-get', (c) => handleReceiptGet(c.req.raw));
 api.post('/receipt-post', (c) => handleReceiptPost(c.req.raw));
