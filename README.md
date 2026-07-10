@@ -144,10 +144,13 @@ Retained JSON/demo endpoints include:
 - `POST /api/accept-webhook`
 - `GET /api/get-auth-config`
 - `POST /api/legacy-form-signature`
-- `GET /api/receipt-get`
-- `POST /api/receipt-post`
-- `POST /api/relay`
 - `POST /api/silent-post`
+
+SIM/DPM receipt and relay rendering is handled by standalone callback Workers:
+
+- Receipt GET: `https://anetreceiptpageget.apt-account.workers.dev/`
+- Receipt POST: `https://anetreceiptpagepost.apt-account.workers.dev/`
+- Relay: `https://anetreplayresponse.apt-account.workers.dev/`
 
 Structured JSON endpoints should return:
 

@@ -41,9 +41,9 @@ If SIM returns error code 14, Authorize.net rejected one of your callback URLs b
 
 Toolbox sandbox examples:
 
-- Relay: `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/relay`
-- Receipt POST: `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/receipt-post`
-- Receipt GET: `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/receipt-get`
+- Relay: `https://anetreplayresponse.apt-account.workers.dev/`
+- Receipt POST: `https://anetreceiptpagepost.apt-account.workers.dev/`
+- Receipt GET: `https://anetreceiptpageget.apt-account.workers.dev/`
 
 ## Relay Page Shows Authorize.net Error Page
 

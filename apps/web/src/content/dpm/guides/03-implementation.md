@@ -218,9 +218,9 @@ For SIM-style relay/receipt flows, Authorize.net may validate callback URLs befo
 
 Toolbox sandbox callback examples:
 
-- Relay URL: `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/relay`
-- Receipt URL (POST): `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/receipt-post`
-- Receipt URL (GET): `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/receipt-get`
+- Relay URL: `https://anetreplayresponse.apt-account.workers.dev/`
+- Receipt URL (POST): `https://anetreceiptpagepost.apt-account.workers.dev/`
+- Receipt URL (GET): `https://anetreceiptpageget.apt-account.workers.dev/`
 
 ## Order Fulfillment
 

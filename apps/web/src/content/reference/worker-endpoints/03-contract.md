@@ -17,8 +17,7 @@ Use these contract rules when integrating with toolbox worker endpoints.
 ## Callback Expectations
 
 - `accept-webhook` and `silent-post` are POST-only callback ingestion routes.
-- `receipt-get` expects query string payloads.
-- `receipt-post` and `relay` expect form POST payloads.
+- SIM/DPM receipt and relay form-return payloads are handled by standalone callback Workers.
 - `oauth-callback` is GET-only for diagnostic display.
 
 ## Security Rules

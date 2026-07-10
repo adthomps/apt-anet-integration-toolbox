@@ -10,9 +10,6 @@ import { registerAcceptCustomerRoutes } from './routes/acceptCustomer.js';
 import { registerProcessPaymentRoute } from './routes/processPayment.js';
 import { registerTestAuthRoute } from './routes/testAuth.js';
 import { registerLegacyFormSignatureRoute } from './routes/legacyFormSignature.js';
-import { handleRequest as handleReceiptGet } from './receipt-get.js';
-import { handleRequest as handleReceiptPost } from './receipt-post.js';
-import { handleRequest as handleRelay } from './relay.js';
 import { handleRequest as handleSilent } from './silent.js';
 import { handleRequest as handleOauthCallback } from './oauth-callback.js';
 import { getAuthorizeNetJsUrl, resolveAuthorizeNetCredentials } from './utils/authorizeNetCredentials.js';
@@ -67,9 +64,6 @@ registerProcessPaymentRoute(api);
 registerTestAuthRoute(api);
 registerLegacyFormSignatureRoute(api);
 
-api.get('/receipt-get', (c) => handleReceiptGet(c.req.raw));
-api.post('/receipt-post', (c) => handleReceiptPost(c.req.raw));
-api.post('/relay', (c) => handleRelay(c.req.raw));
 api.post('/silent-post', (c) => handleSilent(c.req.raw, c.env));
 api.all('/oauth-callback', (c) => handleOauthCallback(c.req.raw));
 

@@ -8,7 +8,7 @@ Cloudflare Worker API for the combined Authorize.net integration toolbox.
 pnpm --filter @apt-anet-integration/worker dev
 ```
 
-The Worker serves retained Accept Suite API helpers plus hosted-method receipt and relay demo endpoints under `/api/*`.
+The Worker serves retained Accept Suite API helpers, SIM/DPM signing, silent-post ingestion, and diagnostics under `/api/*`. SIM/DPM receipt and relay rendering lives in separate standalone callback Workers.
 
 ## Routes
 
@@ -26,9 +26,6 @@ The Worker serves retained Accept Suite API helpers plus hosted-method receipt a
 - `POST /api/accept-webhook`
 - `GET /api/get-auth-config`
 - `POST /api/legacy-form-signature`
-- `GET /api/receipt-get`
-- `POST /api/receipt-post`
-- `POST /api/relay`
 - `POST /api/silent-post`
 - `GET /api/oauth-callback`
 - `GET /health`
@@ -55,6 +52,12 @@ If the selected API login ID or public client key is missing, `/api/get-auth-con
 Default customer profile IDs use the same explicit suffixes: `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS`, `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP`, `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD`, and `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP`.
 
 `POST /api/legacy-form-signature` uses the same environment and flavor fields to generate SIM/DPM form fingerprint fields server-side. Configure `AUTHORIZE_NET_SIGNATURE_KEY_*` secrets for preferred HMAC-SHA512 signing; `AUTHORIZE_NET_TRANSACTION_KEY_*` remains a fallback for legacy sandbox compatibility. The endpoint returns only public form fields and never returns signing secrets.
+
+Standalone SIM/DPM callback Workers:
+
+- Receipt GET: `https://anetreceiptpageget.apt-account.workers.dev/`
+- Receipt POST: `https://anetreceiptpagepost.apt-account.workers.dev/`
+- Relay: `https://anetreplayresponse.apt-account.workers.dev/`
 
 ## Build And Deploy
 

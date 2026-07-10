@@ -32,7 +32,7 @@ Unified Checkout and Visa webhook flows were removed from this consolidation pas
 2. Demo components call `apps/web/src/lib/api.ts`.
 3. The API helper sends requests to the Worker under `/api/*`.
 4. Worker routes validate and normalize inputs, call Authorize.net sandbox APIs where applicable, and return stable JSON envelopes for API-style endpoints.
-5. Hosted legacy return routes may return HTML/text to model browser form return behavior.
+5. SIM/DPM demos use separate standalone callback Workers for receipt and relay HTML return behavior.
 6. D1 and KV bindings support retained payment/session metadata where routes need persistence.
 
 ## Worker API Boundary
@@ -49,7 +49,7 @@ or:
 { "success": false, "error": { "code": "INVALID_INPUT", "message": "Safe message" } }
 ```
 
-Hosted browser-return endpoints are exempt when HTML/text is the intended integration behavior.
+Standalone browser-return Workers are exempt when HTML/text is the intended integration behavior. The integration Worker itself should keep JSON envelopes except for explicit diagnostics such as OAuth callback display and Silent Post acknowledgements.
 
 ## Cloudflare Resources
 

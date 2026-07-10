@@ -74,7 +74,7 @@ Operational endpoints:
 Project-specific conventions:
 - all frontend-to-worker calls should go through `apps/web/src/lib/api.ts`;
 - Worker APIs must return stable envelopes with `success/data` or `success/error` where they are JSON endpoints;
-- hosted receipt/relay endpoints may return HTML/text because they simulate browser return flows;
+- SIM/DPM receipt and relay HTML return flows are handled by standalone callback Workers, not the integration Worker;
 - Worker routes are mounted under `/api/*`;
 - do not commit secrets, `.dev.vars`, generated build output, or local Wrangler state;
 - use naming prefixes `apt-anet-integration-*` for Cloudflare resources and `APT_ANET_INTEGRATION_*` for bindings;

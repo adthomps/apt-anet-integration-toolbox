@@ -170,53 +170,14 @@ describe('Integration toolbox Worker app', () => {
     expect(JSON.stringify(json)).not.toContain('legacy-profile');
   });
 
-  it('serves the hosted receipt GET endpoint', async () => {
-    const res = await request('/api/receipt-get?x_trans_id=abc123&x_amount=10.00&x_invoice_num=inv-1');
-    expect(res.status).toBe(200);
-    expect(res.headers.get('content-type')).toContain('text/html');
-    const html = await res.text();
-    expect(html).toContain('Transaction Receipt');
-    expect(html).toContain('abc123');
-    expect(html).toContain('$10.00');
-    expect(html).toContain('inv-1');
-  });
-
-  it('serves hosted receipt and relay POST endpoints', async () => {
-    const body = new URLSearchParams({
-      x_trans_id: 'abc123',
-      x_response_code: '1',
-      x_amount: '10.00',
-    });
-
-    const receipt = await request('/api/receipt-post', { method: 'POST', body });
-    expect(receipt.status).toBe(200);
-    expect(receipt.headers.get('content-type')).toContain('text/html');
-    const receiptHtml = await receipt.text();
-    expect(receiptHtml).toContain('Transaction Receipt');
-    expect(receiptHtml).toContain('abc123');
-    expect(receiptHtml).toContain('$10.00');
-
-    const relay = await request('/api/relay', { method: 'POST', body: new URLSearchParams(body) });
-    expect(relay.status).toBe(200);
-    await expect(relay.text()).resolves.toContain('Your payment was successful');
-  });
-
-  it('renders relay failure HTML for declined or errored payments', async () => {
-    const relay = await request('/api/relay', {
-      method: 'POST',
-      body: new URLSearchParams({
-        x_trans_id: 'failed-123',
-        x_response_code: '2',
-        x_response_reason_text: 'This transaction has been declined.',
-      }),
-    });
-
-    expect(relay.status).toBe(200);
-    expect(relay.headers.get('content-type')).toContain('text/html');
-    const html = await relay.text();
-    expect(html).toContain('Payment Failed');
-    expect(html).toContain('failed-123');
-    expect(html).toContain('This transaction has been declined.');
+  it('does not serve standalone receipt and relay callbacks from the integration worker', async () => {
+    for (const route of ['/api/receipt-get', '/api/receipt-post', '/api/relay']) {
+      const res = await request(route, { method: route === '/api/receipt-get' ? 'GET' : 'POST' });
+      expect(res.status).toBe(404);
+      const json = await res.json();
+      expect(json.success).toBe(false);
+      expect(json.error.code).toBe('NOT_FOUND');
+    }
   });
 
   it('generates legacy form signatures without leaking signing secrets', async () => {

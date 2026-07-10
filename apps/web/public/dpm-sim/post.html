@@ -183,7 +183,7 @@
         <section class="card" aria-labelledby="page-title">
             <p class="kicker">SIM Toolkit</p>
             <h1 id="page-title">Receipt Link Demo (POST)</h1>
-            <p class="small">Uses <span class="mono">x_receipt_link_method=post</span> and routes the receipt callback to <span class="mono">/api/receipt-post</span>.</p>
+            <p class="small">Uses <span class="mono">x_receipt_link_method=post</span> and routes the receipt callback to the standalone receipt POST Worker.</p>
             <nav class="demo-nav" aria-label="Demo pages">
                 <a href="dpm.html">DPM</a>
                 <a href="get.html">Receipt GET</a>
@@ -349,7 +349,7 @@
             { id: "x_cancel_url", label: "Cancel URL", value: "https://www.Authorize.net" },
             { id: "x_receipt_link_method", label: "Receipt Link Method", value: "post" },
             { id: "x_receipt_link_text", label: "Receipt Link Text", value: "Receipt Link" },
-            { id: "x_receipt_link_url", label: "Receipt Link URL", value: "https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/receipt-post" },
+            { id: "x_receipt_link_url", label: "Receipt Link URL", value: "https://anetreceiptpagepost.apt-account.workers.dev/" },
             { id: "x_relay_response", label: "Relay Response", value: "false" }
         ];
 

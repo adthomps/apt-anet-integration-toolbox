@@ -29,11 +29,11 @@ Form keys commonly observed:
 
 `GET /api/oauth-callback?code=test_code&state=test_state`
 
-## Receipt Return Routes
+## SIM/DPM Receipt And Relay Workers
 
-- `GET /api/receipt-get?x_trans_id=abc123&x_amount=10.00`
-- `POST /api/receipt-post`
-- `POST /api/relay`
+- Receipt GET: `https://anetreceiptpageget.apt-account.workers.dev/`
+- Receipt POST: `https://anetreceiptpagepost.apt-account.workers.dev/`
+- Relay: `https://anetreplayresponse.apt-account.workers.dev/`
 
 ## Legacy SIM/DPM Form Signature
 

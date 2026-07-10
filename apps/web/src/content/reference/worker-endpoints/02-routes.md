@@ -32,12 +32,6 @@ Use these routes as the canonical callback and API references.
 - `POST /api/accept-webhook`
 - `POST /api/silent-post`
 
-## Receipt/Return
-
-- `GET /api/receipt-get`
-- `POST /api/receipt-post`
-- `POST /api/relay`
-
 ## OAuth Example
 
 - `GET /api/oauth-callback`

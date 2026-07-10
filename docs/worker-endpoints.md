@@ -47,13 +47,13 @@ All application routes are exposed under `/api/*` unless noted.
 | POST | `/api/accept-webhook` | Accept webhook ingestion and status correlation. |
 | POST | `/api/silent-post` | Silent Post ingestion with normalization and D1/KV persistence attempts. |
 
-## Receipt and Return Flow Endpoints
+## External Receipt and Return Flow Workers
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/receipt-get` | Direct receipt HTML rendered from query parameters. Fields: `x_trans_id`, `x_cust_id`, `x_invoice_num`, `x_description`, `x_amount`, `x_currency_code`. |
-| POST | `/api/receipt-post` | Direct receipt HTML rendered from form POST body. Same fields as receipt-get but extracted from form data. |
-| POST | `/api/relay` | Relay response handler with success/error status detection and HTML rendering. Checks `x_response_code` to show success or failure state. |
+SIM/DPM receipt and relay HTML rendering is owned by standalone callback Workers, not this integration Worker:
+
+- Receipt GET: `https://anetreceiptpageget.apt-account.workers.dev/`
+- Receipt POST: `https://anetreceiptpagepost.apt-account.workers.dev/`
+- Relay: `https://anetreplayresponse.apt-account.workers.dev/`
 
 ## Legacy SIM/DPM Form Signature
 

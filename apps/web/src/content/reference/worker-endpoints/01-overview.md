@@ -20,7 +20,7 @@ Use this reference to understand the current Cloudflare Worker API surface for t
 - Accept method helpers: `/api/acceptjs`, `/api/acceptui`, `/api/accept-hosted-token`, customer profile routes
 - Status and persistence: `/api/payment-status`, `/api/save-gateway-response`, `/api/transaction-details`
 - Callback ingestion: `/api/accept-webhook`, `/api/silent-post`
-- Return flows: `/api/receipt-get`, `/api/receipt-post`, `/api/relay`
+- SIM/DPM return flows: standalone receipt and relay Workers outside this integration Worker
 - OAuth diagnostics: `/api/oauth-callback`
 
 ## Why This Matters
