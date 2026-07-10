@@ -50,4 +50,4 @@ Form keys commonly observed:
 }
 ```
 
-The response includes `x_login`, `x_fp_sequence`, `x_fp_timestamp`, and `x_fp_hash` for the browser form. Signing secrets stay in Worker environment variables.
+The response includes `x_login`, `x_fp_sequence`, `x_fp_timestamp`, and the legacy HMAC-MD5 `x_fp_hash` for the browser form. Transaction keys stay in Worker environment variables.

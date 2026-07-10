@@ -51,7 +51,7 @@ Environment selections map to Worker secrets by suffix:
 If the selected API login ID or public client key is missing, `/api/get-auth-config` returns a `MISSING_CREDENTIALS` error instead of placeholder demo values.
 Default customer profile IDs use the same explicit suffixes: `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS`, `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP`, `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD`, and `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP`.
 
-`POST /api/legacy-form-signature` uses the same environment and flavor fields to generate SIM/DPM form fingerprint fields server-side. Configure `AUTHORIZE_NET_SIGNATURE_KEY_*` secrets for preferred HMAC-SHA512 signing; `AUTHORIZE_NET_TRANSACTION_KEY_*` remains a fallback for legacy sandbox compatibility. The endpoint returns only public form fields and never returns signing secrets.
+`POST /api/legacy-form-signature` uses the same environment and flavor fields to generate SIM/DPM form fingerprint fields server-side. Configure `AUTHORIZE_NET_TRANSACTION_KEY_*` secrets for the legacy HMAC-MD5 `x_fp_hash` calculation. The endpoint returns only public form fields and never returns signing secrets.
 
 Standalone SIM/DPM callback Workers:
 

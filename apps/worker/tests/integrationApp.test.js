@@ -5,18 +5,22 @@ const env = {
   CORS_ORIGINS: 'http://localhost:8081,https://apt-anet-integration-toolbox.pages.dev,https://anet.appliedpracticalthinking.com',
   AUTHORIZE_NET_API_LOGIN_ID_CAS: 'cas-general-login',
   AUTHORIZE_NET_SIGNATURE_KEY_CAS: 'A1B2C3D4E5F60718A1B2C3D4E5F60718',
+  AUTHORIZE_NET_TRANSACTION_KEY_CAS: 'cas-general-transaction',
   AUTHORIZE_NET_CLIENT_KEY_CAS: 'cas-general-client',
   AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS: 'cas-general-profile',
   AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP: 'cas-vap-login',
   AUTHORIZE_NET_SIGNATURE_KEY_CAS_VAP: 'B1B2C3D4E5F60718B1B2C3D4E5F60718',
+  AUTHORIZE_NET_TRANSACTION_KEY_CAS_VAP: 'cas-vap-transaction',
   AUTHORIZE_NET_CLIENT_KEY_CAS_VAP: 'cas-vap-client',
   AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP: 'cas-vap-profile',
   AUTHORIZE_NET_API_LOGIN_ID_PROD: 'prod-general-login',
   AUTHORIZE_NET_SIGNATURE_KEY_PROD: 'C1B2C3D4E5F60718C1B2C3D4E5F60718',
+  AUTHORIZE_NET_TRANSACTION_KEY_PROD: 'prod-general-transaction',
   AUTHORIZE_NET_CLIENT_KEY_PROD: 'prod-general-client',
   AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD: 'prod-general-profile',
   AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP: 'prod-vap-login',
   AUTHORIZE_NET_SIGNATURE_KEY_PROD_VAP: 'D1B2C3D4E5F60718D1B2C3D4E5F60718',
+  AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP: 'prod-vap-transaction',
   AUTHORIZE_NET_CLIENT_KEY_PROD_VAP: 'prod-vap-client',
   AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP: 'prod-vap-profile',
 };
@@ -181,28 +185,34 @@ describe('Integration toolbox Worker app', () => {
   });
 
   it('generates legacy form signatures without leaking signing secrets', async () => {
-    const res = await request('/api/legacy-form-signature', {
-      method: 'POST',
-      body: JSON.stringify({
-        method: 'sim',
-        amount: '10.00',
-        currency: 'USD',
-        invoiceNumber: 'inv-legacy-1',
-        environmentName: 'sandbox',
-        gatewayFlavor: 'general',
-      }),
-      headers: { 'Content-Type': 'application/json' },
-    });
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2023-11-14T22:13:20Z'));
+    try {
+      const res = await request('/api/legacy-form-signature', {
+        method: 'POST',
+        body: JSON.stringify({
+          method: 'sim',
+          amount: '10.00',
+          currency: 'USD',
+          invoiceNumber: 'inv-legacy-1',
+          environmentName: 'sandbox',
+          gatewayFlavor: 'general',
+        }),
+        headers: { 'Content-Type': 'application/json' },
+      });
 
-    expect(res.status).toBe(200);
-    const json = await res.json();
-    expect(json.success).toBe(true);
-    expect(json.data.fields.x_login).toBe('cas-general-login');
-    expect(json.data.fields.x_fp_sequence).toBe('inv-legacy-1');
-    expect(json.data.fields.x_fp_timestamp).toMatch(/^\d+$/);
-    expect(json.data.fields.x_fp_hash).toMatch(/^[0-9a-f]{128}$/);
-    expect(json.data.gatewayAction).toBe('https://test.authorize.net/gateway/transact.dll');
-    expect(JSON.stringify(json)).not.toContain('A1B2C3D4E5F60718A1B2C3D4E5F60718');
+      expect(res.status).toBe(200);
+      const json = await res.json();
+      expect(json.success).toBe(true);
+      expect(json.data.fields.x_login).toBe('cas-general-login');
+      expect(json.data.fields.x_fp_sequence).toBe('inv-legacy-1');
+      expect(json.data.fields.x_fp_timestamp).toBe('1700000000');
+      expect(json.data.fields.x_fp_hash).toBe('3a6984bc79a7203b4d504e5ca6614652');
+      expect(json.data.gatewayAction).toBe('https://test.authorize.net/gateway/transact.dll');
+      expect(JSON.stringify(json)).not.toContain('cas-general-transaction');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('generates production VAP legacy form signatures with production gateway action', async () => {
@@ -227,7 +237,8 @@ describe('Integration toolbox Worker app', () => {
     expect(json.data.environmentName).toBe('production');
     expect(json.data.gatewayFlavor).toBe('vap');
     expect(json.data.gatewayAction).toBe('https://secure.authorize.net/gateway/transact.dll');
-    expect(JSON.stringify(json)).not.toContain('D1B2C3D4E5F60718D1B2C3D4E5F60718');
+    expect(json.data.fields.x_fp_hash).toMatch(/^[0-9a-f]{32}$/);
+    expect(JSON.stringify(json)).not.toContain('prod-vap-transaction');
   });
 
   it('rejects invalid legacy form signature requests', async () => {
@@ -243,7 +254,7 @@ describe('Integration toolbox Worker app', () => {
     expect(json.error.code).toBe('INVALID_INPUT');
   });
 
-  it('returns MISSING_CREDENTIALS for legacy form signing when signing secrets are absent', async () => {
+  it('returns MISSING_CREDENTIALS for legacy form signing when transaction keys are absent', async () => {
     const res = await request(
       '/api/legacy-form-signature',
       {
@@ -258,7 +269,7 @@ describe('Integration toolbox Worker app', () => {
     const json = await res.json();
     expect(json.success).toBe(false);
     expect(json.error.code).toBe('MISSING_CREDENTIALS');
-    expect(json.error.details.missing).toEqual(['signatureKey']);
+    expect(json.error.details.missing).toEqual(['transactionKey']);
   });
 
   it('serves the hosted silent-post endpoint', async () => {

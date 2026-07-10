@@ -21,7 +21,7 @@ All application routes are exposed under `/api/*` unless noted.
 | Method | Path | Purpose |
 | --- | --- | --- |
 | GET | `/api/get-auth-config` | Returns public client auth config for selected environment/flavor. |
-| POST | `/api/legacy-form-signature` | Generates SIM/DPM form fingerprint fields server-side so static demos do not expose signing keys. |
+| POST | `/api/legacy-form-signature` | Generates SIM/DPM form fingerprint fields server-side so static demos do not expose transaction keys. |
 
 ## Accept Suite Payment Flows
 
@@ -66,7 +66,7 @@ SIM/DPM receipt and relay HTML rendering is owned by standalone callback Workers
 - `environmentName`: `sandbox` or `production`
 - `gatewayFlavor`: `general` or `vap`
 
-The response is a standard `success/data` envelope with public form fields only:
+The response is a standard `success/data` envelope with public form fields only. `x_fp_hash` is the legacy Authorize.net HMAC-MD5 fingerprint over `x_login`, sequence, timestamp, amount, and currency using the server-side transaction key.
 
 ```json
 {

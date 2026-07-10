@@ -146,6 +146,8 @@ Retained JSON/demo endpoints include:
 - `POST /api/legacy-form-signature`
 - `POST /api/silent-post`
 
+`/api/legacy-form-signature` signs SIM/DPM legacy form fields server-side with the configured transaction key and returns only public form fields (`x_login`, `x_fp_sequence`, `x_fp_timestamp`, `x_fp_hash`).
+
 SIM/DPM receipt and relay rendering is handled by standalone callback Workers:
 
 - Receipt GET: `https://anetreceiptpageget.apt-account.workers.dev/`
