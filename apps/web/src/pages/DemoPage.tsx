@@ -150,9 +150,34 @@ const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
   ],
   oauth: [
     {
-      title: 'OAuth 2.0 Demo',
-      description: 'Legacy-style OAuth walkthrough for authorization URL setup, callback handling, and server-side token exchange payloads.',
-      href: '/dpm-sim/oauth.html',
+      title: 'New Account Creation Sandbox - Tech Partner - All-in-one',
+      description: 'Account Creation via Application: online application flow for all-in-one profile type.',
+      href: 'https://sandbox.authorize.net/signUpNow?resellerID=14584&profileTypeID=2',
+    },
+    {
+      title: 'New Account Creation Sandbox - Tech Partner - Gatway Only',
+      description: 'Account Creation via Application: online application flow for gateway-only profile type.',
+      href: 'https://sandbox.authorize.net/signUpNow?resellerID=14584&profileTypeID=1',
+    },
+    {
+      title: 'New Account Creation + OAuth Grant Sandbox - Tech Partner - All-in-one',
+      description: 'Account Creation + OAuth Registration: account creation with OAuth access grant (all-in-one).',
+      href: 'https://sandbox.authorize.net/signUpNow?resellerID=14584&profileTypeID=2&sub=oauth&client_id=GHB4Lv0W4T&state=someValue&scope=read,write&redirect_uri=https://anetoauth.apt-account.workers.dev/',
+    },
+    {
+      title: 'New Account Creation + OAuth Grant Sandbox - Tech Partner - Gatway Only',
+      description: 'Account Creation + OAuth Registration: account creation with OAuth access grant (gateway-only).',
+      href: 'https://sandbox.authorize.net/signUpNow?resellerID=14584&profileTypeID=1&sub=oauth&client_id=GHB4Lv0W4T&state=someValue&scope=read,write&redirect_uri=https://anetoauth.apt-account.workers.dev/',
+    },
+    {
+      title: 'New Account + Connect to Authorize.net Production - ISV',
+      description: 'API - OAuth Registration: production authorize flow for ISV OAuth onboarding.',
+      href: 'https://account.authorize.net/oauth/authorize?sub=oauth&client_id=-DFnckuNsv&state=someValue&scope=read,write&redirect_uri=https://anetoauth.apt-account.workers.dev/',
+    },
+    {
+      title: 'Connect to Account OAuth Grant Sandbox - Tech Partner',
+      description: 'OAuth Registration: existing sandbox account OAuth grant flow for tech partner.',
+      href: 'https://sandbox.authorize.net/oauth/authorize?sub=oauth&client_id=GHB4Lv0W4T&state=someValue&scope=read,write&redirect_uri=https://anetoauth.apt-account.workers.dev/',
     },
   ],
 };
