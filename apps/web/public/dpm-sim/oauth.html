@@ -229,13 +229,13 @@
         function getOAuthBase(environment) {
             return environment === 'production'
                 ? 'https://account.authorize.net/oauth/authorize'
-                : 'https://accounttest.authorize.net/oauth/authorize';
+                : 'https://sandbox.authorize.net/oauth/authorize';
         }
 
         function getTokenBase(environment) {
             return environment === 'production'
                 ? 'https://account.authorize.net/oauth/token'
-                : 'https://accounttest.authorize.net/oauth/token';
+                : 'https://sandbox.authorize.net/oauth/token';
         }
 
         function readValue(id) {
