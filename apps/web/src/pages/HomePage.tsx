@@ -45,6 +45,7 @@ const MethodCard: React.FC<MethodCardProps> = ({ card, overviewOnly = false }) =
   const keyFeatures = Array.isArray(card?.keyFeatures) ? card.keyFeatures : [];
   const bestUseCases = Array.isArray(card?.bestUseCases) ? card.bestUseCases : [];
   const hasDemo = card?.hasDemo !== false;
+  const isWebhookCard = card?.id === 'restApi';
   const BadgeIcon = getBadgeIcon(badge?.type);
   const isDirectApi = badge?.type === 'api-protocol' || badge?.type === 'legacy';
 
@@ -116,7 +117,15 @@ const MethodCard: React.FC<MethodCardProps> = ({ card, overviewOnly = false }) =
           Overview
         </Button>
         {!overviewOnly && (hasDemo ? (
-          <Button onClick={() => navigate(`/demo/${card.id}`)} className="flex-1 gap-1">
+          <Button
+            onClick={() => navigate(isWebhookCard ? '/reference/webhooks/health' : `/demo/${card.id}`)}
+            className="flex-1 gap-1"
+          >
+            <Play className="h-4 w-4" />
+            Demo
+          </Button>
+        ) : isWebhookCard ? (
+          <Button onClick={() => navigate('/reference/webhooks/health')} className="flex-1 gap-1">
             <Play className="h-4 w-4" />
             Demo
           </Button>
