@@ -30,33 +30,50 @@ function buildCandidates(baseName, setName) {
       return [
         'ANET_API_LOGIN_ID_CAS',
         'ANET__API_LOGIN_ID_CAS',
+        'ANET_API_LOGIN_ID',
+        'ANET__API_LOGIN_ID',
         'AUTHORIZE_NET_API_LOGIN_ID_CAS',
       ];
     }
     return [
-      'ANET__API_LOGIN_ID_PROD',
       'ANET_API_LOGIN_ID_PROD',
+      'ANET__API_LOGIN_ID_PROD',
+      'ANET_API_LOGIN_ID',
+      'ANET__API_LOGIN_ID',
       'AUTHORIZE_NET_API_LOGIN_ID_PROD',
     ];
   }
 
   if (baseName === 'AUTHORIZE_NET_SIGNATURE_KEY') {
     return [
+      `ANET_SIGNATURE_KEY_${setName}`,
       `ANET__SIGNATURE_KEY_${setName}`,
+      'ANET_SIGNATURE_KEY',
+      'ANET__SIGNATURE_KEY',
       `${baseName}_${setName}`,
     ];
   }
 
   if (baseName === 'AUTHORIZE_NET_TRANSACTION_KEY') {
     return [
+      `ANET_TRANSACTION_KEY_${setName}`,
       `ANET__TRANSACTION_KEY_${setName}`,
+      'ANET_TRANSACTION_KEY',
+      'ANET__TRANSACTION_KEY',
       `${baseName}_${setName}`,
     ];
   }
 
   if (baseName === 'AUTHORIZE_NET_CLIENT_KEY' || baseName === 'AUTHORIZE_NET_PUBLIC_KEY') {
     return [
+      `ANET_PUBLIC_CLIENT_KEY_${setName}`,
       `ANET__PUBLIC_CLIENT_KEY_${setName}`,
+      'ANET_PUBLIC_CLIENT_KEY',
+      'ANET__PUBLIC_CLIENT_KEY',
+      `ANET__CLIENT_KEY_${setName}`,
+      `ANET_CLIENT_KEY_${setName}`,
+      'ANET__CLIENT_KEY',
+      'ANET_CLIENT_KEY',
       `AUTHORIZE_NET_CLIENT_KEY_${setName}`,
       `AUTHORIZE_NET_PUBLIC_KEY_${setName}`,
     ];
@@ -64,7 +81,10 @@ function buildCandidates(baseName, setName) {
 
   if (baseName === 'AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID') {
     return [
+      `ANET_DEFAULT_CUSTOMER_PROFILE_ID_${setName}`,
       `ANET__DEFAULT_CUSTOMER_PROFILE_ID_${setName}`,
+      'ANET_DEFAULT_CUSTOMER_PROFILE_ID',
+      'ANET__DEFAULT_CUSTOMER_PROFILE_ID',
       `${baseName}_${setName}`,
     ];
   }
@@ -104,6 +124,26 @@ export function resolveAuthorizeNetCredentials(env, options = {}) {
       defaultCustomerProfileId: defaultCustomerProfile.key,
     },
   };
+}
+
+// Gathers every configured Authorize.net webhook signature key (CAS and PROD),
+// regardless of which credential set this deployment's AUTHORIZE_NET_ENVIRONMENT
+// is pinned to. Used when one Worker URL is shared by both Authorize.net sandbox
+// and production dashboards, so an incoming delivery can be verified against
+// whichever key actually signed it.
+export function resolveWebhookSignatureKeys(env) {
+  const casKey = pickFirst(env, buildCandidates('AUTHORIZE_NET_SIGNATURE_KEY', 'CAS'));
+  const prodKey = pickFirst(env, buildCandidates('AUTHORIZE_NET_SIGNATURE_KEY', 'PROD'));
+  const legacy = normalizeValue(env?.WEBHOOK_SIGNATURE_KEY);
+
+  const candidates = [];
+  if (prodKey.value) candidates.push({ label: 'PROD', key: prodKey.value });
+  if (casKey.value) candidates.push({ label: 'CAS', key: casKey.value });
+  if (legacy && !candidates.some((c) => c.key === legacy)) {
+    candidates.push({ label: 'LEGACY', key: legacy });
+  }
+
+  return candidates;
 }
 
 export function resolveOAuthDemoConfig(env) {

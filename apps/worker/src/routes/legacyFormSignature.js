@@ -229,6 +229,10 @@ export function registerLegacyFormSignatureRoute(api) {
         environmentName: creds.environmentName,
         gatewayFlavor: creds.gatewayFlavor,
         missing,
+        expectedKeys: creds.credentialSet === 'PROD'
+          ? ['ANET__API_LOGIN_ID_PROD', 'ANET__TRANSACTION_KEY_PROD']
+          : ['ANET_API_LOGIN_ID_CAS or ANET__API_LOGIN_ID_CAS', 'ANET__TRANSACTION_KEY_CAS'],
+        hint: 'If your web app points to one shared Worker URL, configure both CAS and PROD credential keys on that deployed Worker environment.',
         selectedKeys: {
           apiLoginId: creds.selectedKeys.apiLoginId,
           signatureKey: creds.selectedKeys.signatureKey,

@@ -31,7 +31,7 @@ AUTHORIZE_NET_ENVIRONMENT = "production"
 # Optional default customer profile IDs for this Worker runtime.
 # Set each value to an Authorize.net customer profile ID from the matching credential set.
 ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS = "527136383"
-ANET__DEFAULT_CUSTOMER_PROFILE_ID_PROD = "826618170"
+ANET_DEFAULT_CUSTOMER_PROFILE_ID_PROD = "826618170"
 # Allowed CORS origins for frontend Pages deployments and the custom production domain.
 CORS_ORIGINS = "https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
 
@@ -65,7 +65,7 @@ workers_dev = true
 # to the CAS credential set for this deployment.
 AUTHORIZE_NET_ENVIRONMENT = "sandbox"
 # Optional default customer profile IDs for sandbox/staging. Useful for shared sandbox instances.
-ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS = "527136383"
+ANET_DEFAULT_CUSTOMER_PROFILE_ID_CAS = "527136383"
 CORS_ORIGINS = "http://localhost:8081,https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
 
 [[env.sandbox.kv_namespaces]]
@@ -80,14 +80,27 @@ database_id = "917864e7-1635-4dfe-9631-be4a20bd698f"
 # Sandbox secrets: optional — set via Wrangler or keep local in `apps/worker/.dev.vars`.
 # Examples:
 # wrangler secret put ANET_API_LOGIN_ID_CAS --env sandbox
-# wrangler secret put ANET__TRANSACTION_KEY_CAS --env sandbox
-# wrangler secret put ANET__PUBLIC_CLIENT_KEY_CAS --env sandbox
+# wrangler secret put ANET_TRANSACTION_KEY_CAS --env sandbox
+# wrangler secret put ANET_PUBLIC_CLIENT_KEY_CAS --env sandbox
 
 # Authorize.net Webhooks (event notification service) signature key.
 # From: Authorize.net dashboard > Account > API Credentials & Keys > Webhook Signature Key
 # Required for /api/webhooks/authorize-net to verify X-Anet-Signature.
-# Each deployed environment resolves only its own key (see AUTHORIZE_NET_ENVIRONMENT
-# above), so register the production Worker's URL in Authorize.net's production
-# dashboard, and the sandbox Worker's URL in Authorize.net's sandbox dashboard.
-# wrangler secret put ANET__SIGNATURE_KEY_PROD --env production
-# wrangler secret put ANET__SIGNATURE_KEY_CAS --env sandbox
+#
+# CURRENT SETUP: one shared endpoint for both environments. Only the production
+# Worker (https://apt-anet-integration-toolbox-worker.<subdomain>.workers.dev)
+# is actually deployed/live today — the [env.sandbox] block above is defined but
+# not deployed as a separate URL. Register that single production URL in BOTH
+# Authorize.net's sandbox dashboard AND its production dashboard.
+#
+# The receiver (apps/worker/src/routes/webhookEvents.js) checks incoming
+# signatures against every configured key (ANET_SIGNATURE_KEY_CAS and
+# ANET_SIGNATURE_KEY_PROD), not just one, so set BOTH secrets on the
+# production Worker so deliveries from either Authorize.net environment verify
+# correctly on this one shared endpoint:
+# wrangler secret put ANET_SIGNATURE_KEY_PROD --env production
+# wrangler secret put ANET_SIGNATURE_KEY_CAS --env production
+#
+# (If you later deploy [env.sandbox] as its own separate Worker/URL, set
+# ANET_SIGNATURE_KEY_CAS --env sandbox there too and register its distinct URL
+# in the sandbox dashboard instead of sharing the production URL.)

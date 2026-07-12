@@ -33,8 +33,7 @@ Use `pnpm validate:apt` for the full repo validation wrapper.
 ## Runtime Names
 
 - Pages project: `apt-anet-integration-toolbox`
-- Worker (production): `apt-anet-integration-toolbox-worker`
-- Worker (sandbox): `apt-anet-integration-toolbox-worker-sandbox`
+- Worker: `apt-anet-integration-toolbox-worker` (only Worker currently deployed; serves both sandbox and production traffic on one URL — `[env.sandbox]` in `wrangler.toml` defines a separately-named Worker for a future split deployment but is not deployed today)
 - Worker config: `apps/worker/wrangler.toml`
 - Worker entrypoint: `apps/worker/src/index.ts`
 - Worker API base path: `/api/*`
@@ -139,15 +138,19 @@ Current sandbox behavior:
 - Environment: `sandbox`
 - Deploy command: `pnpm --filter @apt-anet-integration/worker run deploy:sandbox`
 - Wrangler script: `wrangler deploy --env sandbox`
-- `workers_dev = true`, deployed under a distinct Worker name (`apt-anet-integration-toolbox-worker-sandbox`) so it gets its own `workers.dev` URL, separate from production
-- `AUTHORIZE_NET_ENVIRONMENT = "sandbox"` pins credential resolution (including the webhook signature key) to the CAS credential set
+- Defined in `wrangler.toml` under a distinct Worker name (`apt-anet-integration-toolbox-worker-sandbox`), which would get its own `workers.dev` URL — but this environment is **not currently deployed**. Only the production Worker is live today.
 
-Production and sandbox are intentionally two separate deployed Workers rather than
-one shared URL. This matters most for Authorize.net Webhooks: each deployment only
-verifies `X-Anet-Signature` against its own resolved key, so register the sandbox
-Worker's `/api/webhooks/authorize-net` URL in Authorize.net's sandbox dashboard and
-the production Worker's URL in the production dashboard. See
-`docs/worker-endpoints.md` for the full webhook endpoint reference.
+**Webhooks currently use one shared URL for both environments** (the production
+Worker's `/api/webhooks/authorize-net`), not two separate deployments. Register
+that single URL in both Authorize.net's sandbox and production dashboards. The
+receiver (`apps/worker/src/routes/webhookEvents.js`) checks incoming signatures
+against every configured signature key — both `ANET__SIGNATURE_KEY_CAS` and
+`ANET__SIGNATURE_KEY_PROD` set as Worker variables/secrets on the production
+Worker — accepting whichever one actually signed the delivery, rather than being
+pinned to a single environment's key. See `docs/worker-endpoints.md` for the
+full webhook endpoint reference. (If `[env.sandbox]` is deployed separately in
+the future, switch to registering its own distinct URL in the sandbox dashboard
+instead of sharing the production URL.)
 
 Worker CORS must match the Pages origin. The Worker supports `CORS_ORIGINS` or `ALLOWED_ORIGIN`; `CORS_ORIGINS` is preferred when multiple Pages preview, production, or custom-domain origins are allowed.
 
@@ -212,50 +215,70 @@ Important deploy behavior:
 - Dashboard plaintext variables that are edited manually and not represented in the deploy flow can appear to be removed after redeploy.
 - For credential stability, prefer `wrangler secret put` for ANET credential keys and treat Worker secrets as source of truth.
 - Keep only non-sensitive defaults in `wrangler.toml` `vars` (for example, `ANET__DEFAULT_CUSTOMER_PROFILE_ID_*` and `CORS_ORIGINS`).
+ - Keep only non-sensitive defaults in `wrangler.toml` `vars` (for example, `ANET_DEFAULT_CUSTOMER_PROFILE_ID_*` and `CORS_ORIGINS`).
 
 The frontend environment selector maps directly to these Worker-side names:
 
-- Sandbox/CAS: `ANET_API_LOGIN_ID_CAS`, `ANET__TRANSACTION_KEY_CAS`, `ANET__PUBLIC_CLIENT_KEY_CAS`
-- Production: `ANET__API_LOGIN_ID_PROD`, `ANET__TRANSACTION_KEY_PROD`, `ANET__PUBLIC_CLIENT_KEY_PROD`
+- Sandbox/CAS: `ANET_API_LOGIN_ID_CAS`, `ANET_TRANSACTION_KEY_CAS`, `ANET_PUBLIC_CLIENT_KEY_CAS`
+- Production: `ANET_API_LOGIN_ID_PROD`, `ANET_TRANSACTION_KEY_PROD`, `ANET_PUBLIC_CLIENT_KEY_PROD`
 
 Default customer profile IDs use the same suffix pattern:
 
-- Sandbox/CAS: `ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS`
-- Production: `ANET__DEFAULT_CUSTOMER_PROFILE_ID_PROD`
+- Sandbox/CAS: `ANET_DEFAULT_CUSTOMER_PROFILE_ID_CAS`
+- Production: `ANET_DEFAULT_CUSTOMER_PROFILE_ID_PROD`
 
 `GET /api/get-auth-config` returns `MISSING_CREDENTIALS` when the selected browser credential pair is absent. It no longer returns placeholder `demo` values, so a deployed app that shows missing credentials needs Worker secrets updated before Pages smoke testing.
 
 Supported names (preferred):
 
 - `ANET_API_LOGIN_ID_CAS`
-- `ANET__API_LOGIN_ID_PROD`
-- `ANET__PUBLIC_CLIENT_KEY_CAS`
-- `ANET__PUBLIC_CLIENT_KEY_PROD`
-- `ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS`
-- `ANET__DEFAULT_CUSTOMER_PROFILE_ID_PROD`
-- `ANET__SIGNATURE_KEY_CAS`
-- `ANET__SIGNATURE_KEY_PROD`
-- `ANET__TRANSACTION_KEY_CAS`
-- `ANET__TRANSACTION_KEY_PROD`
+- `ANET_API_LOGIN_ID_PROD`
+- `ANET_PUBLIC_CLIENT_KEY_CAS`
+- `ANET_PUBLIC_CLIENT_KEY_PROD`
+- `ANET_DEFAULT_CUSTOMER_PROFILE_ID_CAS`
+- `ANET_DEFAULT_CUSTOMER_PROFILE_ID_PROD`
+- `ANET_SIGNATURE_KEY_CAS`
+- `ANET_SIGNATURE_KEY_PROD`
+- `ANET_TRANSACTION_KEY_CAS`
+- `ANET_TRANSACTION_KEY_PROD`
 
 Legacy `AUTHORIZE_NET_*` names are retained only as temporary compatibility fallback in code paths. Configure the explicit `ANET_*` names above in the Worker runtime Variables and secrets section.
 
 Production:
 
 ```bash
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__API_LOGIN_ID_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__TRANSACTION_KEY_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__PUBLIC_CLIENT_KEY_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__DEFAULT_CUSTOMER_PROFILE_ID_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_API_LOGIN_ID_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_TRANSACTION_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_PUBLIC_CLIENT_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_DEFAULT_CUSTOMER_PROFILE_ID_PROD --env production
 ```
 
 Sandbox:
 
 ```bash
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_API_LOGIN_ID_CAS --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__TRANSACTION_KEY_CAS --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__PUBLIC_CLIENT_KEY_CAS --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_TRANSACTION_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_PUBLIC_CLIENT_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_DEFAULT_CUSTOMER_PROFILE_ID_CAS --env sandbox
+```
+
+Single shared Worker URL setup (recommended for current web app behavior):
+
+- If `VITE_API_BASE` points to one deployed Worker URL, that Worker must have both CAS and PROD credential sets.
+- Configure both sets on the same environment you deploy (typically `--env production`).
+
+```bash
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_API_LOGIN_ID_CAS --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_PUBLIC_CLIENT_KEY_CAS --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_TRANSACTION_KEY_CAS --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_SIGNATURE_KEY_CAS --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_DEFAULT_CUSTOMER_PROFILE_ID_CAS --env production
+
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_API_LOGIN_ID_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_PUBLIC_CLIENT_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_TRANSACTION_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_SIGNATURE_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_DEFAULT_CUSTOMER_PROFILE_ID_PROD --env production
 ```
 
 For local Worker development, create `apps/worker/.dev.vars` from the placeholder template:

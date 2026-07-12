@@ -1,20 +1,18 @@
 import { fail, ok } from '../utils/httpResponse.js';
 import { logWarn, logError } from '../utils/safeLogger.js';
-import { verifyWebhookSignature } from '../utils/webhookSignature.js';
-import { resolveAuthorizeNetCredentials } from '../utils/authorizeNetCredentials.js';
+import { verifyWebhookSignatureAnyKey } from '../utils/webhookSignature.js';
+import { resolveWebhookSignatureKeys } from '../utils/authorizeNetCredentials.js';
 
 const SELF_TEST_HEADER = 'x-webhook-self-test';
 const KV_EVENTS_KEY = 'webhook-events:recent';
 const KV_EVENTS_LIMIT = 100;
 
-function resolveWebhookSignatureKey(env) {
-  const creds = resolveAuthorizeNetCredentials(env || {}, {
-    environmentName: env?.AUTHORIZE_NET_ENVIRONMENT,
-    gatewayFlavor: 'general',
-  });
-
-  // Backward compatibility for older deployments that only set WEBHOOK_SIGNATURE_KEY.
-  return creds.signatureKey || env?.WEBHOOK_SIGNATURE_KEY;
+// This Worker URL is shared by both the Authorize.net sandbox and production
+// webhook dashboards (one deployed endpoint, one URL to register in both
+// places), so every configured signature key (CAS and PROD) is a valid match —
+// not just the one matching this deployment's own AUTHORIZE_NET_ENVIRONMENT.
+function resolveWebhookSignatureCandidates(env) {
+  return resolveWebhookSignatureKeys(env || {});
 }
 
 function truncatePayload(rawBody, maxLength = 8000) {
@@ -205,15 +203,15 @@ export function registerWebhookEventRoutes(app) {
     const env = c.env || {};
     const receivedAt = new Date().toISOString();
     const isSelfTest = c.req.header(SELF_TEST_HEADER) === '1';
-    const webhookSignatureKey = resolveWebhookSignatureKey(env);
+    const signatureCandidates = resolveWebhookSignatureCandidates(env);
 
     try {
       const rawBody = await c.req.text();
       const signatureHeader = c.req.header('x-anet-signature') || c.req.header('X-Anet-Signature');
-      const { present, valid, reason } = await verifyWebhookSignature(
+      const { present, valid, reason, matchedLabel } = await verifyWebhookSignatureAnyKey(
         signatureHeader,
         rawBody,
-        webhookSignatureKey
+        signatureCandidates
       );
 
       let notificationId = null;
@@ -234,7 +232,10 @@ export function registerWebhookEventRoutes(app) {
         signatureValid: valid,
         httpStatus: 200,
         rawPayload: rawBody,
-        errorMessage: valid ? null : reason,
+        // On success, note which credential set's key matched (CAS/PROD/LEGACY) —
+        // useful on the shared endpoint to see which environment sent it. On
+        // failure, this holds the verification failure reason instead.
+        errorMessage: valid ? (matchedLabel ? `MATCHED_${matchedLabel}` : null) : reason,
         receivedAt,
       });
 
@@ -242,7 +243,14 @@ export function registerWebhookEventRoutes(app) {
       // triggers retries. Always return 200 here regardless of signature outcome
       // so real delivery retries aren't triggered by a misconfigured signature key —
       // the signature result is still recorded above for the health/activity view.
-      return ok(c, { accepted: true, notificationId, eventType, signaturePresent: present, signatureValid: valid });
+      return ok(c, {
+        accepted: true,
+        notificationId,
+        eventType,
+        signaturePresent: present,
+        signatureValid: valid,
+        matchedCredentialSet: matchedLabel,
+      });
     } catch (err) {
       logError('webhook-events', 'Failed to process webhook delivery', { error: String(err) });
       await insertEvent(env, {
@@ -290,7 +298,11 @@ export function registerWebhookEventRoutes(app) {
   // that signature verification + persistence work end to end.
   app.post('/webhooks/self-test', async (c) => {
     const env = c.env || {};
-    const webhookSignatureKey = resolveWebhookSignatureKey(env);
+    const signatureCandidates = resolveWebhookSignatureCandidates(env);
+    // Sign with whichever key is available first (PROD, then CAS, then legacy) —
+    // the receiver now checks against all of them on this shared endpoint, so any
+    // one configured key is enough to prove signature verification round-trips.
+    const primaryCandidate = signatureCandidates[0] || null;
     try {
       const origin = new URL(c.req.url).origin;
       const targetUrl = `${origin}/api/webhooks/authorize-net`;
@@ -308,10 +320,10 @@ export function registerWebhookEventRoutes(app) {
         [SELF_TEST_HEADER]: '1',
       };
 
-      const signatureConfigured = Boolean(webhookSignatureKey);
+      const signatureConfigured = Boolean(primaryCandidate);
       if (signatureConfigured) {
         const { computeHmacSha512Hex } = await import('../utils/webhookSignature.js');
-        const digest = await computeHmacSha512Hex(webhookSignatureKey, rawBody);
+        const digest = await computeHmacSha512Hex(primaryCandidate.key, rawBody);
         headers['X-Anet-Signature'] = `sha512=${digest}`;
       }
 

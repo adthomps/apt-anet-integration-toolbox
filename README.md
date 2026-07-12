@@ -47,8 +47,7 @@ pnpm validate:apt
 
 - Repo: `apt-anet-integration-toolbox`
 - Pages project: `apt-anet-integration-toolbox`
-- Worker (production): `apt-anet-integration-toolbox-worker`
-- Worker (sandbox): `apt-anet-integration-toolbox-worker-sandbox`
+- Worker: `apt-anet-integration-toolbox-worker` (currently the only deployed Worker — serves both sandbox and production traffic; `apps/worker/wrangler.toml` also defines an `[env.sandbox]` block for a future separate deployment, not yet deployed)
 - Frontend API env: `VITE_API_BASE`
 - Worker API base path: `/api/*`
 - KV binding: `APT_ANET_INTEGRATION_KV`
@@ -99,26 +98,28 @@ pnpm --filter @apt-anet-integration/worker run pages:deploy
 
 ### Worker
 
-- Cloudflare Worker (production): `apt-anet-integration-toolbox-worker`
-- Cloudflare Worker (sandbox): `apt-anet-integration-toolbox-worker-sandbox`
+- Cloudflare Worker: `apt-anet-integration-toolbox-worker`
 - Worker path: `apps/worker`
 - Wrangler config path: `apps/worker/wrangler.toml`
 - Worker entrypoint: `apps/worker/src/index.ts`
 - Local dev command: `pnpm --filter @apt-anet-integration/worker dev`
 - Worker build command: `pnpm --filter @apt-anet-integration/worker build`
-- Worker deploy command (production): `pnpm --filter @apt-anet-integration/worker run deploy`
-- Worker deploy command (sandbox): `pnpm --filter @apt-anet-integration/worker run deploy:sandbox`
+- Worker deploy command: `pnpm --filter @apt-anet-integration/worker run deploy`
 - Worker Builds path field: `apps/worker`
 - Worker Builds build command: `pnpm build`
 - Worker Builds deploy command: `pnpm run deploy`
 - Worker Builds non-production deploy command: `npx wrangler versions upload`
 
-Production and sandbox are separate deployed Workers (distinct `name` per `[env.*]`
-block in `wrangler.toml`), each with its own `workers.dev` URL and its own resolved
-Authorize.net credential set. This matters for Authorize.net Webhooks specifically:
-register the sandbox Worker's URL in Authorize.net's sandbox dashboard and the
-production Worker's URL in the production dashboard — see
-`docs/worker-endpoints.md#authorizenet-webhooks-event-notification-service`.
+Only the production Worker is currently deployed with a public URL; it serves
+both sandbox and production traffic (`apps/worker/wrangler.toml` also defines an
+`[env.sandbox]` block for a future separate deployment, but it isn't deployed
+today — `deploy:sandbox` script and `--env sandbox` secrets exist for that
+future split). For Authorize.net Webhooks specifically, this means one shared
+URL gets registered in **both** Authorize.net's sandbox and production
+dashboards — the receiver checks incoming signatures against every configured
+key (`ANET__SIGNATURE_KEY_CAS` and `ANET__SIGNATURE_KEY_PROD`) rather than just
+one, so both keys need to be set on the production Worker (see Secrets below).
+See `docs/worker-endpoints.md#authorizenet-webhooks-event-notification-service`.
 
 ## Secrets
 
@@ -126,14 +127,19 @@ Set Authorize.net secrets with Wrangler. See `apps/worker/README-SECRETS.md` and
 
 ```bash
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_API_LOGIN_ID_CAS --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__PUBLIC_CLIENT_KEY_CAS --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__TRANSACTION_KEY_CAS --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__SIGNATURE_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_PUBLIC_CLIENT_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_TRANSACTION_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_SIGNATURE_KEY_CAS --env sandbox
 
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__API_LOGIN_ID_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__PUBLIC_CLIENT_KEY_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__TRANSACTION_KEY_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__SIGNATURE_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_API_LOGIN_ID_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_PUBLIC_CLIENT_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_TRANSACTION_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_SIGNATURE_KEY_PROD --env production
+
+# Webhooks share one deployed URL across both environments (see Worker section
+# above), so the production Worker also needs the CAS webhook signature key —
+# not just PROD — to verify deliveries from Authorize.net's sandbox dashboard:
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__SIGNATURE_KEY_CAS --env production
 ```
 
 When deploying from GitHub/Wrangler, avoid relying on manual dashboard plaintext variables for credentials.

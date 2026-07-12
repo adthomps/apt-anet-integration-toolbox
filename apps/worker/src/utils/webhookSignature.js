@@ -55,3 +55,30 @@ export async function verifyWebhookSignature(signatureHeader, rawBody, secret) {
   const valid = timingSafeEqual(provided, expectedHex);
   return { present: true, valid, reason: valid ? null : 'SIGNATURE_MISMATCH' };
 }
+
+// Tries a signature against multiple candidate keys, e.g. when a single shared
+// Worker endpoint receives webhook deliveries from both an Authorize.net sandbox
+// account and a production account, each signed with its own signature key.
+// Returns the result for the first key that validates, tagged with which key
+// (by label) matched, or the last failure result if none matched.
+export async function verifyWebhookSignatureAnyKey(signatureHeader, rawBody, candidates) {
+  const list = (candidates || []).filter((c) => c && c.key);
+
+  if (!signatureHeader) {
+    return { present: false, valid: false, reason: 'MISSING_SIGNATURE_HEADER', matchedLabel: null };
+  }
+  if (list.length === 0) {
+    return { present: true, valid: false, reason: 'MISSING_SIGNATURE_KEY', matchedLabel: null };
+  }
+
+  let lastResult = null;
+  for (const candidate of list) {
+    const result = await verifyWebhookSignature(signatureHeader, rawBody, candidate.key);
+    if (result.valid) {
+      return { ...result, matchedLabel: candidate.label };
+    }
+    lastResult = result;
+  }
+
+  return { ...(lastResult || { present: true, valid: false, reason: 'SIGNATURE_MISMATCH' }), matchedLabel: null };
+}
