@@ -199,11 +199,13 @@
             <div class="env-row">
                 <label for="sandboxSelect"><strong>Environment Selection:</strong></label>
                 <select id="sandboxSelect">
-                    <option value="sandbox-general">Sandbox - General</option>
-                    <option value="production-general">Production - General</option>
+                    <option value="sandbox-general">Sandbox - OCC Account</option>
+                    <option value="sandbox-vap">Sandbox - OCE Account</option>
+                    <option value="production-general">Production - OCC Account</option>
+                    <option value="production-vap">Production - OCE Account</option>
                 </select>
             </div>
-            <div class="hint">Pick the environment before submit. Login ID, gateway action, and fingerprint key update automatically.</div>
+            <div class="hint">Pick the environment/account before submit. Login ID, gateway action, and fingerprint key update automatically.</div>
 
             <div class="summary" aria-live="polite">
                 <h3>Pre-submit Summary</h3>
@@ -282,6 +284,12 @@
         const legacyMethod = 'dpm';
         let currentEnvironmentKey = environmentConfig.defaultSelection;
         let currentEnvironment = environmentConfig.getOption(currentEnvironmentKey);
+
+        function getLegacyLoginId(envSelection) {
+            return envSelection.gatewayFlavor === 'vap'
+                ? 'QOAA1OCE-79g61W58I6s'
+                : 'QOAA0OCC$aP94Nn8t528';
+        }
 
         function readFieldValue(fieldId) {
             const input = document.getElementById(fieldId);
@@ -385,6 +393,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            fields[0].value = getLegacyLoginId(currentEnvironment);
             renderFields();
             document.getElementById('sandboxSelect').value = currentEnvironmentKey;
             document.getElementById('transactTestForm').action = currentEnvironment.action;
@@ -393,7 +402,7 @@
             document.getElementById('sandboxSelect').addEventListener('change', function (e) {
                 currentEnvironmentKey = this.value;
                 currentEnvironment = environmentConfig.getOption(currentEnvironmentKey);
-                fields[0].value = "";
+                fields[0].value = getLegacyLoginId(currentEnvironment);
                 const selectedEnvironmentText = (this.options[this.selectedIndex]?.text || '').toLowerCase();
                 const environmentName = selectedEnvironmentText.includes('production') ? 'Production' : 'Sandbox';
                 fields[11].value = `${environmentName} Test - DPM`;

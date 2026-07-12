@@ -70,3 +70,9 @@ database_id = "917864e7-1635-4dfe-9631-be4a20bd698f"
 # wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env sandbox
 # wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env sandbox
 # wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env sandbox
+
+# Authorize.net Webhooks (event notification service) signature key.
+# From: Authorize.net dashboard > Account > API Credentials & Keys > Webhook Signature Key
+# Required for /api/webhooks/authorize-net to verify X-Anet-Signature.
+# wrangler secret put WEBHOOK_SIGNATURE_KEY --env production
+# wrangler secret put WEBHOOK_SIGNATURE_KEY --env sandbox

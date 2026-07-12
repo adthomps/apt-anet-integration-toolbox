@@ -5,6 +5,7 @@ import { accepthostedMethod, accepthostedApiExamples as accepthostedApiExamplesM
 import { acceptcustomerMethod, acceptcustomerApiExamples as acceptcustomerApiExamplesModule } from './methods/acceptcustomer';
 import { simMethod } from './methods/sim';
 import { dpmMethod } from './methods/dpm';
+import { oauthMethod } from './methods/oauth';
 import { simpleCheckoutMethod } from './methods/simpleCheckout';
 import { invoicingMethod } from './methods/invoicing';
 import { xmlJsonApiMethod } from './methods/xmlJsonApi';
@@ -27,6 +28,7 @@ export const methods = [
   { id: 'acceptcustomer', name: 'Accept Customer' },
   { id: 'sim', name: 'SIM' },
   { id: 'dpm', name: 'DPM' },
+  { id: 'oauth', name: 'OAuth' },
   { id: 'simpleCheckout', name: 'Simple Checkout' },
   { id: 'invoicing', name: 'Invoicing' },
   { id: 'xmlJsonApi', name: 'XML / JSON API' },
@@ -69,6 +71,8 @@ export async function loadMethodModule(name: string) {
         return { simMethod } as any;
       case 'dpm':
         return { dpmMethod } as any;
+      case 'oauth':
+        return { oauthMethod } as any;
       case 'simplecheckout':
       case 'simpleCheckout':
         return { simpleCheckoutMethod } as any;
@@ -221,6 +225,7 @@ export const methodData: Record<string, MethodData> = {
   acceptcustomer: acceptcustomerMethod,
   sim: simMethod,
   dpm: dpmMethod,
+  oauth: oauthMethod,
   simpleCheckout: simpleCheckoutMethod,
   invoicing: invoicingMethod,
   xmlJsonApi: xmlJsonApiMethod,

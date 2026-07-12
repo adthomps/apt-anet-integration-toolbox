@@ -148,6 +148,13 @@ const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
       href: '/dpm-sim/silent-post.html',
     },
   ],
+  oauth: [
+    {
+      title: 'OAuth 2.0 Demo',
+      description: 'Legacy-style OAuth walkthrough for authorization URL setup, callback handling, and server-side token exchange payloads.',
+      href: '/dpm-sim/oauth.html',
+    },
+  ],
 };
 
 const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [

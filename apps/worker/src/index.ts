@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import { registerAcceptWebhookRoutes } from './routes/acceptWebhook.js';
+import { registerWebhookEventRoutes } from './routes/webhookEvents.js';
 import { registerPaymentStatusRoutes } from './routes/paymentStatus.js';
 import { registerAcceptHostedRoutes } from './routes/acceptHosted.js';
 import { registerAcceptJSRoutes } from './routes/acceptJS.js';
@@ -21,6 +22,7 @@ type Bindings = {
   AUTHORIZE_NET_ENVIRONMENT?: string;
   AUTHORIZE_NET_API_LOGIN_ID?: string;
   AUTHORIZE_NET_CLIENT_KEY?: string;
+  WEBHOOK_SIGNATURE_KEY?: string;
 };
 
 const app = new Hono<{ Bindings: Bindings }>();
@@ -55,6 +57,7 @@ app.use(
 );
 
 registerAcceptWebhookRoutes(api);
+registerWebhookEventRoutes(api);
 registerPaymentStatusRoutes(api);
 registerAcceptHostedRoutes(api);
 registerAcceptJSRoutes(api);

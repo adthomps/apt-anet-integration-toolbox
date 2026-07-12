@@ -88,7 +88,7 @@ export const referenceFamilies: ReferenceFamily[] = [
     shortTitle: 'Worker Endpoints',
     description: 'Current Cloudflare Worker route inventory with callback, receipt, status, and OAuth endpoint guidance.',
     tags: ['Worker', 'Routes', 'Callbacks', 'Receipts', 'OAuth'],
-    relatedMethods: ['acceptjs', 'acceptui', 'accepthosted', 'acceptcustomer', 'sim', 'dpm', 'simplecheckout', 'invoicing'],
+    relatedMethods: ['acceptjs', 'acceptui', 'accepthosted', 'acceptcustomer', 'sim', 'dpm', 'simplecheckout', 'invoicing', 'oauth'],
     guides: [
       workerEndpointsOverview,
       workerEndpointsRoutes,
@@ -103,7 +103,7 @@ export const referenceFamilies: ReferenceFamily[] = [
     shortTitle: 'Auth',
     description: 'Server-side credential, OAuth, public client key, and debug redaction guidance.',
     tags: ['Transaction Key', 'OAuth', 'Client Key', 'Secrets'],
-    relatedMethods: ['acceptjs', 'acceptui', 'accepthosted', 'acceptcustomer', 'sim', 'dpm', 'invoicing'],
+    relatedMethods: ['acceptjs', 'acceptui', 'accepthosted', 'acceptcustomer', 'sim', 'dpm', 'invoicing', 'oauth'],
     guides: [authAuthentication, authImplementation, authExamples, authTroubleshooting],
   },
 ];
@@ -119,6 +119,7 @@ export const methodReferenceFamilyIds: Record<string, ReferenceFamilyId[]> = {
   acceptcustomer: ['soap-api', 'anet-api', 'auth'],
   sim: ['nvp-api', 'auth'],
   dpm: ['nvp-api', 'auth'],
+  oauth: ['rest-api', 'auth'],
   invoicing: ['anet-api', 'auth'],
 };
 

@@ -5,6 +5,7 @@ import { accepthostedContent } from './accepthosted';
 import { acceptcustomerContent } from './acceptcustomer';
 import simContent from './sim';
 import dpmContent from './dpm';
+import { oauthContent } from './oauth';
 import simpleCheckoutContent from './simplecheckout';
 import invoicingContent from './invoicing';
 import { xmlJsonApiContent } from './xmlJsonApi';
@@ -29,6 +30,7 @@ export const methodContent: Record<string, MethodContent> = {
   acceptcustomer: acceptcustomerContent,
   sim: simContent,
   dpm: dpmContent,
+  oauth: oauthContent,
   simpleCheckout: simpleCheckoutContent,
   invoicing: invoicingContent,
   xmlJsonApi: xmlJsonApiContent,
@@ -45,6 +47,7 @@ export { accepthostedContent } from './accepthosted';
 export { acceptcustomerContent } from './acceptcustomer';
 export { default as simContent } from './sim';
 export { default as dpmContent } from './dpm';
+export { oauthContent } from './oauth';
 export { default as simpleCheckoutContent } from './simplecheckout';
 export { default as invoicingContent } from './invoicing';
 export { xmlJsonApiContent } from './xmlJsonApi';

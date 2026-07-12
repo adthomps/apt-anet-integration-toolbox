@@ -64,10 +64,12 @@ Secrets and auth material:
 - `AUTHORIZE_NET_API_LOGIN_ID`
 - `AUTHORIZE_NET_TRANSACTION_KEY`
 - `AUTHORIZE_NET_CLIENT_KEY`
+- `WEBHOOK_SIGNATURE_KEY` (Authorize.net Webhooks event notification signature key)
 
 Operational endpoints:
 - health: `GET /health`
 - API root mount: `/api/*`
+- webhook health/activity: `GET /api/webhooks/health`, `GET /api/webhooks/events`, `POST /api/webhooks/self-test` (dashboard at `/reference/webhooks/health`)
 
 ## Local Standards
 

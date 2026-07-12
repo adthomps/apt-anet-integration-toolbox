@@ -2,6 +2,13 @@
 
 Reference-only example for deploying a standalone Authorize.net webhook receiver on Cloudflare Workers.
 
+> **This pattern is now also integrated into the main toolbox Worker** at
+> `POST /api/webhooks/authorize-net`, with a health/activity dashboard at
+> `/reference/webhooks/health` and a self-test endpoint (`POST /api/webhooks/self-test`) that
+> verifies the endpoint is deployed and reachable. See `apps/worker/src/routes/webhookEvents.js`
+> and `docs/worker-endpoints.md`. This standalone example remains as a minimal, dependency-free
+> illustration of the same signature-verification pattern outside the main Worker.
+
 ## Files
 
 - **worker.js** — Consolidated receiver for both sandbox and production environments

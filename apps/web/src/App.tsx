@@ -12,6 +12,7 @@ import AIExamplesPage from "./pages/AIExamplesPage";
 import DiagramsPage from "./pages/DiagramsPage";
 import FeatureMatrixPage from "./pages/FeatureMatrixPage";
 import ReferencePage from "./pages/ReferencePage";
+import WebhookHealthPage from "./pages/WebhookHealthPage";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 
@@ -41,6 +42,7 @@ const App = () => (
           <Route path="/feature-matrix" element={<FeatureMatrixPage />} />
           <Route path="/reference" element={<ReferencePage />} />
           <Route path="/reference/:familyId" element={<ReferencePage />} />
+          <Route path="/reference/webhooks/health" element={<WebhookHealthPage />} />
           <Route path="/payment-result" element={<PaymentResult />} />
           <Route path="/receipt/:methodId/:mode" element={<ReceiptMethodsPage />} />
           <Route path="/orders/:id" element={<OrderDetails />} />

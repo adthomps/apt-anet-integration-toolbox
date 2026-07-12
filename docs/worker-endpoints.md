@@ -44,8 +44,27 @@ All application routes are exposed under `/api/*` unless noted.
 | GET | `/api/payment-status` | Resolves payment status by referenceId/transId (D1 with KV fallback). |
 | POST | `/api/save-gateway-response` | Persists gateway callback payload and derived status metadata. |
 | GET | `/api/transaction-details` | Direct transaction details lookup using transaction ID. |
-| POST | `/api/accept-webhook` | Accept webhook ingestion and status correlation. |
+| POST | `/api/accept-webhook` | Accept webhook ingestion and status correlation (SIM/DPM/Accept Hosted style callbacks). |
 | POST | `/api/silent-post` | Silent Post ingestion with normalization and D1/KV persistence attempts. |
+
+## Authorize.net Webhooks (Event Notification Service)
+
+Independent of any single integration method — any UI or API action that triggers a subscribed
+Authorize.net event type can deliver here. Backed by the `webhook_events` D1 table (KV fallback).
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/webhooks/authorize-net` | Real Authorize.net webhook delivery target. Verifies `X-Anet-Signature` (HMAC-SHA512) against the `WEBHOOK_SIGNATURE_KEY` secret, logs every delivery (valid or not), and always returns HTTP 200 per Authorize.net's retry contract. |
+| GET | `/api/webhooks/events` | Recent activity feed (`?limit=` up to 100, `?source=live\|self_test`). |
+| GET | `/api/webhooks/health` | Summary status: last event time, 24h event/signature-failure counts, and the most recent self-test result. |
+| POST | `/api/webhooks/self-test` | Builds a synthetic signed event and posts it to this Worker's own public `/api/webhooks/authorize-net` URL, proving the endpoint is deployed and reachable over HTTPS end to end. Result is logged with `source = self_test` so it never pollutes live delivery stats. |
+
+Requires the `WEBHOOK_SIGNATURE_KEY` secret (from Authorize.net dashboard: Account > API
+Credentials & Keys > Webhook Signature Key) — see `apps/worker/wrangler.toml` for the
+`wrangler secret put` commands. Without it, signature verification always fails and self-tests
+report `signatureConfigured: false`, but reachability can still be checked.
+
+A dashboard view for this data is available in the web app at `/reference/webhooks/health`.
 
 ## External Receipt and Return Flow Workers
 
