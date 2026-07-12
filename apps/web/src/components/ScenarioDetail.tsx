@@ -70,20 +70,6 @@ export const ScenarioDetail: React.FC<ScenarioDetailProps> = ({ scenario, cards,
                 </div>
               </div>
             )}
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <div className="text-sm font-semibold text-foreground">{scenario.title}</div>
-          {scenario.description ? (
-            <div className="mt-1 text-sm text-muted-foreground">{scenario.description}</div>
-          ) : null}
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-foreground">
-            {scenario.rail.toUpperCase()}
-          </span>
-          <CopyButton value={copyAllText} label="Copy all" />
-        </div>
-      </div>
 
       {/* Recommended instrument */}
       <div className="mt-4 rounded-lg bg-muted p-3">
