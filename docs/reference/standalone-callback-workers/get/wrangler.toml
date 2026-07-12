@@ -1,0 +1,13 @@
+# wrangler.toml for receipt GET worker
+#
+# Receives the GET method callback from Authorize.net after a SIM/DPM transaction
+# and returns a receipt HTML page directly to the customer's browser.
+# Docs: https://developer.authorize.net/api/reference/features/postback.html
+#
+# Usage:
+#   wrangler deploy
+#   wrangler dev  (local development)
+
+name = "anetreceiptpageget"
+main = "worker.js"
+compatibility_date = "2024-12-16"

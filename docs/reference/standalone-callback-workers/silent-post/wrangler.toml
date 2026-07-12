@@ -1,0 +1,14 @@
+# wrangler.toml for silent post receiver
+#
+# Receives server-to-server transaction notifications from Authorize.net
+# after payment processing. No browser interaction — must return HTTP 200.
+# Docs: https://developer.authorize.net/api/reference/features/silentpost.html
+#
+# Usage:
+#   cp .dev.vars.example .dev.vars  (fill in credentials)
+#   wrangler dev
+#   wrangler deploy
+
+name = "anetsilentpost"
+main = "worker.js"
+compatibility_date = "2024-12-16"

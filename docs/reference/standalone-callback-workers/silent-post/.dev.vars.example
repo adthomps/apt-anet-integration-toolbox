@@ -1,0 +1,17 @@
+# .dev.vars.example
+#
+# Copy to .dev.vars (do NOT commit .dev.vars to git — add to .gitignore)
+#
+# These variables are used by worker.js during local development (wrangler dev).
+# Obtain values from your Authorize.net merchant dashboard:
+#   Dashboard > Account > API Credentials & Keys
+
+# Your Authorize.net MD5 Hash secret (set in merchant dashboard under Settings > MD5-Hash)
+# Used to verify the x_MD5_Hash field on incoming silent post requests.
+# NOTE: MD5 hash is a legacy verification method. For new integrations, prefer
+# x_SHA2_Hash (HMAC-SHA512) which can be verified with crypto.subtle in Workers.
+MD5_HASH_SECRET=your_md5_hash_secret_here
+
+# Your Authorize.net API Login ID
+# Used as part of the MD5 hash verification: MD5(md5HashSecret + apiLoginId + transId + amount)
+API_LOGIN_ID=your_api_login_id_here

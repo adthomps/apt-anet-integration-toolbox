@@ -1,0 +1,14 @@
+# wrangler.toml for receipt POST worker
+#
+# Receives the POST method callback from Authorize.net after a SIM/DPM transaction
+# and returns a receipt HTML page directly to the customer's browser.
+# Docs: https://developer.authorize.net/api/reference/features/postback.html
+#
+# Usage:
+#   wrangler deploy                         (deploy worker.js — standard receipt)
+#   wrangler deploy --var MAIN:worker-merchant-fields.js  (deploy diagnostic variant)
+#   wrangler dev                            (local development)
+
+name = "anetreceiptpagepost"
+main = "worker.js"
+compatibility_date = "2024-12-16"

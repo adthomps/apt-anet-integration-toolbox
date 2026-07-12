@@ -1,0 +1,11 @@
+# .dev.vars.example
+#
+# Copy to .dev.vars (do NOT commit .dev.vars to git — add to .gitignore)
+#
+# These environment variables are used by worker.js during local development.
+# Obtain the webhook signature key from your Authorize.net merchant dashboard:
+#   Dashboard > Account > API Credentials & Keys > Webhook Signature Key
+
+# Your Authorize.net webhook signature key (from merchant dashboard)
+# Used to verify X-Anet-Signature header on incoming webhook requests
+WEBHOOK_SIGNATURE_KEY=your_webhook_signature_key_here

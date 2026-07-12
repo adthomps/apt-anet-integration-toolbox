@@ -1,0 +1,13 @@
+# wrangler.toml for relay response worker
+#
+# Receives the relay response POST from Authorize.net after a SIM/DPM transaction
+# and returns a receipt HTML page directly to the customer's browser.
+# Docs: https://developer.authorize.net/api/reference/features/relayresponse.html
+#
+# Usage:
+#   wrangler deploy
+#   wrangler dev  (local development)
+
+name = "anetreplayresponse"
+main = "worker.js"
+compatibility_date = "2024-12-16"

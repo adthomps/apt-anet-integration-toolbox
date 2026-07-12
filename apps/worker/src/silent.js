@@ -26,6 +26,8 @@ async function persistSilentPost(env, payload, normalized) {
 
   if (env.APT_ANET_INTEGRATION_D1) {
     try {
+      let recordWasUpdated = false;
+
       if (referenceId) {
         const updateByReference = `UPDATE pending_payments SET status = ?, gateway_response = ?, gateway_transaction_id = COALESCE(?, gateway_transaction_id), gateway_response_code = COALESCE(?, gateway_response_code), gateway_auth_code = COALESCE(?, gateway_auth_code), gateway_account_number = COALESCE(?, gateway_account_number), gateway_account_type = COALESCE(?, gateway_account_type), updated_at = ? WHERE reference_id = ?`;
         const result = await env.APT_ANET_INTEGRATION_D1
@@ -46,12 +48,12 @@ async function persistSilentPost(env, payload, normalized) {
           ? result.meta.changes
           : null;
         if (changedRows === null || changedRows > 0) {
+          recordWasUpdated = true;
           return;
         }
-        logWarn('silent-post', 'D1 update found no matching reference id; falling back to KV', { referenceId });
       }
 
-      if (transId) {
+      if (transId && !recordWasUpdated) {
         const updateByTransId = `UPDATE pending_payments SET status = ?, gateway_response = ?, gateway_response_code = COALESCE(?, gateway_response_code), gateway_auth_code = COALESCE(?, gateway_auth_code), gateway_account_number = COALESCE(?, gateway_account_number), gateway_account_type = COALESCE(?, gateway_account_type), updated_at = ? WHERE gateway_transaction_id = ?`;
         const result = await env.APT_ANET_INTEGRATION_D1
           .prepare(updateByTransId)
@@ -70,12 +72,42 @@ async function persistSilentPost(env, payload, normalized) {
           ? result.meta.changes
           : null;
         if (changedRows === null || changedRows > 0) {
-          return;
+          recordWasUpdated = true;
         }
-        logWarn('silent-post', 'D1 update found no matching transaction id; falling back to KV when possible', { transId });
+      }
+
+      // INSERT new record if no existing record was updated and we have a transId
+      if (!recordWasUpdated && transId) {
+        try {
+          // Generate a reference_id for orphan transactions (silent post without invoice number)
+          const generatedRefId = referenceId || `orphan_${transId}`;
+          const insertSql = `INSERT INTO pending_payments (reference_id, gateway_transaction_id, status, gateway_response, gateway_response_code, gateway_auth_code, gateway_account_number, gateway_account_type, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+          await env.APT_ANET_INTEGRATION_D1
+            .prepare(insertSql)
+            .bind(
+              generatedRefId,
+              transId,
+              status,
+              JSON.stringify(payload),
+              responseCode,
+              authCode,
+              accountNumber,
+              accountType,
+              new Date().toISOString(),
+              new Date().toISOString()
+            )
+            .run();
+          recordWasUpdated = true;
+        } catch (insertErr) {
+          logWarn('silent-post', 'D1 insert failed (may already exist by transId)', { error: String(insertErr), referenceId, transId });
+        }
+      }
+
+      if (!recordWasUpdated && referenceId) {
+        logWarn('silent-post', 'Silent post not persisted to D1; falling back to KV', { referenceId, transId });
       }
     } catch (dbErr) {
-      logWarn('silent-post', 'D1 update failed', { error: String(dbErr), referenceId, transId });
+      logWarn('silent-post', 'D1 operation failed', { error: String(dbErr), referenceId, transId });
     }
   }
 

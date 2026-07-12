@@ -1,0 +1,37 @@
+# wrangler.toml for webhook receiver
+#
+# Receives asynchronous webhook events from Authorize.net and stores them in KV.
+# Supports both sandbox and production via environment-specific KV namespace bindings.
+# KV Namespaces: anetwebhooksprod (production), anetwebhookssandbox (sandbox)
+# Docs: https://developer.authorize.net/api/reference/webhooks/
+#
+# Usage:
+#   cp .dev.vars.example .dev.vars  (fill in WEBHOOK_SIGNATURE_KEY)
+#   wrangler deploy --env sandbox
+#   wrangler deploy --env production
+#   wrangler dev --env sandbox      (local development)
+
+name = "anetwebhooksprod"
+main = "worker.js"
+compatibility_date = "2024-12-16"
+
+[env.sandbox]
+name = "anetwebhookssandbox"
+vars = { ENVIRONMENT = "sandbox" }
+
+[[env.sandbox.kv_namespaces]]
+binding = "WEBHOOK_KV"
+id = "6ce4b5d5c29e4bb98586137020008229"
+
+[env.production]
+name = "anetwebhooksprod"
+vars = { ENVIRONMENT = "production" }
+
+[[env.production.kv_namespaces]]
+binding = "WEBHOOK_KV"
+id = "a85d48726c7646898b48abd7af7e8c0a"
+
+# Optional routes (if using this worker on a specific subdomain/path)
+# [[routes]]
+# pattern = "webhooks.example.com/*"
+# zone_id = "YOUR_ZONE_ID"
