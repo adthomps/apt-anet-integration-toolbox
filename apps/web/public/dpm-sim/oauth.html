@@ -164,7 +164,7 @@
                     </div>
                     <div class="form-group">
                         <label for="clientId">Client ID</label>
-                        <input id="clientId" type="text" value="replace-with-client-id" />
+                        <input id="clientId" type="text" value="-DFnckuNsv" />
                     </div>
                     <div class="form-group">
                         <label for="clientSecret">Client Secret (server-only)</label>
@@ -178,15 +178,15 @@
                 <div>
                     <div class="form-group">
                         <label for="scope">Scope</label>
-                        <input id="scope" type="text" value="read write" />
+                        <input id="scope" type="text" value="read,write" />
                     </div>
                     <div class="form-group">
                         <label for="state">State (CSRF nonce)</label>
-                        <input id="state" type="text" value="apt-demo-state-001" />
+                        <input id="state" type="text" value="someValue" />
                     </div>
                     <div class="form-group">
                         <label for="sub">Sub (optional merchant filter)</label>
-                        <input id="sub" type="text" value="" placeholder="optional" />
+                        <input id="sub" type="text" value="oauth" placeholder="optional" />
                     </div>
                     <div class="form-group">
                         <label for="authCode">Authorization Code (paste from callback)</label>
@@ -245,12 +245,11 @@
 
         function buildAuthorizeUrl(values) {
             var params = new URLSearchParams();
-            params.set('response_type', 'code');
+            params.set('sub', values.sub || 'oauth');
             params.set('client_id', values.clientId);
-            params.set('redirect_uri', values.redirectUri);
+            params.set('state', values.state || 'someValue');
             params.set('scope', values.scope || 'read');
-            params.set('state', values.state || 'apt-demo-state');
-            if (values.sub) params.set('sub', values.sub);
+            params.set('redirect_uri', values.redirectUri);
             return getOAuthBase(values.environment) + '?' + params.toString();
         }
 
