@@ -13,6 +13,8 @@ import DiagramsPage from "./pages/DiagramsPage";
 import FeatureMatrixPage from "./pages/FeatureMatrixPage";
 import ReferencePage from "./pages/ReferencePage";
 import WebhookHealthPage from "./pages/WebhookHealthPage";
+import ReturnPolicyPage from "./pages/ReturnPolicyPage";
+import CancelPolicyPage from "./pages/CancelPolicyPage";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 
@@ -43,6 +45,8 @@ const App = () => (
           <Route path="/reference" element={<ReferencePage />} />
           <Route path="/reference/:familyId" element={<ReferencePage />} />
           <Route path="/reference/webhooks/health" element={<WebhookHealthPage />} />
+          <Route path="/policies/return-policy" element={<ReturnPolicyPage />} />
+          <Route path="/policies/cancel-policy" element={<CancelPolicyPage />} />
           <Route path="/payment-result" element={<PaymentResult />} />
           <Route path="/receipt/:methodId/:mode" element={<ReceiptMethodsPage />} />
           <Route path="/orders/:id" element={<OrderDetails />} />

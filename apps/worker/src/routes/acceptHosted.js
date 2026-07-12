@@ -206,6 +206,7 @@ export function registerAcceptHostedRoutes(app) {
         cardCodeRequired: !!payOpts.cardCodeRequired,
         showCreditCard: payOpts.showCreditCard !== false,
         showBankAccount: payOpts.showBankAccount !== false,
+        customerProfileId: !!payOpts.customerProfileId,
       }) });
 
       const billOpts = hostedConfig && hostedConfig.billingAddressOptions ? hostedConfig.billingAddressOptions : {};
@@ -214,8 +215,14 @@ export function registerAcceptHostedRoutes(app) {
         required: !!billOpts.required,
       }) });
 
-      // Customer options: if we attached a profile, allow adding payment profile flag
-      settings.push({ settingName: 'hostedPaymentCustomerOptions', settingValue: JSON.stringify({ showEmail: false, requiredEmail: false, addPaymentProfile: !!customerProfileId }) });
+      // Customer options — showEmail/requiredEmail default false, addPaymentProfile defaults true per
+      // Authorize.net docs. hostedConfig.customerOptions can override any of the three explicitly.
+      const custOpts = hostedConfig && hostedConfig.customerOptions ? hostedConfig.customerOptions : {};
+      settings.push({ settingName: 'hostedPaymentCustomerOptions', settingValue: JSON.stringify({
+        showEmail: !!custOpts.showEmail,
+        requiredEmail: !!custOpts.requiredEmail,
+        addPaymentProfile: custOpts.addPaymentProfile !== false,
+      }) });
 
       // Style options: accent color
       if (hostedConfig.headingBgColor && typeof hostedConfig.headingBgColor === 'string' && hostedConfig.headingBgColor.trim().length > 0) {

@@ -14,6 +14,11 @@ const navigationLinks: FooterLink[] = [
   { label: "AcceptUI Demo", to: "/demo/acceptui" },
 ];
 
+const policyLinks: FooterLink[] = [
+  { label: "Return Policy", to: "/policies/return-policy" },
+  { label: "Cancellation Policy", to: "/policies/cancel-policy" },
+];
+
 const methodRoutePrefixes = new Set(["overview", "guides", "api", "ai", "diagrams", "demo"]);
 
 const getFooterMethodId = (pathname: string) => {
@@ -43,7 +48,7 @@ const SiteFooter = () => {
   return (
     <footer className="mt-10 border-t border-zinc-800 bg-zinc-950 text-zinc-100">
       <div className="mx-auto w-full max-w-6xl px-6 py-10">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4">
           <section className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">
               Applied Practical Thinking
@@ -75,6 +80,19 @@ const SiteFooter = () => {
             <h3 className="text-sm font-semibold text-zinc-200">Resources</h3>
             <ul className="space-y-2">
               {resourceLinks.map((link) => (
+                <li key={link.to}>
+                  <Link className={linkClassName} to={link.to}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Footer policies" className="space-y-3">
+            <h3 className="text-sm font-semibold text-zinc-200">Policies</h3>
+            <ul className="space-y-2">
+              {policyLinks.map((link) => (
                 <li key={link.to}>
                   <Link className={linkClassName} to={link.to}>
                     {link.label}

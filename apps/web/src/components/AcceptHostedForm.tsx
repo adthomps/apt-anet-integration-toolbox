@@ -16,7 +16,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { useFlavor, type GatewaySelection } from '@/hooks/use-flavor';
-import { ArrowLeft, ShieldCheck, CreditCard, User, MapPin, ExternalLink, UserCheck, ChevronDown, Code, Globe, Monitor, X, BookOpen, Sparkles, GitBranch, FileText } from "lucide-react";
+import { ArrowLeft, ShieldCheck, CreditCard, User, MapPin, ExternalLink, UserCheck, ChevronDown, Code, Globe, Monitor, X, BookOpen, Sparkles, GitBranch, FileText, Palette, Mail, Receipt, Lock, Settings2 } from "lucide-react";
 import { postJSON } from "@/lib/api";
 import { getIframeCommunicatorUrl } from "@/lib/utils";
 import { z } from "zod";
@@ -118,6 +118,43 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
   // Debug mode toggle
   const [debugMode, setDebugMode] = useState(false);
 
+  // Hosted Payment Page customization — demonstrates every hostedPaymentSettings
+  // option Authorize.net's getHostedPaymentPageRequest supports.
+  const [showHostedSettings, setShowHostedSettings] = useState(false);
+  const [hostedSettings, setHostedSettings] = useState({
+    // hostedPaymentButtonOptions
+    buttonText: 'Complete Payment',
+    // hostedPaymentStyleOptions
+    bgColor: '',
+    // hostedPaymentReturnOptions (urlText/cancelUrlText only — url/cancelUrl come from returnUrl/cancelUrl)
+    continueButtonText: 'Continue',
+    cancelButtonText: 'Cancel',
+    // hostedPaymentPaymentOptions
+    cardCodeRequired: false,
+    showCreditCard: true,
+    showBankAccount: true,
+    useCustomerProfileId: false,
+    // hostedPaymentSecurityOptions
+    captcha: false,
+    // hostedPaymentShippingAddressOptions
+    showShippingAddress: false,
+    requireShippingAddress: false,
+    // hostedPaymentBillingAddressOptions
+    showBillingAddress: true,
+    requireBillingAddress: false,
+    // hostedPaymentCustomerOptions
+    showEmail: false,
+    requireEmail: false,
+    addPaymentProfile: true,
+    // hostedPaymentOrderOptions (redirect/receipt mode only)
+    showMerchantNameOnReceipt: true,
+    merchantName: 'Applied Practical Thinking',
+  });
+
+  const updateHostedSetting = <K extends keyof typeof hostedSettings>(key: K, value: (typeof hostedSettings)[K]) => {
+    setHostedSettings((prev) => ({ ...prev, [key]: value }));
+  };
+
   const validateForm = (): boolean => {
     try {
       if (isReturningCustomer) {
@@ -172,10 +209,44 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
       // For new customers, send all customer info
       const basePayload = {
         returnUrl: `${window.location.origin}/payment-result`,
-        cancelUrl: window.location.origin,
+        cancelUrl: `${window.location.origin}/policies/cancel-policy`,
         debug: debugMode,
         displayMode,
         iframeCommunicatorUrl: displayMode !== 'redirect' ? getIframeCommunicatorUrl() : undefined,
+        hostedConfig: {
+          buttonText: hostedSettings.buttonText,
+          headingBgColor: hostedSettings.bgColor || undefined,
+          returnOptions: {
+            urlText: hostedSettings.continueButtonText,
+            cancelUrlText: hostedSettings.cancelButtonText,
+          },
+          paymentOptions: {
+            cardCodeRequired: hostedSettings.cardCodeRequired,
+            showCreditCard: hostedSettings.showCreditCard,
+            showBankAccount: hostedSettings.showBankAccount,
+            customerProfileId: hostedSettings.useCustomerProfileId,
+          },
+          securityOptions: {
+            captcha: hostedSettings.captcha,
+          },
+          shippingAddressOptions: {
+            show: hostedSettings.showShippingAddress,
+            required: hostedSettings.requireShippingAddress,
+          },
+          billingAddressOptions: {
+            show: hostedSettings.showBillingAddress,
+            required: hostedSettings.requireBillingAddress,
+          },
+          customerOptions: {
+            showEmail: hostedSettings.showEmail,
+            requiredEmail: hostedSettings.requireEmail,
+            addPaymentProfile: hostedSettings.addPaymentProfile,
+          },
+          orderOptions: {
+            show: hostedSettings.showMerchantNameOnReceipt,
+            merchantName: hostedSettings.merchantName || undefined,
+          },
+        },
       };
 
       const requestPayload = isReturningCustomer ? {
@@ -520,6 +591,285 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
               </Alert>
             )}
           </CardContent>
+        </Card>
+
+        {/* Hosted Payment Page Customization — every hostedPaymentSettings option */}
+        <Card className="border-primary/20 bg-gradient-card shadow-card">
+          <Collapsible open={showHostedSettings} onOpenChange={setShowHostedSettings}>
+            <CollapsibleTrigger asChild>
+              <CardHeader className="cursor-pointer hover:bg-primary/5 transition-colors">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-sm flex items-center gap-2">
+                    <Settings2 className="h-4 w-4 text-primary" />
+                    Hosted Payment Page Customization
+                  </CardTitle>
+                  <ChevronDown className={`h-5 w-5 transition-transform ${showHostedSettings ? "rotate-180" : ""}`} />
+                </div>
+                <CardDescription>
+                  Every hostedPaymentSettings option Authorize.net's getHostedPaymentPageRequest supports —
+                  adjust and inspect the resulting request in the Debug Information panel below.
+                </CardDescription>
+              </CardHeader>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <CardContent className="space-y-6">
+                {/* hostedPaymentButtonOptions + hostedPaymentStyleOptions */}
+                <div className="space-y-3">
+                  <h4 className="font-medium flex items-center gap-2">
+                    <Palette className="h-4 w-4 text-primary" />
+                    Button &amp; Style
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="hp-button-text">Button Text (hostedPaymentButtonOptions.text)</Label>
+                      <Input
+                        id="hp-button-text"
+                        value={hostedSettings.buttonText}
+                        onChange={(e) => updateHostedSetting('buttonText', e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="hp-bg-color">Accent Color (hostedPaymentStyleOptions.bgColor)</Label>
+                      <Input
+                        id="hp-bg-color"
+                        placeholder="#3F8FCD (default)"
+                        value={hostedSettings.bgColor}
+                        onChange={(e) => updateHostedSetting('bgColor', e.target.value)}
+                        className="mono"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* hostedPaymentReturnOptions button labels */}
+                <div className="space-y-3">
+                  <h4 className="font-medium flex items-center gap-2">
+                    <ExternalLink className="h-4 w-4 text-primary" />
+                    Return &amp; Cancel Buttons (hostedPaymentReturnOptions)
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="hp-continue-text">Continue Button Text (urlText)</Label>
+                      <Input
+                        id="hp-continue-text"
+                        value={hostedSettings.continueButtonText}
+                        onChange={(e) => updateHostedSetting('continueButtonText', e.target.value)}
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="hp-cancel-text">Cancel Button Text (cancelUrlText)</Label>
+                      <Input
+                        id="hp-cancel-text"
+                        value={hostedSettings.cancelButtonText}
+                        onChange={(e) => updateHostedSetting('cancelButtonText', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    The destination URLs themselves (<code>url</code> / <code>cancelUrl</code>) are set automatically
+                    to <code>/payment-result</code> and the{' '}
+                    <a href="/policies/cancel-policy" className="text-primary underline underline-offset-2">Cancel Policy</a> page.
+                  </p>
+                </div>
+
+                <Separator />
+
+                {/* hostedPaymentPaymentOptions */}
+                <div className="space-y-3">
+                  <h4 className="font-medium flex items-center gap-2">
+                    <CreditCard className="h-4 w-4 text-primary" />
+                    Payment Options (hostedPaymentPaymentOptions)
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        id="hp-show-cc"
+                        checked={hostedSettings.showCreditCard}
+                        onCheckedChange={(v) => updateHostedSetting('showCreditCard', v)}
+                      />
+                      <Label htmlFor="hp-show-cc">Show Credit Card</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        id="hp-show-bank"
+                        checked={hostedSettings.showBankAccount}
+                        onCheckedChange={(v) => updateHostedSetting('showBankAccount', v)}
+                      />
+                      <Label htmlFor="hp-show-bank">Show Bank Account (eCheck.Net)</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        id="hp-card-code-required"
+                        checked={hostedSettings.cardCodeRequired}
+                        onCheckedChange={(v) => updateHostedSetting('cardCodeRequired', v)}
+                      />
+                      <Label htmlFor="hp-card-code-required">Require Card Code (CVV)</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        id="hp-customer-profile-id"
+                        checked={hostedSettings.useCustomerProfileId}
+                        onCheckedChange={(v) => updateHostedSetting('useCustomerProfileId', v)}
+                      />
+                      <Label htmlFor="hp-customer-profile-id">customerProfileId</Label>
+                    </div>
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* hostedPaymentBillingAddressOptions + hostedPaymentShippingAddressOptions */}
+                <div className="space-y-3">
+                  <h4 className="font-medium flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-primary" />
+                    Address Options
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2 rounded-lg border p-3">
+                      <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                        Billing (hostedPaymentBillingAddressOptions)
+                      </p>
+                      <div className="flex items-center space-x-2">
+                        <Switch
+                          id="hp-show-billing"
+                          checked={hostedSettings.showBillingAddress}
+                          onCheckedChange={(v) => updateHostedSetting('showBillingAddress', v)}
+                        />
+                        <Label htmlFor="hp-show-billing">Show</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Switch
+                          id="hp-require-billing"
+                          checked={hostedSettings.requireBillingAddress}
+                          onCheckedChange={(v) => updateHostedSetting('requireBillingAddress', v)}
+                        />
+                        <Label htmlFor="hp-require-billing">Required</Label>
+                      </div>
+                    </div>
+                    <div className="space-y-2 rounded-lg border p-3">
+                      <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                        Shipping (hostedPaymentShippingAddressOptions)
+                      </p>
+                      <div className="flex items-center space-x-2">
+                        <Switch
+                          id="hp-show-shipping"
+                          checked={hostedSettings.showShippingAddress}
+                          onCheckedChange={(v) => updateHostedSetting('showShippingAddress', v)}
+                        />
+                        <Label htmlFor="hp-show-shipping">Show</Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Switch
+                          id="hp-require-shipping"
+                          checked={hostedSettings.requireShippingAddress}
+                          onCheckedChange={(v) => updateHostedSetting('requireShippingAddress', v)}
+                        />
+                        <Label htmlFor="hp-require-shipping">Required</Label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* hostedPaymentCustomerOptions */}
+                <div className="space-y-3">
+                  <h4 className="font-medium flex items-center gap-2">
+                    <Mail className="h-4 w-4 text-primary" />
+                    Customer Options (hostedPaymentCustomerOptions)
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        id="hp-show-email"
+                        checked={hostedSettings.showEmail}
+                        onCheckedChange={(v) => updateHostedSetting('showEmail', v)}
+                      />
+                      <Label htmlFor="hp-show-email">Show Email</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        id="hp-require-email"
+                        checked={hostedSettings.requireEmail}
+                        onCheckedChange={(v) => updateHostedSetting('requireEmail', v)}
+                      />
+                      <Label htmlFor="hp-require-email">Require Email</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        id="hp-add-payment-profile"
+                        checked={hostedSettings.addPaymentProfile}
+                        onCheckedChange={(v) => updateHostedSetting('addPaymentProfile', v)}
+                      />
+                      <Label htmlFor="hp-add-payment-profile">Allow Add Payment Profile</Label>
+                    </div>
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* hostedPaymentSecurityOptions */}
+                <div className="space-y-3">
+                  <h4 className="font-medium flex items-center gap-2">
+                    <Lock className="h-4 w-4 text-primary" />
+                    Security (hostedPaymentSecurityOptions)
+                  </h4>
+                  <div className="flex items-center space-x-2">
+                    <Switch
+                      id="hp-captcha"
+                      checked={hostedSettings.captcha}
+                      onCheckedChange={(v) => updateHostedSetting('captcha', v)}
+                    />
+                    <Label htmlFor="hp-captcha">Enable CAPTCHA</Label>
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* hostedPaymentOrderOptions */}
+                <div className="space-y-3">
+                  <h4 className="font-medium flex items-center gap-2">
+                    <Receipt className="h-4 w-4 text-primary" />
+                    Receipt Page (hostedPaymentOrderOptions)
+                  </h4>
+                  <p className="text-xs text-muted-foreground">
+                    Only applies in Full Page Redirect mode, where Authorize.net shows its own receipt page after payment.
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        id="hp-show-merchant-name"
+                        checked={hostedSettings.showMerchantNameOnReceipt}
+                        onCheckedChange={(v) => updateHostedSetting('showMerchantNameOnReceipt', v)}
+                        disabled={displayMode !== 'redirect'}
+                      />
+                      <Label htmlFor="hp-show-merchant-name">Show Merchant Name</Label>
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="hp-merchant-name">Merchant Name</Label>
+                      <Input
+                        id="hp-merchant-name"
+                        value={hostedSettings.merchantName}
+                        onChange={(e) => updateHostedSetting('merchantName', e.target.value)}
+                        disabled={displayMode !== 'redirect' || !hostedSettings.showMerchantNameOnReceipt}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <Alert className="bg-primary/10 dark:bg-primary/10 border-primary/20 dark:border-primary/30">
+                  <Settings2 className="h-4 w-4 text-primary" />
+                  <AlertDescription className="text-xs">
+                    <strong>hostedPaymentIFrameCommunicatorUrl</strong> is set automatically to{' '}
+                    <code>/iFrameCommunicator.html</code> whenever Lightbox or Embedded iFrame mode is selected above —
+                    it isn't configurable here since it must match the display mode.
+                  </AlertDescription>
+                </Alert>
+              </CardContent>
+            </CollapsibleContent>
+          </Collapsible>
         </Card>
 
         {/* Debug Panel */}

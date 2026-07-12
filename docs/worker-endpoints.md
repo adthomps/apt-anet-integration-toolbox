@@ -30,7 +30,7 @@ All application routes are exposed under `/api/*` unless noted.
 | --- | --- | --- |
 | POST | `/api/acceptjs` | Accept.js demo token/payment helper route. |
 | POST | `/api/acceptui` | Accept UI demo helper route. |
-| POST | `/api/accept-hosted-token` | Creates Accept Hosted token. |
+| POST | `/api/accept-hosted-token` | Creates Accept Hosted token. Accepts an optional `hostedConfig` object covering every `hostedPaymentSettings` option (button text, style/accent color, payment/security/address/customer/order options); demoed in full via the "Hosted Payment Page Customization" panel in the Accept Hosted demo. |
 | POST | `/api/create-customer-profile` | Creates CIM customer profile. |
 | POST | `/api/get-customer-profile` | Retrieves CIM customer profile. |
 | POST | `/api/get-hosted-profile-token` | Creates Accept Customer hosted profile token. |
