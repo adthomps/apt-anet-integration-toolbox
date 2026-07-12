@@ -296,6 +296,13 @@
             return input ? input.value : '';
         }
 
+        function getFutureExpirationMMYY(yearsAhead = 4) {
+            const now = new Date();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = String((now.getFullYear() + yearsAhead) % 100).padStart(2, '0');
+            return `${month}${year}`;
+        }
+
         function updatePreview() {
             const form = document.getElementById('transactTestForm');
             const selectedEnvironment = document.getElementById('selectedEnvironment');
@@ -346,8 +353,9 @@
             { id: "x_type", label: "Type", value: "auth_capture" },
             { id: "x_currency_code", label: "Currency Code", value: "USD" },
             { id: "x_card_num", label: "Card Number", value: "4111111111111111" },
-            { id: "x_exp_date", label: "Expiration Date", value: "1230" },
+            { id: "x_exp_date", label: "Expiration Date", value: getFutureExpirationMMYY(4) },
             { id: "x_amount", label: "Amount", value: "5" },
+            { id: "x_zip", label: "ZIP Code", value: "98001" },
             { id: "x_invoice_num", label: "Invoice Number", value: "" },
             { id: "x_cust_id", label: "Customer ID", value: "A123" },
             { id: "x_description", label: "Description", value: "Sandbox Test - DPM" },
@@ -405,7 +413,10 @@
                 fields[0].value = getLegacyLoginId(currentEnvironment);
                 const selectedEnvironmentText = (this.options[this.selectedIndex]?.text || '').toLowerCase();
                 const environmentName = selectedEnvironmentText.includes('production') ? 'Production' : 'Sandbox';
-                fields[11].value = `${environmentName} Test - DPM`;
+                const descriptionField = fields.find(field => field.id === 'x_description');
+                if (descriptionField) {
+                    descriptionField.value = `${environmentName} Test - DPM`;
+                }
                 document.getElementById('transactTestForm').action = currentEnvironment.action;
                 renderFields();
                 updatePreview();

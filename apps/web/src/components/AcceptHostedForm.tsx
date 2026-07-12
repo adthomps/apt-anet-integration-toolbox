@@ -80,7 +80,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
     address: "123 Main Street",
     city: "Bellevue",
     state: "WA",
-    zipCode: "98004",
+    zipCode: "98001",
     country: "US",
     amount: "29.99",
   });

@@ -25,10 +25,10 @@ workers_dev = true
 [env.production.vars]
 # Optional default customer profile IDs for this Worker runtime.
 # Set each value to an Authorize.net customer profile ID from the matching credential set.
-AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS = "524732491"
-# AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP = "replace-with-sandbox-vap-customer-profile-id"
-# AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD = "replace-with-production-customer-profile-id"
-# AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP = "replace-with-production-vap-customer-profile-id"
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS = "527136383"
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP = "527136383"
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD = "826618170"
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP = "826618170"
 # Allowed CORS origins for frontend Pages deployments and the custom production domain.
 CORS_ORIGINS = "https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
 
@@ -52,8 +52,8 @@ workers_dev = false
 
 [env.sandbox.vars]
 # Optional default customer profile IDs for sandbox/staging. Useful for shared sandbox instances.
-AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS = "524732491"
-# AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP = "replace-with-sandbox-vap-customer-profile-id"
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS = "527136383"
+AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP = "527136383"
 CORS_ORIGINS = "http://localhost:8081,https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
 
 [[env.sandbox.kv_namespaces]]

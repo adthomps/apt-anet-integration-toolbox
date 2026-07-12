@@ -89,7 +89,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
     address: '123 Main Street',
     city: 'Bellevue',
     state: 'WA',
-    zip: '98004',
+    zip: '98001',
     amount: '29.99',
     invoice: 'INV-' + Date.now(),
     description: 'AcceptUI v3 Test Transaction'
@@ -371,7 +371,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
           address: '123 Main Street',
           city: 'Bellevue',
           state: 'WA',
-          zip: '98004',
+          zip: '98001',
           amount: '29.99',
           invoice: 'INV-' + Date.now(),
           description: 'AcceptUI v3 Test Transaction'

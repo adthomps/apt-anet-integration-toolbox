@@ -110,7 +110,7 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
     address: '123 Main Street',
     city: 'Bellevue',
     state: 'WA',
-    zipCode: '98004',
+    zipCode: '98001',
     country: 'US'
   });
 

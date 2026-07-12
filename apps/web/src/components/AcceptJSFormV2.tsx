@@ -155,7 +155,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 	const [customerInfo, setCustomerInfo] = useState({
 		firstName: 'John', lastName: 'Doe',
 		email: 'john.doe@example.com', phone: '(555) 123-4567',
-		address: '123 Main Street', city: 'Sample City', state: 'CA', zip: '12345',
+		address: '123 Main Street', city: 'Sample City', state: 'CA', zip: '98001',
 		amount: '99.99',
 	});
 
