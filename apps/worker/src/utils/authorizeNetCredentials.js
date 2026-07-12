@@ -25,6 +25,50 @@ function pickFirst(env, keys) {
 }
 
 function buildCandidates(baseName, setName) {
+  if (baseName === 'AUTHORIZE_NET_API_LOGIN_ID') {
+    if (setName === 'CAS') {
+      return [
+        'ANET_API_LOGIN_ID_CAS',
+        'ANET__API_LOGIN_ID_CAS',
+        'AUTHORIZE_NET_API_LOGIN_ID_CAS',
+      ];
+    }
+    return [
+      'ANET__API_LOGIN_ID_PROD',
+      'ANET_API_LOGIN_ID_PROD',
+      'AUTHORIZE_NET_API_LOGIN_ID_PROD',
+    ];
+  }
+
+  if (baseName === 'AUTHORIZE_NET_SIGNATURE_KEY') {
+    return [
+      `ANET__SIGNATURE_KEY_${setName}`,
+      `${baseName}_${setName}`,
+    ];
+  }
+
+  if (baseName === 'AUTHORIZE_NET_TRANSACTION_KEY') {
+    return [
+      `ANET__TRANSACTION_KEY_${setName}`,
+      `${baseName}_${setName}`,
+    ];
+  }
+
+  if (baseName === 'AUTHORIZE_NET_CLIENT_KEY' || baseName === 'AUTHORIZE_NET_PUBLIC_KEY') {
+    return [
+      `ANET__PUBLIC_CLIENT_KEY_${setName}`,
+      `AUTHORIZE_NET_CLIENT_KEY_${setName}`,
+      `AUTHORIZE_NET_PUBLIC_KEY_${setName}`,
+    ];
+  }
+
+  if (baseName === 'AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID') {
+    return [
+      `ANET__DEFAULT_CUSTOMER_PROFILE_ID_${setName}`,
+      `${baseName}_${setName}`,
+    ];
+  }
+
   return [`${baseName}_${setName}`];
 }
 

@@ -46,9 +46,9 @@ Environment selections map to Worker secrets by suffix:
 - Production uses `*_PROD`
 
 If the selected API login ID or public client key is missing, `/api/get-auth-config` returns a `MISSING_CREDENTIALS` error instead of placeholder demo values.
-Default customer profile IDs use the same explicit suffixes: `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS` and `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD`.
+Default customer profile IDs use the same explicit suffixes: `ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS` and `ANET__DEFAULT_CUSTOMER_PROFILE_ID_PROD`.
 
-`POST /api/legacy-form-signature` uses the same environment and flavor fields to generate SIM/DPM form fingerprint fields server-side. Configure `AUTHORIZE_NET_TRANSACTION_KEY_*` secrets for the legacy HMAC-MD5 `x_fp_hash` calculation. The endpoint returns only public form fields and never returns signing secrets.
+`POST /api/legacy-form-signature` uses the same environment and flavor fields to generate SIM/DPM form fingerprint fields server-side. Configure `ANET__TRANSACTION_KEY_*` secrets for the legacy HMAC-MD5 `x_fp_hash` calculation. The endpoint returns only public form fields and never returns signing secrets.
 
 Standalone SIM/DPM callback Workers:
 
@@ -68,16 +68,16 @@ The build script runs `wrangler deploy --dry-run`. The deploy script publishes t
 ## Secrets
 
 ```bash
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_CAS --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_SIGNATURE_KEY_CAS --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_SIGNATURE_KEY_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_API_LOGIN_ID_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__SIGNATURE_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__TRANSACTION_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__PUBLIC_CLIENT_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__API_LOGIN_ID_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__SIGNATURE_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__TRANSACTION_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__PUBLIC_CLIENT_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__DEFAULT_CUSTOMER_PROFILE_ID_PROD --env production
 ```
 
 Pages should only receive non-secret values such as `VITE_API_BASE`. Do not commit real secrets or `.dev.vars`.

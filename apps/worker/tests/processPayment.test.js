@@ -9,10 +9,10 @@ async function testFetch(path, options, envOverrides = {}) {
   const req = new Request('http://localhost' + path, options);
   return app.request(req, undefined, {
     AUTHORIZE_NET_ENVIRONMENT: 'sandbox',
-    AUTHORIZE_NET_API_LOGIN_ID_CAS: 'test-login',
-    AUTHORIZE_NET_TRANSACTION_KEY_CAS: 'test-transaction-key',
-    AUTHORIZE_NET_API_LOGIN_ID_PROD: 'prod-login',
-    AUTHORIZE_NET_TRANSACTION_KEY_PROD: 'prod-transaction-key',
+    ANET_API_LOGIN_ID_CAS: 'test-login',
+    ANET__TRANSACTION_KEY_CAS: 'test-transaction-key',
+    ANET__API_LOGIN_ID_PROD: 'prod-login',
+    ANET__TRANSACTION_KEY_PROD: 'prod-transaction-key',
     ...envOverrides,
   });
 }

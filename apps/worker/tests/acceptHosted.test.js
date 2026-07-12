@@ -52,8 +52,8 @@ describe('Accept Hosted Routes', () => {
         headers: { 'Content-Type': 'application/json' },
       },
       {
-        AUTHORIZE_NET_API_LOGIN_ID_CAS: 'login-id',
-        AUTHORIZE_NET_TRANSACTION_KEY_CAS: 'transaction-key',
+        ANET_API_LOGIN_ID_CAS: 'login-id',
+        ANET__TRANSACTION_KEY_CAS: 'transaction-key',
       }
     );
 

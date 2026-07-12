@@ -55,12 +55,12 @@ Authorize.net event type can deliver here. Backed by the `webhook_events` D1 tab
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| POST | `/api/webhooks/authorize-net` | Real Authorize.net webhook delivery target. Verifies `X-Anet-Signature` (HMAC-SHA512) against `AUTHORIZE_NET_SIGNATURE_KEY_CAS` or `AUTHORIZE_NET_SIGNATURE_KEY_PROD` (based on configured environment), logs every delivery (valid or not), and always returns HTTP 200 per Authorize.net's retry contract. |
+| POST | `/api/webhooks/authorize-net` | Real Authorize.net webhook delivery target. Verifies `X-Anet-Signature` (HMAC-SHA512) against `ANET__SIGNATURE_KEY_CAS` or `ANET__SIGNATURE_KEY_PROD` (based on configured environment), logs every delivery (valid or not), and always returns HTTP 200 per Authorize.net's retry contract. |
 | GET | `/api/webhooks/events` | Recent activity feed (`?limit=` up to 100, `?source=live\|self_test`). |
 | GET | `/api/webhooks/health` | Summary status: last event time, 24h event/signature-failure counts, and the most recent self-test result. |
 | POST | `/api/webhooks/self-test` | Builds a synthetic signed event and posts it to this Worker's own public `/api/webhooks/authorize-net` URL, proving the endpoint is deployed and reachable over HTTPS end to end. Result is logged with `source = self_test` so it never pollutes live delivery stats. |
 
-Requires `AUTHORIZE_NET_SIGNATURE_KEY_CAS` and/or `AUTHORIZE_NET_SIGNATURE_KEY_PROD` (from
+Requires `ANET__SIGNATURE_KEY_CAS` and/or `ANET__SIGNATURE_KEY_PROD` (from
 Authorize.net dashboard: Account > API Credentials & Keys > Webhook Signature Key) — see
 `apps/worker/wrangler.toml` for the `wrangler secret put` commands. `WEBHOOK_SIGNATURE_KEY`
 is still accepted as a backward-compatible fallback. Without a configured key, signature
@@ -113,8 +113,8 @@ The response is a standard `success/data` envelope with public form fields only.
 
 `GET /api/get-auth-config` returns `apiLoginId`, `clientKey`, `defaultCustomerProfileId`, and `environment`.
 
-- `clientKey` is resolved from `AUTHORIZE_NET_CLIENT_KEY_*` and falls back to `AUTHORIZE_NET_PUBLIC_KEY_*` if `CLIENT_KEY` is not set.
-- `publicKey` is included when `AUTHORIZE_NET_PUBLIC_KEY_*` is configured.
+- `clientKey` is resolved from `ANET__PUBLIC_CLIENT_KEY_*` and then legacy `AUTHORIZE_NET_CLIENT_KEY_*` / `AUTHORIZE_NET_PUBLIC_KEY_*` fallbacks.
+- `publicKey` mirrors the resolved `ANET__PUBLIC_CLIENT_KEY_*` value for browser usage.
 
 ## Error Envelope Contract
 

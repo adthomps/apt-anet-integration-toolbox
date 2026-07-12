@@ -25,8 +25,8 @@ workers_dev = true
 [env.production.vars]
 # Optional default customer profile IDs for this Worker runtime.
 # Set each value to an Authorize.net customer profile ID from the matching credential set.
-AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS = "527136383"
-AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD = "826618170"
+ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS = "527136383"
+ANET__DEFAULT_CUSTOMER_PROFILE_ID_PROD = "826618170"
 # Allowed CORS origins for frontend Pages deployments and the custom production domain.
 CORS_ORIGINS = "https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
 
@@ -50,7 +50,7 @@ workers_dev = false
 
 [env.sandbox.vars]
 # Optional default customer profile IDs for sandbox/staging. Useful for shared sandbox instances.
-AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS = "527136383"
+ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS = "527136383"
 CORS_ORIGINS = "http://localhost:8081,https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
 
 [[env.sandbox.kv_namespaces]]
@@ -64,12 +64,12 @@ database_id = "917864e7-1635-4dfe-9631-be4a20bd698f"
 
 # Sandbox secrets: optional — set via Wrangler or keep local in `apps/worker/.dev.vars`.
 # Examples:
-# wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env sandbox
-# wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env sandbox
-# wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env sandbox
+# wrangler secret put ANET_API_LOGIN_ID_CAS --env sandbox
+# wrangler secret put ANET__TRANSACTION_KEY_CAS --env sandbox
+# wrangler secret put ANET__PUBLIC_CLIENT_KEY_CAS --env sandbox
 
 # Authorize.net Webhooks (event notification service) signature key.
 # From: Authorize.net dashboard > Account > API Credentials & Keys > Webhook Signature Key
 # Required for /api/webhooks/authorize-net to verify X-Anet-Signature.
-# wrangler secret put AUTHORIZE_NET_SIGNATURE_KEY_PROD --env production
-# wrangler secret put AUTHORIZE_NET_SIGNATURE_KEY_CAS --env sandbox
+# wrangler secret put ANET__SIGNATURE_KEY_PROD --env production
+# wrangler secret put ANET__SIGNATURE_KEY_CAS --env sandbox

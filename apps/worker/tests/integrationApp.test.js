@@ -3,16 +3,16 @@ import { vi } from 'vitest';
 
 const env = {
   CORS_ORIGINS: 'http://localhost:8081,https://apt-anet-integration-toolbox.pages.dev,https://anet.appliedpracticalthinking.com',
-  AUTHORIZE_NET_API_LOGIN_ID_CAS: 'cas-general-login',
-  AUTHORIZE_NET_SIGNATURE_KEY_CAS: 'A1B2C3D4E5F60718A1B2C3D4E5F60718',
-  AUTHORIZE_NET_TRANSACTION_KEY_CAS: 'cas-general-transaction',
-  AUTHORIZE_NET_CLIENT_KEY_CAS: 'cas-general-client',
-  AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS: 'cas-general-profile',
-  AUTHORIZE_NET_API_LOGIN_ID_PROD: 'prod-general-login',
-  AUTHORIZE_NET_SIGNATURE_KEY_PROD: 'C1B2C3D4E5F60718C1B2C3D4E5F60718',
-  AUTHORIZE_NET_TRANSACTION_KEY_PROD: 'prod-general-transaction',
-  AUTHORIZE_NET_CLIENT_KEY_PROD: 'prod-general-client',
-  AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD: 'prod-general-profile',
+  ANET_API_LOGIN_ID_CAS: 'cas-general-login',
+  ANET__SIGNATURE_KEY_CAS: 'A1B2C3D4E5F60718A1B2C3D4E5F60718',
+  ANET__TRANSACTION_KEY_CAS: 'cas-general-transaction',
+  ANET__PUBLIC_CLIENT_KEY_CAS: 'cas-general-client',
+  ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS: 'cas-general-profile',
+  ANET__API_LOGIN_ID_PROD: 'prod-general-login',
+  ANET__SIGNATURE_KEY_PROD: 'C1B2C3D4E5F60718C1B2C3D4E5F60718',
+  ANET__TRANSACTION_KEY_PROD: 'prod-general-transaction',
+  ANET__PUBLIC_CLIENT_KEY_PROD: 'prod-general-client',
+  ANET__DEFAULT_CUSTOMER_PROFILE_ID_PROD: 'prod-general-profile',
 };
 
 function request(path, options = {}, requestEnv = env) {
@@ -230,7 +230,7 @@ describe('Integration toolbox Worker app', () => {
         body: JSON.stringify({ method: 'sim', amount: '10.00', currency: 'USD' }),
         headers: { 'Content-Type': 'application/json' },
       },
-      { AUTHORIZE_NET_API_LOGIN_ID_CAS: 'cas-general-login' }
+      { ANET_API_LOGIN_ID_CAS: 'cas-general-login' }
     );
 
     expect(res.status).toBe(500);

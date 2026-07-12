@@ -1,37 +1,35 @@
 ### SANDBOX_START
 AUTHORIZE_NET_ENVIRONMENT=sandbox
-AUTHORIZE_NET_API_LOGIN_ID_CAS=replace-with-sandbox-api-login-id
-AUTHORIZE_NET_TRANSACTION_KEY_CAS=replace-with-sandbox-transaction-key
-AUTHORIZE_NET_CLIENT_KEY_CAS=replace-with-sandbox-client-key
-AUTHORIZE_NET_PUBLIC_KEY_CAS=replace-with-sandbox-public-key
-AUTHORIZE_NET_SIGNATURE_KEY_CAS=replace-with-sandbox-webhook-signature-key
-AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS=527136383
+ANET_API_LOGIN_ID_CAS=replace-with-sandbox-api-login-id
+ANET__PUBLIC_CLIENT_KEY_CAS=replace-with-sandbox-public-client-key
+ANET__SIGNATURE_KEY_CAS=replace-with-sandbox-webhook-signature-key
+ANET__TRANSACTION_KEY_CAS=replace-with-sandbox-transaction-key
+ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS=527136383
 AUTHORIZE_NET_OAUTH_CLIENT_ID_CAS=replace-with-sandbox-isv-client-id
 AUTHORIZE_NET_OAUTH_TECH_PARTNER_CLIENT_ID_CAS=replace-with-sandbox-tech-partner-client-id
 AUTHORIZE_NET_OAUTH_REDIRECT_URI_CAS=https://anetoauth.apt-account.workers.dev/
 AUTHORIZE_NET_OAUTH_RESELLER_ID_CAS=14584
 AUTHORIZE_NET_OAUTH_SCOPE=read,write
 AUTHORIZE_NET_OAUTH_STATE=someValue
-# Legacy fallback only (prefer AUTHORIZE_NET_SIGNATURE_KEY_CAS/PROD keys)
+# Legacy fallback only (prefer ANET__SIGNATURE_KEY_CAS/PROD keys)
 WEBHOOK_SIGNATURE_KEY=replace-with-sandbox-webhook-signature-key
 CORS_ORIGINS=http://localhost:8081,https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev
 ### SANDBOX_END
 
 ### PRODUCTION_START
 AUTHORIZE_NET_ENVIRONMENT=production
-AUTHORIZE_NET_API_LOGIN_ID_PROD=replace-with-production-api-login-id
-AUTHORIZE_NET_TRANSACTION_KEY_PROD=replace-with-production-transaction-key
-AUTHORIZE_NET_CLIENT_KEY_PROD=replace-with-production-client-key
-AUTHORIZE_NET_PUBLIC_KEY_PROD=replace-with-production-public-key
-AUTHORIZE_NET_SIGNATURE_KEY_PROD=replace-with-production-webhook-signature-key
-AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD=826618170
+ANET__API_LOGIN_ID_PROD=replace-with-production-api-login-id
+ANET__PUBLIC_CLIENT_KEY_PROD=replace-with-production-public-client-key
+ANET__SIGNATURE_KEY_PROD=replace-with-production-webhook-signature-key
+ANET__TRANSACTION_KEY_PROD=replace-with-production-transaction-key
+ANET__DEFAULT_CUSTOMER_PROFILE_ID_PROD=826618170
 AUTHORIZE_NET_OAUTH_CLIENT_ID_PROD=replace-with-production-isv-client-id
 AUTHORIZE_NET_OAUTH_TECH_PARTNER_CLIENT_ID_PROD=replace-with-production-tech-partner-client-id
 AUTHORIZE_NET_OAUTH_REDIRECT_URI_PROD=https://anetoauth.apt-account.workers.dev/
 AUTHORIZE_NET_OAUTH_RESELLER_ID_PROD=14584
 AUTHORIZE_NET_OAUTH_SCOPE=read,write
 AUTHORIZE_NET_OAUTH_STATE=someValue
-# Legacy fallback only (prefer AUTHORIZE_NET_SIGNATURE_KEY_CAS/PROD keys)
+# Legacy fallback only (prefer ANET__SIGNATURE_KEY_CAS/PROD keys)
 WEBHOOK_SIGNATURE_KEY=replace-with-production-webhook-signature-key
 CORS_ORIGINS=https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev
 ### PRODUCTION_END
