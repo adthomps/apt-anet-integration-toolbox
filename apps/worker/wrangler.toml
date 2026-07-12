@@ -21,8 +21,13 @@ database_id = "917864e7-1635-4dfe-9631-be4a20bd698f"
 name = "apt-anet-integration-toolbox-worker"
 workers_dev = true
 # No custom routes yet — deploy to workers.dev. Add routes later once a Cloudflare zone is configured.
+# Deploy: wrangler deploy --env production
+# Public URL: https://apt-anet-integration-toolbox-worker.<your-workers-subdomain>.workers.dev
 
 [env.production.vars]
+# Pins credential resolution (resolveAuthorizeNetCredentials, incl. webhook signature key)
+# to the PROD credential set for this deployment.
+AUTHORIZE_NET_ENVIRONMENT = "production"
 # Optional default customer profile IDs for this Worker runtime.
 # Set each value to an Authorize.net customer profile ID from the matching credential set.
 ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS = "527136383"
@@ -43,12 +48,22 @@ database_id = "917864e7-1635-4dfe-9631-be4a20bd698f"
 # Do NOT commit real secrets to version control.
 
 [env.sandbox]
-# Sandbox environment — useful for a Cloudflare-deployed sandbox/staging worker.
+# Sandbox environment — a separate deployed Worker (distinct name -> distinct
+# workers.dev subdomain) so it has its own public URL and its own resolved
+# credential set (CAS), independent from [env.production].
+# IMPORTANT: this name must stay different from [env.production]'s name above —
+# if they match, `wrangler deploy --env sandbox` overwrites the production Worker
+# instead of creating a separate one.
 # You can set secrets for this env with `wrangler secret put <NAME> --env sandbox`.
-name = "apt-anet-integration-toolbox-worker"
-workers_dev = false
+name = "apt-anet-integration-toolbox-worker-sandbox"
+workers_dev = true
+# Deploy: wrangler deploy --env sandbox
+# Public URL: https://apt-anet-integration-toolbox-worker-sandbox.<your-workers-subdomain>.workers.dev
 
 [env.sandbox.vars]
+# Pins credential resolution (resolveAuthorizeNetCredentials, incl. webhook signature key)
+# to the CAS credential set for this deployment.
+AUTHORIZE_NET_ENVIRONMENT = "sandbox"
 # Optional default customer profile IDs for sandbox/staging. Useful for shared sandbox instances.
 ANET__DEFAULT_CUSTOMER_PROFILE_ID_CAS = "527136383"
 CORS_ORIGINS = "http://localhost:8081,https://anet.appliedpracticalthinking.com,https://apt-anet-integration-toolbox.pages.dev"
@@ -71,5 +86,8 @@ database_id = "917864e7-1635-4dfe-9631-be4a20bd698f"
 # Authorize.net Webhooks (event notification service) signature key.
 # From: Authorize.net dashboard > Account > API Credentials & Keys > Webhook Signature Key
 # Required for /api/webhooks/authorize-net to verify X-Anet-Signature.
+# Each deployed environment resolves only its own key (see AUTHORIZE_NET_ENVIRONMENT
+# above), so register the production Worker's URL in Authorize.net's production
+# dashboard, and the sandbox Worker's URL in Authorize.net's sandbox dashboard.
 # wrangler secret put ANET__SIGNATURE_KEY_PROD --env production
 # wrangler secret put ANET__SIGNATURE_KEY_CAS --env sandbox

@@ -1,6 +1,7 @@
 param(
     [ValidateSet('sandbox','production')]
-    [string]$Env = 'sandbox'
+    [string]$Env = 'sandbox',
+    [switch]$Force
 )
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -31,6 +32,22 @@ if ($sIdx -lt 0 -or $eIdx -lt 0 -or $eIdx -le $sIdx) {
 }
 
 $block = $lines[($sIdx + 1)..($eIdx - 1)] -join "`n"
+
+if ((Test-Path $dest) -and -not $Force) {
+    Write-Warning ".dev.vars already exists at $dest"
+    Write-Warning "Running load-env.ps1 overwrites the full file with placeholder values from envs.example."
+    $confirm = Read-Host "Overwrite existing .dev.vars? (y/N)"
+    if ($confirm -notin @('y', 'Y', 'yes', 'YES', 'Yes')) {
+        Write-Output "Skipped writing .dev.vars."
+        exit 0
+    }
+}
+
+if (Test-Path $dest) {
+    $backupPath = "$dest.bak"
+    Copy-Item -Path $dest -Destination $backupPath -Force
+    Write-Output "Backed up existing .dev.vars to $backupPath"
+}
 
 Set-Content -Path $dest -Value $block -Encoding UTF8
 Write-Output "Wrote $dest with $Env values (placeholders)."

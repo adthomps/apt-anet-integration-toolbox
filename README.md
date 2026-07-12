@@ -115,10 +115,19 @@ pnpm --filter @apt-anet-integration/worker run pages:deploy
 Set Authorize.net secrets with Wrangler. See `apps/worker/README-SECRETS.md` and `docs/deployment/cloudflare.md` for local `.dev.vars`, sandbox, and production setup.
 
 ```bash
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET_API_LOGIN_ID_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__PUBLIC_CLIENT_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__TRANSACTION_KEY_CAS --env sandbox
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__SIGNATURE_KEY_CAS --env sandbox
+
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__API_LOGIN_ID_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__PUBLIC_CLIENT_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__TRANSACTION_KEY_PROD --env production
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__SIGNATURE_KEY_PROD --env production
 ```
+
+When deploying from GitHub/Wrangler, avoid relying on manual dashboard plaintext variables for credentials.
+Use Worker secrets as the source of truth for credential keys and keep only non-sensitive defaults in `wrangler.toml` `vars`.
 
 Do not commit real secrets, `.dev.vars`, generated build output, or local Wrangler state.
 

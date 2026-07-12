@@ -196,6 +196,13 @@ The Worker now supports separate credential sets for production and sandbox-styl
 - Production set suffix: `_PROD`
 - Sandbox/CAS set suffix: `_CAS`
 
+Important deploy behavior:
+
+- Deploys run from GitHub/Wrangler reconcile Worker configuration from repository-managed settings.
+- Dashboard plaintext variables that are edited manually and not represented in the deploy flow can appear to be removed after redeploy.
+- For credential stability, prefer `wrangler secret put` for ANET credential keys and treat Worker secrets as source of truth.
+- Keep only non-sensitive defaults in `wrangler.toml` `vars` (for example, `ANET__DEFAULT_CUSTOMER_PROFILE_ID_*` and `CORS_ORIGINS`).
+
 The frontend environment selector maps directly to these Worker-side names:
 
 - Sandbox/CAS: `ANET_API_LOGIN_ID_CAS`, `ANET__TRANSACTION_KEY_CAS`, `ANET__PUBLIC_CLIENT_KEY_CAS`
