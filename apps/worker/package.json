@@ -8,6 +8,7 @@
     "build": "wrangler deploy --dry-run --env=\"\"",
     "deploy": "wrangler deploy --env production",
     "deploy:prod": "wrangler deploy --env production",
+    "deploy:sandbox": "wrangler deploy --env sandbox",
     "pages:deploy": "wrangler pages deploy ../web/dist --project-name apt-anet-integration-toolbox --branch main",
     "lint": "echo \"worker lint handled by typecheck\"",
     "typecheck": "tsc --noEmit",

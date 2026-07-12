@@ -5,7 +5,13 @@ This document tracks the current Cloudflare Worker API surface for the APT ANet 
 Base URL pattern:
 
 - Local: `http://127.0.0.1:8787`
-- Deployed: `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/`
+- Deployed (production, `--env production`): `https://apt-anet-integration-toolbox-worker.<your-workers-subdomain>.workers.dev/`
+- Deployed (sandbox, `--env sandbox`): `https://apt-anet-integration-toolbox-worker-sandbox.<your-workers-subdomain>.workers.dev/`
+
+Production and sandbox are deployed as two distinct Workers (different `name` in
+`wrangler.toml`, so different workers.dev URLs), each with its own `AUTHORIZE_NET_ENVIRONMENT`
+var and its own resolved credential set (PROD vs CAS). `<your-workers-subdomain>` is
+account-specific — find it in the Cloudflare dashboard under Workers & Pages.
 
 All application routes are exposed under `/api/*` unless noted.
 
@@ -55,19 +61,27 @@ Authorize.net event type can deliver here. Backed by the `webhook_events` D1 tab
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| POST | `/api/webhooks/authorize-net` | Real Authorize.net webhook delivery target. Verifies `X-Anet-Signature` (HMAC-SHA512) against `ANET__SIGNATURE_KEY_CAS` or `ANET__SIGNATURE_KEY_PROD` (based on configured environment), logs every delivery (valid or not), and always returns HTTP 200 per Authorize.net's retry contract. |
+| POST | `/api/webhooks/authorize-net` | Real Authorize.net webhook delivery target. Verifies `X-Anet-Signature` (HMAC-SHA512) against this deployment's resolved signature key (`ANET__SIGNATURE_KEY_CAS` on the sandbox Worker, `ANET__SIGNATURE_KEY_PROD` on the production Worker — each deployment is pinned to one via its own `AUTHORIZE_NET_ENVIRONMENT` var), logs every delivery (valid or not), and always returns HTTP 200 per Authorize.net's retry contract. |
 | GET | `/api/webhooks/events` | Recent activity feed (`?limit=` up to 100, `?source=live\|self_test`). |
 | GET | `/api/webhooks/health` | Summary status: last event time, 24h event/signature-failure counts, and the most recent self-test result. |
 | POST | `/api/webhooks/self-test` | Builds a synthetic signed event and posts it to this Worker's own public `/api/webhooks/authorize-net` URL, proving the endpoint is deployed and reachable over HTTPS end to end. Result is logged with `source = self_test` so it never pollutes live delivery stats. |
 
-Requires `ANET__SIGNATURE_KEY_CAS` and/or `ANET__SIGNATURE_KEY_PROD` (from
-Authorize.net dashboard: Account > API Credentials & Keys > Webhook Signature Key) — see
-`apps/worker/wrangler.toml` for the `wrangler secret put` commands. `WEBHOOK_SIGNATURE_KEY`
+**Register two separate webhook endpoints in Authorize.net** — one per environment,
+since each deployed Worker only verifies against its own credential set:
+
+- Authorize.net **sandbox** dashboard → sandbox Worker's `/api/webhooks/authorize-net` URL, signed with `ANET__SIGNATURE_KEY_CAS`.
+- Authorize.net **production** dashboard → production Worker's `/api/webhooks/authorize-net` URL, signed with `ANET__SIGNATURE_KEY_PROD`.
+
+Set each key with `wrangler secret put ANET__SIGNATURE_KEY_CAS --env sandbox` /
+`wrangler secret put ANET__SIGNATURE_KEY_PROD --env production` (value from
+Authorize.net dashboard: Account > API Credentials & Keys > Webhook Signature Key —
+see `apps/worker/wrangler.toml` for the exact commands). `WEBHOOK_SIGNATURE_KEY`
 is still accepted as a backward-compatible fallback. Without a configured key, signature
 verification always fails and self-tests report `signatureConfigured: false`, but reachability
 can still be checked.
 
-A dashboard view for this data is available in the web app at `/reference/webhooks/health`.
+A dashboard view for this data is available in the web app at `/reference/webhooks/health`
+(point it at whichever deployment's `/api` base you're checking).
 
 ## External Receipt and Return Flow Workers
 

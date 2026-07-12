@@ -33,7 +33,8 @@ Use `pnpm validate:apt` for the full repo validation wrapper.
 ## Runtime Names
 
 - Pages project: `apt-anet-integration-toolbox`
-- Worker: `apt-anet-integration-toolbox-worker`
+- Worker (production): `apt-anet-integration-toolbox-worker`
+- Worker (sandbox): `apt-anet-integration-toolbox-worker-sandbox`
 - Worker config: `apps/worker/wrangler.toml`
 - Worker entrypoint: `apps/worker/src/index.ts`
 - Worker API base path: `/api/*`
@@ -136,8 +137,17 @@ Current production behavior:
 Current sandbox behavior:
 
 - Environment: `sandbox`
-- `workers_dev = false`
-- Use only if a route or custom domain is configured for that environment
+- Deploy command: `pnpm --filter @apt-anet-integration/worker run deploy:sandbox`
+- Wrangler script: `wrangler deploy --env sandbox`
+- `workers_dev = true`, deployed under a distinct Worker name (`apt-anet-integration-toolbox-worker-sandbox`) so it gets its own `workers.dev` URL, separate from production
+- `AUTHORIZE_NET_ENVIRONMENT = "sandbox"` pins credential resolution (including the webhook signature key) to the CAS credential set
+
+Production and sandbox are intentionally two separate deployed Workers rather than
+one shared URL. This matters most for Authorize.net Webhooks: each deployment only
+verifies `X-Anet-Signature` against its own resolved key, so register the sandbox
+Worker's `/api/webhooks/authorize-net` URL in Authorize.net's sandbox dashboard and
+the production Worker's URL in the production dashboard. See
+`docs/worker-endpoints.md` for the full webhook endpoint reference.
 
 Worker CORS must match the Pages origin. The Worker supports `CORS_ORIGINS` or `ALLOWED_ORIGIN`; `CORS_ORIGINS` is preferred when multiple Pages preview, production, or custom-domain origins are allowed.
 

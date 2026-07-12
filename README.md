@@ -47,7 +47,8 @@ pnpm validate:apt
 
 - Repo: `apt-anet-integration-toolbox`
 - Pages project: `apt-anet-integration-toolbox`
-- Worker: `apt-anet-integration-toolbox-worker`
+- Worker (production): `apt-anet-integration-toolbox-worker`
+- Worker (sandbox): `apt-anet-integration-toolbox-worker-sandbox`
 - Frontend API env: `VITE_API_BASE`
 - Worker API base path: `/api/*`
 - KV binding: `APT_ANET_INTEGRATION_KV`
@@ -98,17 +99,26 @@ pnpm --filter @apt-anet-integration/worker run pages:deploy
 
 ### Worker
 
-- Cloudflare Worker: `apt-anet-integration-toolbox-worker`
+- Cloudflare Worker (production): `apt-anet-integration-toolbox-worker`
+- Cloudflare Worker (sandbox): `apt-anet-integration-toolbox-worker-sandbox`
 - Worker path: `apps/worker`
 - Wrangler config path: `apps/worker/wrangler.toml`
 - Worker entrypoint: `apps/worker/src/index.ts`
 - Local dev command: `pnpm --filter @apt-anet-integration/worker dev`
 - Worker build command: `pnpm --filter @apt-anet-integration/worker build`
-- Worker deploy command: `pnpm --filter @apt-anet-integration/worker run deploy`
+- Worker deploy command (production): `pnpm --filter @apt-anet-integration/worker run deploy`
+- Worker deploy command (sandbox): `pnpm --filter @apt-anet-integration/worker run deploy:sandbox`
 - Worker Builds path field: `apps/worker`
 - Worker Builds build command: `pnpm build`
 - Worker Builds deploy command: `pnpm run deploy`
 - Worker Builds non-production deploy command: `npx wrangler versions upload`
+
+Production and sandbox are separate deployed Workers (distinct `name` per `[env.*]`
+block in `wrangler.toml`), each with its own `workers.dev` URL and its own resolved
+Authorize.net credential set. This matters for Authorize.net Webhooks specifically:
+register the sandbox Worker's URL in Authorize.net's sandbox dashboard and the
+production Worker's URL in the production dashboard — see
+`docs/worker-endpoints.md#authorizenet-webhooks-event-notification-service`.
 
 ## Secrets
 
