@@ -178,3 +178,16 @@ Use any future expiration date and any 3-digit CVV (4-digit for Amex).
 | Approved in sandbox, declined in production | Sandbox credentials used in production | Set `environment: "production"` and use production credentials |
 | `<Card>` not rendering | `AuthorizeNetProvider` missing | Ensure `<Card>` is always a child of `<AuthorizeNetProvider>` |
 | No transaction in Authorize.net | `cart` not passed to `initiatePaymentSession` | Confirm `data: { ...response, cart }` in submit handler |
+
+---
+
+## Official Documentation
+
+This guide is intentionally kept high-level. Medusa's own payment provider and module docs are the authoritative source for plugin configuration, lifecycle hooks, and version-specific breaking changes — this toolbox does not duplicate or maintain that reference material.
+
+- [Medusa Documentation](https://docs.medusajs.com/) — core Medusa v2 concepts, modules, and configuration
+- [Medusa Payment Module](https://docs.medusajs.com/resources/commerce-modules/payment) — payment provider architecture this plugin registers into
+- [Authorize.net Developer Center](https://developer.authorize.net/) — Accept.js, API credentials, and the underlying XML/JSON API this plugin calls
+- `payment-authorizenet-medusa` and `authorizenet-react` — check the package README/repository for the exact version you install, since plugin options can change between releases
+
+For anything beyond initial setup (custom payment lifecycle hooks, multi-provider configurations, Medusa admin customization), treat the official Medusa docs as the primary reference and use this guide only as a starting orientation.
