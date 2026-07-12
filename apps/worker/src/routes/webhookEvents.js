@@ -1,10 +1,21 @@
 import { fail, ok } from '../utils/httpResponse.js';
 import { logWarn, logError } from '../utils/safeLogger.js';
 import { verifyWebhookSignature } from '../utils/webhookSignature.js';
+import { resolveAuthorizeNetCredentials } from '../utils/authorizeNetCredentials.js';
 
 const SELF_TEST_HEADER = 'x-webhook-self-test';
 const KV_EVENTS_KEY = 'webhook-events:recent';
 const KV_EVENTS_LIMIT = 100;
+
+function resolveWebhookSignatureKey(env) {
+  const creds = resolveAuthorizeNetCredentials(env || {}, {
+    environmentName: env?.AUTHORIZE_NET_ENVIRONMENT,
+    gatewayFlavor: 'general',
+  });
+
+  // Backward compatibility for older deployments that only set WEBHOOK_SIGNATURE_KEY.
+  return creds.signatureKey || env?.WEBHOOK_SIGNATURE_KEY;
+}
 
 function truncatePayload(rawBody, maxLength = 8000) {
   if (typeof rawBody !== 'string') return rawBody;
@@ -194,6 +205,7 @@ export function registerWebhookEventRoutes(app) {
     const env = c.env || {};
     const receivedAt = new Date().toISOString();
     const isSelfTest = c.req.header(SELF_TEST_HEADER) === '1';
+    const webhookSignatureKey = resolveWebhookSignatureKey(env);
 
     try {
       const rawBody = await c.req.text();
@@ -201,7 +213,7 @@ export function registerWebhookEventRoutes(app) {
       const { present, valid, reason } = await verifyWebhookSignature(
         signatureHeader,
         rawBody,
-        env.WEBHOOK_SIGNATURE_KEY
+        webhookSignatureKey
       );
 
       let notificationId = null;
@@ -278,6 +290,7 @@ export function registerWebhookEventRoutes(app) {
   // that signature verification + persistence work end to end.
   app.post('/webhooks/self-test', async (c) => {
     const env = c.env || {};
+    const webhookSignatureKey = resolveWebhookSignatureKey(env);
     try {
       const origin = new URL(c.req.url).origin;
       const targetUrl = `${origin}/api/webhooks/authorize-net`;
@@ -295,10 +308,10 @@ export function registerWebhookEventRoutes(app) {
         [SELF_TEST_HEADER]: '1',
       };
 
-      const signatureConfigured = Boolean(env.WEBHOOK_SIGNATURE_KEY);
+      const signatureConfigured = Boolean(webhookSignatureKey);
       if (signatureConfigured) {
         const { computeHmacSha512Hex } = await import('../utils/webhookSignature.js');
-        const digest = await computeHmacSha512Hex(env.WEBHOOK_SIGNATURE_KEY, rawBody);
+        const digest = await computeHmacSha512Hex(webhookSignatureKey, rawBody);
         headers['X-Anet-Signature'] = `sha512=${digest}`;
       }
 

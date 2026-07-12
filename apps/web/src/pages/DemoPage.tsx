@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ShieldCheck, ShieldAlert, PlayCircle, ExternalLink, QrCode, Link as LinkIcon, MousePointerClick } from 'lucide-react';
 
@@ -11,6 +11,7 @@ import AcceptUIForm from '@/components/AcceptUIForm';
 import AcceptHostedForm from '@/components/AcceptHostedForm';
 import DemoEnvironmentBanner from '@/components/DemoEnvironmentBanner';
 import { useFlavor, type GatewayEnvironment } from '@/hooks/use-flavor';
+import { getOAuthDemoConfig } from '@/lib/api';
 
 import NotFound from './NotFound';
 
@@ -79,6 +80,132 @@ type SimpleCheckoutDemoCard = BaseHostedDemoCard & {
   qr: { imageUrl: string; alt: string };
 };
 
+type OAuthDemoConfig = {
+  state: string;
+  scope: string;
+  sandbox: {
+    authorizeBase: string;
+    signUpBase: string;
+    isvClientId: string;
+    techPartnerClientId: string;
+    redirectUri: string;
+    resellerId: string;
+    profileTypeAllInOne: string;
+    profileTypeGatewayOnly: string;
+  };
+  production: {
+    authorizeBase: string;
+    signUpBase: string;
+    isvClientId: string;
+    techPartnerClientId: string;
+    redirectUri: string;
+    resellerId: string;
+    profileTypeAllInOne: string;
+    profileTypeGatewayOnly: string;
+  };
+};
+
+function buildUrl(base: string, params: Record<string, string>) {
+  const search = new URLSearchParams(params);
+  return `${base}?${search.toString()}`;
+}
+
+function buildOAuthDemoCards(config: OAuthDemoConfig): BaseHostedDemoCard[] {
+  return [
+    {
+      title: 'New Account Creation Sandbox - Tech Partner - All-in-one',
+      description: 'Account Creation via Application: online application flow for all-in-one profile type.',
+      href: buildUrl(config.sandbox.signUpBase, {
+        resellerID: config.sandbox.resellerId,
+        profileTypeID: config.sandbox.profileTypeAllInOne,
+      }),
+    },
+    {
+      title: 'New Account Creation Sandbox - Tech Partner - Gatway Only',
+      description: 'Account Creation via Application: online application flow for gateway-only profile type.',
+      href: buildUrl(config.sandbox.signUpBase, {
+        resellerID: config.sandbox.resellerId,
+        profileTypeID: config.sandbox.profileTypeGatewayOnly,
+      }),
+    },
+    {
+      title: 'New Account Creation + OAuth Grant Sandbox - Tech Partner - All-in-one',
+      description: 'Account Creation + OAuth Registration: account creation with OAuth access grant (all-in-one).',
+      href: buildUrl(config.sandbox.signUpBase, {
+        resellerID: config.sandbox.resellerId,
+        profileTypeID: config.sandbox.profileTypeAllInOne,
+        sub: 'oauth',
+        client_id: config.sandbox.techPartnerClientId,
+        state: config.state,
+        scope: config.scope,
+        redirect_uri: config.sandbox.redirectUri,
+      }),
+    },
+    {
+      title: 'New Account Creation + OAuth Grant Sandbox - Tech Partner - Gatway Only',
+      description: 'Account Creation + OAuth Registration: account creation with OAuth access grant (gateway-only).',
+      href: buildUrl(config.sandbox.signUpBase, {
+        resellerID: config.sandbox.resellerId,
+        profileTypeID: config.sandbox.profileTypeGatewayOnly,
+        sub: 'oauth',
+        client_id: config.sandbox.techPartnerClientId,
+        state: config.state,
+        scope: config.scope,
+        redirect_uri: config.sandbox.redirectUri,
+      }),
+    },
+    {
+      title: 'New Account + Connect to Authorize.net Production - ISV',
+      description: 'API - OAuth Registration: production authorize flow for ISV OAuth onboarding.',
+      href: buildUrl(config.production.authorizeBase, {
+        sub: 'oauth',
+        client_id: config.production.isvClientId,
+        state: config.state,
+        scope: config.scope,
+        redirect_uri: config.production.redirectUri,
+      }),
+    },
+    {
+      title: 'Connect to Account OAuth Grant Sandbox - Tech Partner',
+      description: 'OAuth Registration: existing sandbox account OAuth grant flow for tech partner.',
+      href: buildUrl(config.sandbox.authorizeBase, {
+        sub: 'oauth',
+        client_id: config.sandbox.techPartnerClientId,
+        state: config.state,
+        scope: config.scope,
+        redirect_uri: config.sandbox.redirectUri,
+      }),
+    },
+  ];
+}
+
+const defaultOAuthDemoConfig: OAuthDemoConfig = {
+  state: 'someValue',
+  scope: 'read,write',
+  sandbox: {
+    authorizeBase: 'https://sandbox.authorize.net/oauth/authorize',
+    signUpBase: 'https://sandbox.authorize.net/signUpNow',
+    isvClientId: '-DFnckuNsv',
+    techPartnerClientId: 'GHB4Lv0W4T',
+    redirectUri: 'https://anetoauth.apt-account.workers.dev/',
+    resellerId: '14584',
+    profileTypeAllInOne: '2',
+    profileTypeGatewayOnly: '1',
+  },
+  production: {
+    authorizeBase: 'https://account.authorize.net/oauth/authorize',
+    signUpBase: 'https://account.authorize.net/signUpNow',
+    isvClientId: '-DFnckuNsv',
+    techPartnerClientId: 'GHB4Lv0W4T',
+    redirectUri: 'https://anetoauth.apt-account.workers.dev/',
+    resellerId: '14584',
+    profileTypeAllInOne: '2',
+    profileTypeGatewayOnly: '1',
+  },
+};
+
+const fallbackOAuthDemoCards = buildOAuthDemoCards(defaultOAuthDemoConfig);
+
 const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
   simpleCheckout: [
     {
@@ -146,38 +273,6 @@ const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
       title: 'DPM - Silent Post Live Monitor',
       description: 'Monitor real DPM silent-post callback outcomes from the live worker endpoint.',
       href: '/dpm-sim/silent-post.html',
-    },
-  ],
-  oauth: [
-    {
-      title: 'New Account Creation Sandbox - Tech Partner - All-in-one',
-      description: 'Account Creation via Application: online application flow for all-in-one profile type.',
-      href: 'https://sandbox.authorize.net/signUpNow?resellerID=14584&profileTypeID=2',
-    },
-    {
-      title: 'New Account Creation Sandbox - Tech Partner - Gatway Only',
-      description: 'Account Creation via Application: online application flow for gateway-only profile type.',
-      href: 'https://sandbox.authorize.net/signUpNow?resellerID=14584&profileTypeID=1',
-    },
-    {
-      title: 'New Account Creation + OAuth Grant Sandbox - Tech Partner - All-in-one',
-      description: 'Account Creation + OAuth Registration: account creation with OAuth access grant (all-in-one).',
-      href: 'https://sandbox.authorize.net/signUpNow?resellerID=14584&profileTypeID=2&sub=oauth&client_id=GHB4Lv0W4T&state=someValue&scope=read,write&redirect_uri=https://anetoauth.apt-account.workers.dev/',
-    },
-    {
-      title: 'New Account Creation + OAuth Grant Sandbox - Tech Partner - Gatway Only',
-      description: 'Account Creation + OAuth Registration: account creation with OAuth access grant (gateway-only).',
-      href: 'https://sandbox.authorize.net/signUpNow?resellerID=14584&profileTypeID=1&sub=oauth&client_id=GHB4Lv0W4T&state=someValue&scope=read,write&redirect_uri=https://anetoauth.apt-account.workers.dev/',
-    },
-    {
-      title: 'New Account + Connect to Authorize.net Production - ISV',
-      description: 'API - OAuth Registration: production authorize flow for ISV OAuth onboarding.',
-      href: 'https://account.authorize.net/oauth/authorize?sub=oauth&client_id=-DFnckuNsv&state=someValue&scope=read,write&redirect_uri=https://anetoauth.apt-account.workers.dev/',
-    },
-    {
-      title: 'Connect to Account OAuth Grant Sandbox - Tech Partner',
-      description: 'OAuth Registration: existing sandbox account OAuth grant flow for tech partner.',
-      href: 'https://sandbox.authorize.net/oauth/authorize?sub=oauth&client_id=GHB4Lv0W4T&state=someValue&scope=read,write&redirect_uri=https://anetoauth.apt-account.workers.dev/',
     },
   ],
 };
@@ -437,10 +532,32 @@ const DemoPage: React.FC = () => {
   const { methodId } = useParams<{ methodId?: string }>();
   const navigate = useNavigate();
   const [debugMode, setDebugMode] = useState(false);
+  const [oauthCards, setOauthCards] = useState<BaseHostedDemoCard[]>(fallbackOAuthDemoCards);
   const { gatewaySelection, gatewaySelectionLabel, environmentName, setGatewaySelection } = useFlavor();
 
   const rawMethodKey = methodId ?? '';
   const methodKey = rawMethodKey.toLowerCase() === 'simplecheckout' ? 'simpleCheckout' : rawMethodKey.toLowerCase();
+
+  useEffect(() => {
+    let cancelled = false;
+
+    if (methodKey !== 'oauth') {
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    (async () => {
+      const response = await getOAuthDemoConfig();
+      if (!response?.success || cancelled) return;
+      setOauthCards(buildOAuthDemoCards(response as OAuthDemoConfig));
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [methodKey]);
+
   const method = methodData[methodKey];
   if (!method) {
     return <NotFound />;
@@ -518,7 +635,7 @@ const DemoPage: React.FC = () => {
     );
   }
 
-  const cards = hostedDemoCards[methodKey];
+  const cards = methodKey === 'oauth' ? oauthCards : hostedDemoCards[methodKey];
   if (cards) {
     if (methodKey === 'invoicing') {
       return (

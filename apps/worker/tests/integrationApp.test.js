@@ -8,21 +8,11 @@ const env = {
   AUTHORIZE_NET_TRANSACTION_KEY_CAS: 'cas-general-transaction',
   AUTHORIZE_NET_CLIENT_KEY_CAS: 'cas-general-client',
   AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS: 'cas-general-profile',
-  AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP: 'cas-vap-login',
-  AUTHORIZE_NET_SIGNATURE_KEY_CAS_VAP: 'B1B2C3D4E5F60718B1B2C3D4E5F60718',
-  AUTHORIZE_NET_TRANSACTION_KEY_CAS_VAP: 'cas-vap-transaction',
-  AUTHORIZE_NET_CLIENT_KEY_CAS_VAP: 'cas-vap-client',
-  AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP: 'cas-vap-profile',
   AUTHORIZE_NET_API_LOGIN_ID_PROD: 'prod-general-login',
   AUTHORIZE_NET_SIGNATURE_KEY_PROD: 'C1B2C3D4E5F60718C1B2C3D4E5F60718',
   AUTHORIZE_NET_TRANSACTION_KEY_PROD: 'prod-general-transaction',
   AUTHORIZE_NET_CLIENT_KEY_PROD: 'prod-general-client',
   AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD: 'prod-general-profile',
-  AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP: 'prod-vap-login',
-  AUTHORIZE_NET_SIGNATURE_KEY_PROD_VAP: 'D1B2C3D4E5F60718D1B2C3D4E5F60718',
-  AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP: 'prod-vap-transaction',
-  AUTHORIZE_NET_CLIENT_KEY_PROD_VAP: 'prod-vap-client',
-  AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP: 'prod-vap-profile',
 };
 
 function request(path, options = {}, requestEnv = env) {
@@ -54,7 +44,7 @@ describe('Integration toolbox Worker app', () => {
     expect(json.data.environment.jsUrl).toBe('https://jstest.authorize.net');
   });
 
-  it('GET /api/get-auth-config supports all 4 environment selections', async () => {
+  it('GET /api/get-auth-config supports sandbox and production selections', async () => {
     const selections = [
       {
         path: '/api/get-auth-config?environmentName=sandbox&gatewayFlavor=general',
@@ -68,17 +58,6 @@ describe('Integration toolbox Worker app', () => {
         },
       },
       {
-        path: '/api/get-auth-config?environmentName=sandbox&gatewayFlavor=vap',
-        expected: {
-          apiLoginId: 'cas-vap-login',
-          clientKey: 'cas-vap-client',
-          jsUrl: 'https://jstest.authorize.net',
-          name: 'sandbox',
-          credentialSet: 'CAS',
-          defaultCustomerProfileId: 'cas-vap-profile',
-        },
-      },
-      {
         path: '/api/get-auth-config?environmentName=production&gatewayFlavor=general',
         expected: {
           apiLoginId: 'prod-general-login',
@@ -87,17 +66,6 @@ describe('Integration toolbox Worker app', () => {
           name: 'production',
           credentialSet: 'PROD',
           defaultCustomerProfileId: 'prod-general-profile',
-        },
-      },
-      {
-        path: '/api/get-auth-config?environmentName=production&gatewayFlavor=vap',
-        expected: {
-          apiLoginId: 'prod-vap-login',
-          clientKey: 'prod-vap-client',
-          jsUrl: 'https://js.authorize.net',
-          name: 'production',
-          credentialSet: 'PROD',
-          defaultCustomerProfileId: 'prod-vap-profile',
         },
       },
     ];
@@ -215,16 +183,16 @@ describe('Integration toolbox Worker app', () => {
     }
   });
 
-  it('generates production VAP legacy form signatures with production gateway action', async () => {
+  it('generates production legacy form signatures with production gateway action', async () => {
     const res = await request('/api/legacy-form-signature', {
       method: 'POST',
       body: JSON.stringify({
         method: 'dpm',
         amount: '7',
         currency: 'USD',
-        referenceId: 'prod-vap-ref',
+        referenceId: 'prod-ref',
         environmentName: 'production',
-        gatewayFlavor: 'vap',
+        gatewayFlavor: 'general',
       }),
       headers: { 'Content-Type': 'application/json' },
     });
@@ -232,13 +200,13 @@ describe('Integration toolbox Worker app', () => {
     expect(res.status).toBe(200);
     const json = await res.json();
     expect(json.success).toBe(true);
-    expect(json.data.fields.x_login).toBe('prod-vap-login');
-    expect(json.data.fields.x_fp_sequence).toBe('prod-vap-ref');
+    expect(json.data.fields.x_login).toBe('prod-general-login');
+    expect(json.data.fields.x_fp_sequence).toBe('prod-ref');
     expect(json.data.environmentName).toBe('production');
-    expect(json.data.gatewayFlavor).toBe('vap');
+    expect(json.data.gatewayFlavor).toBe('general');
     expect(json.data.gatewayAction).toBe('https://secure.authorize.net/gateway/transact.dll');
     expect(json.data.fields.x_fp_hash).toMatch(/^[0-9a-f]{32}$/);
-    expect(JSON.stringify(json)).not.toContain('prod-vap-transaction');
+    expect(JSON.stringify(json)).not.toContain('prod-general-transaction');
   });
 
   it('rejects invalid legacy form signature requests', async () => {

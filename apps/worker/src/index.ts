@@ -13,7 +13,7 @@ import { registerTestAuthRoute } from './routes/testAuth.js';
 import { registerLegacyFormSignatureRoute } from './routes/legacyFormSignature.js';
 import { handleRequest as handleSilent } from './silent.js';
 import { handleRequest as handleOauthCallback } from './oauth-callback.js';
-import { getAuthorizeNetJsUrl, resolveAuthorizeNetCredentials } from './utils/authorizeNetCredentials.js';
+import { getAuthorizeNetJsUrl, resolveAuthorizeNetCredentials, resolveOAuthDemoConfig } from './utils/authorizeNetCredentials.js';
 import { fail } from './utils/httpResponse.js';
 
 type Bindings = {
@@ -97,6 +97,7 @@ api.get('/get-auth-config', async (c) => {
     data: {
       apiLoginId: creds.apiLoginId,
       clientKey: creds.clientKey,
+      publicKey: creds.publicKey || null,
       defaultCustomerProfileId: creds.defaultCustomerProfileId,
       credentialSet: creds.credentialSet,
       environment: {
@@ -104,6 +105,14 @@ api.get('/get-auth-config', async (c) => {
         jsUrl: getAuthorizeNetJsUrl(creds.credentialSet),
       },
     },
+  });
+});
+
+api.get('/oauth-demo-config', async (c) => {
+  const config = resolveOAuthDemoConfig(c.env || {});
+  return c.json({
+    success: true,
+    data: config,
   });
 });
 

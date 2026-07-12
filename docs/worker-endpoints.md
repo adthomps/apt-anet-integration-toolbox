@@ -21,6 +21,7 @@ All application routes are exposed under `/api/*` unless noted.
 | Method | Path | Purpose |
 | --- | --- | --- |
 | GET | `/api/get-auth-config` | Returns public client auth config for selected environment/flavor. |
+| GET | `/api/oauth-demo-config` | Returns OAuth demo URL parameter config (client IDs, redirect URIs, reseller IDs, scope/state) from Worker variables. |
 | POST | `/api/legacy-form-signature` | Generates SIM/DPM form fingerprint fields server-side so static demos do not expose transaction keys. |
 
 ## Accept Suite Payment Flows
@@ -54,15 +55,17 @@ Authorize.net event type can deliver here. Backed by the `webhook_events` D1 tab
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| POST | `/api/webhooks/authorize-net` | Real Authorize.net webhook delivery target. Verifies `X-Anet-Signature` (HMAC-SHA512) against the `WEBHOOK_SIGNATURE_KEY` secret, logs every delivery (valid or not), and always returns HTTP 200 per Authorize.net's retry contract. |
+| POST | `/api/webhooks/authorize-net` | Real Authorize.net webhook delivery target. Verifies `X-Anet-Signature` (HMAC-SHA512) against `AUTHORIZE_NET_SIGNATURE_KEY_CAS` or `AUTHORIZE_NET_SIGNATURE_KEY_PROD` (based on configured environment), logs every delivery (valid or not), and always returns HTTP 200 per Authorize.net's retry contract. |
 | GET | `/api/webhooks/events` | Recent activity feed (`?limit=` up to 100, `?source=live\|self_test`). |
 | GET | `/api/webhooks/health` | Summary status: last event time, 24h event/signature-failure counts, and the most recent self-test result. |
 | POST | `/api/webhooks/self-test` | Builds a synthetic signed event and posts it to this Worker's own public `/api/webhooks/authorize-net` URL, proving the endpoint is deployed and reachable over HTTPS end to end. Result is logged with `source = self_test` so it never pollutes live delivery stats. |
 
-Requires the `WEBHOOK_SIGNATURE_KEY` secret (from Authorize.net dashboard: Account > API
-Credentials & Keys > Webhook Signature Key) — see `apps/worker/wrangler.toml` for the
-`wrangler secret put` commands. Without it, signature verification always fails and self-tests
-report `signatureConfigured: false`, but reachability can still be checked.
+Requires `AUTHORIZE_NET_SIGNATURE_KEY_CAS` and/or `AUTHORIZE_NET_SIGNATURE_KEY_PROD` (from
+Authorize.net dashboard: Account > API Credentials & Keys > Webhook Signature Key) — see
+`apps/worker/wrangler.toml` for the `wrangler secret put` commands. `WEBHOOK_SIGNATURE_KEY`
+is still accepted as a backward-compatible fallback. Without a configured key, signature
+verification always fails and self-tests report `signatureConfigured: false`, but reachability
+can still be checked.
 
 A dashboard view for this data is available in the web app at `/reference/webhooks/health`.
 
@@ -83,7 +86,7 @@ SIM/DPM receipt and relay HTML rendering is owned by standalone callback Workers
 - `currency`: three-letter currency code, default `USD`
 - `invoiceNumber` or `referenceId`: optional sequence seed
 - `environmentName`: `sandbox` or `production`
-- `gatewayFlavor`: `general` or `vap`
+- `gatewayFlavor`: optional; currently treated as `general`
 
 The response is a standard `success/data` envelope with public form fields only. `x_fp_hash` is the legacy Authorize.net HMAC-MD5 fingerprint over `x_login`, sequence, timestamp, amount, and currency using the server-side transaction key.
 
@@ -107,6 +110,11 @@ The response is a standard `success/data` envelope with public form fields only.
 | Method | Path | Purpose |
 | --- | --- | --- |
 | GET | `/api/oauth-callback` | Displays OAuth callback query parameters (`code`, `state`, `error`) for diagnostics. |
+
+`GET /api/get-auth-config` returns `apiLoginId`, `clientKey`, `defaultCustomerProfileId`, and `environment`.
+
+- `clientKey` is resolved from `AUTHORIZE_NET_CLIENT_KEY_*` and falls back to `AUTHORIZE_NET_PUBLIC_KEY_*` if `CLIENT_KEY` is not set.
+- `publicKey` is included when `AUTHORIZE_NET_PUBLIC_KEY_*` is configured.
 
 ## Error Envelope Contract
 

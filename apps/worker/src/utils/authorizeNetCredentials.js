@@ -6,10 +6,6 @@ function normalizeValue(value) {
   return trimmed.length > 0 ? trimmed : undefined;
 }
 
-function normalizeFlavor(gatewayFlavor) {
-  return normalizeValue(gatewayFlavor)?.toLowerCase() || 'general';
-}
-
 function normalizeEnvironment(environmentName) {
   return normalizeValue(environmentName)?.toLowerCase() || 'sandbox';
 }
@@ -28,44 +24,92 @@ function pickFirst(env, keys) {
   return { key: null, value: undefined };
 }
 
-function buildCandidates(baseName, setName, flavor) {
-  const candidates = [];
-
-  // Preferred new pattern, e.g. AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP / _CAS
-  if (flavor === 'vap') {
-    candidates.push(`${baseName}_${setName}_VAP`);
-  }
-  candidates.push(`${baseName}_${setName}`);
-
-  return candidates;
+function buildCandidates(baseName, setName) {
+  return [`${baseName}_${setName}`];
 }
 
 export function resolveAuthorizeNetCredentials(env, options = {}) {
   const environmentName = options.environmentName || env?.AUTHORIZE_NET_ENVIRONMENT;
-  const flavor = normalizeFlavor(options.gatewayFlavor);
   const setName = resolveCredentialSet(environmentName);
 
-  const apiLogin = pickFirst(env, buildCandidates('AUTHORIZE_NET_API_LOGIN_ID', setName, flavor));
-  const signature = pickFirst(env, buildCandidates('AUTHORIZE_NET_SIGNATURE_KEY', setName, flavor));
-  const transaction = pickFirst(env, buildCandidates('AUTHORIZE_NET_TRANSACTION_KEY', setName, flavor));
-  const client = pickFirst(env, buildCandidates('AUTHORIZE_NET_CLIENT_KEY', setName, flavor));
-  const defaultCustomerProfile = pickFirst(env, buildCandidates('AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID', setName, flavor));
+  const apiLogin = pickFirst(env, buildCandidates('AUTHORIZE_NET_API_LOGIN_ID', setName));
+  const signature = pickFirst(env, buildCandidates('AUTHORIZE_NET_SIGNATURE_KEY', setName));
+  const transaction = pickFirst(env, buildCandidates('AUTHORIZE_NET_TRANSACTION_KEY', setName));
+  const client = pickFirst(env, buildCandidates('AUTHORIZE_NET_CLIENT_KEY', setName));
+  const publicKey = pickFirst(env, buildCandidates('AUTHORIZE_NET_PUBLIC_KEY', setName));
+  const defaultCustomerProfile = pickFirst(env, buildCandidates('AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID', setName));
+  const resolvedClientKey = client.value || publicKey.value;
+  const resolvedClientKeySource = client.value ? client.key : publicKey.key;
 
   return {
     credentialSet: setName,
     environmentName: normalizeEnvironment(environmentName),
-    gatewayFlavor: flavor,
+    gatewayFlavor: 'general',
     apiLoginId: apiLogin.value,
     signatureKey: signature.value,
     transactionKey: transaction.value,
-    clientKey: client.value,
+    clientKey: resolvedClientKey,
+    publicKey: publicKey.value,
     defaultCustomerProfileId: defaultCustomerProfile.value,
     selectedKeys: {
       apiLoginId: apiLogin.key,
       signatureKey: signature.key,
       transactionKey: transaction.key,
-      clientKey: client.key,
+      clientKey: resolvedClientKeySource,
+      publicKey: publicKey.key,
       defaultCustomerProfileId: defaultCustomerProfile.key,
+    },
+  };
+}
+
+export function resolveOAuthDemoConfig(env) {
+  const oauthState = normalizeValue(env?.AUTHORIZE_NET_OAUTH_STATE) || 'someValue';
+  const oauthScope = normalizeValue(env?.AUTHORIZE_NET_OAUTH_SCOPE) || 'read,write';
+
+  const casRedirect = normalizeValue(env?.AUTHORIZE_NET_OAUTH_REDIRECT_URI_CAS)
+    || normalizeValue(env?.AUTHORIZE_NET_OAUTH_REDIRECT_URI)
+    || 'https://anetoauth.apt-account.workers.dev/';
+  const prodRedirect = normalizeValue(env?.AUTHORIZE_NET_OAUTH_REDIRECT_URI_PROD)
+    || normalizeValue(env?.AUTHORIZE_NET_OAUTH_REDIRECT_URI)
+    || casRedirect;
+
+  const resellerCas = normalizeValue(env?.AUTHORIZE_NET_OAUTH_RESELLER_ID_CAS)
+    || normalizeValue(env?.AUTHORIZE_NET_OAUTH_RESELLER_ID)
+    || '14584';
+  const resellerProd = normalizeValue(env?.AUTHORIZE_NET_OAUTH_RESELLER_ID_PROD)
+    || normalizeValue(env?.AUTHORIZE_NET_OAUTH_RESELLER_ID)
+    || resellerCas;
+
+  return {
+    state: oauthState,
+    scope: oauthScope,
+    sandbox: {
+      authorizeBase: 'https://sandbox.authorize.net/oauth/authorize',
+      signUpBase: 'https://sandbox.authorize.net/signUpNow',
+      isvClientId: normalizeValue(env?.AUTHORIZE_NET_OAUTH_CLIENT_ID_CAS)
+        || normalizeValue(env?.AUTHORIZE_NET_OAUTH_CLIENT_ID)
+        || '-DFnckuNsv',
+      techPartnerClientId: normalizeValue(env?.AUTHORIZE_NET_OAUTH_TECH_PARTNER_CLIENT_ID_CAS)
+        || normalizeValue(env?.AUTHORIZE_NET_OAUTH_TECH_PARTNER_CLIENT_ID)
+        || 'GHB4Lv0W4T',
+      redirectUri: casRedirect,
+      resellerId: resellerCas,
+      profileTypeAllInOne: '2',
+      profileTypeGatewayOnly: '1',
+    },
+    production: {
+      authorizeBase: 'https://account.authorize.net/oauth/authorize',
+      signUpBase: 'https://account.authorize.net/signUpNow',
+      isvClientId: normalizeValue(env?.AUTHORIZE_NET_OAUTH_CLIENT_ID_PROD)
+        || normalizeValue(env?.AUTHORIZE_NET_OAUTH_CLIENT_ID)
+        || '-DFnckuNsv',
+      techPartnerClientId: normalizeValue(env?.AUTHORIZE_NET_OAUTH_TECH_PARTNER_CLIENT_ID_PROD)
+        || normalizeValue(env?.AUTHORIZE_NET_OAUTH_TECH_PARTNER_CLIENT_ID)
+        || 'GHB4Lv0W4T',
+      redirectUri: prodRedirect,
+      resellerId: resellerProd,
+      profileTypeAllInOne: '2',
+      profileTypeGatewayOnly: '1',
     },
   };
 }

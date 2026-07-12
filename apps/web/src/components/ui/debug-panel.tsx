@@ -10,7 +10,7 @@ type Props = {
   onOpenChange: (open: boolean) => void
   request?: unknown
   response?: unknown
-  flavorLabel?: string // e.g., 'VAP Sandbox' or 'General Sandbox'
+  flavorLabel?: string // e.g., 'Sandbox' or 'Production'
 }
 
 export function DebugPanel({ open, onOpenChange, request, response, flavorLabel }: Props) {

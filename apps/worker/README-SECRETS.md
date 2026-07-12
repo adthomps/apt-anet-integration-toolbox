@@ -24,10 +24,6 @@ pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NE
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD_VAP --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP --env production
 ```
 
 Set sandbox secrets on Cloudflare when deploying the `sandbox` Worker environment:
@@ -37,17 +33,13 @@ pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NE
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS --env sandbox
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS --env sandbox
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS_VAP --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS_VAP --env sandbox
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP --env sandbox
 ```
 
 Lookup behavior in Worker code:
 
-- Production environment uses `*_PROD`; when `gatewayFlavor=vap`, it checks `*_PROD_VAP` first, then `*_PROD`.
-- Sandbox/CAS environment uses `*_CAS`; when `gatewayFlavor=vap`, it checks `*_CAS_VAP` first, then `*_CAS`.
-- Unsuffixed `AUTHORIZE_NET_*` and `VAP_AUTHORIZE_NET_*` fallback names are not supported for active deployments.
+- Production environment uses `*_PROD`.
+- Sandbox/CAS environment uses `*_CAS`.
+- Unsuffixed `AUTHORIZE_NET_*` fallback names are not supported for active deployments.
 
 Security notes:
 

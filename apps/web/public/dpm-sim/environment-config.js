@@ -6,22 +6,10 @@
       gatewayFlavor: 'general',
       action: 'https://test.authorize.net/gateway/transact.dll'
     },
-    'sandbox-vap': {
-      label: 'Sandbox - OCE Account',
-      environmentName: 'sandbox',
-      gatewayFlavor: 'vap',
-      action: 'https://test.authorize.net/gateway/transact.dll'
-    },
     'production-general': {
       label: 'Production - OCC Account',
       environmentName: 'production',
       gatewayFlavor: 'general',
-      action: 'https://secure.authorize.net/gateway/transact.dll'
-    },
-    'production-vap': {
-      label: 'Production - OCE Account',
-      environmentName: 'production',
-      gatewayFlavor: 'vap',
       action: 'https://secure.authorize.net/gateway/transact.dll'
     }
   };

@@ -55,7 +55,7 @@ AcceptUI replaces the SIM redirect pattern with an in-page modal — but without
 
 Account → Settings → Webhooks → Add Endpoint. Select your event types and enter an HTTPS URL.
 
-### REST API (required for VAP/partner installs)
+### REST API (recommended for partner installs)
 
 ```bash
 curl -X POST https://api.authorize.net/rest/v1/eventtypes/subscriptions \

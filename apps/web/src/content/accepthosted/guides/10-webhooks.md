@@ -52,7 +52,7 @@ Subscribe to at minimum `authcapture.created`, `fraud.held`, and `refund.created
 3. Enter your HTTPS URL and select event types
 4. Save — Authorize.net will send a test ping to verify the endpoint
 
-### Option B — REST API (required for VAP/partner flows)
+### Option B — REST API (recommended for partner flows)
 
 ```bash
 curl -X POST https://api.authorize.net/rest/v1/eventtypes/subscriptions \

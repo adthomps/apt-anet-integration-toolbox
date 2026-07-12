@@ -82,3 +82,13 @@ export async function getAuthConfig(gatewayFlavor?: string, environmentName?: st
     return { success: false, error: err?.message || String(err) }
   }
 }
+
+export async function getOAuthDemoConfig() {
+  try {
+    const response = await getJSON('/oauth-demo-config');
+    return response?.success && response.data ? { success: true, ...response.data } : response;
+  } catch (err: any) {
+    console.error('getOAuthDemoConfig error:', err);
+    return { success: false, error: err?.message || String(err) };
+  }
+}

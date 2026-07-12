@@ -199,9 +199,7 @@
                 <label for="sandboxSelect"><strong>Environment Selection:</strong></label>
                 <select id="sandboxSelect">
                     <option value="sandbox-general">Sandbox - OCC Account</option>
-                    <option value="sandbox-vap">Sandbox - OCE Account</option>
                     <option value="production-general">Production - OCC Account</option>
-                    <option value="production-vap">Production - OCE Account</option>
                 </select>
             </div>
             <div class="hint">Pick the environment/account before submit. Login ID, gateway action, and fingerprint key update automatically.</div>
@@ -285,9 +283,7 @@
         let currentEnvironment = environmentConfig.getOption(currentEnvironmentKey);
 
         function getLegacyLoginId(envSelection) {
-            return envSelection.gatewayFlavor === 'vap'
-                ? 'QOAA1OCE-79g61W58I6s'
-                : 'QOAA0OCC$aP94Nn8t528';
+            return 'QOAA0OCC$aP94Nn8t528';
         }
 
         function readFieldValue(fieldId) {
@@ -319,8 +315,7 @@
                     currency: readFieldValue('x_currency_code') || 'USD',
                     invoiceNumber: readFieldValue('x_invoice_num'),
                     referenceId: readFieldValue('x_invoice_num'),
-                    environmentName: currentEnvironment.environmentName,
-                    gatewayFlavor: currentEnvironment.gatewayFlavor
+                    environmentName: currentEnvironment.environmentName
                 })
             });
             const payload = await response.json().catch(() => null);

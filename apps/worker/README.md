@@ -37,19 +37,16 @@ Unified Checkout and Visa webhook routes are intentionally not present in this c
 `GET /api/get-auth-config` supports optional query parameters:
 
 - `environmentName`: `sandbox` or `production`
-- `gatewayFlavor`: `general` or `vap`
 
-This enables four explicit environment selections in the UI while preserving the existing defaults when parameters are omitted.
+This supports one sandbox/CAS and one production credential set while preserving existing defaults when parameters are omitted.
 
 Environment selections map to Worker secrets by suffix:
 
-- Sandbox + General uses `*_CAS`
-- Sandbox + VAP uses `*_CAS_VAP`
-- Production + General uses `*_PROD`
-- Production + VAP uses `*_PROD_VAP`
+- Sandbox/CAS uses `*_CAS`
+- Production uses `*_PROD`
 
 If the selected API login ID or public client key is missing, `/api/get-auth-config` returns a `MISSING_CREDENTIALS` error instead of placeholder demo values.
-Default customer profile IDs use the same explicit suffixes: `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS`, `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP`, `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD`, and `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP`.
+Default customer profile IDs use the same explicit suffixes: `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS` and `AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD`.
 
 `POST /api/legacy-form-signature` uses the same environment and flavor fields to generate SIM/DPM form fingerprint fields server-side. Configure `AUTHORIZE_NET_TRANSACTION_KEY_*` secrets for the legacy HMAC-MD5 `x_fp_hash` calculation. The endpoint returns only public form fields and never returns signing secrets.
 
@@ -76,21 +73,11 @@ pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NE
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_CAS_VAP --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_SIGNATURE_KEY_CAS_VAP --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_CAS_VAP --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_CAS_VAP --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_CAS_VAP --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_SIGNATURE_KEY_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_API_LOGIN_ID_PROD_VAP --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_SIGNATURE_KEY_PROD_VAP --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_TRANSACTION_KEY_PROD_VAP --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_CLIENT_KEY_PROD_VAP --env production
-pnpm --filter @apt-anet-integration/worker exec wrangler secret put AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID_PROD_VAP --env production
 ```
 
 Pages should only receive non-secret values such as `VITE_API_BASE`. Do not commit real secrets or `.dev.vars`.

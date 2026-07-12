@@ -1,6 +1,6 @@
 # Authentication Examples
 
-Concrete naming conventions for Worker secrets across sandbox, production, and VAP environments, plus a reference redacted debug shape showing how to safely return authentication context without leaking credentials.
+Concrete naming conventions for Worker secrets across sandbox/CAS and production environments, plus a reference redacted debug shape showing how to safely return authentication context without leaking credentials.
 
 
 ## Server Secret Names

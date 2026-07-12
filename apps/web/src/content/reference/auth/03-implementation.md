@@ -5,7 +5,7 @@ How to store and boundary-enforce credentials in a Cloudflare Worker integration
 
 ## Server-Side Storage
 
-Store secrets in Cloudflare Worker secrets, not Pages build variables. Keep environment-specific names explicit for sandbox, production, and VAP credential sets.
+Store secrets in Cloudflare Worker secrets, not Pages build variables. Keep environment-specific names explicit for sandbox/CAS and production credential sets.
 
 ## Browser Boundary
 
