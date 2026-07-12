@@ -57,7 +57,7 @@ Standalone SIM/DPM callback Workers:
 
 - Receipt GET: `https://anetreceiptpageget.apt-account.workers.dev/`
 - Receipt POST: `https://anetreceiptpagepost.apt-account.workers.dev/`
-- Relay: `https://anetreplayresponse.apt-account.workers.dev/`
+- Relay: `https://anetrelayresponse.apt-account.workers.dev/`
 
 ## Build And Deploy
 

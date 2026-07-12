@@ -18,7 +18,7 @@ Each subfolder is self-contained with a `worker.js` (modern `export default` mod
 
 - Receipt GET: `https://anetreceiptpageget.apt-account.workers.dev/`
 - Receipt POST: `https://anetreceiptpagepost.apt-account.workers.dev/`
-- Relay: `https://anetreplayresponse.apt-account.workers.dev/`
+- Relay: `https://anetrelayresponse.apt-account.workers.dev/`
 
 ## Deployment
 
