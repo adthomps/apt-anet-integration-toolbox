@@ -26,11 +26,11 @@ export const AUTHORIZE_NET_TEST_CARDS = [
   { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'AVS: Non-US bank (ZIP 46204)', type: 'error' },
   { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'AVS: No Match (ZIP 46205)', type: 'error' },
   { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'AVS: Address Match, ZIP No Match (ZIP 46201)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '900', scenario: 'CVV: Match (900)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'CVV: Match (use default CVV 123)', type: 'error' },
   { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '901', scenario: 'CVV: No Match (901)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '904', scenario: 'CVV: Not Processed (904)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '902', scenario: 'CVV: Should be on card, not indicated (902)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '903', scenario: 'CVV: Issuer not certified (903)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'CVV: Not Processed (use default CVV 123)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'CVV: Should be on card, not indicated (use default CVV 123)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'CVV: Issuer not certified (use default CVV 123)', type: 'error' },
   { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'Partial Auth (ZIP 46225)', type: 'error' },
   { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'Prepaid Auth (ZIP 46226)', type: 'error', prepaidNote: true },
   { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'Prepaid Auth, negative balance (ZIP 46227)', type: 'error', prepaidNote: true },
@@ -62,18 +62,18 @@ export const AUTHORIZE_NET_AVS_CODES = [
 ];
 
 export const AUTHORIZE_NET_CVV_CODES = [
-  { code: '900', status: 'M', meaning: 'Match' },
+  { code: '123', status: 'M', meaning: 'Match/default for sandbox demos' },
   { code: '901', status: 'N', meaning: 'Does NOT Match.' },
-  { code: '904', status: 'P', meaning: 'Not Processed.' },
-  { code: '902', status: 'S', meaning: 'Should be on card, not indicated.' },
-  { code: '903', status: 'U', meaning: 'Issuer not certified.' },
+  { code: '123', status: 'P', meaning: 'Not Processed (keep default CVV 123).' },
+  { code: '123', status: 'S', meaning: 'Should be on card, not indicated (keep default CVV 123).' },
+  { code: '123', status: 'U', meaning: 'Issuer not certified (keep default CVV 123).' },
 ];
 
 export const AUTHORIZE_NET_SCENARIO_NOTES = [
   'Sandbox credentials only work in the sandbox. Never use in production.',
-  'Always use a future expiration date.',
-  'Use any expiration date after today.',
-  'Any 3-digit CVV for Visa, Mastercard, Discover, etc.; 4-digit for Amex.',
+  'Always use an expiration date 2-5 years in the future.',
+  'Use ZIP 98001 when a scenario does not require a specific ZIP trigger value.',
+  'Use CVV 123 for sandbox card tests, except CVV N (No Match) which requires 901.',
   'To trigger a general decline, use ZIP code 46282.',
   'For AVS (address verification) responses, use the ZIP codes below.',
   'For CVV responses, use the card codes below.',

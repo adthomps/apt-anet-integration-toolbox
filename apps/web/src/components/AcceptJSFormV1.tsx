@@ -372,7 +372,7 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
                       <Label htmlFor="v1f-zip">ZIP / Postal Code</Label>
                       <Input
                         id="v1f-zip"
-                        placeholder="12345"
+                        placeholder="98001"
                         value={cardFields.zip}
                         onChange={e => setCardFields(p => ({ ...p, zip: e.target.value.slice(0, 10) }))}
                         maxLength={10}

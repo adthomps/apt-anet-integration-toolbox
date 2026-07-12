@@ -68,30 +68,30 @@ export const AUTHORIZE_NET_SANDBOX_SIMPLE = {
         id: "visa_4111",
         brand: "Visa",
         pan: "4111111111111111",
-        expHint: "Any future date (e.g., 12/28)",
-        cvvHint: "Any 3-digit (e.g., 123)",
+        expHint: "Any future date 2-5 years ahead (e.g., 12/30)",
+        cvvHint: "Use 123 unless a scenario explicitly says otherwise",
         recommended: true,
       },
       {
         id: "mc_5424",
         brand: "Mastercard",
         pan: "5424000000000015",
-        expHint: "Any future date",
-        cvvHint: "Any 3-digit",
+        expHint: "Any future date 2-5 years ahead",
+        cvvHint: "Use 123 unless a scenario explicitly says otherwise",
       },
       {
         id: "amex_3700",
         brand: "American Express",
         pan: "370000000000002",
-        expHint: "Any future date",
-        cvvHint: "Any 4-digit (e.g., 1234)",
+        expHint: "Any future date 2-5 years ahead",
+        cvvHint: "Any valid 4-digit (e.g., 1234)",
       },
       {
         id: "disc_6011",
         brand: "Discover",
         pan: "6011000000000012",
-        expHint: "Any future date",
-        cvvHint: "Any 3-digit",
+        expHint: "Any future date 2-5 years ahead",
+        cvvHint: "Use 123 unless a scenario explicitly says otherwise",
       },
     ] as const,
     ach: [
@@ -117,9 +117,7 @@ export const AUTHORIZE_NET_SANDBOX_SIMPLE = {
       expected: { label: "Approved", details: "Profile-based transaction approved." },
       customerProfile: {
         email: "sandbox-customer@example.com",
-        customerProfileId: "123456789",
-        paymentProfileId: "987654321",
-        shippingProfileId: "555555555"
+        customerProfileId: "527136383"
       }
     },
     {
@@ -130,9 +128,9 @@ export const AUTHORIZE_NET_SANDBOX_SIMPLE = {
       rail: "card",
       recommendedInstrumentId: "visa_4111",
       requirements: [
-        { field: "card.exp", label: "Expiration", value: "Any future date (e.g., 12/28)" },
-        { field: "card.cvv", label: "CVV", value: "Any valid 3-digit (e.g., 123)" },
-        { field: "billTo.postalCode", label: "ZIP", value: "Any normal ZIP (e.g., 98052)", optional: true },
+        { field: "card.exp", label: "Expiration", value: "Any future date 2-5 years ahead (e.g., 12/30)" },
+        { field: "card.cvv", label: "CVV", value: "123" },
+        { field: "billTo.postalCode", label: "ZIP", value: "98001", optional: true },
         { field: "transaction.amount", label: "Amount", value: "Any (e.g., 12.34)" },
       ],
       expected: { label: "Approved", details: "Standard sandbox approval." },
@@ -146,8 +144,8 @@ export const AUTHORIZE_NET_SANDBOX_SIMPLE = {
       recommendedInstrumentId: "visa_4111",
       requirements: [
         { field: "billTo.postalCode", label: "ZIP", value: "46282", helper: "Use this ZIP to trigger decline." },
-        { field: "card.exp", label: "Expiration", value: "Any future date" },
-        { field: "card.cvv", label: "CVV", value: "Any valid 3-digit (e.g., 123)" },
+        { field: "card.exp", label: "Expiration", value: "Any future date 2-5 years ahead" },
+        { field: "card.cvv", label: "CVV", value: "123" },
         { field: "transaction.amount", label: "Amount", value: "Any (e.g., 12.34)" },
       ],
       expected: { label: "Declined", details: "General decline (simulated)." },
@@ -160,8 +158,8 @@ export const AUTHORIZE_NET_SANDBOX_SIMPLE = {
       recommendedInstrumentId: "visa_4111",
       requirements: [
         { field: "billTo.postalCode", label: "ZIP", value: "46205" },
-        { field: "card.exp", label: "Expiration", value: "Any future date" },
-        { field: "card.cvv", label: "CVV", value: "Any valid 3-digit (e.g., 123)" },
+        { field: "card.exp", label: "Expiration", value: "Any future date 2-5 years ahead" },
+        { field: "card.cvv", label: "CVV", value: "123" },
       ],
       expected: { label: "AVS = N", details: "No match." },
     },
@@ -173,8 +171,8 @@ export const AUTHORIZE_NET_SANDBOX_SIMPLE = {
       recommendedInstrumentId: "visa_4111",
       requirements: [
         { field: "card.cvv", label: "CVV", value: "901", helper: "Use this CVV value to trigger status N." },
-        { field: "card.exp", label: "Expiration", value: "Any future date" },
-        { field: "billTo.postalCode", label: "ZIP", value: "Any normal ZIP (optional)", optional: true },
+        { field: "card.exp", label: "Expiration", value: "Any future date 2-5 years ahead" },
+        { field: "billTo.postalCode", label: "ZIP", value: "98001 (optional)", optional: true },
       ],
       expected: { label: "CVV = N", details: "Does NOT match." },
     },

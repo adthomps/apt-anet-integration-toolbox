@@ -67,21 +67,6 @@ export const ScenarioDetail: React.FC<ScenarioDetailProps> = ({ scenario, cards,
                     <span className="font-mono text-sm">{customer.customerProfileId}</span>
                     <CopyButton value={customer.customerProfileId} label="Copy" />
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-medium text-sm">Payment Profile ID:</span>
-                    <span className="font-mono text-sm">{customer.paymentProfileId}</span>
-                    <CopyButton value={customer.paymentProfileId} label="Copy" />
-                  </div>
-                  {customer.shippingProfileId && (
-                    <div className="flex items-center gap-2">
-                      <span className="font-medium text-sm">Shipping Profile ID:</span>
-                      <span className="font-mono text-sm">{customer.shippingProfileId}</span>
-                      <CopyButton value={customer.shippingProfileId} label="Copy" />
-                    </div>
-                  )}
-                  <div className="mt-2">
-                    <CopyButton value={customerCopyAll} label="Copy all" />
-                  </div>
                 </div>
               </div>
             )}

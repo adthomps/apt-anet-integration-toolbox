@@ -1010,9 +1010,9 @@ const PaymentForm = ({ onBack, onOverview, onApi, onGuides, onAI }: PaymentFormP
             <div>
               <h4 className="font-medium mb-2">Card Details</h4>
               <div className="space-y-1 text-sm text-muted-foreground">
-                <div>Expiry: Any future date (e.g., 12/2025)</div>
-                <div>CVV: Any 3-4 digits (e.g., 123)</div>
-                <div>ZIP: Any 5 digits (e.g., 12345)</div>
+                <div>Expiry: Any date 2-5 years in the future (e.g., 12/2030)</div>
+                <div>CVV: Use 123 by default; use 901 only for CVV N (No Match)</div>
+                <div>ZIP: Use 98001 unless a scenario requires a specific ZIP trigger</div>
               </div>
             </div>
             <div>
