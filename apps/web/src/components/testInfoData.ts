@@ -2,39 +2,49 @@
 // Authorize.net sandbox test data and scenario tables for TestInfoCard and demo pages
 
 
+const createFutureExpiration = (yearsAhead = 4) => {
+  const now = new Date();
+  const future = new Date(now.getFullYear() + yearsAhead, now.getMonth(), 1);
+  const month = String(future.getMonth() + 1).padStart(2, '0');
+  const year = String(future.getFullYear()).slice(-2);
+  return `${month}/${year}`;
+};
+
+const futureExpiration = createFutureExpiration(4);
+
 
 
 // --- All Test Cards (with type property for grouping) ---
 export const AUTHORIZE_NET_TEST_CARDS = [
   // Success Cards
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'Success (default)', type: 'success' },
-  { brand: 'Visa', number: '4012888818888', exp: 'auto', cvv: '123', scenario: 'Success', type: 'success' },
-  { brand: 'Visa', number: '4007000000027', exp: 'auto', cvv: '123', scenario: 'Success', type: 'success' },
-  { brand: 'Mastercard', number: '5424000000000015', exp: 'auto', cvv: '123', scenario: 'Success', type: 'success' },
-  { brand: 'Mastercard', number: '2223000010309703', exp: 'auto', cvv: '123', scenario: 'Success', type: 'success' },
-  { brand: 'Mastercard', number: '2223000010309711', exp: 'auto', cvv: '123', scenario: 'Success', type: 'success' },
-  { brand: 'American Express', number: '370000000000002', exp: 'auto', cvv: '1234', scenario: 'Success', type: 'success' },
-  { brand: 'Discover', number: '6011000000000012', exp: 'auto', cvv: '123', scenario: 'Success', type: 'success' },
-  { brand: 'JCB', number: '3088000000000017', exp: 'auto', cvv: '123', scenario: 'Success', type: 'success' },
-  { brand: 'Diners Club', number: '38000000000006', exp: 'auto', cvv: '123', scenario: 'Success', type: 'success' },
-  { brand: 'China UnionPay', number: '6221499053360818', exp: 'auto', cvv: '123', scenario: 'Success', type: 'success' },
-  { brand: 'China UnionPay', number: '6262320002000067', exp: 'auto', cvv: '123', scenario: 'Success', type: 'success' },
-  { brand: 'China UnionPay', number: '6284480000000008', exp: 'auto', cvv: '123', scenario: 'Success', type: 'success' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'Success (default)', type: 'success' },
+  { brand: 'Visa', number: '4012888818888', exp: futureExpiration, cvv: '123', scenario: 'Success', type: 'success' },
+  { brand: 'Visa', number: '4007000000027', exp: futureExpiration, cvv: '123', scenario: 'Success', type: 'success' },
+  { brand: 'Mastercard', number: '5424000000000015', exp: futureExpiration, cvv: '123', scenario: 'Success', type: 'success' },
+  { brand: 'Mastercard', number: '2223000010309703', exp: futureExpiration, cvv: '123', scenario: 'Success', type: 'success' },
+  { brand: 'Mastercard', number: '2223000010309711', exp: futureExpiration, cvv: '123', scenario: 'Success', type: 'success' },
+  { brand: 'American Express', number: '370000000000002', exp: futureExpiration, cvv: '1234', scenario: 'Success', type: 'success' },
+  { brand: 'Discover', number: '6011000000000012', exp: futureExpiration, cvv: '123', scenario: 'Success', type: 'success' },
+  { brand: 'JCB', number: '3088000000000017', exp: futureExpiration, cvv: '123', scenario: 'Success', type: 'success' },
+  { brand: 'Diners Club', number: '38000000000006', exp: futureExpiration, cvv: '123', scenario: 'Success', type: 'success' },
+  { brand: 'China UnionPay', number: '6221499053360818', exp: futureExpiration, cvv: '123', scenario: 'Success', type: 'success' },
+  { brand: 'China UnionPay', number: '6262320002000067', exp: futureExpiration, cvv: '123', scenario: 'Success', type: 'success' },
+  { brand: 'China UnionPay', number: '6284480000000008', exp: futureExpiration, cvv: '123', scenario: 'Success', type: 'success' },
   // Decline/Failure/Error/AVS/CVV/Partial/Prepaid Cards
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'Decline (use ZIP 46282)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'AVS: Invalid/Not allowed (ZIP 46203)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'AVS: Non-US bank (ZIP 46204)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'AVS: No Match (ZIP 46205)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'AVS: Address Match, ZIP No Match (ZIP 46201)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'CVV: Match (use default CVV 123)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '901', scenario: 'CVV: No Match (901)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'CVV: Not Processed (use default CVV 123)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'CVV: Should be on card, not indicated (use default CVV 123)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'CVV: Issuer not certified (use default CVV 123)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'Partial Auth (ZIP 46225)', type: 'error' },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'Prepaid Auth (ZIP 46226)', type: 'error', prepaidNote: true },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'Prepaid Auth, negative balance (ZIP 46227)', type: 'error', prepaidNote: true },
-  { brand: 'Visa', number: '4111111111111111', exp: 'auto', cvv: '123', scenario: 'Prepaid Auth, zero balance (ZIP 46228)', type: 'error', prepaidNote: true },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'Decline (use ZIP 46282)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'AVS: Invalid/Not allowed (ZIP 46203)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'AVS: Non-US bank (ZIP 46204)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'AVS: No Match (ZIP 46205)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'AVS: Address Match, ZIP No Match (ZIP 46201)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'CVV: Match (use default CVV 123)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '901', scenario: 'CVV: No Match (901)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'CVV: Not Processed (use default CVV 123)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'CVV: Should be on card, not indicated (use default CVV 123)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'CVV: Issuer not certified (use default CVV 123)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'Partial Auth (ZIP 46225)', type: 'error' },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'Prepaid Auth (ZIP 46226)', type: 'error', prepaidNote: true },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'Prepaid Auth, negative balance (ZIP 46227)', type: 'error', prepaidNote: true },
+  { brand: 'Visa', number: '4111111111111111', exp: futureExpiration, cvv: '123', scenario: 'Prepaid Auth, zero balance (ZIP 46228)', type: 'error', prepaidNote: true },
 ];
 
 export const AUTHORIZE_NET_TEST_ACH = {
@@ -71,7 +81,7 @@ export const AUTHORIZE_NET_CVV_CODES = [
 
 export const AUTHORIZE_NET_SCENARIO_NOTES = [
   'Sandbox credentials only work in the sandbox. Never use in production.',
-  'Always use an expiration date 2-5 years in the future.',
+  `Expiration is auto-generated to ${futureExpiration} when the demo renders.`,
   'Use ZIP 98001 when a scenario does not require a specific ZIP trigger value.',
   'Use CVV 123 for sandbox card tests, except CVV N (No Match) which requires 901.',
   'To trigger a general decline, use ZIP code 46282.',
