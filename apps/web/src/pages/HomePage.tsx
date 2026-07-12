@@ -147,12 +147,23 @@ const HomePage: React.FC = () => {
         </div>
 
         {/* Tabs: Hosted Solutions | Direct APIs | ISV & Platforms */}
-        <Tabs defaultValue="hosted">
+        <Tabs defaultValue="all">
           <TabsList className="mb-4">
+            <TabsTrigger value="all">All Methods</TabsTrigger>
             <TabsTrigger value="hosted">Hosted Solutions</TabsTrigger>
             <TabsTrigger value="direct">Direct APIs</TabsTrigger>
             <TabsTrigger value="isv">ISV &amp; Platforms</TabsTrigger>
           </TabsList>
+
+          {/* ── All Methods ── */}
+          <TabsContent value="all">
+            <p className="text-sm text-muted-foreground mb-4">
+              Full method catalog including hosted payment methods, direct API protocols, and OAuth/ISV platform integrations.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+              {comparisonCards.map(card => <MethodCard key={card.id} card={card} />)}
+            </div>
+          </TabsContent>
 
           {/* ── Hosted Solutions ── */}
           <TabsContent value="hosted">
@@ -181,7 +192,7 @@ const HomePage: React.FC = () => {
               Pre-built Authorize.net integrations for ecommerce platforms and headless commerce frameworks.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {isvCards.map(card => <MethodCard key={card.id} card={card} overviewOnly />)}
+              {isvCards.map(card => <MethodCard key={card.id} card={card} />)}
             </div>
           </TabsContent>
         </Tabs>
