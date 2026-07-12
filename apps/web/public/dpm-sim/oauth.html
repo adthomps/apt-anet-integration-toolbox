@@ -139,6 +139,32 @@
             color: #334155;
             font-size: 0.93rem;
         }
+
+        .button-stack {
+            display: grid;
+            gap: 0.65rem;
+            margin-top: 0.8rem;
+        }
+
+        .btn-outline-primary {
+            background: #ffffff;
+            color: #1d4ed8;
+        }
+
+        .btn-outline-primary:hover {
+            background: #eff6ff;
+        }
+
+        .btn-lg {
+            font-size: 1rem;
+            padding: 0.7em 1.2em;
+        }
+
+        .demo-link {
+            display: block;
+            width: fit-content;
+            text-decoration: none;
+        }
     </style>
 </head>
 
@@ -148,159 +174,43 @@
         <section class="card" aria-labelledby="page-title">
             <p class="kicker">OAuth Toolkit</p>
             <h1 id="page-title">Authorize.net OAuth 2.0 Demo</h1>
-            <p class="small">Legacy-inspired walkthrough for authorization URL composition, callback parsing, and server-side token exchange payloads.</p>
+            <p class="small">Direct launch links for sandbox account creation and OAuth grant registration.</p>
         </section>
 
         <section class="card">
-            <h2>1) Configure Environment And Partner App Inputs</h2>
-            <div class="row">
-                <div>
-                    <div class="form-group">
-                        <label for="oauthEnvironment">Environment</label>
-                        <select id="oauthEnvironment">
-                            <option value="sandbox">Sandbox</option>
-                            <option value="production">Production</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="clientId">Client ID</label>
-                        <input id="clientId" type="text" value="-DFnckuNsv" />
-                    </div>
-                    <div class="form-group">
-                        <label for="clientSecret">Client Secret (server-only)</label>
-                        <input id="clientSecret" type="text" value="replace-with-client-secret" />
-                    </div>
-                    <div class="form-group">
-                        <label for="redirectUri">Redirect URI</label>
-                        <input id="redirectUri" type="text" value="https://anetoauth.apt-account.workers.dev/" />
-                    </div>
-                </div>
-                <div>
-                    <div class="form-group">
-                        <label for="scope">Scope</label>
-                        <input id="scope" type="text" value="read,write" />
-                    </div>
-                    <div class="form-group">
-                        <label for="state">State (CSRF nonce)</label>
-                        <input id="state" type="text" value="someValue" />
-                    </div>
-                    <div class="form-group">
-                        <label for="sub">Sub (optional merchant filter)</label>
-                        <input id="sub" type="text" value="oauth" placeholder="optional" />
-                    </div>
-                    <div class="form-group">
-                        <label for="authCode">Authorization Code (paste from callback)</label>
-                        <input id="authCode" type="text" value="paste-auth-code-here" />
-                    </div>
-                </div>
-            </div>
-            <p class="hint">Token exchange must happen from your backend. This page only helps assemble and verify values.</p>
-            <button id="buildDemo" class="btn" type="button">Build OAuth Demo Payloads</button>
-        </section>
-
-        <section class="card">
-            <h2>2) Authorization URL (Open In New Tab)</h2>
-            <p class="hint">Use this URL to launch the merchant consent flow.</p>
-            <a id="authorizeUrlLink" class="btn" target="_blank" rel="noopener noreferrer" href="#">Open Authorize URL</a>
-            <div class="form-group" style="margin-top:0.8rem;">
-                <label for="authorizeUrlText">Authorize URL</label>
-                <textarea id="authorizeUrlText" class="mono" readonly></textarea>
+            <h2>Account Creation via Application</h2>
+            <p class="small">Example account creation via online application</p>
+            <div class="button-stack">
+                <a target="_blank" class="btn btn-outline-primary btn-lg demo-link" href="https://sandbox.authorize.net/signUpNow?resellerID=14584&amp;profileTypeID=2" role="button">New Account Creation Sandbox - Tech Partner - All-in-one</a>
+                <a target="_blank" class="btn btn-outline-primary btn-lg demo-link" href="https://sandbox.authorize.net/signUpNow?resellerID=14584&amp;profileTypeID=1" role="button">New Account Creation Sandbox - Tech Partner - Gatway Only</a>
             </div>
         </section>
 
         <section class="card">
-            <h2>3) Token Exchange Request (Server-Side)</h2>
-            <div id="tokenRequest" class="output"></div>
-            <p class="hint">Use this payload from your API server, worker, or secure backend service only.</p>
+            <h2>Account Creation + OAuth Registration</h2>
+            <p class="small">Example account creation + OAuth access grant</p>
+            <div class="button-stack">
+                <a target="_blank" class="btn btn-outline-primary btn-lg demo-link" href="https://sandbox.authorize.net/signUpNow?resellerID=14584&amp;profileTypeID=2&amp;sub=oauth&amp;client_id=GHB4Lv0W4T&amp;state=someValue&amp;scope=read,write&amp;redirect_uri=https://anetoauth.apt-account.workers.dev/" role="button">New Account Creation + OAuth Grant Sandbox - Tech Partner - All-in-one</a>
+                <a target="_blank" class="btn btn-outline-primary btn-lg demo-link" href="https://sandbox.authorize.net/signUpNow?resellerID=14584&amp;profileTypeID=1&amp;sub=oauth&amp;client_id=GHB4Lv0W4T&amp;state=someValue&amp;scope=read,write&amp;redirect_uri=https://anetoauth.apt-account.workers.dev/" role="button">New Account Creation + OAuth Grant Sandbox - Tech Partner - Gatway Only</a>
+            </div>
         </section>
 
         <section class="card">
-            <h2>4) Callback Route</h2>
-            <ul class="list">
-                <li>Demo callback endpoint: <span class="mono">https://anetoauth.apt-account.workers.dev/</span>.</li>
-                <li>The standalone callback worker displays received query values for debugging.</li>
-                <li>Validate <span class="mono">state</span> before exchanging the authorization code.</li>
-                <li>Never expose client secrets or refresh tokens in browser code.</li>
-            </ul>
+            <h2>API - OAuth Registration</h2>
+            <p class="small">Example New Account Creation + OAuth Registration</p>
+            <div class="button-stack">
+                <a class="btn btn-outline-primary btn-lg demo-link" href="https://account.authorize.net/oauth/authorize?sub=oauth&amp;client_id=-DFnckuNsv&amp;state=someValue&amp;scope=read,write&amp;redirect_uri=https://anetoauth.apt-account.workers.dev/" role="button">New Account + Connect to Authorize.net Production - ISV</a>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>OAuth Registration</h2>
+            <p class="small">Example existing OAuth registration</p>
+            <div class="button-stack">
+                <a target="_blank" class="btn btn-outline-primary btn-lg demo-link" href="https://sandbox.authorize.net/oauth/authorize?sub=oauth&amp;client_id=GHB4Lv0W4T&amp;state=someValue&amp;scope=read,write&amp;redirect_uri=https://anetoauth.apt-account.workers.dev/" role="button">Connect to Account OAuth Grant Sandbox - Tech Partner</a>
+            </div>
         </section>
     </div>
-
-    <script>
-        function getOAuthBase(environment) {
-            return environment === 'production'
-                ? 'https://account.authorize.net/oauth/authorize'
-                : 'https://sandbox.authorize.net/oauth/authorize';
-        }
-
-        function getTokenBase(environment) {
-            return environment === 'production'
-                ? 'https://account.authorize.net/oauth/token'
-                : 'https://sandbox.authorize.net/oauth/token';
-        }
-
-        function readValue(id) {
-            var el = document.getElementById(id);
-            return el ? (el.value || '').trim() : '';
-        }
-
-        function buildAuthorizeUrl(values) {
-            var params = new URLSearchParams();
-            params.set('sub', values.sub || 'oauth');
-            params.set('client_id', values.clientId);
-            params.set('state', values.state || 'someValue');
-            params.set('scope', values.scope || 'read');
-            params.set('redirect_uri', values.redirectUri);
-            return getOAuthBase(values.environment) + '?' + params.toString();
-        }
-
-        function buildTokenCurl(values) {
-            var payload = {
-                grant_type: 'authorization_code',
-                code: values.authCode,
-                redirect_uri: values.redirectUri,
-                client_id: values.clientId,
-                client_secret: values.clientSecret
-            };
-
-            return [
-                'POST ' + getTokenBase(values.environment),
-                'Content-Type: application/json',
-                '',
-                JSON.stringify(payload, null, 2)
-            ].join('\n');
-        }
-
-        function refreshDemo() {
-            var values = {
-                environment: readValue('oauthEnvironment') || 'sandbox',
-                clientId: readValue('clientId'),
-                clientSecret: readValue('clientSecret'),
-                redirectUri: readValue('redirectUri'),
-                scope: readValue('scope'),
-                state: readValue('state'),
-                sub: readValue('sub'),
-                authCode: readValue('authCode')
-            };
-
-            var authorizeUrl = buildAuthorizeUrl(values);
-            var authorizeLink = document.getElementById('authorizeUrlLink');
-            var authorizeText = document.getElementById('authorizeUrlText');
-            var tokenRequest = document.getElementById('tokenRequest');
-
-            authorizeLink.href = authorizeUrl;
-            authorizeText.value = authorizeUrl;
-            tokenRequest.textContent = buildTokenCurl(values);
-        }
-
-        window.addEventListener('DOMContentLoaded', function () {
-            document.getElementById('buildDemo').addEventListener('click', refreshDemo);
-            ['oauthEnvironment', 'clientId', 'clientSecret', 'redirectUri', 'scope', 'state', 'sub', 'authCode'].forEach(function (id) {
-                document.getElementById(id).addEventListener('input', refreshDemo);
-                document.getElementById(id).addEventListener('change', refreshDemo);
-            });
-            refreshDemo();
-        });
-    </script>
     <div id="aptSiteFooter"></div>
     <script src="site-shell.js"></script>
 </body>
