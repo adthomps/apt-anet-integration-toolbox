@@ -1,0 +1,11 @@
+# wrangler.toml for OAuth callback worker
+#
+# Receives the OAuth redirect callback and displays code/state values for diagnostics.
+#
+# Usage:
+#   wrangler deploy
+#   wrangler dev
+
+name = "anetoauth"
+main = "worker.js"
+compatibility_date = "2024-12-16"
