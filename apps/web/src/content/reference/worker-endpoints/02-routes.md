@@ -35,3 +35,17 @@ Use these routes as the canonical callback and API references.
 ## OAuth Example
 
 - `GET /api/oauth-callback`
+- `GET /api/oauth-demo-config`
+
+## Authorize.net Webhooks (Event Notification Service)
+
+Not tied to any single integration method — any UI or API action that triggers a
+subscribed Authorize.net event type can deliver here. One shared Worker URL
+serves both sandbox and production traffic.
+
+- `POST /api/webhooks/authorize-net` — real delivery target; verifies `X-Anet-Signature` against every configured signature key.
+- `GET /api/webhooks/events` — recent activity feed.
+- `GET /api/webhooks/health` — summary status.
+- `POST /api/webhooks/self-test` — synthetic signed reachability check.
+
+Dashboard: `/reference/webhooks/health`.

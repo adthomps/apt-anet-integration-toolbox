@@ -194,6 +194,14 @@ Sandbox webhooks fire on real sandbox transactions. Trigger a test transaction t
 
 Use [webhook.site](https://webhook.site) or [ngrok](https://ngrok.com) to inspect raw payloads during local development.
 
+### This Toolbox's Live Reference Implementation
+
+This toolbox runs a working webhook receiver you can register directly instead
+of standing up your own for testing: `POST /api/webhooks/authorize-net` on the
+deployed Worker, with signature verification, an activity feed, and a
+reachability self-test. See `docs/worker-endpoints.md` for the exact URL and
+setup, and the live dashboard at `/reference/webhooks/health`.
+
 ## See Also
 
 - [Accept Hosted – Transaction Response Handling](../api-examples/04-transaction-response-handling.md)

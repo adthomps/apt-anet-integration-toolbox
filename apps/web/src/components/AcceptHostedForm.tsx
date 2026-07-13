@@ -133,7 +133,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
     cardCodeRequired: false,
     showCreditCard: true,
     showBankAccount: true,
-    useCustomerProfileId: false,
     // hostedPaymentSecurityOptions
     captcha: false,
     // hostedPaymentShippingAddressOptions
@@ -224,7 +223,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
             cardCodeRequired: hostedSettings.cardCodeRequired,
             showCreditCard: hostedSettings.showCreditCard,
             showBankAccount: hostedSettings.showBankAccount,
-            customerProfileId: hostedSettings.useCustomerProfileId,
           },
           securityOptions: {
             captcha: hostedSettings.captcha,
@@ -706,14 +704,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                         onCheckedChange={(v) => updateHostedSetting('cardCodeRequired', v)}
                       />
                       <Label htmlFor="hp-card-code-required">Require Card Code (CVV)</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Switch
-                        id="hp-customer-profile-id"
-                        checked={hostedSettings.useCustomerProfileId}
-                        onCheckedChange={(v) => updateHostedSetting('useCustomerProfileId', v)}
-                      />
-                      <Label htmlFor="hp-customer-profile-id">customerProfileId</Label>
                     </div>
                   </div>
                 </div>

@@ -25,12 +25,38 @@ The Worker serves retained Accept Suite API helpers, SIM/DPM signing, silent-pos
 - `POST /api/save-gateway-response`
 - `POST /api/accept-webhook`
 - `GET /api/get-auth-config`
+- `GET /api/oauth-demo-config`
 - `POST /api/legacy-form-signature`
 - `POST /api/silent-post`
 - `GET /api/oauth-callback`
+- `POST /api/webhooks/authorize-net`
+- `GET /api/webhooks/events`
+- `GET /api/webhooks/health`
+- `POST /api/webhooks/self-test`
 - `GET /health`
 
-Unified Checkout and Visa webhook routes are intentionally not present in this consolidation pass.
+Unified Checkout and Visa webhook routes are intentionally not present in this consolidation pass. (Note: `/api/webhooks/*` above is the Authorize.net Webhooks *event notification service* — a different, unrelated feature — see the "Authorize.net Webhooks" section below.)
+
+## Authorize.net Webhooks (Event Notification Service)
+
+One shared deployed Worker URL serves both Authorize.net sandbox and production
+webhook deliveries — register the same URL in both dashboards:
+
+`https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/webhooks/authorize-net`
+
+`POST /api/webhooks/authorize-net` verifies `X-Anet-Signature` against every
+configured signature key (`ANET__SIGNATURE_KEY_CAS` and `ANET__SIGNATURE_KEY_PROD`,
+both set on the `production` environment — see Secrets below), accepting
+whichever one actually signed the delivery, rather than being pinned to a single
+environment's key. `WEBHOOK_SIGNATURE_KEY` is accepted as a legacy fallback if
+neither is set.
+
+- `GET /api/webhooks/events` — recent activity feed.
+- `GET /api/webhooks/health` — summary status (last event, 24h counts, last self-test).
+- `POST /api/webhooks/self-test` — synthetic signed round-trip to prove the endpoint is deployed and reachable.
+- Dashboard: `/reference/webhooks/health` in the web app.
+
+Full reference: `docs/worker-endpoints.md`.
 
 ## Environment Selection
 
@@ -78,6 +104,10 @@ pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__SIGNAT
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__TRANSACTION_KEY_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__PUBLIC_CLIENT_KEY_PROD --env production
 pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__DEFAULT_CUSTOMER_PROFILE_ID_PROD --env production
+
+# Webhooks share one deployed URL for both environments (see above), so the
+# production Worker needs BOTH signature keys, not just PROD:
+pnpm --filter @apt-anet-integration/worker exec wrangler secret put ANET__SIGNATURE_KEY_CAS --env production
 ```
 
 Pages should only receive non-secret values such as `VITE_API_BASE`. Do not commit real secrets or `.dev.vars`.

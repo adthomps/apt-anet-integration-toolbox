@@ -201,12 +201,17 @@ export function registerAcceptHostedRoutes(app) {
       const buttonText = (hostedConfig && typeof hostedConfig.buttonText === 'string' && hostedConfig.buttonText.trim().length > 0) ? hostedConfig.buttonText.trim() : 'Complete Payment';
       settings.push({ settingName: 'hostedPaymentButtonOptions', settingValue: JSON.stringify({ text: buttonText }) });
 
+      // NOTE: hostedPaymentPaymentOptions only supports cardCodeRequired, showCreditCard,
+      // and showBankAccount per Authorize.net's schema. A `customerProfileId` property is
+      // NOT valid here (it caused E00013 "Property 'customerProfileId' has not been defined
+      // and the schema does not allow additional properties") — customer-profile association
+      // is handled separately via transactionRequest.profile.customerProfileId above, not a
+      // hostedPaymentSettings toggle.
       const payOpts = hostedConfig && hostedConfig.paymentOptions ? hostedConfig.paymentOptions : {};
       settings.push({ settingName: 'hostedPaymentPaymentOptions', settingValue: JSON.stringify({
         cardCodeRequired: !!payOpts.cardCodeRequired,
         showCreditCard: payOpts.showCreditCard !== false,
         showBankAccount: payOpts.showBankAccount !== false,
-        customerProfileId: !!payOpts.customerProfileId,
       }) });
 
       const billOpts = hostedConfig && hostedConfig.billingAddressOptions ? hostedConfig.billingAddressOptions : {};

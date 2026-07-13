@@ -21,7 +21,8 @@ Use this reference to understand the current Cloudflare Worker API surface for t
 - Status and persistence: `/api/payment-status`, `/api/save-gateway-response`, `/api/transaction-details`
 - Callback ingestion: `/api/accept-webhook`, `/api/silent-post`
 - SIM/DPM return flows: standalone receipt and relay Workers outside this integration Worker
-- OAuth diagnostics: `/api/oauth-callback`
+- OAuth diagnostics: `/api/oauth-callback`, `/api/oauth-demo-config`
+- Authorize.net Webhooks (event notification service, independent of any single integration method): `/api/webhooks/authorize-net`, `/api/webhooks/events`, `/api/webhooks/health`, `/api/webhooks/self-test` — one shared URL for both sandbox and production traffic
 
 ## Why This Matters
 

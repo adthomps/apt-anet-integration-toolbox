@@ -64,12 +64,13 @@ Secrets and auth material:
 - `AUTHORIZE_NET_API_LOGIN_ID`
 - `AUTHORIZE_NET_TRANSACTION_KEY`
 - `AUTHORIZE_NET_CLIENT_KEY`
-- `WEBHOOK_SIGNATURE_KEY` (Authorize.net Webhooks event notification signature key)
+- `ANET_SIGNATURE_KEY_CAS` / `ANET_SIGNATURE_KEY_PROD` (Authorize.net Webhooks event notification signature keys — both are set on the single deployed production Worker, since one shared URL serves both sandbox and production webhook traffic; the receiver checks incoming signatures against both, not just one)
+- `WEBHOOK_SIGNATURE_KEY` (legacy single-key fallback, used only if neither of the above is set)
 
 Operational endpoints:
 - health: `GET /health`
 - API root mount: `/api/*`
-- webhook health/activity: `GET /api/webhooks/health`, `GET /api/webhooks/events`, `POST /api/webhooks/self-test` (dashboard at `/reference/webhooks/health`)
+- Authorize.net Webhooks (event notification service, independent of any single integration method): `POST /api/webhooks/authorize-net` (receiver, one shared URL for both environments), `GET /api/webhooks/health`, `GET /api/webhooks/events`, `POST /api/webhooks/self-test` (dashboard at `/reference/webhooks/health`)
 
 ## Local Standards
 

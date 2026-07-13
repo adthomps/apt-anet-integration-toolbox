@@ -24,7 +24,7 @@ The unified method registry is limited to:
 - `simpleCheckout`
 - `invoicing`
 
-Unified Checkout and Visa webhook flows were removed from this consolidation pass because they were incomplete.
+Unified Checkout and Visa webhook flows were removed from this consolidation pass because they were incomplete. (This is unrelated to the Authorize.net Webhooks event notification service described below, which is retained and independent of any single integration method.)
 
 ## Runtime Flow
 
@@ -33,7 +33,8 @@ Unified Checkout and Visa webhook flows were removed from this consolidation pas
 3. The API helper sends requests to the Worker under `/api/*`.
 4. Worker routes validate and normalize inputs, call Authorize.net sandbox APIs where applicable, and return stable JSON envelopes for API-style endpoints.
 5. SIM/DPM demos use separate standalone callback Workers for receipt and relay HTML return behavior.
-6. D1 and KV bindings support retained payment/session metadata where routes need persistence.
+6. D1 and KV bindings support retained payment/session metadata where routes need persistence, including the `webhook_events` table backing Authorize.net Webhooks activity/health.
+7. Authorize.net Webhooks (event notification service) deliver independently of any UI/API demo flow: `POST /api/webhooks/authorize-net` verifies `X-Anet-Signature` against every configured signature key on the one shared deployed Worker, logs to `webhook_events`, and always returns HTTP 200 per Authorize.net's retry contract. Health/activity are surfaced at `/reference/webhooks/health`.
 
 ## Worker API Boundary
 
