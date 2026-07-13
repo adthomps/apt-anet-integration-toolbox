@@ -263,7 +263,7 @@ async function computeHealth(env) {
   };
 }
 
-// Registers the three routes described in the file header above.
+// Registers the four routes described in the file header above.
 export function registerWebhookEventRoutes(app) {
   // POST /webhooks/authorize-net — real event delivery target. Register this
   // exact path (with the deployed Worker's origin — see

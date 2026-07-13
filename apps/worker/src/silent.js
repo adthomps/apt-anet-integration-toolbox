@@ -33,22 +33,36 @@ const KV_SILENT_POST_EVENTS_LIMIT = 100;
 // fallback) — separate from the pending_payments upsert in
 // persistSilentPost() below, which overwrites/merges by reference_id or
 // transId instead of keeping history. This log exists purely to power the
-// "recent activity" dashboard; it deliberately stores only referenceId,
-// transId, responseCode, credentialSet, and receivedAt — no full payload,
-// unlike the webhook activity feed (see routes/webhookEvents.js for that
-// richer version). Failures here are logged and swallowed — they must never
-// block acknowledging the delivery to Authorize.net.
-async function logSilentPostEvent(env, { referenceId, transId, responseCode, credentialSet, receivedAt }) {
+// "recent activity" dashboard; it stores referenceId, transId, responseCode
+// (plus the mapped `status`), credentialSet, authCode, accountNumber,
+// accountType, and receivedAt — the same response fields the receiver
+// already parses out of every delivery, just persisted for the expandable
+// row detail view (see migration 008). Still no full raw payload, unlike the
+// webhook activity feed (see routes/webhookEvents.js) — Silent Post deliveries
+// are unsigned, so there's less value in retaining the whole thing. Failures
+// here are logged and swallowed — they must never block acknowledging the
+// delivery to Authorize.net.
+async function logSilentPostEvent(env, { referenceId, transId, responseCode, status, credentialSet, authCode, accountNumber, accountType, receivedAt }) {
   if (!env) return;
 
   if (env.APT_ANET_INTEGRATION_D1) {
     try {
       await env.APT_ANET_INTEGRATION_D1
         .prepare(
-          `INSERT INTO silent_post_events (reference_id, trans_id, response_code, credential_set, received_at)
-           VALUES (?, ?, ?, ?, ?)`
+          `INSERT INTO silent_post_events (reference_id, trans_id, response_code, status, credential_set, auth_code, account_number, account_type, received_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
-        .bind(referenceId || null, transId || null, responseCode || null, credentialSet || null, receivedAt)
+        .bind(
+          referenceId || null,
+          transId || null,
+          responseCode || null,
+          status || null,
+          credentialSet || null,
+          authCode || null,
+          accountNumber || null,
+          accountType || null,
+          receivedAt
+        )
         .run();
       return;
     } catch (dbErr) {
@@ -60,7 +74,17 @@ async function logSilentPostEvent(env, { referenceId, transId, responseCode, cre
     try {
       const existingRaw = await env.APT_ANET_INTEGRATION_KV.get(KV_SILENT_POST_EVENTS_KEY);
       const existing = existingRaw ? JSON.parse(existingRaw) : [];
-      existing.unshift({ referenceId: referenceId || null, transId: transId || null, responseCode: responseCode || null, credentialSet: credentialSet || null, receivedAt });
+      existing.unshift({
+        referenceId: referenceId || null,
+        transId: transId || null,
+        responseCode: responseCode || null,
+        status: status || null,
+        credentialSet: credentialSet || null,
+        authCode: authCode || null,
+        accountNumber: accountNumber || null,
+        accountType: accountType || null,
+        receivedAt,
+      });
       await env.APT_ANET_INTEGRATION_KV.put(
         KV_SILENT_POST_EVENTS_KEY,
         JSON.stringify(existing.slice(0, KV_SILENT_POST_EVENTS_LIMIT))
@@ -266,7 +290,11 @@ export async function handleRequest(request, env = {}) {
         referenceId,
         transId,
         responseCode,
+        status,
         credentialSet,
+        authCode,
+        accountNumber,
+        accountType,
         receivedAt: new Date().toISOString(),
       });
     } catch (err) {

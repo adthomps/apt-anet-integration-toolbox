@@ -3,9 +3,14 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table';
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { Activity, RefreshCw, ShieldCheck, ShieldAlert, Radio, ChevronRight, ChevronDown } from 'lucide-react';
 import { getJSON } from '@/lib/api';
 import { CopyButton } from '@/components/CopyButton';
+
+const EVENTS_LIMIT = 25;
+const ALL_ENVIRONMENTS = 'all';
+const ALL_EVENT_TYPES = 'all';
 
 type HealthStatus = 'healthy' | 'degraded' | 'unknown';
 
@@ -102,6 +107,9 @@ const eventRowKey = (event: WebhookEvent, index: number) =>
 const WebhookHealthPage: React.FC = () => {
   const [health, setHealth] = useState<WebhookHealth | null>(null);
   const [events, setEvents] = useState<WebhookEvent[]>([]);
+  const [eventTypeOptions, setEventTypeOptions] = useState<string[]>([]);
+  const [environmentFilter, setEnvironmentFilter] = useState(ALL_ENVIRONMENTS);
+  const [eventTypeFilter, setEventTypeFilter] = useState(ALL_EVENT_TYPES);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
@@ -110,9 +118,14 @@ const WebhookHealthPage: React.FC = () => {
     setLoading(true);
     setLoadError('');
     try {
-      const [healthResp, eventsResp] = await Promise.all([
+      const eventsParams = new URLSearchParams({ limit: String(EVENTS_LIMIT) });
+      if (environmentFilter !== ALL_ENVIRONMENTS) eventsParams.set('credentialSet', environmentFilter);
+      if (eventTypeFilter !== ALL_EVENT_TYPES) eventsParams.set('eventType', eventTypeFilter);
+
+      const [healthResp, eventsResp, eventTypesResp] = await Promise.all([
         getJSON('/webhooks/health'),
-        getJSON('/webhooks/events?limit=25'),
+        getJSON(`/webhooks/events?${eventsParams.toString()}`),
+        getJSON('/webhooks/event-types'),
       ]);
 
       if (healthResp?.success === false) {
@@ -124,12 +137,16 @@ const WebhookHealthPage: React.FC = () => {
       if (eventsResp?.success !== false) {
         setEvents((eventsResp?.events as WebhookEvent[]) || []);
       }
+
+      if (eventTypesResp?.success !== false) {
+        setEventTypeOptions((eventTypesResp?.eventTypes as string[]) || []);
+      }
     } catch (err: any) {
       setLoadError(err?.message || 'Failed to load webhook health');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [environmentFilter, eventTypeFilter]);
 
   useEffect(() => {
     void loadData();
@@ -142,14 +159,15 @@ const WebhookHealthPage: React.FC = () => {
           <div className="space-y-1">
             <h1 className="text-3xl font-bold flex items-center gap-2">
               <Activity className="h-7 w-7 text-primary" />
-              Webhook Health
+              Webhook Activity
             </h1>
             <p className="text-muted-foreground max-w-2xl">
               Recent activity for the Authorize.net Webhooks (event notification) receiver at{' '}
               <code className="text-xs">/api/webhooks/authorize-net</code>. This endpoint is independent of any single
               integration method — any UI or API action that triggers a subscribed event type can deliver here. One
               shared URL serves both the Authorize.net sandbox and production dashboards; each event below is tagged
-              with the credential set (CAS/PROD) whose signature key matched. Click a row to see the full payload.
+              with the credential set (CAS/PROD) whose signature key matched. Filter by environment or event type, and
+              click a row to see the full payload.
             </p>
           </div>
           <Button variant="outline" size="sm" className="gap-1 shrink-0" disabled={loading} onClick={() => void loadData()}>
@@ -197,12 +215,45 @@ const WebhookHealthPage: React.FC = () => {
 
         <Card className="border-primary/20 shadow-md">
           <CardHeader>
-            <CardTitle>Recent activity</CardTitle>
-            <CardDescription>Most recent deliveries, newest first. Click a row for full details.</CardDescription>
+            <div className="flex items-start justify-between gap-4 flex-wrap">
+              <div>
+                <CardTitle>Recent activity</CardTitle>
+                <CardDescription>Latest {EVENTS_LIMIT} deliveries, newest first. Click a row for full details.</CardDescription>
+              </div>
+              <div className="flex gap-2 flex-wrap">
+                <Select value={environmentFilter} onValueChange={setEnvironmentFilter}>
+                  <SelectTrigger className="w-[160px]" aria-label="Filter by environment">
+                    <SelectValue placeholder="Environment" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={ALL_ENVIRONMENTS}>All environments</SelectItem>
+                    <SelectItem value="PROD">Production</SelectItem>
+                    <SelectItem value="CAS">Sandbox/CAS</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Select value={eventTypeFilter} onValueChange={setEventTypeFilter}>
+                  <SelectTrigger className="w-[200px]" aria-label="Filter by event type">
+                    <SelectValue placeholder="Event type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={ALL_EVENT_TYPES}>All event types</SelectItem>
+                    {eventTypeOptions.map((type) => (
+                      <SelectItem key={type} value={type}>
+                        {type}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
           </CardHeader>
           <CardContent>
             {events.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No webhook activity recorded yet.</p>
+              <p className="text-sm text-muted-foreground">
+                {environmentFilter !== ALL_ENVIRONMENTS || eventTypeFilter !== ALL_EVENT_TYPES
+                  ? 'No webhook activity matches the current filters.'
+                  : 'No webhook activity recorded yet.'}
+              </p>
             ) : (
               <Table>
                 <TableHeader>
