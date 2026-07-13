@@ -86,10 +86,10 @@ export function registerAcceptHostedRoutes(app) {
       let customerProfileId = null;
       let customerProfileData = null;
       try {
-        if (isReturning && c.env.DB) {
+        if (isReturning && c.env.APT_ANET_INTEGRATION_D1) {
           const email = requestBody.existingCustomerEmail;
           const q = 'SELECT * FROM customer_profiles WHERE email = ? LIMIT 1';
-          const res = await c.env.DB.prepare(q).bind(email).all();
+          const res = await c.env.APT_ANET_INTEGRATION_D1.prepare(q).bind(email).all();
           const rows = res && res.results ? res.results : res;
           if (rows && rows.length > 0 && rows[0].authorize_net_customer_profile_id) {
             customerProfileId = rows[0].authorize_net_customer_profile_id;
