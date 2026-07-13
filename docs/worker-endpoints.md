@@ -88,7 +88,7 @@ traffic apart even though they share one URL — the dashboard shows this as an
 "Environment" column (Production / Sandbox/CAS), and clicking a row expands it
 to show the full formatted payload and error details.
 
-A dashboard view for this data is available in the web app at `/reference/webhooks/health`.
+A dashboard view for this data is available in the web app at `/reference/webhooks/activity`.
 There is no reachability self-test — confirm the endpoint works by checking that
 real deliveries appear in the activity feed after registering it in Authorize.net's
 dashboard (which sends a verification ping on save).

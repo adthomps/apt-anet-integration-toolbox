@@ -202,7 +202,7 @@ deployed Worker, with signature verification against both sandbox and
 production signature keys and an activity feed (each event tagged with which
 credential set matched, and expandable to show the full formatted payload).
 See `docs/worker-endpoints.md` for the exact URL and setup, and the live
-dashboard at `/reference/webhooks/health`.
+dashboard at `/reference/webhooks/activity`.
 
 ## See Also
 

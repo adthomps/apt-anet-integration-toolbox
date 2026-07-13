@@ -119,14 +119,14 @@ const MethodCard: React.FC<MethodCardProps> = ({ card, overviewOnly = false }) =
         </Button>
         {!overviewOnly && (hasDemo ? (
           <Button
-            onClick={() => navigate(isWebhookCard ? '/reference/webhooks/health' : `/demo/${card.id}`)}
+            onClick={() => navigate(isWebhookCard ? '/reference/webhooks/activity' : `/demo/${card.id}`)}
             className="flex-1 gap-1"
           >
             <Play className="h-4 w-4" />
             Demo
           </Button>
         ) : isWebhookCard ? (
-          <Button onClick={() => navigate('/reference/webhooks/health')} className="flex-1 gap-1">
+          <Button onClick={() => navigate('/reference/webhooks/activity')} className="flex-1 gap-1">
             <Play className="h-4 w-4" />
             Demo
           </Button>

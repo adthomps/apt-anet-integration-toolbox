@@ -52,7 +52,7 @@ neither is set.
 
 - `GET /api/webhooks/events` — recent activity feed, including raw payload, credential set, and error details per event.
 - `GET /api/webhooks/health` — summary status (last event, 24h counts) derived from real delivery activity. No reachability self-test — confirm the endpoint works by checking that a real delivery (e.g. Authorize.net's verification ping when you register the URL) shows up in the activity feed.
-- Dashboard: `/reference/webhooks/health` in the web app — click any row in Recent Activity to expand the full formatted payload.
+- Dashboard: `/reference/webhooks/activity` in the web app — filter by environment/event type, click any row in Recent Activity to expand the full formatted payload.
 
 Full reference: `docs/worker-endpoints.md`.
 

@@ -13,6 +13,7 @@ import { soapApiContent } from './soapApi';
 import { restApiContent } from './restApi';
 import { nvpApiContent } from './nvpApi';
 import { medusaContent } from './medusa';
+import silentPostContent from './silentPost';
 
 export interface MethodContent {
   apiExamples: string[] | Record<string, string>;
@@ -38,6 +39,7 @@ export const methodContent: Record<string, MethodContent> = {
   restApi: restApiContent,
   nvpApi: nvpApiContent,
   medusa: medusaContent,
+  silentPost: silentPostContent,
 };
 
 // Re-export individual method content
@@ -55,3 +57,4 @@ export { soapApiContent } from './soapApi';
 export { restApiContent } from './restApi';
 export { nvpApiContent } from './nvpApi';
 export { medusaContent } from './medusa';
+export { default as silentPostContent } from './silentPost';

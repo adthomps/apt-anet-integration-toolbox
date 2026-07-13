@@ -70,7 +70,7 @@ Secrets and auth material:
 Operational endpoints:
 - health: `GET /health`
 - API root mount: `/api/*`
-- Authorize.net Webhooks (event notification service, independent of any single integration method): `POST /api/webhooks/authorize-net` (receiver, one shared URL for both environments, verifies against both CAS and PROD signature keys), `GET /api/webhooks/health`, `GET /api/webhooks/events` (each event tagged with matched credential set; dashboard at `/reference/webhooks/health` supports expandable rows for full payload detail — no reachability self-test)
+- Authorize.net Webhooks (event notification service, independent of any single integration method): `POST /api/webhooks/authorize-net` (receiver, one shared URL for both environments, verifies against both CAS and PROD signature keys), `GET /api/webhooks/health`, `GET /api/webhooks/events` (each event tagged with matched credential set; dashboard at `/reference/webhooks/activity` supports expandable rows for full payload detail, and filtering by environment/event type — no reachability self-test)
 - Silent Post activity summary (SIM/DPM): `POST /api/silent-post` (also logs a summary row per delivery), `GET /api/silent-post/events` (date, transaction ID, response code, matched credential set — no full payload; dashboard at `/reference/silent-post/activity`)
 
 ## Local Standards

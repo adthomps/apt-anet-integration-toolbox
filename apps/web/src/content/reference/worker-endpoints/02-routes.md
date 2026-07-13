@@ -47,4 +47,4 @@ serves both sandbox and production traffic.
 - `GET /api/webhooks/events` — recent activity feed, including raw payload, matched credential set, and error details per event.
 - `GET /api/webhooks/health` — summary status derived from real delivery activity (no reachability self-test).
 
-Dashboard: `/reference/webhooks/health` — click a row in Recent Activity to expand the full formatted payload.
+Dashboard: `/reference/webhooks/activity` — filter by environment/event type, click a row in Recent Activity to expand the full formatted payload.

@@ -45,7 +45,7 @@ const App = () => (
           <Route path="/feature-matrix" element={<FeatureMatrixPage />} />
           <Route path="/reference" element={<ReferencePage />} />
           <Route path="/reference/:familyId" element={<ReferencePage />} />
-          <Route path="/reference/webhooks/health" element={<WebhookHealthPage />} />
+          <Route path="/reference/webhooks/activity" element={<WebhookHealthPage />} />
           <Route path="/reference/silent-post/activity" element={<SilentPostActivityPage />} />
           <Route path="/policies/return-policy" element={<ReturnPolicyPage />} />
           <Route path="/policies/cancel-policy" element={<CancelPolicyPage />} />
