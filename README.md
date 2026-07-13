@@ -166,10 +166,10 @@ Retained JSON/demo endpoints include:
 - `POST /api/process-payment`
 - `GET /api/payment-status`
 - `POST /api/save-gateway-response`
-- `POST /api/accept-webhook`
 - `GET /api/get-auth-config`
 - `POST /api/legacy-form-signature`
 - `POST /api/silent-post`
+- `GET /api/silent-post/events`
 
 `/api/legacy-form-signature` signs SIM/DPM legacy form fields server-side with the configured transaction key and returns only public form fields (`x_login`, `x_fp_sequence`, `x_fp_timestamp`, `x_fp_hash`).
 

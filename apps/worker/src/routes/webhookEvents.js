@@ -1,3 +1,26 @@
+// Authorize.net Webhooks (event notification service) — receiver, activity
+// feed, and health summary.
+//
+// This is a distinct feature from any single integration method (Accept.js,
+// Accept Hosted, SIM/DPM, etc.) — Authorize.net fires these webhooks
+// independently whenever a subscribed event type occurs (e.g.
+// payment.authorization.created), regardless of which flow created the
+// transaction. See docs/worker-endpoints.md for the registered URL and setup
+// instructions, and apps/web/src/pages/WebhookHealthPage.tsx for the
+// dashboard that renders this data.
+//
+// Storage: D1 table `webhook_events` (see migrations 004 and 006) is the
+// primary store; Cloudflare KV (`webhook-events:recent`, capped list) is a
+// fallback for local dev / deployments without D1 configured. Every function
+// below checks D1 first, then KV, mirroring that priority.
+//
+// Signature verification: because one shared Worker URL is registered in
+// BOTH the Authorize.net sandbox and production webhook dashboards, the
+// receiver can't assume a single signature key — it tries every configured
+// key (CAS, then PROD, then a legacy fallback) via
+// verifyWebhookSignatureAnyKey and records which one matched as
+// `credential_set`. See utils/webhookSignature.js and
+// utils/authorizeNetCredentials.js#resolveWebhookSignatureKeys.
 import { fail, ok } from '../utils/httpResponse.js';
 import { logWarn, logError } from '../utils/safeLogger.js';
 import { verifyWebhookSignatureAnyKey } from '../utils/webhookSignature.js';
@@ -14,11 +37,22 @@ function resolveWebhookSignatureCandidates(env) {
   return resolveWebhookSignatureKeys(env || {});
 }
 
+// Caps stored payload size so a pathologically large delivery can't blow up
+// a D1 row or the KV list entry. Authorize.net webhook payloads are normally
+// well under 8KB (a JSON summary, not the full transaction), so truncation
+// should not happen in practice.
 function truncatePayload(rawBody, maxLength = 8000) {
   if (typeof rawBody !== 'string') return rawBody;
   return rawBody.length > maxLength ? `${rawBody.slice(0, maxLength)}…[truncated]` : rawBody;
 }
 
+// Persists one webhook delivery record (D1 preferred, KV fallback). `record`
+// fields: notificationId, eventType, source ('live' — see migration 004),
+// signaturePresent, signatureValid, credentialSet (which key matched, or
+// null), httpStatus, rawPayload (raw request body, truncated), errorMessage,
+// receivedAt. Returns true if the record was actually persisted somewhere,
+// false if neither D1 nor KV is configured/available (the request is still
+// acknowledged to Authorize.net either way — see the POST handler below).
 async function insertEvent(env, record) {
   if (env.APT_ANET_INTEGRATION_D1) {
     try {
@@ -67,6 +101,11 @@ async function insertEvent(env, record) {
   return false;
 }
 
+// Reads the most recent events, newest first, optionally filtered by
+// `source`. In practice `source` is always 'live' today (see migration 004),
+// but the filter is kept since the column and query support it and future
+// sources (e.g. a reintroduced self-test) could reuse it without a schema
+// change. `limit` is clamped to [1, 100].
 async function queryRecentEvents(env, { limit = 25, source } = {}) {
   const cappedLimit = Math.min(Math.max(Number(limit) || 25, 1), 100);
 
@@ -93,6 +132,14 @@ async function queryRecentEvents(env, { limit = 25, source } = {}) {
   return [];
 }
 
+// Summarizes delivery health for the dashboard header: status
+// ('healthy' | 'degraded' | 'unknown'), the most recent live delivery
+// timestamp, and 24h event/signature-failure counts. Status is derived
+// purely from real delivery activity — 'unknown' means no live delivery has
+// ever been recorded, 'healthy' means the last 24h had at least one live
+// delivery with no signature failures, 'degraded' means at least one
+// signature failure in the last 24h. There is intentionally no reachability
+// self-test here (removed feature — see migration 004's comment).
 async function computeHealth(env) {
   if (!env.APT_ANET_INTEGRATION_D1 && !env.APT_ANET_INTEGRATION_KV) {
     return {
@@ -173,14 +220,20 @@ async function computeHealth(env) {
   };
 }
 
-// Authorize.net Webhooks (event notification service) receiver and activity log.
-// Not tied to any single integration method — any UI or API action that triggers
-// a subscribed Authorize.net event type can deliver here. One shared Worker URL
-// serves both the Authorize.net sandbox and production dashboards; the matched
-// credential set (CAS/PROD/LEGACY) is recorded per event so activity can be told
-// apart by environment even though they share one endpoint.
+// Registers the three routes described in the file header above.
 export function registerWebhookEventRoutes(app) {
-  // POST /webhooks/authorize-net — real event delivery target.
+  // POST /webhooks/authorize-net — real event delivery target. Register this
+  // exact path (with the deployed Worker's origin — see
+  // docs/worker-endpoints.md) in Authorize.net's Merchant Interface under
+  // both the sandbox and production accounts; both point at the same URL.
+  //
+  // Flow: read raw body -> verify X-Anet-Signature against every configured
+  // key -> best-effort parse notificationId/eventType (tolerate malformed
+  // JSON rather than fail the request) -> log the delivery (D1/KV) -> always
+  // acknowledge with HTTP 200. The 200-regardless-of-outcome behavior is
+  // required by Authorize.net's retry contract (see utils/webhookSignature.js
+  // and the accompanying comment below); the signature result is recorded,
+  // not surfaced as an error status.
   app.post('/webhooks/authorize-net', async (c) => {
     const env = c.env || {};
     const receivedAt = new Date().toISOString();
@@ -246,6 +299,8 @@ export function registerWebhookEventRoutes(app) {
   });
 
   // GET /webhooks/events — recent activity for the dashboard table.
+  // Query params: `limit` (1-100, default 25), `source` (optional filter;
+  // in practice only 'live' events exist — see queryRecentEvents above).
   app.get('/webhooks/events', async (c) => {
     const env = c.env || {};
     try {

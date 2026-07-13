@@ -16,11 +16,11 @@ Use these contract rules when integrating with toolbox worker endpoints.
 
 ## Callback Expectations
 
-- `accept-webhook` and `silent-post` are POST-only callback ingestion routes.
+- `silent-post` is a POST-only callback ingestion route.
 - SIM/DPM receipt and relay form-return payloads are handled by standalone callback Workers.
 - `oauth-callback` is GET-only for diagnostic display.
 - `webhooks/authorize-net` (Authorize.net Webhooks event notification service — a
-  separate, unrelated feature from `accept-webhook`/`silent-post`) always returns
+  separate, unrelated feature from `silent-post`) always returns
   HTTP 200 regardless of signature-verification outcome, per Authorize.net's
   retry contract; the verification result is recorded, not surfaced as an error
   status, so misconfigured keys don't trigger delivery retries.

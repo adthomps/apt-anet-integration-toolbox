@@ -50,7 +50,6 @@ All application routes are exposed under `/api/*` unless noted.
 | GET | `/api/payment-status` | Resolves payment status by referenceId/transId (D1 with KV fallback). |
 | POST | `/api/save-gateway-response` | Persists gateway callback payload and derived status metadata. |
 | GET | `/api/transaction-details` | Direct transaction details lookup using transaction ID. |
-| POST | `/api/accept-webhook` | Accept webhook ingestion and status correlation (SIM/DPM/Accept Hosted style callbacks). |
 | POST | `/api/silent-post` | Silent Post ingestion with normalization and D1/KV persistence attempts. Also logs a lightweight summary row (date, transaction ID, response code, matched credential set) to `silent_post_events` for the activity feed below. |
 | GET | `/api/silent-post/events` | Recent Silent Post activity summary (`?limit=` up to 100) — date, transaction ID, response code, and matched credential set (CAS/PROD) per delivery. No full payload detail; dashboard at `/reference/silent-post/activity`. |
 

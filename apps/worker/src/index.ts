@@ -56,7 +56,11 @@ app.use(
   })
 );
 
+// Authorize.net Webhooks (event notification service) — receiver, activity
+// feed, health summary. Independent of every other integration method below;
+// see src/routes/webhookEvents.js for the full implementation notes.
 registerWebhookEventRoutes(api);
+// Silent Post (SIM/DPM) activity summary — see src/routes/silentPostEvents.js.
 registerSilentPostEventRoutes(api);
 registerPaymentStatusRoutes(api);
 registerAcceptHostedRoutes(api);

@@ -1,3 +1,11 @@
+// Tests for the Authorize.net Webhooks (event notification service) receiver
+// and activity/health endpoints. See src/routes/webhookEvents.js for the
+// implementation and src/utils/webhookSignature.js for signature
+// verification. Covers: HMAC-SHA512 signature verification (valid, tampered,
+// missing header, missing key), the receiver always returning HTTP 200 per
+// Authorize.net's retry contract, the recent-activity feed, health-status
+// derivation from real delivery activity, and multi-key (CAS/PROD) matching
+// for the single shared Worker endpoint.
 import { Hono } from 'hono';
 import { registerWebhookEventRoutes } from '../src/routes/webhookEvents.js';
 import { computeHmacSha512Hex, verifyWebhookSignature } from '../src/utils/webhookSignature.js';

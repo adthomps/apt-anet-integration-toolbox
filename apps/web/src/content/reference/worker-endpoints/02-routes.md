@@ -29,7 +29,6 @@ Use these routes as the canonical callback and API references.
 - `GET /api/payment-status`
 - `POST /api/save-gateway-response`
 - `GET /api/transaction-details`
-- `POST /api/accept-webhook`
 - `POST /api/silent-post`
 - `GET /api/silent-post/events` — recent activity summary (date, transaction ID, response code, matched credential set). Dashboard: `/reference/silent-post/activity`.
 

@@ -4,16 +4,6 @@
 
 `GET /api/payment-status?referenceId=ref_123`
 
-## Accept Webhook Callback
-
-`POST /api/accept-webhook`
-
-Form keys commonly observed:
-
-- `x_invoice_num`
-- `x_trans_id`
-- `x_response_code`
-
 ## Silent Post Callback
 
 `POST /api/silent-post`

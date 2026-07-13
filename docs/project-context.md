@@ -87,7 +87,7 @@ Project-specific conventions:
 
 ## Known Risks
 
-- some Worker routes are still stubs (`acceptJS`, `acceptUI`, `accept-webhook`), so method parity is incomplete;
+- some Worker routes are still stubs (`acceptJS`, `acceptUI`), so method parity is incomplete; the unused `accept-webhook` route was removed rather than documented, since nothing in this repo registers it as an external callback target;
 - smoke/deploy scripts can drift from runtime paths if `apps/worker` or `/api` mount assumptions change;
 - debug-heavy payment route logging can expose unnecessary operational detail unless tightened;
 - Worker tests are currently weighted toward negative-path checks and need broader happy-path coverage;

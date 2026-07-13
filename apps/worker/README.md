@@ -23,7 +23,6 @@ The Worker serves retained Accept Suite API helpers, SIM/DPM signing, silent-pos
 - `POST /api/process-payment`
 - `GET /api/payment-status`
 - `POST /api/save-gateway-response`
-- `POST /api/accept-webhook`
 - `GET /api/get-auth-config`
 - `GET /api/oauth-demo-config`
 - `POST /api/legacy-form-signature`
