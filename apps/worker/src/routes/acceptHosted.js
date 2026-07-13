@@ -114,19 +114,31 @@ export function registerAcceptHostedRoutes(app) {
         logWarn('accept-hosted', 'DB error while persisting pending payment', { error: String(dbErr) });
       }
 
-      // Build transactionRequest similar to original function
+      // Build transactionRequest similar to original function.
+      //
+      // IMPORTANT: AnetApiSchema.xsd's transactionRequestType is a strict xsd:sequence —
+      // element order in the JSON maps directly to XML element order, and out-of-order
+      // elements are rejected with E00003 ("invalid child element ... List of possible
+      // elements expected: ..."). The relevant sequence here is roughly:
+      //   transactionType, amount, payment, profile, ..., order, lineItems, tax, duty,
+      //   shipping, taxExempt, poNumber, customer, billTo, shipTo, ...
+      // So `profile` must be set BEFORE `order`, while `customer`/`billTo` must be set
+      // AFTER `order`. Do not reorder these assignments without re-checking the schema.
       const amount = isReturning ? requestBody.amount : (requestBody.customerInfo?.amount || 0);
       const transactionRequest = {
         transactionType: 'authCaptureTransaction',
         amount: String(amount),
-        order: {
-          invoiceNumber: referenceId,
-        },
       };
 
       if (customerProfileId) {
         transactionRequest.profile = { customerProfileId };
-      } else if (requestBody.customerInfo) {
+      }
+
+      transactionRequest.order = {
+        invoiceNumber: referenceId,
+      };
+
+      if (!customerProfileId && requestBody.customerInfo) {
         const ci = requestBody.customerInfo;
         transactionRequest.customer = { email: ci.email };
         transactionRequest.billTo = {
