@@ -1,8 +1,8 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
-import { registerAcceptWebhookRoutes } from './routes/acceptWebhook.js';
 import { registerWebhookEventRoutes } from './routes/webhookEvents.js';
+import { registerSilentPostEventRoutes } from './routes/silentPostEvents.js';
 import { registerPaymentStatusRoutes } from './routes/paymentStatus.js';
 import { registerAcceptHostedRoutes } from './routes/acceptHosted.js';
 import { registerAcceptJSRoutes } from './routes/acceptJS.js';
@@ -56,8 +56,8 @@ app.use(
   })
 );
 
-registerAcceptWebhookRoutes(api);
 registerWebhookEventRoutes(api);
+registerSilentPostEventRoutes(api);
 registerPaymentStatusRoutes(api);
 registerAcceptHostedRoutes(api);
 registerAcceptJSRoutes(api);

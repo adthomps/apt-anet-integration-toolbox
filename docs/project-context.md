@@ -61,7 +61,7 @@ External systems and infrastructure:
 - Cloudflare KV for key-value fallback state.
 
 Secrets and auth material:
-- `AUTHORIZE_NET_API_LOGIN_ID`
+- `AUTHORIZE_NET_API_LOGIN_ID` (per-environment via `ANET__API_LOGIN_ID_CAS` / `ANET__API_LOGIN_ID_PROD`; also used to identify which credential set a Silent Post delivery's `x_login` field matches, since Silent Post has no signature header)
 - `AUTHORIZE_NET_TRANSACTION_KEY`
 - `AUTHORIZE_NET_CLIENT_KEY`
 - `ANET_SIGNATURE_KEY_CAS` / `ANET_SIGNATURE_KEY_PROD` (Authorize.net Webhooks event notification signature keys — both are set on the single deployed production Worker, since one shared URL serves both sandbox and production webhook traffic; the receiver checks incoming signatures against both, not just one)
@@ -70,7 +70,8 @@ Secrets and auth material:
 Operational endpoints:
 - health: `GET /health`
 - API root mount: `/api/*`
-- Authorize.net Webhooks (event notification service, independent of any single integration method): `POST /api/webhooks/authorize-net` (receiver, one shared URL for both environments), `GET /api/webhooks/health`, `GET /api/webhooks/events`, `POST /api/webhooks/self-test` (dashboard at `/reference/webhooks/health`)
+- Authorize.net Webhooks (event notification service, independent of any single integration method): `POST /api/webhooks/authorize-net` (receiver, one shared URL for both environments, verifies against both CAS and PROD signature keys), `GET /api/webhooks/health`, `GET /api/webhooks/events` (each event tagged with matched credential set; dashboard at `/reference/webhooks/health` supports expandable rows for full payload detail — no reachability self-test)
+- Silent Post activity summary (SIM/DPM): `POST /api/silent-post` (also logs a summary row per delivery), `GET /api/silent-post/events` (date, transaction ID, response code, matched credential set — no full payload; dashboard at `/reference/silent-post/activity`)
 
 ## Local Standards
 

@@ -1,4 +1,47 @@
 import { logWarn } from './utils/safeLogger.js';
+import { matchCredentialSetByApiLoginId } from './utils/authorizeNetCredentials.js';
+
+const KV_SILENT_POST_EVENTS_KEY = 'silent-post-events:recent';
+const KV_SILENT_POST_EVENTS_LIMIT = 100;
+
+// Append-only summary log of Silent Post deliveries, separate from the
+// pending_payments upsert above (that record is overwritten per
+// reference_id/transId; this log keeps one row per delivery so a "recent
+// activity" view can show history). Intentionally minimal — date,
+// transaction id, response code, and matched credential set only, no full
+// payload.
+async function logSilentPostEvent(env, { referenceId, transId, responseCode, credentialSet, receivedAt }) {
+  if (!env) return;
+
+  if (env.APT_ANET_INTEGRATION_D1) {
+    try {
+      await env.APT_ANET_INTEGRATION_D1
+        .prepare(
+          `INSERT INTO silent_post_events (reference_id, trans_id, response_code, credential_set, received_at)
+           VALUES (?, ?, ?, ?, ?)`
+        )
+        .bind(referenceId || null, transId || null, responseCode || null, credentialSet || null, receivedAt)
+        .run();
+      return;
+    } catch (dbErr) {
+      logWarn('silent-post', 'D1 event log insert failed', { error: String(dbErr), referenceId, transId });
+    }
+  }
+
+  if (env.APT_ANET_INTEGRATION_KV) {
+    try {
+      const existingRaw = await env.APT_ANET_INTEGRATION_KV.get(KV_SILENT_POST_EVENTS_KEY);
+      const existing = existingRaw ? JSON.parse(existingRaw) : [];
+      existing.unshift({ referenceId: referenceId || null, transId: transId || null, responseCode: responseCode || null, credentialSet: credentialSet || null, receivedAt });
+      await env.APT_ANET_INTEGRATION_KV.put(
+        KV_SILENT_POST_EVENTS_KEY,
+        JSON.stringify(existing.slice(0, KV_SILENT_POST_EVENTS_LIMIT))
+      );
+    } catch (kvErr) {
+      logWarn('silent-post', 'KV event log insert failed', { error: String(kvErr), referenceId, transId });
+    }
+  }
+}
 
 function deriveStatusFromResponseCode(responseCode, currentStatus = 'pending') {
   const code = typeof responseCode === 'string' ? responseCode.trim() : responseCode;
@@ -148,6 +191,7 @@ export async function handleRequest(request, env = {}) {
       const accountNumber = payload.x_account_number || payload.accountNumber || null;
       const accountType = payload.x_account_type || payload.accountType || null;
       const status = deriveStatusFromResponseCode(responseCode, 'pending');
+      const credentialSet = matchCredentialSetByApiLoginId(env, payload.x_login);
 
       await persistSilentPost(env, payload, {
         referenceId,
@@ -157,6 +201,14 @@ export async function handleRequest(request, env = {}) {
         accountNumber,
         accountType,
         status,
+      });
+
+      await logSilentPostEvent(env, {
+        referenceId,
+        transId,
+        responseCode,
+        credentialSet,
+        receivedAt: new Date().toISOString(),
       });
     } catch (err) {
       logWarn('silent-post', 'Failed to process silent-post payload', { error: String(err) });

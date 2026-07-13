@@ -198,9 +198,11 @@ Use [webhook.site](https://webhook.site) or [ngrok](https://ngrok.com) to inspec
 
 This toolbox runs a working webhook receiver you can register directly instead
 of standing up your own for testing: `POST /api/webhooks/authorize-net` on the
-deployed Worker, with signature verification, an activity feed, and a
-reachability self-test. See `docs/worker-endpoints.md` for the exact URL and
-setup, and the live dashboard at `/reference/webhooks/health`.
+deployed Worker, with signature verification against both sandbox and
+production signature keys and an activity feed (each event tagged with which
+credential set matched, and expandable to show the full formatted payload).
+See `docs/worker-endpoints.md` for the exact URL and setup, and the live
+dashboard at `/reference/webhooks/health`.
 
 ## See Also
 

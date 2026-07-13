@@ -31,6 +31,7 @@ Use these routes as the canonical callback and API references.
 - `GET /api/transaction-details`
 - `POST /api/accept-webhook`
 - `POST /api/silent-post`
+- `GET /api/silent-post/events` — recent activity summary (date, transaction ID, response code, matched credential set). Dashboard: `/reference/silent-post/activity`.
 
 ## OAuth Example
 
@@ -43,9 +44,8 @@ Not tied to any single integration method — any UI or API action that triggers
 subscribed Authorize.net event type can deliver here. One shared Worker URL
 serves both sandbox and production traffic.
 
-- `POST /api/webhooks/authorize-net` — real delivery target; verifies `X-Anet-Signature` against every configured signature key.
-- `GET /api/webhooks/events` — recent activity feed.
-- `GET /api/webhooks/health` — summary status.
-- `POST /api/webhooks/self-test` — synthetic signed reachability check.
+- `POST /api/webhooks/authorize-net` — real delivery target; verifies `X-Anet-Signature` against every configured signature key (CAS and PROD), recording which one matched.
+- `GET /api/webhooks/events` — recent activity feed, including raw payload, matched credential set, and error details per event.
+- `GET /api/webhooks/health` — summary status derived from real delivery activity (no reachability self-test).
 
-Dashboard: `/reference/webhooks/health`.
+Dashboard: `/reference/webhooks/health` — click a row in Recent Activity to expand the full formatted payload.

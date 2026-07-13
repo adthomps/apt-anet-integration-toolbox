@@ -25,33 +25,36 @@ Form keys commonly observed:
 - `x_response_code`
 - `x_auth_code`
 
-## OAuth Callback Diagnostic
+## Silent Post Activity Summary
 
-`GET /api/oauth-callback?code=test_code&state=test_state`
-
-## Authorize.net Webhooks Self-Test
-
-`POST /api/webhooks/self-test`
-
-Sends a synthetic, signed event to this Worker's own public
-`/api/webhooks/authorize-net` URL to prove the endpoint is deployed and
-reachable over HTTPS before registering it in Authorize.net's dashboard.
+`GET /api/silent-post/events?limit=25`
 
 ```json
 {
   "success": true,
   "data": {
-    "reachable": true,
-    "targetUrl": "https://apt-anet-integration-toolbox-worker.apt-account.workers.dev/api/webhooks/authorize-net",
-    "httpStatus": 200,
-    "signatureConfigured": true
+    "events": [
+      {
+        "referenceId": "ref_123",
+        "transId": "123456789",
+        "responseCode": "1",
+        "credentialSet": "CAS",
+        "receivedAt": "2026-07-12T18:04:00.000Z"
+      }
+    ]
   }
 }
 ```
 
+## OAuth Callback Diagnostic
+
+`GET /api/oauth-callback?code=test_code&state=test_state`
+
 ## Authorize.net Webhooks Health
 
 `GET /api/webhooks/health`
+
+Status is derived purely from real delivery activity — there is no reachability self-test.
 
 ```json
 {
@@ -60,8 +63,33 @@ reachable over HTTPS before registering it in Authorize.net's dashboard.
     "status": "healthy",
     "lastEventAt": "2026-07-12T18:04:00.000Z",
     "eventsLast24h": 3,
-    "signatureFailuresLast24h": 0,
-    "lastSelfTest": { "at": "2026-07-12T18:00:00.000Z", "httpStatus": 200, "signatureValid": true }
+    "signatureFailuresLast24h": 0
+  }
+}
+```
+
+## Authorize.net Webhooks Events
+
+`GET /api/webhooks/events?limit=25`
+
+```json
+{
+  "success": true,
+  "data": {
+    "events": [
+      {
+        "notificationId": "abc123-def456",
+        "eventType": "net.authorize.payment.authcapture.created",
+        "source": "live",
+        "signaturePresent": true,
+        "signatureValid": true,
+        "credentialSet": "CAS",
+        "httpStatus": 200,
+        "payload": "{...raw JSON...}",
+        "errorMessage": null,
+        "receivedAt": "2026-07-12T18:04:00.000Z"
+      }
+    ]
   }
 }
 ```

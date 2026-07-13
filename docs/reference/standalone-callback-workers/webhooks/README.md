@@ -4,8 +4,9 @@ Reference-only example for deploying a standalone Authorize.net webhook receiver
 
 > **This pattern is now also integrated into the main toolbox Worker** at
 > `POST /api/webhooks/authorize-net`, with a health/activity dashboard at
-> `/reference/webhooks/health` and a self-test endpoint (`POST /api/webhooks/self-test`) that
-> verifies the endpoint is deployed and reachable. See `apps/worker/src/routes/webhookEvents.js`
+> `/reference/webhooks/health`. One shared URL serves both sandbox and production
+> traffic there; the receiver verifies against both signature keys and records
+> which one matched per event. See `apps/worker/src/routes/webhookEvents.js`
 > and `docs/worker-endpoints.md`. This standalone example remains as a minimal, dependency-free
 > illustration of the same signature-verification pattern outside the main Worker.
 

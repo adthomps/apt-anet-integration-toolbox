@@ -28,6 +28,7 @@ The Worker serves retained Accept Suite API helpers, SIM/DPM signing, silent-pos
 - `GET /api/oauth-demo-config`
 - `POST /api/legacy-form-signature`
 - `POST /api/silent-post`
+- `GET /api/silent-post/events`
 - `GET /api/oauth-callback`
 - `POST /api/webhooks/authorize-net`
 - `GET /api/webhooks/events`
@@ -55,6 +56,17 @@ neither is set.
 - Dashboard: `/reference/webhooks/health` in the web app — click any row in Recent Activity to expand the full formatted payload.
 
 Full reference: `docs/worker-endpoints.md`.
+
+## Silent Post Activity Summary
+
+`POST /api/silent-post` (SIM/DPM) also logs a lightweight summary row per
+delivery (date, transaction ID, response code, matched credential set) to
+`silent_post_events`. Since Silent Post has no signature header, the
+credential set is inferred by matching `x_login` against
+`ANET__API_LOGIN_ID_CAS` / `ANET__API_LOGIN_ID_PROD`.
+
+- `GET /api/silent-post/events` — recent activity summary, no full payload.
+- Dashboard: `/reference/silent-post/activity`.
 
 ## Environment Selection
 

@@ -146,6 +146,28 @@ export function resolveWebhookSignatureKeys(env) {
   return candidates;
 }
 
+// Gathers both configured API login IDs (CAS and PROD) so an incoming
+// delivery that carries an x_login field (e.g. Silent Post, which has no
+// signature header to verify) can be matched back to whichever credential
+// set actually submitted it.
+export function resolveApiLoginIds(env) {
+  const cas = pickFirst(env, buildCandidates('AUTHORIZE_NET_API_LOGIN_ID', 'CAS'));
+  const prod = pickFirst(env, buildCandidates('AUTHORIZE_NET_API_LOGIN_ID', 'PROD'));
+  return { CAS: cas.value || null, PROD: prod.value || null };
+}
+
+// Matches a Silent Post payload's x_login field against the configured CAS
+// and PROD API login IDs. Returns 'CAS', 'PROD', or null if it doesn't match
+// either (e.g. neither is configured, or the field is missing).
+export function matchCredentialSetByApiLoginId(env, apiLoginId) {
+  const value = normalizeValue(apiLoginId);
+  if (!value) return null;
+  const { CAS, PROD } = resolveApiLoginIds(env);
+  if (PROD && value === PROD) return 'PROD';
+  if (CAS && value === CAS) return 'CAS';
+  return null;
+}
+
 export function resolveOAuthDemoConfig(env) {
   const oauthState = normalizeValue(env?.AUTHORIZE_NET_OAUTH_STATE) || 'someValue';
   const oauthScope = normalizeValue(env?.AUTHORIZE_NET_OAUTH_SCOPE) || 'read,write';
