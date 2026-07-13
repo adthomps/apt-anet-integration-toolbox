@@ -32,7 +32,6 @@ The Worker serves retained Accept Suite API helpers, SIM/DPM signing, silent-pos
 - `POST /api/webhooks/authorize-net`
 - `GET /api/webhooks/events`
 - `GET /api/webhooks/health`
-- `POST /api/webhooks/self-test`
 - `GET /health`
 
 Unified Checkout and Visa webhook routes are intentionally not present in this consolidation pass. (Note: `/api/webhooks/*` above is the Authorize.net Webhooks *event notification service* — a different, unrelated feature — see the "Authorize.net Webhooks" section below.)
@@ -51,10 +50,9 @@ whichever one actually signed the delivery, rather than being pinned to a single
 environment's key. `WEBHOOK_SIGNATURE_KEY` is accepted as a legacy fallback if
 neither is set.
 
-- `GET /api/webhooks/events` — recent activity feed.
-- `GET /api/webhooks/health` — summary status (last event, 24h counts, last self-test).
-- `POST /api/webhooks/self-test` — synthetic signed round-trip to prove the endpoint is deployed and reachable.
-- Dashboard: `/reference/webhooks/health` in the web app.
+- `GET /api/webhooks/events` — recent activity feed, including raw payload, credential set, and error details per event.
+- `GET /api/webhooks/health` — summary status (last event, 24h counts) derived from real delivery activity. No reachability self-test — confirm the endpoint works by checking that a real delivery (e.g. Authorize.net's verification ping when you register the URL) shows up in the activity feed.
+- Dashboard: `/reference/webhooks/health` in the web app — click any row in Recent Activity to expand the full formatted payload.
 
 Full reference: `docs/worker-endpoints.md`.
 

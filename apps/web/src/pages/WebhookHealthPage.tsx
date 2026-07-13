@@ -3,8 +3,9 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table';
-import { Activity, RefreshCw, ShieldCheck, ShieldAlert, Radio } from 'lucide-react';
-import { getJSON, postJSON } from '@/lib/api';
+import { Activity, RefreshCw, ShieldCheck, ShieldAlert, Radio, ChevronRight, ChevronDown } from 'lucide-react';
+import { getJSON } from '@/lib/api';
+import { CopyButton } from '@/components/CopyButton';
 
 type HealthStatus = 'healthy' | 'degraded' | 'unknown';
 
@@ -14,11 +15,6 @@ type WebhookHealth = {
   lastEventAt?: string | null;
   eventsLast24h: number;
   signatureFailuresLast24h: number;
-  lastSelfTest?: {
-    at: string;
-    httpStatus: number | null;
-    signatureValid: boolean;
-  } | null;
 };
 
 type WebhookEvent = {
@@ -32,19 +28,15 @@ type WebhookEvent = {
   signaturePresent?: boolean | null;
   signature_valid?: boolean | number | null;
   signatureValid?: boolean | null;
+  credential_set?: string | null;
+  credentialSet?: string | null;
   http_status?: number | null;
   httpStatus?: number | null;
+  payload?: string | null;
+  error_message?: string | null;
+  errorMessage?: string | null;
   received_at?: string;
   receivedAt?: string;
-};
-
-type SelfTestResult = {
-  reachable: boolean;
-  targetUrl?: string;
-  httpStatus?: number;
-  latencyMs?: number;
-  signatureConfigured?: boolean;
-  error?: string;
 };
 
 const statusBadge = (status: HealthStatus) => {
@@ -69,6 +61,19 @@ const statusBadge = (status: HealthStatus) => {
   );
 };
 
+const credentialSetBadge = (value?: string | null) => {
+  if (!value) {
+    return <span className="text-xs text-muted-foreground">—</span>;
+  }
+  if (value === 'PROD') {
+    return <Badge className="bg-primary/15 text-primary border-primary/30">Production</Badge>;
+  }
+  if (value === 'CAS') {
+    return <Badge variant="outline">Sandbox/CAS</Badge>;
+  }
+  return <Badge variant="secondary">{value}</Badge>;
+};
+
 function formatTimestamp(value?: string | null) {
   if (!value) return '—';
   const date = new Date(value);
@@ -81,13 +86,25 @@ function readBool(value: boolean | number | null | undefined) {
   return Boolean(value);
 }
 
+function formatPayload(raw?: string | null): { text: string; isJson: boolean } {
+  if (!raw) return { text: '(no payload recorded)', isJson: false };
+  try {
+    const parsed = JSON.parse(raw);
+    return { text: JSON.stringify(parsed, null, 2), isJson: true };
+  } catch {
+    return { text: raw, isJson: false };
+  }
+}
+
+const eventRowKey = (event: WebhookEvent, index: number) =>
+  String(event.id ?? `${event.notification_id ?? event.notificationId ?? 'evt'}-${index}`);
+
 const WebhookHealthPage: React.FC = () => {
   const [health, setHealth] = useState<WebhookHealth | null>(null);
   const [events, setEvents] = useState<WebhookEvent[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState('');
-  const [selfTestRunning, setSelfTestRunning] = useState(false);
-  const [selfTestResult, setSelfTestResult] = useState<SelfTestResult | null>(null);
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -118,24 +135,6 @@ const WebhookHealthPage: React.FC = () => {
     void loadData();
   }, [loadData]);
 
-  const runSelfTest = useCallback(async () => {
-    setSelfTestRunning(true);
-    setSelfTestResult(null);
-    try {
-      const resp = await postJSON('/webhooks/self-test', {});
-      if (resp?.success === false) {
-        setSelfTestResult({ reachable: false, error: resp.error || 'Self-test request failed' });
-      } else {
-        setSelfTestResult(resp as SelfTestResult);
-      }
-      await loadData();
-    } catch (err: any) {
-      setSelfTestResult({ reachable: false, error: err?.message || 'Self-test request failed' });
-    } finally {
-      setSelfTestRunning(false);
-    }
-  }, [loadData]);
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-primary/5 p-6">
       <div className="max-w-5xl mx-auto space-y-6">
@@ -146,9 +145,11 @@ const WebhookHealthPage: React.FC = () => {
               Webhook Health
             </h1>
             <p className="text-muted-foreground max-w-2xl">
-              Recent activity and reachability status for the Authorize.net Webhooks (event notification) receiver at{' '}
+              Recent activity for the Authorize.net Webhooks (event notification) receiver at{' '}
               <code className="text-xs">/api/webhooks/authorize-net</code>. This endpoint is independent of any single
-              integration method — any UI or API action that triggers a subscribed event type can deliver here.
+              integration method — any UI or API action that triggers a subscribed event type can deliver here. One
+              shared URL serves both the Authorize.net sandbox and production dashboards; each event below is tagged
+              with the credential set (CAS/PROD) whose signature key matched. Click a row to see the full payload.
             </p>
           </div>
           <Button variant="outline" size="sm" className="gap-1 shrink-0" disabled={loading} onClick={() => void loadData()}>
@@ -174,7 +175,7 @@ const WebhookHealthPage: React.FC = () => {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div>
                 <p className="text-xs text-muted-foreground">Last event received</p>
                 <p className="text-sm font-medium">{formatTimestamp(health?.lastEventAt)}</p>
@@ -187,10 +188,6 @@ const WebhookHealthPage: React.FC = () => {
                 <p className="text-xs text-muted-foreground">Signature failures (24h)</p>
                 <p className="text-sm font-medium">{health?.signatureFailuresLast24h ?? 0}</p>
               </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Last self-test</p>
-                <p className="text-sm font-medium">{formatTimestamp(health?.lastSelfTest?.at)}</p>
-              </div>
             </div>
             {health?.reason && (
               <p className="mt-3 text-xs text-muted-foreground">Reason: {health.reason}</p>
@@ -200,50 +197,8 @@ const WebhookHealthPage: React.FC = () => {
 
         <Card className="border-primary/20 shadow-md">
           <CardHeader>
-            <CardTitle>Reachability self-test</CardTitle>
-            <CardDescription>
-              Sends a synthetic signed event from the Worker to its own public webhook URL and reports whether the
-              round trip succeeded — confirming the endpoint is deployed, reachable over HTTPS, and processing
-              events end to end.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <Button onClick={() => void runSelfTest()} disabled={selfTestRunning} className="gap-2">
-              <RefreshCw className={`h-4 w-4 ${selfTestRunning ? 'animate-spin' : ''}`} />
-              {selfTestRunning ? 'Running self-test…' : 'Run self-test'}
-            </Button>
-
-            {selfTestResult && (
-              <div
-                className={`rounded-md border p-3 text-sm ${
-                  selfTestResult.reachable ? 'border-success/30 bg-success/10' : 'border-destructive/30 bg-destructive/10'
-                }`}
-              >
-                <p className="font-medium">
-                  {selfTestResult.reachable ? 'Reachable' : 'Not reachable'}
-                  {typeof selfTestResult.httpStatus === 'number' ? ` — HTTP ${selfTestResult.httpStatus}` : ''}
-                </p>
-                {typeof selfTestResult.latencyMs === 'number' && (
-                  <p className="text-xs text-muted-foreground">Round-trip latency: {selfTestResult.latencyMs}ms</p>
-                )}
-                {selfTestResult.targetUrl && (
-                  <p className="text-xs text-muted-foreground break-all">Target: {selfTestResult.targetUrl}</p>
-                )}
-                {typeof selfTestResult.signatureConfigured === 'boolean' && !selfTestResult.signatureConfigured && (
-                  <p className="text-xs text-muted-foreground">
-                    WEBHOOK_SIGNATURE_KEY is not configured — the self-test ran without a signed payload.
-                  </p>
-                )}
-                {selfTestResult.error && <p className="text-xs text-destructive">{selfTestResult.error}</p>}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        <Card className="border-primary/20 shadow-md">
-          <CardHeader>
             <CardTitle>Recent activity</CardTitle>
-            <CardDescription>Most recent deliveries and self-tests, newest first.</CardDescription>
+            <CardDescription>Most recent deliveries, newest first. Click a row for full details.</CardDescription>
           </CardHeader>
           <CardContent>
             {events.length === 0 ? (
@@ -252,8 +207,9 @@ const WebhookHealthPage: React.FC = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-8" />
                     <TableHead>Received</TableHead>
-                    <TableHead>Source</TableHead>
+                    <TableHead>Environment</TableHead>
                     <TableHead>Event type</TableHead>
                     <TableHead>Notification ID</TableHead>
                     <TableHead>Signature</TableHead>
@@ -261,32 +217,90 @@ const WebhookHealthPage: React.FC = () => {
                 </TableHeader>
                 <TableBody>
                   {events.map((event, index) => {
+                    const key = eventRowKey(event, index);
+                    const isExpanded = expandedKey === key;
                     const signatureValid = readBool(event.signature_valid ?? event.signatureValid);
                     const signaturePresent = readBool(event.signature_present ?? event.signaturePresent);
+                    const errorMessage = event.error_message ?? event.errorMessage;
+                    const { text: payloadText, isJson } = formatPayload(event.payload);
+
                     return (
-                      <TableRow key={event.id ?? `${event.notification_id ?? event.notificationId}-${index}`}>
-                        <TableCell className="text-xs">{formatTimestamp(event.received_at ?? event.receivedAt)}</TableCell>
-                        <TableCell>
-                          <Badge variant={event.source === 'self_test' ? 'secondary' : 'outline'}>
-                            {event.source === 'self_test' ? 'Self-test' : 'Live'}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-xs">{event.event_type ?? event.eventType ?? '—'}</TableCell>
-                        <TableCell className="font-mono text-xs">
-                          {event.notification_id ?? event.notificationId ?? '—'}
-                        </TableCell>
-                        <TableCell>
-                          {signatureValid === null ? (
-                            <span className="text-xs text-muted-foreground">
-                              {signaturePresent === false ? 'Missing' : 'n/a'}
-                            </span>
-                          ) : signatureValid ? (
-                            <Badge className="bg-success/15 text-success border-success/30">Valid</Badge>
-                          ) : (
-                            <Badge variant="destructive">Invalid</Badge>
-                          )}
-                        </TableCell>
-                      </TableRow>
+                      <React.Fragment key={key}>
+                        <TableRow
+                          className="cursor-pointer hover:bg-muted/50"
+                          onClick={() => setExpandedKey(isExpanded ? null : key)}
+                          aria-expanded={isExpanded}
+                        >
+                          <TableCell className="w-8">
+                            {isExpanded ? (
+                              <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                            ) : (
+                              <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                            )}
+                          </TableCell>
+                          <TableCell className="text-xs">{formatTimestamp(event.received_at ?? event.receivedAt)}</TableCell>
+                          <TableCell>{credentialSetBadge(event.credential_set ?? event.credentialSet)}</TableCell>
+                          <TableCell className="text-xs">{event.event_type ?? event.eventType ?? '—'}</TableCell>
+                          <TableCell className="font-mono text-xs">
+                            {event.notification_id ?? event.notificationId ?? '—'}
+                          </TableCell>
+                          <TableCell>
+                            {signatureValid === null ? (
+                              <span className="text-xs text-muted-foreground">
+                                {signaturePresent === false ? 'Missing' : 'n/a'}
+                              </span>
+                            ) : signatureValid ? (
+                              <Badge className="bg-success/15 text-success border-success/30">Valid</Badge>
+                            ) : (
+                              <Badge variant="destructive">Invalid</Badge>
+                            )}
+                          </TableCell>
+                        </TableRow>
+                        {isExpanded && (
+                          <TableRow className="bg-muted/30 hover:bg-muted/30">
+                            <TableCell colSpan={6} className="p-0">
+                              <div className="space-y-3 p-4">
+                                <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+                                  <div>
+                                    <p className="text-muted-foreground">HTTP status</p>
+                                    <p className="font-medium">{event.http_status ?? event.httpStatus ?? '—'}</p>
+                                  </div>
+                                  <div>
+                                    <p className="text-muted-foreground">Signature present</p>
+                                    <p className="font-medium">{signaturePresent === null ? '—' : signaturePresent ? 'Yes' : 'No'}</p>
+                                  </div>
+                                  <div>
+                                    <p className="text-muted-foreground">Credential set</p>
+                                    <p className="font-medium">{event.credential_set ?? event.credentialSet ?? '—'}</p>
+                                  </div>
+                                  <div>
+                                    <p className="text-muted-foreground">Source</p>
+                                    <p className="font-medium">{event.source ?? '—'}</p>
+                                  </div>
+                                </div>
+
+                                {errorMessage && (
+                                  <div className="rounded-md border border-destructive/30 bg-destructive/10 p-2 text-xs text-destructive">
+                                    {errorMessage}
+                                  </div>
+                                )}
+
+                                <div>
+                                  <div className="mb-1 flex items-center justify-between">
+                                    <p className="text-xs font-medium text-muted-foreground">
+                                      Payload {isJson ? '(formatted JSON)' : '(raw)'}
+                                    </p>
+                                    <CopyButton value={payloadText} label="Copy payload" />
+                                  </div>
+                                  <pre className="max-h-80 overflow-auto rounded-md border bg-background p-3 text-xs">
+                                    {payloadText}
+                                  </pre>
+                                </div>
+                              </div>
+                            </TableCell>
+                          </TableRow>
+                        )}
+                      </React.Fragment>
                     );
                   })}
                 </TableBody>

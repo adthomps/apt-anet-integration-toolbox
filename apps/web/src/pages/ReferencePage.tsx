@@ -53,22 +53,6 @@ const ReferencePage: React.FC = () => {
             <ArrowLeft className="h-4 w-4" />
             {familyId ? 'Reference Library' : 'Back'}
           </Button>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              to="/reference/auth"
-              className="inline-flex items-center gap-2 rounded-md border border-primary/30 bg-primary/5 px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
-            >
-              <KeyRound className="h-4 w-4" />
-              Authentication Options
-            </Link>
-            <Link
-              to="/reference/webhooks/health"
-              className="inline-flex items-center gap-2 rounded-md border border-primary/30 bg-primary/5 px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
-            >
-              <Activity className="h-4 w-4" />
-              Webhook Health
-            </Link>
-          </div>
         </div>
 
         {!selectedFamily ? (

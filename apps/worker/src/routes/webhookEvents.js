@@ -3,7 +3,6 @@ import { logWarn, logError } from '../utils/safeLogger.js';
 import { verifyWebhookSignatureAnyKey } from '../utils/webhookSignature.js';
 import { resolveWebhookSignatureKeys } from '../utils/authorizeNetCredentials.js';
 
-const SELF_TEST_HEADER = 'x-webhook-self-test';
 const KV_EVENTS_KEY = 'webhook-events:recent';
 const KV_EVENTS_LIMIT = 100;
 
@@ -24,8 +23,8 @@ async function insertEvent(env, record) {
   if (env.APT_ANET_INTEGRATION_D1) {
     try {
       const insert = `INSERT INTO webhook_events
-        (notification_id, event_type, source, signature_present, signature_valid, http_status, payload, error_message, received_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+        (notification_id, event_type, source, signature_present, signature_valid, credential_set, http_status, payload, error_message, received_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
       await env.APT_ANET_INTEGRATION_D1
         .prepare(insert)
         .bind(
@@ -38,6 +37,7 @@ async function insertEvent(env, record) {
             : record.signatureValid
               ? 1
               : 0,
+          record.credentialSet || null,
           record.httpStatus ?? null,
           truncatePayload(record.rawPayload),
           record.errorMessage || null,
@@ -101,7 +101,6 @@ async function computeHealth(env) {
       lastEventAt: null,
       eventsLast24h: 0,
       signatureFailuresLast24h: 0,
-      lastSelfTest: null,
     };
   }
 
@@ -131,24 +130,14 @@ async function computeHealth(env) {
           .all()
       ).results || [];
 
-      const [lastSelfTestRow] = (
-        await env.APT_ANET_INTEGRATION_D1
-          .prepare("SELECT * FROM webhook_events WHERE source = 'self_test' ORDER BY received_at DESC LIMIT 1")
-          .all()
-      ).results || [];
-
-      const lastSelfTest = lastSelfTestRow
-        ? {
-            at: lastSelfTestRow.received_at,
-            httpStatus: lastSelfTestRow.http_status,
-            signatureValid: Boolean(lastSelfTestRow.signature_valid),
-          }
-        : null;
-
-      let status = 'healthy';
-      if (!lastSelfTest) status = 'unknown';
-      else if (lastSelfTest.httpStatus !== 200) status = 'degraded';
-      else if (Number(signatureFailuresLast24h) > 0) status = 'degraded';
+      // Status is derived purely from real delivery activity now (no reachability
+      // self-test): healthy if we've ever received a live delivery and there are
+      // no signature failures in the last 24h, degraded if there are failures,
+      // unknown if nothing has ever arrived.
+      let status = 'unknown';
+      if (lastLiveRow) {
+        status = Number(signatureFailuresLast24h) > 0 ? 'degraded' : 'healthy';
+      }
 
       return {
         status,
@@ -156,7 +145,6 @@ async function computeHealth(env) {
         lastEventAt: lastLiveRow ? lastLiveRow.received_at : null,
         eventsLast24h: Number(eventsLast24h) || 0,
         signatureFailuresLast24h: Number(signatureFailuresLast24h) || 0,
-        lastSelfTest,
       };
     } catch (dbErr) {
       logWarn('webhook-events', 'D1 health query failed', { error: String(dbErr) });
@@ -166,7 +154,6 @@ async function computeHealth(env) {
         lastEventAt: null,
         eventsLast24h: 0,
         signatureFailuresLast24h: 0,
-        lastSelfTest: null,
       };
     }
   }
@@ -176,33 +163,27 @@ async function computeHealth(env) {
   const liveEvents = events.filter((e) => e.source === 'live');
   const recentLive = liveEvents.filter((e) => e.received_at >= since || e.receivedAt >= since);
   const signatureFailures = recentLive.filter((e) => e.signature_valid === false || e.signatureValid === false);
-  const lastSelfTestEvent = events.find((e) => e.source === 'self_test') || null;
 
   return {
-    status: lastSelfTestEvent ? (lastSelfTestEvent.http_status === 200 || lastSelfTestEvent.httpStatus === 200 ? 'healthy' : 'degraded') : 'unknown',
+    status: liveEvents.length === 0 ? 'unknown' : (signatureFailures.length > 0 ? 'degraded' : 'healthy'),
     reason: null,
     lastEventAt: liveEvents[0] ? liveEvents[0].received_at || liveEvents[0].receivedAt : null,
     eventsLast24h: recentLive.length,
     signatureFailuresLast24h: signatureFailures.length,
-    lastSelfTest: lastSelfTestEvent
-      ? {
-          at: lastSelfTestEvent.received_at || lastSelfTestEvent.receivedAt,
-          httpStatus: lastSelfTestEvent.http_status ?? lastSelfTestEvent.httpStatus,
-          signatureValid: Boolean(lastSelfTestEvent.signature_valid ?? lastSelfTestEvent.signatureValid),
-        }
-      : null,
   };
 }
 
-// Authorize.net Webhooks (event notification service) receiver, activity log, and
-// self-test/reachability routes. Not tied to any single integration method — any
-// UI or API action that triggers a subscribed Authorize.net event type can deliver here.
+// Authorize.net Webhooks (event notification service) receiver and activity log.
+// Not tied to any single integration method — any UI or API action that triggers
+// a subscribed Authorize.net event type can deliver here. One shared Worker URL
+// serves both the Authorize.net sandbox and production dashboards; the matched
+// credential set (CAS/PROD/LEGACY) is recorded per event so activity can be told
+// apart by environment even though they share one endpoint.
 export function registerWebhookEventRoutes(app) {
-  // POST /webhooks/authorize-net — real (or self-test) event delivery target.
+  // POST /webhooks/authorize-net — real event delivery target.
   app.post('/webhooks/authorize-net', async (c) => {
     const env = c.env || {};
     const receivedAt = new Date().toISOString();
-    const isSelfTest = c.req.header(SELF_TEST_HEADER) === '1';
     const signatureCandidates = resolveWebhookSignatureCandidates(env);
 
     try {
@@ -227,15 +208,13 @@ export function registerWebhookEventRoutes(app) {
       await insertEvent(env, {
         notificationId,
         eventType,
-        source: isSelfTest ? 'self_test' : 'live',
+        source: 'live',
         signaturePresent: present,
         signatureValid: valid,
+        credentialSet: valid ? matchedLabel : null,
         httpStatus: 200,
         rawPayload: rawBody,
-        // On success, note which credential set's key matched (CAS/PROD/LEGACY) —
-        // useful on the shared endpoint to see which environment sent it. On
-        // failure, this holds the verification failure reason instead.
-        errorMessage: valid ? (matchedLabel ? `MATCHED_${matchedLabel}` : null) : reason,
+        errorMessage: valid ? null : reason,
         receivedAt,
       });
 
@@ -249,12 +228,12 @@ export function registerWebhookEventRoutes(app) {
         eventType,
         signaturePresent: present,
         signatureValid: valid,
-        matchedCredentialSet: matchedLabel,
+        matchedCredentialSet: valid ? matchedLabel : null,
       });
     } catch (err) {
       logError('webhook-events', 'Failed to process webhook delivery', { error: String(err) });
       await insertEvent(env, {
-        source: isSelfTest ? 'self_test' : 'live',
+        source: 'live',
         signaturePresent: false,
         signatureValid: false,
         httpStatus: 200,
@@ -290,83 +269,6 @@ export function registerWebhookEventRoutes(app) {
     } catch (err) {
       logError('webhook-events', 'Failed to compute webhook health', { error: String(err) });
       return fail(c, 'INTERNAL_ERROR', 'Failed to compute webhook health', 500);
-    }
-  });
-
-  // POST /webhooks/self-test — sends a synthetic signed event to this Worker's
-  // own public webhook URL to prove it is deployed, reachable over HTTPS, and
-  // that signature verification + persistence work end to end.
-  app.post('/webhooks/self-test', async (c) => {
-    const env = c.env || {};
-    const signatureCandidates = resolveWebhookSignatureCandidates(env);
-    // Sign with whichever key is available first (PROD, then CAS, then legacy) —
-    // the receiver now checks against all of them on this shared endpoint, so any
-    // one configured key is enough to prove signature verification round-trips.
-    const primaryCandidate = signatureCandidates[0] || null;
-    try {
-      const origin = new URL(c.req.url).origin;
-      const targetUrl = `${origin}/api/webhooks/authorize-net`;
-
-      const notificationId = `selftest-${crypto.randomUUID()}`;
-      const testPayload = {
-        notificationId,
-        eventType: 'net.authorize.customer.selftest',
-        payload: { ping: true, triggeredAt: new Date().toISOString() },
-      };
-      const rawBody = JSON.stringify(testPayload);
-
-      const headers = {
-        'Content-Type': 'application/json',
-        [SELF_TEST_HEADER]: '1',
-      };
-
-      const signatureConfigured = Boolean(primaryCandidate);
-      if (signatureConfigured) {
-        const { computeHmacSha512Hex } = await import('../utils/webhookSignature.js');
-        const digest = await computeHmacSha512Hex(primaryCandidate.key, rawBody);
-        headers['X-Anet-Signature'] = `sha512=${digest}`;
-      }
-
-      const start = Date.now();
-      let response;
-      let networkError = null;
-      try {
-        response = await fetch(targetUrl, { method: 'POST', headers, body: rawBody });
-      } catch (fetchErr) {
-        networkError = String(fetchErr);
-      }
-      const latencyMs = Date.now() - start;
-
-      if (networkError || !response) {
-        return ok(c, {
-          reachable: false,
-          targetUrl,
-          latencyMs,
-          error: networkError || 'NO_RESPONSE',
-          signatureConfigured,
-        });
-      }
-
-      const reachable = response.status === 200;
-      let responseBody = null;
-      try {
-        responseBody = await response.json();
-      } catch {
-        // non-JSON response body is fine — reachability already determined by status
-      }
-
-      return ok(c, {
-        reachable,
-        targetUrl,
-        httpStatus: response.status,
-        latencyMs,
-        notificationId,
-        signatureConfigured,
-        response: responseBody,
-      });
-    } catch (err) {
-      logError('webhook-events', 'Self-test failed to run', { error: String(err) });
-      return fail(c, 'SELF_TEST_ERROR', 'Failed to run webhook self-test', 500, { cause: String(err) });
     }
   });
 }

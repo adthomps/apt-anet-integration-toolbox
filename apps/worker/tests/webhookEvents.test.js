@@ -130,12 +130,40 @@ describe('Webhook Event Routes', () => {
     expect(json.data.reason).toBe('NO_STORAGE_CONFIGURED');
   });
 
-  it('POST /webhooks/self-test reports unreachable without throwing when the network call fails', async () => {
-    const res = await testFetch('/webhooks/self-test', { method: 'POST' }, { WEBHOOK_SIGNATURE_KEY: 'test-signature-key' });
+  it('GET /webhooks/health reports healthy status derived from real delivery activity (no self-test involved)', async () => {
+    const kv = createMemoryKV();
+    await kv.put(
+      'webhook-events:recent',
+      JSON.stringify([
+        { notificationId: 'evt_4', source: 'live', signatureValid: true, receivedAt: new Date().toISOString() },
+      ])
+    );
+
+    const res = await testFetch('/webhooks/health', { method: 'GET' }, { APT_ANET_INTEGRATION_KV: kv });
     expect(res.status).toBe(200);
     const json = await res.json();
-    expect(json.success).toBe(true);
-    expect(json.data.reachable).toBe(false);
-    expect(json.data.signatureConfigured).toBe(true);
+    expect(json.data.status).toBe('healthy');
+  });
+
+  it('POST /webhooks/authorize-net records which credential set matched a valid signature', async () => {
+    const secret = 'cas-signature-key';
+    const rawBody = JSON.stringify({ notificationId: 'evt_5', eventType: 'payment.authorization.created', payload: {} });
+    const digest = await computeHmacSha512Hex(secret, rawBody);
+    const kv = createMemoryKV();
+
+    const res = await testFetch(
+      '/webhooks/authorize-net',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Anet-Signature': `sha512=${digest}` },
+        body: rawBody,
+      },
+      { APT_ANET_INTEGRATION_KV: kv, ANET_SIGNATURE_KEY_CAS: secret, ANET_SIGNATURE_KEY_PROD: 'prod-signature-key' }
+    );
+
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json.data.signatureValid).toBe(true);
+    expect(json.data.matchedCredentialSet).toBe('CAS');
   });
 });

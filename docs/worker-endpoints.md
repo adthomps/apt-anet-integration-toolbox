@@ -60,10 +60,9 @@ Authorize.net event type can deliver here. Backed by the `webhook_events` D1 tab
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| POST | `/api/webhooks/authorize-net` | Real Authorize.net webhook delivery target. One shared URL for both environments — verifies `X-Anet-Signature` (HMAC-SHA512) against every configured signature key (`ANET__SIGNATURE_KEY_CAS` and `ANET__SIGNATURE_KEY_PROD`), accepting whichever one actually signed the request. Logs every delivery (valid or not, and which credential set matched), and always returns HTTP 200 per Authorize.net's retry contract. |
-| GET | `/api/webhooks/events` | Recent activity feed (`?limit=` up to 100, `?source=live\|self_test`). |
-| GET | `/api/webhooks/health` | Summary status: last event time, 24h event/signature-failure counts, and the most recent self-test result. |
-| POST | `/api/webhooks/self-test` | Builds a synthetic signed event and posts it to this Worker's own public `/api/webhooks/authorize-net` URL, proving the endpoint is deployed and reachable over HTTPS end to end. Result is logged with `source = self_test` so it never pollutes live delivery stats. |
+| POST | `/api/webhooks/authorize-net` | Real Authorize.net webhook delivery target. One shared URL for both environments — verifies `X-Anet-Signature` (HMAC-SHA512) against every configured signature key (`ANET__SIGNATURE_KEY_CAS` and `ANET__SIGNATURE_KEY_PROD`), accepting whichever one actually signed the request. Logs every delivery (valid or not, and which credential set matched, in the new `credential_set` column), and always returns HTTP 200 per Authorize.net's retry contract. |
+| GET | `/api/webhooks/events` | Recent activity feed (`?limit=` up to 100). Each event includes the raw `payload`, `credential_set` (CAS/PROD/LEGACY), and `error_message` on failure — the dashboard's Recent Activity table exposes these behind an expandable row. |
+| GET | `/api/webhooks/health` | Summary status: last event time, 24h event/signature-failure counts. Status is derived purely from real delivery activity (`healthy`/`degraded`/`unknown`) — there is no reachability self-test endpoint. |
 
 **Register the same URL in both Authorize.net dashboards** — sandbox and
 production. Because the receiver checks the incoming signature against every
@@ -83,12 +82,16 @@ wrangler secret put ANET__SIGNATURE_KEY_CAS --env production
 
 `WEBHOOK_SIGNATURE_KEY` is still accepted as a backward-compatible fallback if
 neither of the above is set. Without any configured key, signature verification
-always fails and self-tests report `signatureConfigured: false`, but reachability
-can still be checked. The activity feed (`GET /api/webhooks/events`) records which
+always fails. The activity feed (`GET /api/webhooks/events`) records which
 credential set matched a valid delivery, so you can tell sandbox vs. production
-traffic apart even though they share one URL.
+traffic apart even though they share one URL — the dashboard shows this as an
+"Environment" column (Production / Sandbox/CAS), and clicking a row expands it
+to show the full formatted payload and error details.
 
 A dashboard view for this data is available in the web app at `/reference/webhooks/health`.
+There is no reachability self-test — confirm the endpoint works by checking that
+real deliveries appear in the activity feed after registering it in Authorize.net's
+dashboard (which sends a verification ping on save).
 
 ## External Receipt and Return Flow Workers
 
