@@ -126,8 +126,8 @@ export const AUTHORIZE_NET_SANDBOX_SIMPLE = {
       ],
       expected: { label: "Approved", details: "Profile-based transaction approved." },
       customerProfile: {
-        email: "sandbox-customer@example.com",
-        customerProfileId: "527136383"
+        email: "john.doe@example.com",
+        customerProfileId: "527139776"
       }
     },
     {
