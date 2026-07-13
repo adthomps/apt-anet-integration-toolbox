@@ -102,11 +102,13 @@ async function insertEvent(env, record) {
 }
 
 // Reads the most recent events, newest first, optionally filtered by
-// `source`. In practice `source` is always 'live' today (see migration 004),
+// `source`, `credentialSet` (CAS/PROD/LEGACY — the dashboard's "Environment"
+// filter), and/or `eventType` (exact match — the dashboard's "Event type"
+// filter). In practice `source` is always 'live' today (see migration 004),
 // but the filter is kept since the column and query support it and future
 // sources (e.g. a reintroduced self-test) could reuse it without a schema
-// change. `limit` is clamped to [1, 100].
-async function queryRecentEvents(env, { limit = 25, source } = {}) {
+// change. `limit` is clamped to [1, 100]. Filters combine with AND.
+async function queryRecentEvents(env, { limit = 25, source, credentialSet, eventType } = {}) {
   const cappedLimit = Math.min(Math.max(Number(limit) || 25, 1), 100);
 
   if (env.APT_ANET_INTEGRATION_D1) {
@@ -115,6 +117,14 @@ async function queryRecentEvents(env, { limit = 25, source } = {}) {
     if (source) {
       clauses.push('source = ?');
       params.push(source);
+    }
+    if (credentialSet) {
+      clauses.push('credential_set = ?');
+      params.push(credentialSet);
+    }
+    if (eventType) {
+      clauses.push('event_type = ?');
+      params.push(eventType);
     }
     const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
     const query = `SELECT * FROM webhook_events ${where} ORDER BY received_at DESC, id DESC LIMIT ?`;
@@ -126,7 +136,40 @@ async function queryRecentEvents(env, { limit = 25, source } = {}) {
   if (env.APT_ANET_INTEGRATION_KV) {
     const raw = await env.APT_ANET_INTEGRATION_KV.get(KV_EVENTS_KEY);
     const events = raw ? JSON.parse(raw) : [];
-    return events.filter((e) => !source || e.source === source).slice(0, cappedLimit);
+    return events
+      .filter((e) => !source || e.source === source)
+      .filter((e) => !credentialSet || (e.credential_set ?? e.credentialSet) === credentialSet)
+      .filter((e) => !eventType || (e.event_type ?? e.eventType) === eventType)
+      .slice(0, cappedLimit);
+  }
+
+  return [];
+}
+
+// Lists the distinct event types seen so far, most-recently-seen-first isn't
+// tracked — just alphabetical — so the dashboard can populate an "Event
+// type" filter dropdown without the caller having to already know what
+// values exist. D1 queries the full table (event_type is low-cardinality —
+// a handful of Authorize.net event types in practice); the KV fallback
+// derives distinct values from the same capped recent-events list everything
+// else here uses.
+async function listDistinctEventTypes(env) {
+  if (env.APT_ANET_INTEGRATION_D1) {
+    const res = await env.APT_ANET_INTEGRATION_D1
+      .prepare(
+        "SELECT DISTINCT event_type FROM webhook_events WHERE event_type IS NOT NULL AND event_type != '' ORDER BY event_type ASC"
+      )
+      .all();
+    return (res && res.results ? res.results : []).map((row) => row.event_type);
+  }
+
+  if (env.APT_ANET_INTEGRATION_KV) {
+    const raw = await env.APT_ANET_INTEGRATION_KV.get(KV_EVENTS_KEY);
+    const events = raw ? JSON.parse(raw) : [];
+    const types = new Set(
+      events.map((e) => e.event_type ?? e.eventType).filter((value) => typeof value === 'string' && value.length > 0)
+    );
+    return Array.from(types).sort();
   }
 
   return [];
@@ -299,19 +342,36 @@ export function registerWebhookEventRoutes(app) {
   });
 
   // GET /webhooks/events — recent activity for the dashboard table.
-  // Query params: `limit` (1-100, default 25), `source` (optional filter;
-  // in practice only 'live' events exist — see queryRecentEvents above).
+  // Query params: `limit` (1-100, default 25), `source` (optional filter; in
+  // practice only 'live' events exist — see queryRecentEvents above),
+  // `credentialSet` (CAS/PROD/LEGACY — the "Environment" filter), `eventType`
+  // (exact match — the "Event type" filter).
   app.get('/webhooks/events', async (c) => {
     const env = c.env || {};
     try {
       const url = new URL(c.req.url);
       const limit = url.searchParams.get('limit');
       const source = url.searchParams.get('source') || undefined;
-      const events = await queryRecentEvents(env, { limit, source });
+      const credentialSet = url.searchParams.get('credentialSet') || undefined;
+      const eventType = url.searchParams.get('eventType') || undefined;
+      const events = await queryRecentEvents(env, { limit, source, credentialSet, eventType });
       return ok(c, { events });
     } catch (err) {
       logError('webhook-events', 'Failed to list webhook events', { error: String(err) });
       return fail(c, 'INTERNAL_ERROR', 'Failed to list webhook events', 500);
+    }
+  });
+
+  // GET /webhooks/event-types — distinct event types seen so far, for
+  // populating the dashboard's "Event type" filter dropdown.
+  app.get('/webhooks/event-types', async (c) => {
+    const env = c.env || {};
+    try {
+      const eventTypes = await listDistinctEventTypes(env);
+      return ok(c, { eventTypes });
+    } catch (err) {
+      logError('webhook-events', 'Failed to list distinct event types', { error: String(err) });
+      return fail(c, 'INTERNAL_ERROR', 'Failed to list distinct event types', 500);
     }
   });
 
