@@ -1,15 +1,43 @@
+// Silent Post — legacy SIM/DPM server-to-server payment notification.
+//
+// Authorize.net POSTs a form-encoded payload here after processing a
+// SIM/DPM transaction (the same style of `x_`-prefixed fields as the classic
+// AIM/SIM API). This is a different, older mechanism than the Authorize.net
+// Webhooks event notification service (see src/routes/webhookEvents.js) —
+// Silent Post is tied specifically to SIM/DPM, form-encoded rather than
+// JSON, and carries no signature header, so it can't be cryptographically
+// verified the way webhooks are.
+//
+// Two things happen on every delivery, independently of each other:
+//   1. persistSilentPost() upserts the `pending_payments` row for this
+//      transaction (by reference_id, then by gateway_transaction_id, then as
+//      an orphan insert) — this is the record status/payment-status lookups
+//      read from.
+//   2. logSilentPostEvent() appends a lightweight summary row to
+//      `silent_post_events` (see migration 007) purely for the "recent
+//      activity" dashboard at /reference/silent-post/activity — it does not
+//      affect payment status and failures here are non-fatal.
+//
+// Environment (CAS vs PROD) is inferred, not verified: matchCredentialSetByApiLoginId
+// compares the delivery's `x_login` field against the configured
+// ANET__API_LOGIN_ID_CAS / ANET__API_LOGIN_ID_PROD values, since Silent Post
+// has no signature to check the way webhooks do (see
+// utils/authorizeNetCredentials.js).
 import { logWarn } from './utils/safeLogger.js';
 import { matchCredentialSetByApiLoginId } from './utils/authorizeNetCredentials.js';
 
 const KV_SILENT_POST_EVENTS_KEY = 'silent-post-events:recent';
 const KV_SILENT_POST_EVENTS_LIMIT = 100;
 
-// Append-only summary log of Silent Post deliveries, separate from the
-// pending_payments upsert above (that record is overwritten per
-// reference_id/transId; this log keeps one row per delivery so a "recent
-// activity" view can show history). Intentionally minimal — date,
-// transaction id, response code, and matched credential set only, no full
-// payload.
+// Appends one summary row per Silent Post delivery (D1 preferred, KV
+// fallback) — separate from the pending_payments upsert in
+// persistSilentPost() below, which overwrites/merges by reference_id or
+// transId instead of keeping history. This log exists purely to power the
+// "recent activity" dashboard; it deliberately stores only referenceId,
+// transId, responseCode, credentialSet, and receivedAt — no full payload,
+// unlike the webhook activity feed (see routes/webhookEvents.js for that
+// richer version). Failures here are logged and swallowed — they must never
+// block acknowledging the delivery to Authorize.net.
 async function logSilentPostEvent(env, { referenceId, transId, responseCode, credentialSet, receivedAt }) {
   if (!env) return;
 
@@ -43,6 +71,10 @@ async function logSilentPostEvent(env, { referenceId, transId, responseCode, cre
   }
 }
 
+// Maps Authorize.net's legacy numeric x_response_code to an internal status
+// string. 1 = approved, 2 = declined, 3 = error, 4 = held for review;
+// anything else (or missing) keeps whatever status was already set, or
+// defaults to 'pending'.
 function deriveStatusFromResponseCode(responseCode, currentStatus = 'pending') {
   const code = typeof responseCode === 'string' ? responseCode.trim() : responseCode;
   if (code === '1') return 'approved';
@@ -52,6 +84,10 @@ function deriveStatusFromResponseCode(responseCode, currentStatus = 'pending') {
   return currentStatus || 'pending';
 }
 
+// Extracts whichever order-reference field Authorize.net (or an upstream
+// caller) actually populated, checking common field name variants in
+// priority order. Used to correlate a Silent Post delivery back to the
+// pending_payments row created when the transaction was initiated.
 function readCandidateReference(payload = {}) {
   return (
     payload.x_invoice_num ||
@@ -63,6 +99,14 @@ function readCandidateReference(payload = {}) {
   );
 }
 
+// Upserts the pending_payments row for this transaction. Resolution order:
+// (1) update by reference_id if present and a row matches, (2) else update
+// by gateway_transaction_id if a row matches, (3) else insert a new row —
+// using an `orphan_<transId>` synthetic reference_id if no real one was
+// supplied, so a Silent Post that arrives without an invoice number is never
+// silently dropped. Falls back to a single KV key (`pending:<referenceId>`)
+// when D1 isn't configured; KV fallback requires a referenceId since it has
+// no equivalent to the transId-based lookup/orphan-insert path D1 supports.
 async function persistSilentPost(env, payload, normalized) {
   const { referenceId, transId, responseCode, authCode, accountNumber, accountType, status } = normalized;
   if (!env) return;
@@ -175,6 +219,21 @@ async function persistSilentPost(env, payload, normalized) {
   }
 }
 
+// POST / (mounted at /api/silent-post — see index.ts) — the actual Silent
+// Post delivery target you configure in Authorize.net's Merchant Interface
+// (Account > Settings, SIM/DPM Silent Post URL) for a SIM/DPM-based
+// integration. GET (or any other method) instead serves a minimal
+// human-readable placeholder page, since Authorize.net never sends GET here
+// and a browser hitting this URL directly should see something other than a
+// blank 404.
+//
+// Flow on POST: parse the form-encoded body -> derive status from
+// x_response_code -> match credential set from x_login -> upsert
+// pending_payments (persistSilentPost) -> log a summary row for the activity
+// feed (logSilentPostEvent) -> always acknowledge with HTTP 200 regardless of
+// whether persistence succeeded, mirroring the Authorize.net Webhooks
+// receiver's always-200 contract (see routes/webhookEvents.js) so a
+// persistence hiccup doesn't cause Authorize.net to retry indefinitely.
 export async function handleRequest(request, env = {}) {
   if (request.method === "POST") {
     try {

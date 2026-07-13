@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen, Code2, Ban } from 'lucide-react';
+import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen, Code2, Ban, Activity } from 'lucide-react';
 import { comparisonCards, type ComparisonCard } from '@/data';
 
 // ── Category filtering (driven by MethodData.category, not hardcoded IDs) ────
@@ -46,6 +46,7 @@ const MethodCard: React.FC<MethodCardProps> = ({ card, overviewOnly = false }) =
   const bestUseCases = Array.isArray(card?.bestUseCases) ? card.bestUseCases : [];
   const hasDemo = card?.hasDemo !== false;
   const isWebhookCard = card?.id === 'restApi';
+  const isSimDpmCard = card?.id === 'sim' || card?.id === 'dpm';
   const BadgeIcon = getBadgeIcon(badge?.type);
   const isDirectApi = badge?.type === 'api-protocol' || badge?.type === 'legacy';
 
@@ -135,6 +136,16 @@ const MethodCard: React.FC<MethodCardProps> = ({ card, overviewOnly = false }) =
             Guides
           </Button>
         ))}
+        {!overviewOnly && isSimDpmCard && (
+          <Button
+            variant="outline"
+            onClick={() => navigate('/reference/silent-post/activity')}
+            className="flex-1 gap-1"
+          >
+            <Activity className="h-4 w-4" />
+            Activity
+          </Button>
+        )}
       </CardFooter>
     </Card>
   );

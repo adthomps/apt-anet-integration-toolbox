@@ -258,9 +258,9 @@ const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
       href: '/dpm-sim/relay.html',
     },
     {
-      title: 'SIM - Silent Post Live Monitor',
-      description: 'Monitor real silent-post callback outcomes from the live worker endpoint via payment status lookup.',
-      href: '/dpm-sim/silent-post.html',
+      title: 'SIM - Silent Post Activity',
+      description: 'Recent Silent Post deliveries from the live Worker endpoint: date, transaction ID, response, and Sandbox/CAS vs Production.',
+      href: '/reference/silent-post/activity',
     },
   ],
   dpm: [
@@ -270,9 +270,9 @@ const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
       href: '/dpm-sim/dpm.html',
     },
     {
-      title: 'DPM - Silent Post Live Monitor',
-      description: 'Monitor real DPM silent-post callback outcomes from the live worker endpoint.',
-      href: '/dpm-sim/silent-post.html',
+      title: 'DPM - Silent Post Activity',
+      description: 'Recent Silent Post deliveries from the live Worker endpoint: date, transaction ID, response, and Sandbox/CAS vs Production.',
+      href: '/reference/silent-post/activity',
     },
   ],
 };
