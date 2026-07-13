@@ -223,10 +223,10 @@ const hostedDemoCards: Record<string, BaseHostedDemoCard[]> = {
     {
       title: 'Invoicing Demo',
       description: 'Sandbox invoice payment page showing the customer view-and-pay experience.',
-      href: 'https://invoicetest.authorize.net/Invoicing/UI/#/viewandpay/gIxybnoRK7yPZuREPOXstwztuzy4r2NF5l1ozIJy7KPEBYu8DhCMHnvM7Rj424q7',
+      href: 'https://invoicetest.authorize.net/Invoicing/UI/#/viewandpay/IGwt7ox02TMy05Z5SwiXHodciihG1BGQaG4nv57ztE8Qfh32GGZtlbBZa0Fhavh6',
       hrefByEnvironment: {
-        sandbox: 'https://invoicetest.authorize.net/Invoicing/UI/#/viewandpay/gIxybnoRK7yPZuREPOXstwztuzy4r2NF5l1ozIJy7KPEBYu8DhCMHnvM7Rj424q7',
-        production: 'https://invoice.authorize.net:443/Invoicing/UI/#/viewandpay/Crw0VMgzL1NA9m03MKdfG5Q2o70tkl9kEkWzbxEktycudYitJIS0tl5rxTV5Mj2n',
+        sandbox: 'https://invoicetest.authorize.net/Invoicing/UI/#/viewandpay/IGwt7ox02TMy05Z5SwiXHodciihG1BGQaG4nv57ztE8Qfh32GGZtlbBZa0Fhavh6',
+        production: 'https://invoice.authorize.net:443/Invoicing/UI/#/viewandpay/5It8teBGHwvHe9fQwHXWPNvKwJ4OMMGQBsPL4pY5YRg1ICCZXpdhG2UnGtJ90jSZ',
       },
       external: true,
       qr: {
@@ -276,11 +276,11 @@ const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
     checkoutType: 'dummyProduct',
     htmlButton: {
       action: 'https://scotest.authorize.net/payment/CatalogPayment.aspx',
-      linkId: 'b158b188-9316-4979-bffa-b394a1405b08',
+      linkId: '761d4f52-c928-443f-9fc8-ac58f200faf0',
       buttonText: 'Buy Now!',
     },
     link: {
-      href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx?LinkId=b158b188-9316-4979-bffa-b394a1405b08',
+      href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx?LinkId=761d4f52-c928-443f-9fc8-ac58f200faf0',
       label: 'Sandbox Dummy Product Link',
     },
     qr: {
@@ -296,11 +296,11 @@ const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
     checkoutType: 'dummyService',
     htmlButton: {
       action: 'https://scotest.authorize.net/payment/CatalogPayment.aspx',
-      linkId: 'd38fe8fe-2356-475b-83bc-d455bf28edae',
+      linkId: '0f67fff3-4f66-4d33-9739-9ea58e8d0d6c',
       buttonText: 'Sample Link Text',
     },
     link: {
-      href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx?LinkId=d38fe8fe-2356-475b-83bc-d455bf28edae',
+      href: 'https://scotest.authorize.net/payment/CatalogPayment.aspx?LinkId=0f67fff3-4f66-4d33-9739-9ea58e8d0d6c',
       label: 'Sandbox Dummy Service Link',
     },
     qr: {
@@ -336,11 +336,11 @@ const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
     checkoutType: 'dummyProduct',
     htmlButton: {
       action: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
-      linkId: '9e2eb953-45ba-4295-a8d3-2f49bb5dce94',
+      linkId: '2ae036ed-25ac-403a-8eb2-c81b6f28c222',
       buttonText: 'Buy Dummy Product (Production)',
     },
     link: {
-      href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx?LinkId=9e2eb953-45ba-4295-a8d3-2f49bb5dce94',
+      href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx?LinkId=2ae036ed-25ac-403a-8eb2-c81b6f28c222',
       label: 'Production Dummy Product Link',
     },
     qr: {
@@ -356,11 +356,11 @@ const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
     checkoutType: 'dummyService',
     htmlButton: {
       action: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
-      linkId: 'e875d0ba-beee-48b2-ad67-c79ddbfa6edc',
+      linkId: '803beb7f-463c-4086-89ba-1176b8b1c134',
       buttonText: 'Buy Dummy Service (Production)',
     },
     link: {
-      href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx?LinkId=e875d0ba-beee-48b2-ad67-c79ddbfa6edc',
+      href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx?LinkId=803beb7f-463c-4086-89ba-1176b8b1c134',
       label: 'Production Dummy Service Link',
     },
     qr: {
@@ -376,11 +376,11 @@ const simpleCheckoutCards: SimpleCheckoutDemoCard[] = [
     checkoutType: 'dummyDonate',
     htmlButton: {
       action: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx',
-      linkId: '65a1ba01-6dc3-46a9-90ed-aa9698eeb792',
+      linkId: 'fb0d1abb-fc54-46fd-8fe8-984c70d89cb3',
       buttonText: 'Donate to Dummy Cause (Production)',
     },
     link: {
-      href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx?LinkId=65a1ba01-6dc3-46a9-90ed-aa9698eeb792',
+      href: 'https://simplecheckout.authorize.net/payment/CatalogPayment.aspx?LinkId=fb0d1abb-fc54-46fd-8fe8-984c70d89cb3',
       label: 'Production Dummy Donate Link',
     },
     qr: {
