@@ -14,8 +14,10 @@ Use these routes as the canonical callback and API references.
 
 ## Accept Suite Flows
 
-- `POST /api/acceptjs`
-- `POST /api/acceptui`
+Accept.js and AcceptUI have no dedicated route of their own — both call
+`GET /api/get-auth-config` for browser credentials and `POST /api/process-payment`
+to process the resulting token, same as every other client-side tokenization flow.
+
 - `POST /api/accept-hosted-token`
 - `POST /api/create-customer-profile`
 - `POST /api/get-customer-profile`
@@ -23,6 +25,16 @@ Use these routes as the canonical callback and API references.
 - `POST /api/charge-customer-profile`
 - `GET /api/customer-profiles`
 - `POST /api/process-payment`
+
+## Credential Diagnostics
+
+Browser-free checks against Authorize.net's own API — validates `apiLoginId` +
+Transaction Key and `apiLoginId` + Public Client Key independently, since
+Authorize.net checks them separately even though both are tied to the same
+`apiLoginId`. Dashboard: `/diagnostics`.
+
+- `POST /api/test-auth` — Transaction Key pairing (`?environmentName=sandbox|production`).
+- `POST /api/diagnostics/client-key-test` — Public Client Key pairing, tokenization only, safe against production (`?environmentName=sandbox|production`).
 
 ## Status, Webhook, Persistence
 

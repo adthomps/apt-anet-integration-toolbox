@@ -33,8 +33,6 @@ All application routes are exposed under `/api/*` unless noted.
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| POST | `/api/acceptjs` | Accept.js demo token/payment helper route. |
-| POST | `/api/acceptui` | Accept UI demo helper route. |
 | POST | `/api/accept-hosted-token` | Creates Accept Hosted token. Accepts an optional `hostedConfig` object covering every `hostedPaymentSettings` option (button text, style/accent color, payment/security/address/customer/order options); demoed in full via the "Hosted Payment Page Customization" panel in the Accept Hosted demo. |
 | POST | `/api/create-customer-profile` | Creates CIM customer profile. |
 | POST | `/api/get-customer-profile` | Retrieves CIM customer profile. |
@@ -42,6 +40,20 @@ All application routes are exposed under `/api/*` unless noted.
 | POST | `/api/charge-customer-profile` | Charges customer profile payment method. |
 | GET | `/api/customer-profiles` | Lists locally stored customer profile records. |
 | POST | `/api/process-payment` | Payment processing orchestration endpoint. |
+
+## Credential Diagnostics
+
+Browser-free checks against Authorize.net's own API, used to isolate which
+credential pairing is invalid without going through the Accept.js/AcceptUI UI.
+`apiLoginId` + Transaction Key and `apiLoginId` + Public Client Key are
+validated independently by Authorize.net even though both are tied to the same
+`apiLoginId` — a failure in one does not imply a failure in the other. Surfaced
+in the web app at `/diagnostics` (not linked from the main nav).
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/test-auth` | Validates `apiLoginId` + Transaction Key via `authenticateTestRequest`. Accepts `?environmentName=sandbox\|production`. |
+| POST | `/api/diagnostics/client-key-test` | Validates `apiLoginId` + Public Client Key via `securePaymentContainerRequest`, using Authorize.net's published test card. Tokenization only — no funds move, safe against production. Accepts `?environmentName=sandbox\|production`. |
 
 ## Status, Persistence, and Webhook Ingestion
 

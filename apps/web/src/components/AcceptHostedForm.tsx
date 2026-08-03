@@ -90,6 +90,8 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
   const [debugInfo, setDebugInfo] = useState<any>({});
   // Payment token state
   const [generatedToken, setGeneratedToken] = useState<string | null>(null);
+  // Gateway URL to POST the token to — environment-matched (CAS vs PROD) per the worker's response
+  const [gatewayUrl, setGatewayUrl] = useState<string>('');
   // Customer type state
   const [isReturningCustomer, setIsReturningCustomer] = useState(false);
   // Validation errors state
@@ -297,6 +299,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
         setProcessingStep("Token generated successfully!");
 
         setGeneratedToken(data.token);
+        setGatewayUrl(data.gatewayUrl);
         setShowDebug(true);
 
         // If debug mode, stop here and don't redirect
@@ -321,7 +324,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
           // Full page redirect - create a form to POST the token
           const form = document.createElement("form");
           form.method = "POST";
-          form.action = "https://test.authorize.net/payment/payment";
+          form.action = data.gatewayUrl;
           form.style.display = "none";
 
           const tokenInput = document.createElement("input");
@@ -413,7 +416,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
 
     const form = document.createElement("form");
     form.method = "POST";
-    form.action = "https://test.authorize.net/payment/payment";
+    form.action = gatewayUrl;
     form.style.display = "none";
 
     const tokenInput = document.createElement("input");
@@ -982,7 +985,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                       </div>
                       <Alert>
                         <AlertDescription className="text-xs">
-                          This token will be POSTed to: <code>https://test.authorize.net/payment/payment</code>
+                          This token will be POSTed to: <code>{gatewayUrl}</code>
                         </AlertDescription>
                       </Alert>
                     </div>
@@ -1364,7 +1367,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                 <form
                   id="embeddedPaymentForm"
                   method="POST"
-                  action="https://test.authorize.net/payment/payment"
+                  action={gatewayUrl}
                   target="embedded_payment_iframe"
                   ref={(form) => {
                     if (form && generatedToken && showIframe) {
@@ -1421,7 +1424,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
             <form
               id="lightboxPaymentForm"
               method="POST"
-              action="https://test.authorize.net/payment/payment"
+              action={gatewayUrl}
               target="lightbox_payment_iframe"
               ref={(form) => {
                 if (form && generatedToken && showLightbox) {

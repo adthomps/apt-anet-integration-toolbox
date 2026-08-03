@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import TestInfoCard from './TestInfoCard';
 import DemoEnvironmentBanner from './DemoEnvironmentBanner';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,10 +17,11 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useFlavor } from '@/hooks/use-flavor';
-import { postJSON, getAuthConfig, getJSON } from '@/lib/api';
+import { postJSON, getAuthConfig } from '@/lib/api';
 import PaymentResponseDisplay from './PaymentResponseDisplay';
+import { acceptjsMethod } from '@/data/methods/acceptjs';
 
-interface AcceptJSFormV1Props {
+interface AcceptJSFormProps {
   onBack: () => void;
   onOverview: () => void;
   onApi: () => void;
@@ -61,7 +62,8 @@ const buildProcessDebugInfo = (data: any, requestBody: any, tokenizationResponse
   };
 };
 
-const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, onDemo, activeTab, hideHero }: AcceptJSFormV1Props) => {
+const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, onDemo, activeTab, hideHero }: AcceptJSFormProps) => {
+  const method = acceptjsMethod;
   const { toast } = useToast();
   const { gatewaySelection, gatewaySelectionLabel, gatewayFlavor, environmentName, setGatewaySelection } = useFlavor();
 
@@ -106,23 +108,6 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
   const [showDebug, setShowDebug] = useState(false);
   const [flowCorrelationId, setFlowCorrelationId] = useState<string | null>(null);
 
-  const emitSandboxUiEvent = useCallback(async (stage: string, correlationId?: string, payload?: Record<string, unknown>) => {
-    if (environmentName !== 'sandbox') return;
-    try {
-      await postJSON('/acceptjs-sandbox/ui-event', {
-        stage,
-        correlationId: correlationId || flowCorrelationId || null,
-        payload: {
-          environmentName,
-          gatewayFlavor,
-          ...(payload || {}),
-        },
-      });
-    } catch {
-      // Best-effort tracing only.
-    }
-  }, [environmentName, flowCorrelationId, gatewayFlavor]);
-
   const copyDebugSection = async (label: string, value: any) => {
     try {
       const text = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
@@ -133,16 +118,15 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
     }
   };
 
-  // Load AcceptJS v1
+  // Load AcceptJS
   useEffect(() => {
-    const load = async () => {
+    const loadAuthConfigAndAcceptJS = async () => {
       try {
-        const config = environmentName === 'sandbox'
-          ? await getJSON('/acceptjs-sandbox/auth-config')
-          : await getAuthConfig(gatewayFlavor, environmentName);
-        if (!config.success) throw new Error(config.error || 'Failed to load auth config');
+        const config = await getAuthConfig(gatewayFlavor, environmentName);
+        if (!config.success) throw new Error(config.errorEnvelope?.message || config.error || 'Failed to load authentication configuration');
         if (!config.environment?.jsUrl) {
-          setAcceptJSError('Missing Accept.js URL in configuration.');
+          setAcceptJSError('Payment system configuration is missing Accept.js URL.');
+          setIsAcceptJSLoaded(false);
           return;
         }
         setAuthConfig(config);
@@ -154,42 +138,30 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
         script.onload = () => { setIsAcceptJSLoaded(true); setAcceptJSError(null); };
         script.onerror = () => { setAcceptJSError('Failed to load /v1/Accept.js'); setIsAcceptJSLoaded(false); };
         document.head.appendChild(script);
-        void emitSandboxUiEvent('auth-config-loaded', undefined, {
-          credentialSet: config.credentialSet || null,
-          hasApiLoginId: Boolean(config.apiLoginId),
-          hasClientKey: Boolean(config.clientKey),
-          jsUrl: config.environment?.jsUrl || null,
-        });
       } catch (err) {
         setAcceptJSError(err instanceof Error ? err.message : 'Failed to initialize');
         setIsAcceptJSLoaded(false);
-        void emitSandboxUiEvent('auth-config-error', undefined, {
-          error: err instanceof Error ? err.message : 'Failed to initialize',
-        });
       }
     };
-    load();
+    loadAuthConfigAndAcceptJS();
     return () => {
       const script = document.querySelector('script[src*="Accept.js"]');
       if (script) script.remove();
       setIsAcceptJSLoaded(false);
       setAcceptJSError(null);
     };
-  }, [emitSandboxUiEvent, environmentName, gatewayFlavor]);
+  }, [environmentName, gatewayFlavor]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const correlationId = createCorrelationId();
     setFlowCorrelationId(correlationId);
-    void emitSandboxUiEvent('tokenize-attempt', correlationId, { paymentType });
 
     if (!isAcceptJSLoaded || !(window as any).Accept) {
-      void emitSandboxUiEvent('tokenize-blocked-library-not-loaded', correlationId);
       toast({ title: 'Error', description: 'Payment library not loaded.', variant: 'destructive' });
       return;
     }
     if (!authConfig) {
-      void emitSandboxUiEvent('tokenize-blocked-auth-not-ready', correlationId);
       toast({ title: 'Error', description: 'Auth config not ready.', variant: 'destructive' });
       return;
     }
@@ -240,17 +212,9 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
         for (let i = 0; i < response.messages.message.length; i++) {
           msg += response.messages.message[i].code + ': ' + response.messages.message[i].text;
         }
-        void emitSandboxUiEvent('tokenize-error', correlationId, {
-          resultCode: response?.messages?.resultCode || null,
-          messageCount: response?.messages?.message?.length || 0,
-          firstCode: response?.messages?.message?.[0]?.code || null,
-        });
         setDebugInfo((prev: any) => ({ ...prev, error: msg }));
         toast({ title: 'Tokenization Error', description: msg, variant: 'destructive' });
       } else {
-        void emitSandboxUiEvent('tokenize-success', correlationId, {
-          dataDescriptor: response?.opaqueData?.dataDescriptor || null,
-        });
         setPaymentToken({ opaqueData: response.opaqueData, messages: response.messages });
         toast({ title: 'Token Generated', description: 'Review opaqueData before processing.' });
       }
@@ -263,7 +227,6 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
     try {
       const correlationId = flowCorrelationId || createCorrelationId();
       if (!flowCorrelationId) setFlowCorrelationId(correlationId);
-      void emitSandboxUiEvent('process-attempt', correlationId);
       const requestBody = {
         opaqueData: paymentToken.opaqueData,
         customerInfo: {
@@ -280,15 +243,7 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
       };
       const base = `/process-payment?gatewayFlavor=${encodeURIComponent(gatewayFlavor)}&environmentName=${encodeURIComponent(environmentName)}`;
       const processUrl = debugMode ? `${base}&debugMode=true` : base;
-      const sandboxBasicUrl = '/acceptjs-sandbox/process-payment';
-      const activeUrl = environmentName === 'sandbox' ? sandboxBasicUrl : processUrl;
-      const activeBody = environmentName === 'sandbox'
-        ? {
-          opaqueData: requestBody.opaqueData,
-          amount: requestBody.customerInfo.amount,
-        }
-        : requestBody;
-      const data = await postJSON(activeUrl, activeBody, {
+      const data = await postJSON(processUrl, requestBody, {
         headers: {
           'x-debug-correlation-id': correlationId,
           'x-ui-flow': 'acceptjs-v1',
@@ -298,31 +253,19 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
       const shouldCaptureDiagnostics = debugMode || !data?.success;
       if (shouldCaptureDiagnostics) {
         setDebugInfo((prev: any) => {
-          const next = buildProcessDebugInfo(
-            data,
-            environmentName === 'sandbox'
-              ? {
-                opaqueData: redactOpaqueData(activeBody.opaqueData),
-                amount: activeBody.amount,
-              }
-              : safeRequestBody,
-            prev?.tokenizationResponse
-          );
+          const next = buildProcessDebugInfo(data, safeRequestBody, prev?.tokenizationResponse);
           return {
             ...next,
             correlationId: data?.correlationId || data?.details?.correlationId || correlationId,
             uiFlow: 'acceptjs-v1',
             stage: 'processed',
-            processUrl: activeUrl,
+            processUrl,
           };
         });
         setShowDebug(true);
       }
 
       if (data?.success) {
-        void emitSandboxUiEvent('process-success', correlationId, {
-          transactionId: data.transactionId || data?.gatewayResponse?.transactionResponse?.transId || null,
-        });
         setPaymentResponse({
           ...data,
           rawResponse: data.gatewayResponse || data,
@@ -334,10 +277,6 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
         toast({ title: 'Payment Processed', description: `Transaction ID: ${data.transactionId}` });
         setPaymentToken(null);
       } else {
-        void emitSandboxUiEvent('process-failure', correlationId, {
-          error: data?.error || null,
-          errorCode: data?.errorEnvelope?.code || null,
-        });
         setPaymentResponse({
           ...data,
           rawResponse: data.gatewayResponse || data.details?.gatewayResponse || data,
@@ -348,9 +287,6 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
         toast({ title: 'Payment Failed', description: data?.error || 'Payment could not be processed', variant: 'destructive' });
       }
     } catch (err: any) {
-      void emitSandboxUiEvent('process-error', flowCorrelationId || undefined, {
-        error: err?.message || String(err),
-      });
       if (debugMode) {
         setDebugInfo((prev: any) => ({
           ...prev,
@@ -745,4 +681,4 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
   );
 };
 
-export default AcceptJSFormV1;
+export default AcceptJSForm;

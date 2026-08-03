@@ -17,7 +17,8 @@ Use this reference to understand the current Cloudflare Worker API surface for t
 ## Endpoint Families
 
 - Auth/public configuration: `/api/get-auth-config`
-- Accept method helpers: `/api/acceptjs`, `/api/acceptui`, `/api/accept-hosted-token`, customer profile routes
+- Accept method helpers: `/api/accept-hosted-token`, customer profile routes — Accept.js/AcceptUI use `/api/get-auth-config` + `/api/process-payment` directly, no dedicated route
+- Credential diagnostics: `/api/test-auth`, `/api/diagnostics/client-key-test` — dashboard at `/diagnostics`
 - Status and persistence: `/api/payment-status`, `/api/save-gateway-response`, `/api/transaction-details`
 - Callback ingestion: `/api/silent-post`, `/api/silent-post/events` (summary activity feed)
 - SIM/DPM return flows: standalone receipt and relay Workers outside this integration Worker

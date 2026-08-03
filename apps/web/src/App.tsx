@@ -13,6 +13,7 @@ import DiagramsPage from "./pages/DiagramsPage";
 import FeatureMatrixPage from "./pages/FeatureMatrixPage";
 import ReferencePage from "./pages/ReferencePage";
 import WebhookHealthPage from "./pages/WebhookHealthPage";
+import DiagnosticsPage from "./pages/DiagnosticsPage";
 import SilentPostActivityPage from "./pages/SilentPostActivityPage";
 import ReturnPolicyPage from "./pages/ReturnPolicyPage";
 import CancelPolicyPage from "./pages/CancelPolicyPage";
@@ -46,6 +47,7 @@ const App = () => (
           <Route path="/reference" element={<ReferencePage />} />
           <Route path="/reference/:familyId" element={<ReferencePage />} />
           <Route path="/reference/webhooks/activity" element={<WebhookHealthPage />} />
+          <Route path="/diagnostics" element={<DiagnosticsPage />} />
           <Route path="/reference/silent-post/activity" element={<SilentPostActivityPage />} />
           <Route path="/policies/return-policy" element={<ReturnPolicyPage />} />
           <Route path="/policies/cancel-policy" element={<CancelPolicyPage />} />
