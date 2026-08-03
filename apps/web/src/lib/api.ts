@@ -44,10 +44,10 @@ function normalizeResponse(json: any) {
   return json;
 }
 
-export async function postJSON(path: string, body: unknown) {
+export async function postJSON(path: string, body: unknown, options?: { headers?: Record<string, string> }) {
   const res = await fetch(`${API_BASE}${apiPath(path)}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(options?.headers || {}) },
     body: JSON.stringify(body),
     credentials: 'omit'
   })

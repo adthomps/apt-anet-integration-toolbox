@@ -54,6 +54,14 @@ interface AcceptUIFormProps {
 
 const REDACTED = '[REDACTED]';
 
+function createCorrelationId(prefix = 'acceptui') {
+  try {
+    return `${prefix}_${crypto.randomUUID()}`;
+  } catch {
+    return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  }
+}
+
 const redactOpaqueData = (opaqueData: any) => opaqueData
   ? { ...opaqueData, dataValue: opaqueData.dataValue ? REDACTED : opaqueData.dataValue }
   : opaqueData;
@@ -109,6 +117,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
   const [debugMode, setDebugMode] = useState(false);
   const [debugInfo, setDebugInfo] = useState<any>(null);
   const [showDebug, setShowDebug] = useState(false);
+  const [flowCorrelationId, setFlowCorrelationId] = useState<string | null>(null);
   // Extracted error message for main error area
   const [mainErrorMessage, setMainErrorMessage] = useState<string | null>(null);
   useEffect(() => {
@@ -237,7 +246,12 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
   useEffect(() => {
     // Define global response handler for AcceptUI v3
     (window as any).acceptUIResponseHandler = (response: any) => {
+      const correlationId = flowCorrelationId || createCorrelationId();
+      if (!flowCorrelationId) setFlowCorrelationId(correlationId);
       const tokenizationInfo = {
+        correlationId,
+        uiFlow: 'acceptui-v3',
+        stage: 'tokenized',
         environment: {
           gatewayFlavor,
           environmentName,
@@ -249,7 +263,11 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         },
       };
       if (debugMode) {
-        setDebugInfo({ tokenization: tokenizationInfo });
+        setDebugInfo({
+          correlationId,
+          uiFlow: 'acceptui-v3',
+          tokenization: tokenizationInfo,
+        });
         setShowDebug(true);
       }
       
@@ -295,7 +313,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
     return () => {
       delete (window as any).acceptUIResponseHandler;
     };
-  }, [authConfig, debugMode, environmentName, gatewayFlavor, toast]);
+  }, [authConfig, debugMode, environmentName, flowCorrelationId, gatewayFlavor, toast]);
 
   const processPayment = async () => {
     if (!paymentToken) {
@@ -310,6 +328,8 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
     setIsProcessing(true);
     
     try {
+      const correlationId = flowCorrelationId || createCorrelationId();
+      if (!flowCorrelationId) setFlowCorrelationId(correlationId);
       // Send debugMode as query param if enabled
       const processPaymentBase = `/process-payment?gatewayFlavor=${encodeURIComponent(gatewayFlavor)}&environmentName=${encodeURIComponent(environmentName)}`;
       const processPaymentUrl = debugMode ? `${processPaymentBase}&debugMode=true` : processPaymentBase;
@@ -332,11 +352,22 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         ...requestBody,
         opaqueData: redactOpaqueData(requestBody.opaqueData),
       };
-      const data = await postJSON(processPaymentUrl, requestBody);
+      const data = await postJSON(processPaymentUrl, requestBody, {
+        headers: {
+          'x-debug-correlation-id': correlationId,
+          'x-ui-flow': 'acceptui-v3',
+        },
+      });
 
       const shouldShowDebug = debugMode || !data?.success;
       if (shouldShowDebug) {
-        setDebugInfo((prev: any) => buildProcessDebugInfo(data, safeRequestBody, prev?.tokenization));
+        setDebugInfo((prev: any) => ({
+          ...buildProcessDebugInfo(data, safeRequestBody, prev?.tokenization),
+          correlationId: data?.correlationId || data?.details?.correlationId || correlationId,
+          uiFlow: 'acceptui-v3',
+          stage: 'processed',
+          processUrl: processPaymentUrl,
+        }));
         setShowDebug(debugMode);
       } else {
         setDebugInfo(null);
@@ -356,6 +387,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
           rawResponse: data.gatewayResponse,
         };
         setPaymentResponse(mappedResponse);
+        setFlowCorrelationId(null);
         setShowResponseDetails(true);
         toast({
           title: "AcceptUI v3 Payment Success",
@@ -539,6 +571,11 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
                       <Code className="h-4 w-4 text-primary" />
                       Technical Details
                     </CardTitle>
+                    {debugInfo?.correlationId && (
+                      <Badge variant="outline" className="text-xs mr-2">
+                        Trace: {debugInfo.correlationId}
+                      </Badge>
+                    )}
                     <ChevronDown className={`h-4 w-4 transition-transform ${showDebug ? 'rotate-180' : ''}`} />
                   </div>
                   <CardDescription className="text-primary">API request and response details for troubleshooting</CardDescription>

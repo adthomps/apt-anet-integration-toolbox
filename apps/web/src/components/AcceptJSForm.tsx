@@ -34,6 +34,14 @@ interface AcceptJSFormV1Props {
 
 const REDACTED = '[REDACTED]';
 
+function createCorrelationId(prefix = 'acceptjs') {
+  try {
+    return `${prefix}_${crypto.randomUUID()}`;
+  } catch {
+    return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  }
+}
+
 const redactOpaqueData = (opaqueData: any) => opaqueData
   ? { ...opaqueData, dataValue: opaqueData.dataValue ? REDACTED : opaqueData.dataValue }
   : opaqueData;
@@ -96,6 +104,7 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
   const [debugMode, setDebugMode] = useState(false);
   const [debugInfo, setDebugInfo] = useState<any>(null);
   const [showDebug, setShowDebug] = useState(false);
+  const [flowCorrelationId, setFlowCorrelationId] = useState<string | null>(null);
 
   const copyDebugSection = async (label: string, value: any) => {
     try {
@@ -150,6 +159,9 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
       toast({ title: 'Error', description: 'Auth config not ready.', variant: 'destructive' });
       return;
     }
+    const correlationId = createCorrelationId();
+    setFlowCorrelationId(correlationId);
+
     const authData = { clientKey: authConfig.clientKey, apiLoginID: authConfig.apiLoginId };
     const secureData: any = { authData };
     if (paymentType === 'card') {
@@ -177,6 +189,14 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
       };
       setDebugInfo((prev: any) => ({
         ...prev,
+        correlationId,
+        uiFlow: 'acceptjs-v1',
+        stage: 'tokenized',
+        routing: {
+          gatewayFlavor,
+          environmentName,
+          jsUrl: authConfig?.environment?.jsUrl,
+        },
         tokenizationResponse,
       }));
       if (debugMode) {
@@ -201,6 +221,8 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
     if (!paymentToken) return;
     setIsProcessing(true);
     try {
+      const correlationId = flowCorrelationId || createCorrelationId();
+      if (!flowCorrelationId) setFlowCorrelationId(correlationId);
       const requestBody = {
         opaqueData: paymentToken.opaqueData,
         customerInfo: {
@@ -217,13 +239,24 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
       };
       const base = `/process-payment?gatewayFlavor=${encodeURIComponent(gatewayFlavor)}&environmentName=${encodeURIComponent(environmentName)}`;
       const processUrl = debugMode ? `${base}&debugMode=true` : base;
-      const data = await postJSON(processUrl, requestBody);
+      const data = await postJSON(processUrl, requestBody, {
+        headers: {
+          'x-debug-correlation-id': correlationId,
+          'x-ui-flow': 'acceptjs-v1',
+        },
+      });
 
       const shouldCaptureDiagnostics = debugMode || !data?.success;
       if (shouldCaptureDiagnostics) {
         setDebugInfo((prev: any) => {
           const next = buildProcessDebugInfo(data, safeRequestBody, prev?.tokenizationResponse);
-          return next;
+          return {
+            ...next,
+            correlationId: data?.correlationId || data?.details?.correlationId || correlationId,
+            uiFlow: 'acceptjs-v1',
+            stage: 'processed',
+            processUrl,
+          };
         });
         setShowDebug(true);
       }
@@ -234,6 +267,7 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
           rawResponse: data.gatewayResponse || data,
           parsedGateway: data.gatewayResponse || data,
         });
+        setFlowCorrelationId(null);
         setResponseType('success');
         setShowResponseDetails(true);
         toast({ title: 'Payment Processed', description: `Transaction ID: ${data.transactionId}` });
@@ -326,6 +360,11 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
                       <Code className="h-4 w-4 text-primary" />
                       Technical Details
                     </CardTitle>
+                    {debugInfo?.correlationId && (
+                      <Badge variant="outline" className="text-xs mr-2">
+                        Trace: {debugInfo.correlationId}
+                      </Badge>
+                    )}
                     <ChevronDown className={`h-4 w-4 transition-transform ${showDebug ? 'rotate-180' : ''}`} />
                   </div>
                   <CardDescription className="text-primary">

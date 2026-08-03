@@ -1,7 +1,7 @@
 // workers/src/routes/processPayment.js
 // Secure, PCI-compliant /process-payment endpoint for AcceptJS/AcceptUI
 import { z } from 'zod';
-import { isProductionEnv, logDebug, logError, logInfo } from '../utils/safeLogger.js';
+import { logDebug, logError, logInfo } from '../utils/safeLogger.js';
 import { fail, ok, validationError } from '../utils/httpResponse.js';
 import {
   getAuthorizeNetApiEndpoint,
@@ -66,6 +66,14 @@ function redactAuthorizeNetPayload(payload) {
   };
 }
 
+function createCorrelationId(prefix = 'pp') {
+  try {
+    return `${prefix}_${crypto.randomUUID()}`;
+  } catch {
+    return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  }
+}
+
 /**
  * Registers the /process-payment endpoint on the Hono app.
  * Handles both sandbox and production Authorize.net environments based on env.
@@ -94,20 +102,32 @@ export function registerProcessPaymentRoute(app) {
     const requestedDebugMode = url.searchParams.get('debugMode') === 'true';
     const env = c.req.query('environmentName') || c.env.AUTHORIZE_NET_ENVIRONMENT || 'sandbox';
     const flavor = c.req.query('gatewayFlavor') || 'general';
+    const correlationId = c.req.header('x-debug-correlation-id') || createCorrelationId();
+    const uiFlow = c.req.header('x-ui-flow') || 'unknown';
     const creds = resolveAuthorizeNetCredentials(c.env, { environmentName: env, gatewayFlavor: flavor });
     const apiLoginId = creds.apiLoginId;
     const transactionKey = creds.transactionKey;
-    const isSandbox = !isProductionEnv(env);
-    const debugMode = requestedDebugMode && isSandbox;
+    const debugMode = requestedDebugMode;
     const endpoint = getAuthorizeNetApiEndpoint(creds.credentialSet);
+    const routingInfo = {
+      requestedEnvironment: env,
+      resolvedEnvironment: creds.environmentName,
+      credentialSet: creds.credentialSet,
+      endpoint,
+      gatewayFlavor: flavor,
+    };
 
     if (!apiLoginId || !transactionKey) {
       return fail(c, 'MISSING_CREDENTIALS', 'Authorize.net credentials not configured', 500, {
         credentialSet: creds.credentialSet,
+        correlationId,
+        routing: routingInfo,
       });
     }
 
     logInfo('process-payment', 'Handler invoked', {
+      correlationId,
+      uiFlow,
       env,
       credentialSet: creds.credentialSet,
       hasApiLoginId: Boolean(apiLoginId),
@@ -116,7 +136,12 @@ export function registerProcessPaymentRoute(app) {
     });
 
     let body;
-    let debugInfo = {};
+    let debugInfo = {
+      correlationId,
+      uiFlow,
+      debugMode,
+      routing: routingInfo,
+    };
     try {
       const rawBody = await c.req.json();
       const parsed = processPaymentSchema.safeParse(rawBody);
@@ -205,6 +230,8 @@ export function registerProcessPaymentRoute(app) {
           };
         }
       }
+      debugInfo.gatewayHttpStatus = apiRes.status;
+      debugInfo.gatewayHttpOk = apiRes.ok;
       if (!apiRes.ok) {
         debugInfo.apiError = `Status: ${apiRes.status} ${apiRes.statusText}`;
         debugInfo.apiErrorBody = apiResponseRaw;
@@ -219,7 +246,18 @@ export function registerProcessPaymentRoute(app) {
       logDebug('process-payment', 'Parsed response', { apiResponseParsed }, debugMode);
       // Always return debugInfo, even on failure
       if (apiResponseParsed && apiResponseParsed.messages && apiResponseParsed.messages.resultCode === 'Ok') {
-        return ok(c, { gatewayResponse: apiResponseParsed, debugInfo: debugMode ? debugInfo : {} });
+        return ok(c, {
+          gatewayResponse: apiResponseParsed,
+          correlationId,
+          debugInfo: debugMode
+            ? debugInfo
+            : {
+              correlationId,
+              uiFlow,
+              routing: routingInfo,
+              gatewayHttpStatus: apiRes.status,
+            },
+        });
       } else {
         // Attach gateway error message if present
         if (apiResponseParsed && apiResponseParsed.messages && apiResponseParsed.messages.message) {
@@ -229,19 +267,40 @@ export function registerProcessPaymentRoute(app) {
           debugInfo.status = 'Payment failed, no additional error details returned.';
         }
         return fail(c, 'PAYMENT_FAILED', 'Payment gateway declined or did not approve the transaction', 400, {
+          correlationId,
+          uiFlow,
+          routing: routingInfo,
           gatewayResponse: apiResponseParsed,
-          debugInfo: debugMode ? debugInfo : { status: 'Payment failed, no debug info.' },
+          debugInfo: debugMode
+            ? debugInfo
+            : {
+              correlationId,
+              uiFlow,
+              routing: routingInfo,
+              gatewayHttpStatus: debugInfo.gatewayHttpStatus,
+              status: 'Payment failed. Enable debugMode=true for full diagnostics.',
+            },
         });
       }
     } catch (err) {
-      logError('process-payment', 'Error from payment gateway', { error: String(err) });
+      logError('process-payment', 'Error from payment gateway', { correlationId, uiFlow, error: String(err) });
       debugInfo.error = String(err);
       if (!Object.keys(debugInfo).length) {
         debugInfo.status = 'Payment failed, no additional error details returned.';
       }
       return fail(c, 'PAYMENT_GATEWAY_ERROR', 'Payment gateway error', 502, {
+        correlationId,
+        uiFlow,
+        routing: routingInfo,
         cause: String(err),
-        debugInfo: debugMode ? debugInfo : { status: 'Payment failed, no debug info.' },
+        debugInfo: debugMode
+          ? debugInfo
+          : {
+            correlationId,
+            uiFlow,
+            routing: routingInfo,
+            status: 'Payment gateway error. Enable debugMode=true for full diagnostics.',
+          },
       });
     }
   });
