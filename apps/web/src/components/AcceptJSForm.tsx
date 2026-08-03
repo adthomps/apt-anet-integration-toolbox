@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useFlavor } from '@/hooks/use-flavor';
-import { postJSON, getAuthConfig } from '@/lib/api';
+import { postJSON, getAuthConfig, getJSON } from '@/lib/api';
 import PaymentResponseDisplay from './PaymentResponseDisplay';
 
 interface AcceptJSFormV1Props {
@@ -120,7 +120,9 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
   useEffect(() => {
     const load = async () => {
       try {
-        const config = await getAuthConfig(gatewayFlavor, environmentName);
+        const config = environmentName === 'sandbox'
+          ? await getJSON('/acceptjs-sandbox/auth-config')
+          : await getAuthConfig(gatewayFlavor, environmentName);
         if (!config.success) throw new Error(config.error || 'Failed to load auth config');
         if (!config.environment?.jsUrl) {
           setAcceptJSError('Missing Accept.js URL in configuration.');
@@ -239,7 +241,15 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
       };
       const base = `/process-payment?gatewayFlavor=${encodeURIComponent(gatewayFlavor)}&environmentName=${encodeURIComponent(environmentName)}`;
       const processUrl = debugMode ? `${base}&debugMode=true` : base;
-      const data = await postJSON(processUrl, requestBody, {
+      const sandboxBasicUrl = '/acceptjs-sandbox/process-payment';
+      const activeUrl = environmentName === 'sandbox' ? sandboxBasicUrl : processUrl;
+      const activeBody = environmentName === 'sandbox'
+        ? {
+          opaqueData: requestBody.opaqueData,
+          amount: requestBody.customerInfo.amount,
+        }
+        : requestBody;
+      const data = await postJSON(activeUrl, activeBody, {
         headers: {
           'x-debug-correlation-id': correlationId,
           'x-ui-flow': 'acceptjs-v1',
@@ -249,13 +259,22 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
       const shouldCaptureDiagnostics = debugMode || !data?.success;
       if (shouldCaptureDiagnostics) {
         setDebugInfo((prev: any) => {
-          const next = buildProcessDebugInfo(data, safeRequestBody, prev?.tokenizationResponse);
+          const next = buildProcessDebugInfo(
+            data,
+            environmentName === 'sandbox'
+              ? {
+                opaqueData: redactOpaqueData(activeBody.opaqueData),
+                amount: activeBody.amount,
+              }
+              : safeRequestBody,
+            prev?.tokenizationResponse
+          );
           return {
             ...next,
             correlationId: data?.correlationId || data?.details?.correlationId || correlationId,
             uiFlow: 'acceptjs-v1',
             stage: 'processed',
-            processUrl,
+            processUrl: activeUrl,
           };
         });
         setShowDebug(true);

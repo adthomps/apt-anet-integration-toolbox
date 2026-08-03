@@ -11,6 +11,7 @@ import { registerAcceptCustomerRoutes } from './routes/acceptCustomer.js';
 import { registerProcessPaymentRoute } from './routes/processPayment.js';
 import { registerTestAuthRoute } from './routes/testAuth.js';
 import { registerLegacyFormSignatureRoute } from './routes/legacyFormSignature.js';
+import { registerAcceptJSSandboxBasicRoutes } from './routes/acceptjsSandboxBasic.js';
 import { handleRequest as handleSilent } from './silent.js';
 import { handleRequest as handleOauthCallback } from './oauth-callback.js';
 import {
@@ -57,7 +58,7 @@ app.use(
       return configured.includes(origin) ? origin : '';
     },
     allowMethods: ['GET', 'POST', 'OPTIONS'],
-    allowHeaders: ['Content-Type', 'Authorization'],
+    allowHeaders: ['Content-Type', 'Authorization', 'x-debug-correlation-id', 'x-ui-flow'],
   })
 );
 
@@ -75,6 +76,7 @@ registerAcceptCustomerRoutes(api);
 registerProcessPaymentRoute(api);
 registerTestAuthRoute(api);
 registerLegacyFormSignatureRoute(api);
+registerAcceptJSSandboxBasicRoutes(api);
 
 api.post('/silent-post', (c) => handleSilent(c.req.raw, c.env));
 api.all('/oauth-callback', (c) => handleOauthCallback(c.req.raw));
