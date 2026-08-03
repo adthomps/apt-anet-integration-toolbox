@@ -170,6 +170,8 @@ export function resolveAuthorizeNetCredentials(env, options = {}) {
   const defaultCustomerProfile = pickFirst(env, buildCandidates('AUTHORIZE_NET_DEFAULT_CUSTOMER_PROFILE_ID', setName));
   const resolvedClientKey = client.value || publicKey.value;
   const resolvedClientKeySource = client.value ? client.key : publicKey.key;
+  const distinctPublicKeySource = publicKey.key && publicKey.key !== resolvedClientKeySource ? publicKey.key : null;
+  const distinctPublicKeyValue = distinctPublicKeySource ? publicKey.value : undefined;
 
   return {
     credentialSet: setName,
@@ -179,14 +181,14 @@ export function resolveAuthorizeNetCredentials(env, options = {}) {
     signatureKey: signature.value,
     transactionKey: transaction.value,
     clientKey: resolvedClientKey,
-    publicKey: publicKey.value,
+    publicKey: distinctPublicKeyValue,
     defaultCustomerProfileId: defaultCustomerProfile.value,
     selectedKeys: {
       apiLoginId: apiLogin.key,
       signatureKey: signature.key,
       transactionKey: transaction.key,
       clientKey: resolvedClientKeySource,
-      publicKey: publicKey.key,
+      publicKey: distinctPublicKeySource,
       defaultCustomerProfileId: defaultCustomerProfile.key,
     },
   };

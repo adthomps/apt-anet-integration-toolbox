@@ -92,6 +92,7 @@ api.get('/get-auth-config', async (c) => {
   }
 
   const flavor = c.req.query('gatewayFlavor') || 'general';
+  const includeCredentialDiagnostics = c.req.query('includeCredentialDiagnostics') === 'true';
   const requestedEnvironment = c.req.query('environmentName') || c.env.AUTHORIZE_NET_ENVIRONMENT;
   const creds = resolveAuthorizeNetCredentials(c.env, {
     environmentName: requestedEnvironment,
@@ -124,6 +125,16 @@ api.get('/get-auth-config', async (c) => {
         name: creds.credentialSet === 'PROD' ? 'production' : creds.environmentName,
         jsUrl: getAuthorizeNetJsUrl(creds.credentialSet),
       },
+      ...(includeCredentialDiagnostics
+        ? {
+          credentialDiagnostics: {
+            requestedEnvironment: requestedEnvironment || null,
+            resolvedEnvironment: creds.environmentName,
+            credentialSet: creds.credentialSet,
+            selectedKeys: creds.selectedKeys,
+          },
+        }
+        : {}),
     },
   });
 });

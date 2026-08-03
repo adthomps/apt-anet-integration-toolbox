@@ -84,6 +84,34 @@ describe('Integration toolbox Worker app', () => {
     }
   });
 
+  it('GET /api/get-auth-config does not include credential diagnostics unless requested', async () => {
+    const res = await request('/api/get-auth-config?environmentName=sandbox&gatewayFlavor=general');
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json.success).toBe(true);
+    expect(json.data.credentialDiagnostics).toBeUndefined();
+  });
+
+  it('GET /api/get-auth-config includes non-sensitive credential diagnostics when requested', async () => {
+    const res = await request('/api/get-auth-config?environmentName=production&gatewayFlavor=general&includeCredentialDiagnostics=true');
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json.success).toBe(true);
+    expect(json.data.credentialDiagnostics).toEqual({
+      requestedEnvironment: 'production',
+      resolvedEnvironment: 'production',
+      credentialSet: 'PROD',
+      selectedKeys: {
+        apiLoginId: 'ANET_API_LOGIN_ID_PROD',
+        signatureKey: 'ANET_SIGNATURE_KEY_PROD',
+        transactionKey: 'ANET_TRANSACTION_KEY_PROD',
+        clientKey: 'ANET_PUBLIC_CLIENT_KEY_PROD',
+        publicKey: null,
+        defaultCustomerProfileId: 'ANET_DEFAULT_CUSTOMER_PROFILE_ID_PROD',
+      },
+    });
+  });
+
   it('applies CORS for configured web origins', async () => {
     const res = await request('/api/get-auth-config', {
       headers: { Origin: 'http://localhost:8081' },

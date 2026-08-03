@@ -22,6 +22,21 @@ Canonical names accepted by this release:
 - `ANET_API_LOGIN_ID_CAS`, `ANET_TRANSACTION_KEY_CAS`, `ANET_PUBLIC_CLIENT_KEY_CAS`, `ANET_SIGNATURE_KEY_CAS`
 - `ANET_API_LOGIN_ID_PROD`, `ANET_TRANSACTION_KEY_PROD`, `ANET_PUBLIC_CLIENT_KEY_PROD`, `ANET_SIGNATURE_KEY_PROD`
 
+## Runtime Key Diagnostics (Non-sensitive)
+
+For debugging key-selection mismatches (for example, Accept.js or AcceptUI tokenization returning E00007), call:
+
+- `GET /api/get-auth-config?environmentName=sandbox&gatewayFlavor=general&includeCredentialDiagnostics=true`
+- `GET /api/get-auth-config?environmentName=production&gatewayFlavor=general&includeCredentialDiagnostics=true`
+
+When `includeCredentialDiagnostics=true` is present, the response includes:
+
+- requested and resolved environment names
+- resolved credential set (`CAS` or `PROD`)
+- selected environment variable key names (`selectedKeys`)
+
+No secret values are returned in diagnostics.
+
 - Use `apps/worker/envs.example` as a placeholder-only template.
 - Do not put real credentials into `envs.example`; it is checked into the repo as guidance.
 - For local testing, generate `apps/worker/.dev.vars`. This file is ignored by Git.
