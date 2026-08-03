@@ -45,6 +45,23 @@ function parseAuthorizeNetResponse(raw) {
 }
 
 export function registerAcceptJSSandboxBasicRoutes(app) {
+  app.post('/acceptjs-sandbox/ui-event', async (c) => {
+    const requestId = createRequestId('uievent');
+    const body = await c.req.json().catch(() => ({}));
+    const stage = typeof body?.stage === 'string' ? body.stage : 'unknown';
+    const correlationId = typeof body?.correlationId === 'string' ? body.correlationId : null;
+    const payload = body?.payload && typeof body.payload === 'object' ? body.payload : {};
+
+    console.log('[acceptjs-sandbox-basic] ui-event', {
+      requestId,
+      stage,
+      correlationId,
+      payload,
+    });
+
+    return ok(c, { requestId, stage, correlationId });
+  });
+
   app.get('/acceptjs-sandbox/auth-config', async (c) => {
     const requestId = createRequestId('auth');
     const creds = resolveAuthorizeNetCredentials(c.env, { environmentName: 'sandbox', gatewayFlavor: 'general' });
