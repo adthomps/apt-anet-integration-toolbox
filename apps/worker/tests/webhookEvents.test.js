@@ -79,7 +79,7 @@ describe('Webhook Event Routes', () => {
         headers: { 'Content-Type': 'application/json', 'X-Anet-Signature': `sha512=${digest}` },
         body: rawBody,
       },
-      { APT_ANET_INTEGRATION_KV: kv, WEBHOOK_SIGNATURE_KEY: secret }
+      { APT_ANET_INTEGRATION_KV: kv, ANET_SIGNATURE_KEY_CAS: secret }
     );
 
     expect(res.status).toBe(200);
@@ -101,7 +101,7 @@ describe('Webhook Event Routes', () => {
         headers: { 'Content-Type': 'application/json', 'X-Anet-Signature': 'sha512=notarealdigest' },
         body: rawBody,
       },
-      { APT_ANET_INTEGRATION_KV: kv, WEBHOOK_SIGNATURE_KEY: 'test-signature-key' }
+      { APT_ANET_INTEGRATION_KV: kv, ANET_SIGNATURE_KEY_CAS: 'test-signature-key' }
     );
 
     expect(res.status).toBe(200);
@@ -173,5 +173,26 @@ describe('Webhook Event Routes', () => {
     const json = await res.json();
     expect(json.data.signatureValid).toBe(true);
     expect(json.data.matchedCredentialSet).toBe('CAS');
+  });
+
+  it('POST /webhooks/authorize-net rejects legacy webhook signature key env names during deprecation phase', async () => {
+    const kv = createMemoryKV();
+    const rawBody = JSON.stringify({ notificationId: 'evt_legacy', eventType: 'payment.authorization.created' });
+
+    const res = await testFetch(
+      '/webhooks/authorize-net',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Anet-Signature': 'sha512=deadbeef' },
+        body: rawBody,
+      },
+      { APT_ANET_INTEGRATION_KV: kv, WEBHOOK_SIGNATURE_KEY: 'legacy-key-value' }
+    );
+
+    expect(res.status).toBe(500);
+    const json = await res.json();
+    expect(json.success).toBe(false);
+    expect(json.error.code).toBe('LEGACY_CREDENTIAL_KEYS_DETECTED');
+    expect(json.error.details.legacyKeysDetected.map((entry) => entry.key)).toContain('WEBHOOK_SIGNATURE_KEY');
   });
 });

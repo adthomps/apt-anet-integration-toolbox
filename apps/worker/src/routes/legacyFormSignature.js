@@ -1,4 +1,4 @@
-import { resolveAuthorizeNetCredentials } from '../utils/authorizeNetCredentials.js';
+import { getLegacyCredentialErrorDetails, resolveAuthorizeNetCredentials } from '../utils/authorizeNetCredentials.js';
 import { fail, ok } from '../utils/httpResponse.js';
 
 const VALID_METHODS = new Set(['sim', 'dpm']);
@@ -194,6 +194,17 @@ function gatewayActionForCredentialSet(credentialSet) {
 
 export function registerLegacyFormSignatureRoute(api) {
   api.post('/legacy-form-signature', async (c) => {
+    const legacyDetails = getLegacyCredentialErrorDetails(c.env || {});
+    if (legacyDetails.legacyKeysDetected.length > 0) {
+      return fail(
+        c,
+        'LEGACY_CREDENTIAL_KEYS_DETECTED',
+        'Legacy Authorize.net secret names are configured. Rename them to canonical ANET_*_CAS/PROD names before retrying.',
+        500,
+        legacyDetails
+      );
+    }
+
     let payload;
     try {
       payload = await c.req.json();

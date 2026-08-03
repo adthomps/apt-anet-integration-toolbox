@@ -24,7 +24,7 @@
 import { fail, ok } from '../utils/httpResponse.js';
 import { logWarn, logError } from '../utils/safeLogger.js';
 import { verifyWebhookSignatureAnyKey } from '../utils/webhookSignature.js';
-import { resolveWebhookSignatureKeys } from '../utils/authorizeNetCredentials.js';
+import { getLegacyCredentialErrorDetails, resolveWebhookSignatureKeys } from '../utils/authorizeNetCredentials.js';
 
 const KV_EVENTS_KEY = 'webhook-events:recent';
 const KV_EVENTS_LIMIT = 100;
@@ -279,6 +279,17 @@ export function registerWebhookEventRoutes(app) {
   // not surfaced as an error status.
   app.post('/webhooks/authorize-net', async (c) => {
     const env = c.env || {};
+    const legacyDetails = getLegacyCredentialErrorDetails(env);
+    if (legacyDetails.legacyKeysDetected.length > 0) {
+      return fail(
+        c,
+        'LEGACY_CREDENTIAL_KEYS_DETECTED',
+        'Legacy Authorize.net secret names are configured. Rename them to canonical ANET_*_CAS/PROD names before retrying.',
+        500,
+        legacyDetails
+      );
+    }
+
     const receivedAt = new Date().toISOString();
     const signatureCandidates = resolveWebhookSignatureCandidates(env);
 

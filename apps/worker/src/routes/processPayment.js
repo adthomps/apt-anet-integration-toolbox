@@ -3,7 +3,11 @@
 import { z } from 'zod';
 import { isProductionEnv, logDebug, logError, logInfo } from '../utils/safeLogger.js';
 import { fail, ok, validationError } from '../utils/httpResponse.js';
-import { getAuthorizeNetApiEndpoint, resolveAuthorizeNetCredentials } from '../utils/authorizeNetCredentials.js';
+import {
+  getAuthorizeNetApiEndpoint,
+  getLegacyCredentialErrorDetails,
+  resolveAuthorizeNetCredentials,
+} from '../utils/authorizeNetCredentials.js';
 
 const processPaymentSchema = z.object({
   opaqueData: z.object({
@@ -74,6 +78,17 @@ function redactAuthorizeNetPayload(payload) {
  */
 export function registerProcessPaymentRoute(app) {
   app.post('/process-payment', async (c) => {
+    const legacyDetails = getLegacyCredentialErrorDetails(c.env || {});
+    if (legacyDetails.legacyKeysDetected.length > 0) {
+      return fail(
+        c,
+        'LEGACY_CREDENTIAL_KEYS_DETECTED',
+        'Legacy Authorize.net secret names are configured. Rename them to canonical ANET_*_CAS/PROD names before retrying.',
+        500,
+        legacyDetails
+      );
+    }
+
     // Enable debug mode if ?debugMode=true is present
     const url = new URL(c.req.url);
     const requestedDebugMode = url.searchParams.get('debugMode') === 'true';

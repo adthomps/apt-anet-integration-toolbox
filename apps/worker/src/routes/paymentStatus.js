@@ -4,6 +4,7 @@ import { fail, ok, validationError } from '../utils/httpResponse.js';
 import { safeParseResponse } from '../utils/safeParseResponse.js';
 import {
   getAuthorizeNetApiEndpoint,
+  getLegacyCredentialErrorDetails,
   resolveAuthorizeNetCredentials,
 } from '../utils/authorizeNetCredentials.js';
 
@@ -210,6 +211,17 @@ export function registerPaymentStatusRoutes(app) {
 
   // GET /transaction-details?transId=12345
   app.get('/transaction-details', async (c) => {
+    const legacyDetails = getLegacyCredentialErrorDetails(c.env || {});
+    if (legacyDetails.legacyKeysDetected.length > 0) {
+      return fail(
+        c,
+        'LEGACY_CREDENTIAL_KEYS_DETECTED',
+        'Legacy Authorize.net secret names are configured. Rename them to canonical ANET_*_CAS/PROD names before retrying.',
+        500,
+        legacyDetails
+      );
+    }
+
     try {
       const reqUrl = typeof c.req.url === 'string' ? c.req.url : c.req.raw.url;
       const u = new URL(reqUrl, 'https://example.com');

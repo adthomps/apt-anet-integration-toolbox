@@ -1,10 +1,25 @@
 // workers/src/routes/testAuth.js
 // Temporary endpoint to test Authorize.net API credentials
 import { fail, ok } from '../utils/httpResponse.js';
-import { getAuthorizeNetApiEndpoint, resolveAuthorizeNetCredentials } from '../utils/authorizeNetCredentials.js';
+import {
+  getAuthorizeNetApiEndpoint,
+  getLegacyCredentialErrorDetails,
+  resolveAuthorizeNetCredentials,
+} from '../utils/authorizeNetCredentials.js';
 
 export function registerTestAuthRoute(app) {
   app.post('/test-auth', async (c) => {
+    const legacyDetails = getLegacyCredentialErrorDetails(c.env || {});
+    if (legacyDetails.legacyKeysDetected.length > 0) {
+      return fail(
+        c,
+        'LEGACY_CREDENTIAL_KEYS_DETECTED',
+        'Legacy Authorize.net secret names are configured. Rename them to canonical ANET_*_CAS/PROD names before retrying.',
+        500,
+        legacyDetails
+      );
+    }
+
     const env = c.req.query('environmentName') || c.env.AUTHORIZE_NET_ENVIRONMENT || 'sandbox';
     const flavor = c.req.query('gatewayFlavor') || 'general';
     const creds = resolveAuthorizeNetCredentials(c.env, { environmentName: env, gatewayFlavor: flavor });

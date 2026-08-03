@@ -2,7 +2,11 @@ import { safeParseResponse } from '../utils/safeParseResponse.js';
 import { z } from 'zod';
 import { logWarn } from '../utils/safeLogger.js';
 import { fail, ok, validationError } from '../utils/httpResponse.js';
-import { getAuthorizeNetApiEndpoint, resolveAuthorizeNetCredentials } from '../utils/authorizeNetCredentials.js';
+import {
+  getAuthorizeNetApiEndpoint,
+  getLegacyCredentialErrorDetails,
+  resolveAuthorizeNetCredentials,
+} from '../utils/authorizeNetCredentials.js';
 
 const createCustomerProfileSchema = z.object({
   gatewayFlavor: z.string().optional(),
@@ -43,8 +47,26 @@ const hostedProfileTokenSchema = z.object({
 });
 // AcceptCustomer endpoints
 export function registerAcceptCustomerRoutes(app) {
+  function rejectLegacyCredentialKeys(c) {
+    const legacyDetails = getLegacyCredentialErrorDetails(c.env || {});
+    if (legacyDetails.legacyKeysDetected.length === 0) {
+      return null;
+    }
+
+    return fail(
+      c,
+      'LEGACY_CREDENTIAL_KEYS_DETECTED',
+      'Legacy Authorize.net secret names are configured. Rename them to canonical ANET_*_CAS/PROD names before retrying.',
+      500,
+      legacyDetails
+    );
+  }
+
   // POST /create-customer-profile
   app.post('/create-customer-profile', async (c) => {
+    const legacyResponse = rejectLegacyCredentialKeys(c);
+    if (legacyResponse) return legacyResponse;
+
     try {
       const parsed = createCustomerProfileSchema.safeParse(await c.req.json());
       if (!parsed.success) {
@@ -112,6 +134,9 @@ export function registerAcceptCustomerRoutes(app) {
 
   // POST /get-customer-profile
   app.post('/get-customer-profile', async (c) => {
+    const legacyResponse = rejectLegacyCredentialKeys(c);
+    if (legacyResponse) return legacyResponse;
+
     try {
       const parsed = getCustomerProfileSchema.safeParse(await c.req.json());
       if (!parsed.success) {
@@ -169,6 +194,9 @@ export function registerAcceptCustomerRoutes(app) {
 
   // POST /get-hosted-profile-token
   app.post('/get-hosted-profile-token', async (c) => {
+    const legacyResponse = rejectLegacyCredentialKeys(c);
+    if (legacyResponse) return legacyResponse;
+
     try {
       const parsed = hostedProfileTokenSchema.safeParse(await c.req.json());
       if (!parsed.success) {
@@ -238,6 +266,9 @@ export function registerAcceptCustomerRoutes(app) {
 
   // POST /charge-customer-profile
   app.post('/charge-customer-profile', async (c) => {
+    const legacyResponse = rejectLegacyCredentialKeys(c);
+    if (legacyResponse) return legacyResponse;
+
     try {
       const { customerProfileId, customerPaymentProfileId, amount, debug, gatewayFlavor = 'general', environmentName } = await c.req.json();
       const creds = resolveAuthorizeNetCredentials(c.env, {

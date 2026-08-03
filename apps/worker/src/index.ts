@@ -13,7 +13,12 @@ import { registerTestAuthRoute } from './routes/testAuth.js';
 import { registerLegacyFormSignatureRoute } from './routes/legacyFormSignature.js';
 import { handleRequest as handleSilent } from './silent.js';
 import { handleRequest as handleOauthCallback } from './oauth-callback.js';
-import { getAuthorizeNetJsUrl, resolveAuthorizeNetCredentials, resolveOAuthDemoConfig } from './utils/authorizeNetCredentials.js';
+import {
+  getAuthorizeNetJsUrl,
+  getLegacyCredentialErrorDetails,
+  resolveAuthorizeNetCredentials,
+  resolveOAuthDemoConfig,
+} from './utils/authorizeNetCredentials.js';
 import { fail } from './utils/httpResponse.js';
 
 type Bindings = {
@@ -75,6 +80,17 @@ api.post('/silent-post', (c) => handleSilent(c.req.raw, c.env));
 api.all('/oauth-callback', (c) => handleOauthCallback(c.req.raw));
 
 api.get('/get-auth-config', async (c) => {
+  const legacyDetails = getLegacyCredentialErrorDetails(c.env || {});
+  if (legacyDetails.legacyKeysDetected.length > 0) {
+    return fail(
+      c,
+      'LEGACY_CREDENTIAL_KEYS_DETECTED',
+      'Legacy Authorize.net secret names are configured. Rename them to canonical ANET_*_CAS/PROD names before retrying.',
+      500,
+      legacyDetails
+    );
+  }
+
   const flavor = c.req.query('gatewayFlavor') || 'general';
   const requestedEnvironment = c.req.query('environmentName') || c.env.AUTHORIZE_NET_ENVIRONMENT;
   const creds = resolveAuthorizeNetCredentials(c.env, {

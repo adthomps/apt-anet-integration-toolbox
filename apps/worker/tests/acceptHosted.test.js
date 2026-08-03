@@ -53,7 +53,7 @@ describe('Accept Hosted Routes', () => {
       },
       {
         ANET_API_LOGIN_ID_CAS: 'login-id',
-        ANET__TRANSACTION_KEY_CAS: 'transaction-key',
+        ANET_TRANSACTION_KEY_CAS: 'transaction-key',
       }
     );
 

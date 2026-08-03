@@ -7,6 +7,7 @@ import { fail, ok, validationError } from '../utils/httpResponse.js';
 import {
   getAuthorizeNetApiEndpoint,
   getAuthorizeNetHostedPaymentUrl,
+  getLegacyCredentialErrorDetails,
   resolveAuthorizeNetCredentials,
 } from '../utils/authorizeNetCredentials.js';
 
@@ -52,6 +53,17 @@ export function registerAcceptHostedRoutes(app) {
   // POST /accept-hosted-token - generate hosted payment token
 
   app.post('/accept-hosted-token', async (c) => {
+    const legacyDetails = getLegacyCredentialErrorDetails(c.env || {});
+    if (legacyDetails.legacyKeysDetected.length > 0) {
+      return fail(
+        c,
+        'LEGACY_CREDENTIAL_KEYS_DETECTED',
+        'Legacy Authorize.net secret names are configured. Rename them to canonical ANET_*_CAS/PROD names before retrying.',
+        500,
+        legacyDetails
+      );
+    }
+
     try {
       const parsedBody = acceptHostedRequestSchema.safeParse(await c.req.json());
       if (!parsedBody.success) {
