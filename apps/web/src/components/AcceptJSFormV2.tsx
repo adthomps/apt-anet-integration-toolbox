@@ -221,7 +221,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 				const existingScript = document.querySelector('script[src*="Accept.js"]');
 				if (existingScript) existingScript.remove();
 				const script = document.createElement('script');
-				script.src = `${config.environment.jsUrl}/v2/Accept.js`;
+				script.src = `${config.environment.jsUrl}/v1/Accept.js`;
 				script.charset = 'utf-8';
 				script.onload = () => { setIsAcceptJSLoaded(true); setAcceptJSError(null); };
 				script.onerror = () => { setAcceptJSError('Failed to load payment library'); setIsAcceptJSLoaded(false); };
@@ -564,7 +564,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 								{paymentType === 'card' ? <CreditCard className="h-5 w-5 text-primary" /> : <Landmark className="h-5 w-5 text-primary" />}
 								Payment Information
 							</CardTitle>
-							<CardDescription>Secure payment processing via Authorize.net AcceptJS v2</CardDescription>
+							<CardDescription>Secure payment processing via Authorize.net AcceptJS</CardDescription>
 						</CardHeader>
 						<CardContent>
 							<form onSubmit={handlePaymentSubmit} className="space-y-6">

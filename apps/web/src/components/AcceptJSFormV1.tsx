@@ -226,7 +226,7 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
         {/* v1 minimal notice */}
         <Alert className="border-primary/30 bg-primary/5">
           <AlertDescription className="text-sm">
-            <strong>v1 minimal example</strong> — uses <code className="font-mono text-xs bg-muted px-1 rounded">/v1/Accept.js</code> and calls <code className="font-mono text-xs bg-muted px-1 rounded">Accept.dispatchData()</code> directly. No AcceptUI modal, no real-time validation. See <strong>AcceptJS v2</strong> for the enhanced demo.
+            <strong>v1 minimal example</strong> — uses <code className="font-mono text-xs bg-muted px-1 rounded">/v1/Accept.js</code> and calls <code className="font-mono text-xs bg-muted px-1 rounded">Accept.dispatchData()</code> directly. No AcceptUI modal, no real-time validation.
           </AlertDescription>
         </Alert>
 

@@ -30,7 +30,7 @@ export const acceptjsv1Method: MethodData & { displayMethods?: string[]; keyFeat
     'Load Accept.js v1 from /v1/Accept.js CDN path',
     'Build your own payment form with all cardData fields',
     'Call Accept.dispatchData() to tokenize (no UI modal)',
-    'v1 does not support Accept.showForm() — use v2 for AcceptUI',
+    'v1 does not support Accept.showForm() — use AcceptUI v3 for hosted modal flows',
     'Supports zip (AVS) and fullName in cardData',
     'Send opaqueData nonce to your server for processing',
   ],
@@ -66,7 +66,7 @@ export const acceptjsv1Method: MethodData & { displayMethods?: string[]; keyFeat
   ],
   warnings: [
     'v1 CDN (/v1/Accept.js) does not support Accept.showForm()',
-    'Use v2 (/v2/Accept.js) if you need the AcceptUI hosted modal',
+    'Use /v3/AcceptUI.js if you need the hosted AcceptUI modal',
     'SAQ A-EP compliance required — your page touches card data',
   ],
 };

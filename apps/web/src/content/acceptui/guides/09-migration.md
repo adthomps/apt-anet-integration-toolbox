@@ -4,14 +4,14 @@ type: "technical"
 
 # Migrating to Accept UI
 
-Migration paths to AcceptUI v3 from SIM, AIM/DPM, AcceptUI v2, and AcceptUI v1 — with side-by-side code comparisons showing what changes and what stays the same.
+Migration paths to AcceptUI v3 from SIM, AIM/DPM, and legacy AcceptUI implementations — with side-by-side code comparisons showing what changes and what stays the same.
 
 
 ## Who This Guide Is For
 
 Developers migrating from:
 - **SIM** (Server Integration Method) to Accept UI
-- **Accept.js v1 / AcceptUI v2** (older AcceptUI versions) to the current v3 `data-*` button pattern
+- **Accept.js v1 / legacy AcceptUI** (older AcceptUI versions) to the current v3 `data-*` button pattern
 - **AIM/DPM** (merchant-hosted card forms) who want SAQ A scope
 
 ## Version History
@@ -19,8 +19,8 @@ Developers migrating from:
 | Version | Pattern | Status |
 |---|---|---|
 | AcceptJS v1 | `Accept.dispatchData()` from your own form | Supported |
-| AcceptJS v2 | `Accept.dispatchData()` + optional `Accept.showForm()` | Supported |
-| AcceptUI v2 | `Accept.showForm(buttonEl, options, callback)` — Angular/jQuery/Bootstrap modal | Legacy |
+| AcceptJS v2 | `Accept.dispatchData()` + optional `Accept.showForm()` | Legacy (not supported in this toolbox) |
+| AcceptUI v2 | `Accept.showForm(buttonEl, options, callback)` — Angular/jQuery/Bootstrap modal | Legacy (not supported in this toolbox) |
 | **AcceptUI v3** | `class="AcceptUI"` button + `data-*` attributes + hosted iframe | **Current — use this** |
 
 ## SIM → Accept UI
@@ -71,9 +71,9 @@ SIM redirected customers to a hosted Authorize.net page. Accept UI replaces the 
    - `x_fp_hash`, `x_fp_sequence`, `x_fp_timestamp`
    - `x_relay_url`, `x_relay_response`, `x_login`
 
-## AcceptUI v2 → AcceptUI v3
+## Legacy AcceptUI v2 → AcceptUI v3
 
-The old v2 used `Accept.showForm()` with programmatic options and an Angular/jQuery/Bootstrap modal dependency stack. v3 replaces this with a hosted iframe and `data-*` attributes — no jQuery or Angular needed.
+The old v2 used `Accept.showForm()` with programmatic options and an Angular/jQuery/Bootstrap modal dependency stack. v3 replaces this with a hosted iframe and `data-*` attributes — no jQuery or Angular needed. This section is for legacy migration only.
 
 ### What Changes
 

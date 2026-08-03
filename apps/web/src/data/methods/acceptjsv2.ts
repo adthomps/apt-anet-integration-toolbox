@@ -2,10 +2,10 @@ import { Code, CreditCard, ArrowRight, ShieldCheck, Globe, Monitor, Server, Lock
 import type { MethodData } from '../types';
 
 export const acceptjsv2Method: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
-  name: 'AcceptJS v2',
+  name: 'AcceptJS v2 (Legacy)',
   category: 'hosted',
   badge: { type: 'saq-aep', text: 'SAQ A-EP' },
-  description: 'Enhanced AcceptJS v2 integration with Accept.showForm() modal support, real-time card formatting, and field validation. Demonstrates the full AcceptUI-based tokenization flow.',
+  description: 'Legacy AcceptJS v2 reference. Active toolbox support is limited to AcceptJS v1 and AcceptUI v3.',
   tags: ['v2 CDN', 'Enhanced Form', 'showForm', 'AcceptUI'],
   hasDemo: true,
   displayMethods: ['Custom Form (minimal)'],
@@ -30,7 +30,7 @@ export const acceptjsv2Method: MethodData & { displayMethods?: string[]; keyFeat
     'Load Accept.js v1 from /v1/Accept.js CDN path',
     'Build your own payment form with all cardData fields',
     'Call Accept.dispatchData() to tokenize (no UI modal)',
-    'v1 does not support Accept.showForm() — use v2 for AcceptUI',
+    'v1 does not support Accept.showForm() — use AcceptUI v3 for hosted modal flows',
     'Supports zip (AVS) and fullName in cardData',
     'Send opaqueData nonce to your server for processing',
   ],
@@ -65,8 +65,9 @@ export const acceptjsv2Method: MethodData & { displayMethods?: string[]; keyFeat
     'TLS required for all payment pages',
   ],
   warnings: [
+    'This is a legacy reference only; active support is AcceptJS v1 + AcceptUI v3',
     'v1 CDN (/v1/Accept.js) does not support Accept.showForm()',
-    'Use v2 (/v2/Accept.js) if you need the AcceptUI hosted modal',
+    'Use /v3/AcceptUI.js if you need the hosted AcceptUI modal',
     'SAQ A-EP compliance required — your page touches card data',
   ],
 };

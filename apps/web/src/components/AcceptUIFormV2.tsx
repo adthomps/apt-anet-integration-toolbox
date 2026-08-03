@@ -92,7 +92,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
     zip: '98001',
     amount: '29.99',
     invoice: 'INV-' + Date.now(),
-    description: 'AcceptUI v2 Test Transaction'
+    description: 'AcceptUI v3 Test Transaction'
   });
   const [isAcceptLoaded, setIsAcceptLoaded] = useState(false);
   const [acceptError, setAcceptError] = useState<string | null>(null);
@@ -128,9 +128,9 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
           existingScript.remove();
         }
 
-        // Load AcceptUI v2
+        // Load AcceptUI v3
         const script = document.createElement('script');
-        script.src = `${config.environment.jsUrl}/v2/AcceptUI.js`;
+        script.src = `${config.environment.jsUrl}/v3/AcceptUI.js`;
         script.charset = 'utf-8';
         
         script.onload = () => {
@@ -139,15 +139,15 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
         };
         
         script.onerror = (error) => {
-          console.error('Failed to load AcceptUI v2:', error);
-          setAcceptError('Failed to load AcceptUI v2 library');
+          console.error('Failed to load AcceptUI v3:', error);
+          setAcceptError('Failed to load AcceptUI v3 library');
           setIsAcceptLoaded(false);
         };
 
         document.head.appendChild(script);
       } catch (error) {
-        console.error('Error loading AcceptUI v2:', error);
-        setAcceptError(error instanceof Error ? error.message : 'Failed to initialize AcceptUI v2 system');
+        console.error('Error loading AcceptUI v3:', error);
+        setAcceptError(error instanceof Error ? error.message : 'Failed to initialize AcceptUI v3 system');
       }
     };
 
@@ -197,7 +197,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'AcceptUI w-full h-12 bg-gradient-primary text-primary-foreground rounded-lg font-medium shadow-button hover:opacity-90 transition-opacity';
-    button.textContent = 'Open AcceptUI v2 Lightbox Payment';
+    button.textContent = 'Open AcceptUI v3 Lightbox Payment';
     
     // Set AcceptUI data attributes
     button.setAttribute('data-apiLoginID', config.apiLoginId);
@@ -231,9 +231,9 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
     }));
   };
 
-  // AcceptUI v2 Response Handler - Global function for AcceptUI lightbox
+  // AcceptUI v3 Response Handler - Global function for AcceptUI lightbox
   useEffect(() => {
-    // Define global response handler for AcceptUI v2
+    // Define global response handler for AcceptUI v3
     (window as any).acceptUIResponseHandler = (response: any) => {
       const tokenizationInfo = {
         environment: {
@@ -254,7 +254,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
       if (response.messages && response.messages.resultCode === "Error") {
         const errors = response.messages.message.map((msg: any) => `${msg.code}: ${msg.text}`).join(', ');
         toast({
-          title: "AcceptUI v2 Payment Error",
+          title: "AcceptUI v3 Payment Error",
           description: errors,
           variant: "destructive",
         });
@@ -270,20 +270,20 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
         
         setPaymentToken({ opaqueData: response.opaqueData, messages: response.messages });
         toast({
-          title: "AcceptUI v2 Payment Ready",
+          title: "AcceptUI v3 Payment Ready",
           description: "Payment information captured securely via lightbox",
         });
       } else {
         if (debugMode) {
           setDebugInfo((prev: any) => ({
             ...prev,
-            error: 'Unexpected response format from AcceptUI v2 lightbox',
+            error: 'Unexpected response format from AcceptUI v3 lightbox',
           }));
           setShowDebug(true);
         }
         toast({
-          title: "AcceptUI v2 Response Error",
-          description: "Unexpected response format from AcceptUI v2 lightbox",
+          title: "AcceptUI v3 Response Error",
+          description: "Unexpected response format from AcceptUI v3 lightbox",
           variant: "destructive",
         });
       }
@@ -356,7 +356,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
         setPaymentResponse(mappedResponse);
         setShowResponseDetails(true);
         toast({
-          title: "AcceptUI v2 Payment Success",
+          title: "AcceptUI v3 Payment Success",
           description: `Transaction ID: ${mappedResponse.transactionId}`,
         });
         // Reset form
@@ -372,7 +372,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
           zip: '98001',
           amount: '29.99',
           invoice: 'INV-' + Date.now(),
-          description: 'AcceptUI v2 Test Transaction'
+          description: 'AcceptUI v3 Test Transaction'
         });
       } else {
         setPaymentResponse({
@@ -382,7 +382,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
         });
         setShowResponseDetails(true);
         toast({
-          title: "AcceptUI v2 Payment Failed",
+          title: "AcceptUI v3 Payment Failed",
           description: data.error || "Payment could not be processed",
           variant: "destructive"
         });
@@ -412,7 +412,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
       setShowResponseDetails(true);
       
       toast({
-        title: "AcceptUI v2 Processing Error",
+        title: "AcceptUI v3 Processing Error",
         description: error.message || "There was an error processing your payment.",
         variant: "destructive"
       });
@@ -512,7 +512,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
           <div className="w-full mb-4">
             <div className="flex items-center gap-2 rounded-lg bg-success/10 border border-success/30 px-4 py-2 text-success text-sm">
               <svg className="h-4 w-4 text-success" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-              AcceptUI v2 library loaded successfully.
+              AcceptUI v3 library loaded successfully.
             </div>
           </div>
         )}
@@ -569,7 +569,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
                 Customer Information
               </CardTitle>
               <CardDescription>
-                Customer details for AcceptUI v2 transaction processing
+                Customer details for AcceptUI v3 transaction processing
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -661,15 +661,15 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
             </CardContent>
           </Card>
 
-          {/* AcceptUI v2 Lightbox Payment */}
+          {/* AcceptUI v3 Lightbox Payment */}
           <Card className="shadow-card bg-gradient-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <CreditCard className="h-5 w-5 text-primary" />
-                AcceptUI v2 Lightbox Payment
+                AcceptUI v3 Lightbox Payment
               </CardTitle>
               <CardDescription>
-                Click button to open AcceptUI v2 lightbox for secure payment entry
+                Click button to open AcceptUI v3 lightbox for secure payment entry
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -694,7 +694,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
                    {!authConfig ? (
                      <Alert>
                        <AlertDescription>
-                         {acceptError || 'Loading AcceptUI v2 configuration...'}
+                         {acceptError || 'Loading AcceptUI v3 configuration...'}
                        </AlertDescription>
                      </Alert>
                    ) : (
@@ -710,7 +710,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
                        data-paymentoptions='{"showCreditCard": true, "showBankAccount": true}'
                        data-responsehandler="acceptUIResponseHandler"
                      >
-                       Open AcceptUI v2 Lightbox Payment
+                       Open AcceptUI v3 Lightbox Payment
                      </button>
                    )}
                  </div>
@@ -726,7 +726,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
               <CardTitle className="flex items-center justify-between">
                 <span className="flex items-center gap-2">
                   <Eye className="h-5 w-5 text-muted-foreground" />
-                  AcceptUI v2 Payment Token
+                  AcceptUI v3 Payment Token
                 </span>
                 <Button
                   variant="outline"
@@ -792,7 +792,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
               <Alert>
                 <ShieldCheck className="h-4 w-4" />
                 <AlertDescription>
-                  AcceptUI v2 payment token generated successfully.
+                  AcceptUI v3 payment token generated successfully.
                 </AlertDescription>
               </Alert>
 
@@ -802,7 +802,7 @@ const AcceptUIFormV2 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
                 className="w-full shadow-button bg-gradient-primary"
                 size="lg"
               >
-                {isProcessing ? 'Processing AcceptUI v2 Payment...' : 'Process AcceptUI v2 Payment'}
+                {isProcessing ? 'Processing AcceptUI v3 Payment...' : 'Process AcceptUI v3 Payment'}
               </Button>
             </CardContent>
           </Card>

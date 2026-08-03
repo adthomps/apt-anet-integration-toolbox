@@ -135,19 +135,14 @@ Accept.js is right for SIM migrations where you want full control over the form 
 
 **Add:** Accept.js + your own card field form + `dispatchData` + server-side `createTransactionRequest` with `opaqueData`.
 
-## AcceptJS v1 → v2
+## Supported Version Policy
 
-The v2 CDN adds `Accept.showForm()` support (the underlying AcceptUI). If you only use `dispatchData`, the upgrade is a one-line CDN change:
+This toolbox supports the following client library versions:
 
-```html
-<!-- v1 -->
-<script src="https://jstest.authorize.net/v1/Accept.js"></script>
+- **Accept.js:** `/v1/Accept.js`
+- **AcceptUI:** `/v3/AcceptUI.js`
 
-<!-- v2 -->
-<script src="https://jstest.authorize.net/v2/Accept.js"></script>
-```
-
-`Accept.dispatchData()` works identically in v2. The new `Accept.showForm()` method is optional — use it if you want to offer the AcceptUI modal without switching to `AcceptUI.js`.
+If you need a hosted modal/lightbox flow, use **AcceptUI v3** instead of switching Accept.js to v2.
 
 ## Testing After Migration
 

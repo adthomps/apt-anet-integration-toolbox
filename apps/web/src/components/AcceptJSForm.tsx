@@ -302,7 +302,7 @@ const AcceptJSFormV1 = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, 
         {/* AcceptJS notice */}
         <Alert className="border-primary/30 bg-primary/5">
           <AlertDescription className="text-sm">
-            AcceptJS demo — uses <code className="font-mono text-xs bg-muted px-1 rounded">/v1/Accept.js</code> and calls <code className="font-mono text-xs bg-muted px-1 rounded">Accept.dispatchData()</code> to tokenize card or bank data. See <strong>AcceptJS v2</strong> at <code className="font-mono text-xs bg-muted px-1 rounded">/demo/acceptjsv2</code> for the enhanced modal demo.
+            AcceptJS demo — uses <code className="font-mono text-xs bg-muted px-1 rounded">/v1/Accept.js</code> and calls <code className="font-mono text-xs bg-muted px-1 rounded">Accept.dispatchData()</code> to tokenize card or bank data.
           </AlertDescription>
         </Alert>
 

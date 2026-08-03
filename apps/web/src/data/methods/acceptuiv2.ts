@@ -2,10 +2,10 @@ import { Users, ArrowRight, ShieldCheck, CreditCard, Globe, MousePointer, Layout
 import type { MethodData, ApiExamples, ComparisonCard, AIStarterContent } from '../types';
 
 export const acceptuiv2Method: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
-  name: 'AcceptUI v2',
+  name: 'AcceptUI v2 (Legacy)',
   category: 'hosted',
   badge: { type: 'saq-a', text: 'SAQ-A' },
-  description: 'AcceptUI v2 lightbox — secure hosted payment modal using /v2/AcceptUI.js. Collects card data in an Authorize.net iframe without billing address capture.',
+  description: 'Legacy AcceptUI v2 lightbox reference. Active toolbox support uses /v3/AcceptUI.js.',
   tags: ['Lightbox', 'Hosted UI'],
   displayMethods: [
     'Hosted Modal (Lightbox)'
