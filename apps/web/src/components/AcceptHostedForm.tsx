@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import TestInfoCard from './TestInfoCard';
-import DemoEnvironmentBanner from './DemoEnvironmentBanner';
+import DemoEnvironmentBanner, { type HostedPaymentSecurityVariant } from './DemoEnvironmentBanner';
 import { AUTHORIZE_NET_TEST_CARDS, AUTHORIZE_NET_TEST_ACH, AUTHORIZE_NET_SCENARIO_NOTES } from './testInfoData';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -15,7 +15,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { useFlavor, type GatewaySelection } from '@/hooks/use-flavor';
+import { useFlavor } from '@/hooks/use-flavor';
 import { ArrowLeft, ShieldCheck, CreditCard, User, MapPin, ExternalLink, UserCheck, ChevronDown, Code, Globe, Monitor, X, BookOpen, Sparkles, GitBranch, FileText, Palette, Mail, Receipt, Lock, Settings2 } from "lucide-react";
 import { postJSON } from "@/lib/api";
 import { getIframeCommunicatorUrl } from "@/lib/utils";
@@ -155,6 +155,10 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
   const updateHostedSetting = <K extends keyof typeof hostedSettings>(key: K, value: (typeof hostedSettings)[K]) => {
     setHostedSettings((prev) => ({ ...prev, [key]: value }));
   };
+
+  const hostedPaymentSecurityVariant: HostedPaymentSecurityVariant = hostedSettings.captcha
+    ? 'captcha-enabled'
+    : 'non-captcha';
 
   const validateForm = (): boolean => {
     try {
@@ -518,6 +522,10 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
           setGatewaySelection={setGatewaySelection}
           debugMode={debugMode}
           onDebugModeChange={setDebugMode}
+          hostedPaymentSecurityVariant={hostedPaymentSecurityVariant}
+          onHostedPaymentSecurityVariantChange={(variant) =>
+            updateHostedSetting('captcha', variant === 'captcha-enabled')
+          }
         />
 
         {/* Display Method Selector */}
@@ -809,13 +817,13 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                     <Lock className="h-4 w-4 text-primary" />
                     Security (hostedPaymentSecurityOptions)
                   </h4>
-                  <div className="flex items-center space-x-2">
-                    <Switch
-                      id="hp-captcha"
-                      checked={hostedSettings.captcha}
-                      onCheckedChange={(v) => updateHostedSetting('captcha', v)}
-                    />
-                    <Label htmlFor="hp-captcha">Enable CAPTCHA</Label>
+                  <div className="flex items-center gap-2">
+                    <Badge variant="outline">
+                      {hostedSettings.captcha ? 'CAPTCHA enabled' : 'Non-CAPTCHA'}
+                    </Badge>
+                    <p className="text-xs text-muted-foreground">
+                      Select this variant in the environment panel above.
+                    </p>
                   </div>
                 </div>
 
