@@ -32,7 +32,7 @@ Use any future expiry date, any CVV, and billing ZIP `46282` unless triggering A
 
 ## What to Test
 
-Use the **Accept Hosted variant** selector beside the environment selector to run each scenario with **CAPTCHA enabled** and **Non-CAPTCHA**. The selection controls `hostedPaymentSecurityOptions.captcha` in the token request without changing the selected gateway environment.
+Use the **CAPTCHA setting** selector under **Hosted Payment Page Customization → Security** to run each scenario with **CAPTCHA enabled** and **Non-CAPTCHA**. The selection controls `hostedPaymentSecurityOptions.captcha` in the token request without changing the selected gateway environment.
 
 1. **Successful payment** — verify iFrameCommunicator fires `transactResponse` with `responseCode: 1` and webhook delivers `net.authorize.payment.authcapture.created`
 2. **Decline** — verify `responseCode: 2` appears in the hosted form; customer can retry without re-generating a token

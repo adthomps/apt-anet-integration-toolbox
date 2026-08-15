@@ -8,8 +8,6 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { ShieldCheck, AlertTriangle, Code, FlaskConical } from 'lucide-react';
 import type { GatewaySelection } from '@/hooks/use-flavor';
 
-export type HostedPaymentSecurityVariant = 'captcha-enabled' | 'non-captcha';
-
 interface DemoEnvironmentBannerProps {
   gatewaySelection: GatewaySelection;
   gatewaySelectionLabel: string;
@@ -17,8 +15,6 @@ interface DemoEnvironmentBannerProps {
   setGatewaySelection: (value: GatewaySelection) => void;
   debugMode: boolean;
   onDebugModeChange: (value: boolean) => void;
-  hostedPaymentSecurityVariant?: HostedPaymentSecurityVariant;
-  onHostedPaymentSecurityVariantChange?: (value: HostedPaymentSecurityVariant) => void;
 }
 
 const DemoEnvironmentBanner: React.FC<DemoEnvironmentBannerProps> = ({
@@ -28,8 +24,6 @@ const DemoEnvironmentBanner: React.FC<DemoEnvironmentBannerProps> = ({
   setGatewaySelection,
   debugMode,
   onDebugModeChange,
-  hostedPaymentSecurityVariant,
-  onHostedPaymentSecurityVariantChange,
 }) => {
   const isSandbox = environmentName === 'sandbox';
 
@@ -98,28 +92,6 @@ const DemoEnvironmentBanner: React.FC<DemoEnvironmentBannerProps> = ({
                 <SelectItem value="production-general">Production — General</SelectItem>
               </SelectContent>
             </Select>
-
-            {hostedPaymentSecurityVariant && onHostedPaymentSecurityVariantChange && (
-              <>
-                <Label htmlFor="hosted-payment-security-variant" className="text-sm shrink-0">
-                  Accept Hosted variant
-                </Label>
-                <Select
-                  value={hostedPaymentSecurityVariant}
-                  onValueChange={(value) =>
-                    onHostedPaymentSecurityVariantChange(value as HostedPaymentSecurityVariant)
-                  }
-                >
-                  <SelectTrigger id="hosted-payment-security-variant" className="w-52">
-                    <SelectValue placeholder="Select hosted variant" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="captcha-enabled">CAPTCHA enabled</SelectItem>
-                    <SelectItem value="non-captcha">Non-CAPTCHA</SelectItem>
-                  </SelectContent>
-                </Select>
-              </>
-            )}
 
             {/* Debug toggle inline */}
             <div className="flex items-center gap-2 ml-auto">

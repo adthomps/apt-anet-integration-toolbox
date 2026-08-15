@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import TestInfoCard from './TestInfoCard';
-import DemoEnvironmentBanner, { type HostedPaymentSecurityVariant } from './DemoEnvironmentBanner';
+import DemoEnvironmentBanner from './DemoEnvironmentBanner';
 import { AUTHORIZE_NET_TEST_CARDS, AUTHORIZE_NET_TEST_ACH, AUTHORIZE_NET_SCENARIO_NOTES } from './testInfoData';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -155,10 +155,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
   const updateHostedSetting = <K extends keyof typeof hostedSettings>(key: K, value: (typeof hostedSettings)[K]) => {
     setHostedSettings((prev) => ({ ...prev, [key]: value }));
   };
-
-  const hostedPaymentSecurityVariant: HostedPaymentSecurityVariant = hostedSettings.captcha
-    ? 'captcha-enabled'
-    : 'non-captcha';
 
   const validateForm = (): boolean => {
     try {
@@ -522,10 +518,6 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
           setGatewaySelection={setGatewaySelection}
           debugMode={debugMode}
           onDebugModeChange={setDebugMode}
-          hostedPaymentSecurityVariant={hostedPaymentSecurityVariant}
-          onHostedPaymentSecurityVariantChange={(variant) =>
-            updateHostedSetting('captcha', variant === 'captcha-enabled')
-          }
         />
 
         {/* Display Method Selector */}
@@ -607,12 +599,17 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
           <Collapsible open={showHostedSettings} onOpenChange={setShowHostedSettings}>
             <CollapsibleTrigger asChild>
               <CardHeader className="cursor-pointer hover:bg-primary/5 transition-colors">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
                   <CardTitle className="text-sm flex items-center gap-2">
                     <Settings2 className="h-4 w-4 text-primary" />
                     Hosted Payment Page Customization
                   </CardTitle>
-                  <ChevronDown className={`h-5 w-5 transition-transform ${showHostedSettings ? "rotate-180" : ""}`} />
+                  <div className="flex items-center gap-2">
+                    <Badge variant="outline" className="text-xs">
+                      {hostedSettings.captcha ? 'CAPTCHA enabled' : 'Non-CAPTCHA'}
+                    </Badge>
+                    <ChevronDown className={`h-5 w-5 transition-transform ${showHostedSettings ? "rotate-180" : ""}`} />
+                  </div>
                 </div>
                 <CardDescription>
                   Every hostedPaymentSettings option Authorize.net's getHostedPaymentPageRequest supports —
@@ -817,12 +814,24 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                     <Lock className="h-4 w-4 text-primary" />
                     Security (hostedPaymentSecurityOptions)
                   </h4>
-                  <div className="flex items-center gap-2">
-                    <Badge variant="outline">
-                      {hostedSettings.captcha ? 'CAPTCHA enabled' : 'Non-CAPTCHA'}
-                    </Badge>
+                  <div className="space-y-2">
+                    <Label htmlFor="hp-security-variant">CAPTCHA setting</Label>
+                    <Select
+                      value={hostedSettings.captcha ? 'captcha-enabled' : 'non-captcha'}
+                      onValueChange={(variant) =>
+                        updateHostedSetting('captcha', variant === 'captcha-enabled')
+                      }
+                    >
+                      <SelectTrigger id="hp-security-variant" className="w-full md:w-64">
+                        <SelectValue placeholder="Select CAPTCHA setting" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="captcha-enabled">CAPTCHA enabled</SelectItem>
+                        <SelectItem value="non-captcha">Non-CAPTCHA</SelectItem>
+                      </SelectContent>
+                    </Select>
                     <p className="text-xs text-muted-foreground">
-                      Select this variant in the environment panel above.
+                      Controls <code>hostedPaymentSecurityOptions.captcha</code> for this token request.
                     </p>
                   </div>
                 </div>
