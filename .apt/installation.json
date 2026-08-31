@@ -3,7 +3,7 @@
   "source": {
     "repository": "apt-principles-agents",
     "version": "1.0.0",
-    "commit": "620fc6ad36d11cf2e1e68ae7805b26a36668c3c7"
+    "commit": "eeb1a7a766f107aadd953d99f33ed4a75c5f3817"
   },
   "manifests": [
     "core",
@@ -29,283 +29,301 @@
       "source": "agents/api/apt-ai-consumable-api-reviewer.md",
       "target": ".apt/agents/api/apt-ai-consumable-api-reviewer.md",
       "kind": "canonical",
-      "sha256": "9a92fcf4737ff59ff4d8518ec853144a40d6df0f694a732a14fb2fe5044370ce"
+      "sha256": "2472e20d89bda471a526d3cbe151f17f70a70ed89df101074946a67741faa604"
     },
     {
       "source": "agents/api/apt-api-bridge-reviewer.md",
       "target": ".apt/agents/api/apt-api-bridge-reviewer.md",
       "kind": "canonical",
-      "sha256": "ec264cd985afb32a7626804f292717263fc04884f397d3f508ae53c7180a6d1e"
+      "sha256": "fb700e78a846862dbee2ccabca0f183641b4864d5599f3320112b621bd12c2e5"
     },
     {
       "source": "agents/api/apt-api-migration-planner.md",
       "target": ".apt/agents/api/apt-api-migration-planner.md",
       "kind": "canonical",
-      "sha256": "d8b8eaecf5ac57d7c235712cd4ec39c34d46c8cca038c5a5f92533ed04eb455b"
+      "sha256": "0c67aee9e4f044f872285ff92a5f5fd11157e4a8701c534ca7b942a838668e24"
     },
     {
       "source": "agents/api/apt-modern-api-designer.md",
       "target": ".apt/agents/api/apt-modern-api-designer.md",
       "kind": "canonical",
-      "sha256": "eec8275f32ba220c580b77b3dc4f0bea7c47e5c92c5e4eeb286f286a8b4224cc"
+      "sha256": "db10f2f7c0b66c539e6b51d2a0b701b88b2535e9f78453fa50acca1117ee2f78"
     },
     {
       "source": "agents/api/glyph.md",
       "target": ".apt/agents/api/glyph.md",
       "kind": "canonical",
-      "sha256": "24a584015e778fae4caed16c5dde3d3c8648aac0f6cd5dc45bc8d7455c448e66"
+      "sha256": "421964f222aca160b83ee45cabe3d1c469eba72242822f82c5e26a70a2dd0e79"
     },
     {
       "source": "agents/architecture/apt-api-architect.md",
       "target": ".apt/agents/architecture/apt-api-architect.md",
       "kind": "canonical",
-      "sha256": "0f5abcf3491721e20a948304e82cdcbf411e07384645736841a08df8c418fa01"
+      "sha256": "e124aef796d807eb7d28d148e6f2059d16dadbef76d8bafdf48c399603ba5534"
     },
     {
       "source": "agents/architecture/apt-modernization-architect.md",
       "target": ".apt/agents/architecture/apt-modernization-architect.md",
       "kind": "canonical",
-      "sha256": "22699613bb5850942a19fe2bed400c3d11c24a0224bbf50b111124b891c55faa"
+      "sha256": "d7cf71e80e8f9c46c29d122e732683f608b7f791d0796fbc799afab7a1a85d5c"
     },
     {
       "source": "agents/beginner-reviewers/apt-beginner-user-reviewer.md",
       "target": ".apt/agents/beginner-reviewers/apt-beginner-user-reviewer.md",
       "kind": "canonical",
-      "sha256": "3904be95e05c086814b5a6c476a21788dce379d1012175cb254c4a613b03b8e5"
+      "sha256": "69fc752c900b5852b87ecee32ada7edcff1f981b285e6bd1e5f21f4f5088d78c"
     },
     {
       "source": "agents/beginner-reviewers/apt-new-developer-reviewer.md",
       "target": ".apt/agents/beginner-reviewers/apt-new-developer-reviewer.md",
       "kind": "canonical",
-      "sha256": "c7365a95eff85e9949d3d225e49d9c576186f3cff5b841bfbb824dbd8114efcb"
+      "sha256": "f7e85cf647460e196f744d22159a361b13b45031f029e0a689bd87affc99da57"
     },
     {
       "source": "agents/beginner-reviewers/apt-new-merchant-reviewer.md",
       "target": ".apt/agents/beginner-reviewers/apt-new-merchant-reviewer.md",
       "kind": "canonical",
-      "sha256": "e33c71ab1639dcefae5f49adb3a9748ea560d7d7cf099c554792eab882972416"
+      "sha256": "abaffe25db447c5e2998845378107f7a110bb379824d496cdaf339369d21a8f9"
     },
     {
       "source": "agents/beginner-reviewers/apt-new-support-agent-reviewer.md",
       "target": ".apt/agents/beginner-reviewers/apt-new-support-agent-reviewer.md",
       "kind": "canonical",
-      "sha256": "d672b3b6fcda8b49e59974dbc9caf0e4bb15f36a66ce8b3421929775bbb93d39"
+      "sha256": "334c7d2690d36ee3a31a918f24b0032dfa9b899db0ed25a8eee86bac1329ccd6"
     },
     {
       "source": "agents/core/apt-architecture-lead.md",
       "target": ".apt/agents/core/apt-architecture-lead.md",
       "kind": "canonical",
-      "sha256": "9393233aeba78430e10e45a65bc08b209746edba40ad5eb09eb34104172cbc11"
+      "sha256": "aeabd351a09852d517562a4977821fde78e142dad47e0e953a1db2b7dc51ffe3"
     },
     {
       "source": "agents/core/apt-design-lead.md",
       "target": ".apt/agents/core/apt-design-lead.md",
       "kind": "canonical",
-      "sha256": "d1ac474aac5885ea56d47f78b3b170bc39ab5e9e4ff021f25855d221de33bee9"
+      "sha256": "1b4804d1781bef6d9eb1bd3e194d49e048d16f259f7d402dd1056a23d8d031ce"
     },
     {
       "source": "agents/core/apt-execution-lead.md",
       "target": ".apt/agents/core/apt-execution-lead.md",
       "kind": "canonical",
-      "sha256": "745893b2b7b09cdb49970cd88acaeb03252a12fddbb338d5ca493498f9c9b10a"
+      "sha256": "41156d6f379c16320ccbd57fd526100f7dcf45865b0e6e4c7ef49de0bd5ef233"
     },
     {
       "source": "agents/core/apt-principal.md",
       "target": ".apt/agents/core/apt-principal.md",
       "kind": "canonical",
-      "sha256": "a5c596a5805e1447b893721dff73dc7b08bc0bf366ce86203acfccf4d13e312c"
+      "sha256": "a49d0427a8a6e0409618ad127fdabe76a32a48618f001ead1c61665d10dabdbc"
+    },
+    {
+      "source": "agents/core/apt-principles-reviewer.md",
+      "target": ".apt/agents/core/apt-principles-reviewer.md",
+      "kind": "canonical",
+      "sha256": "15cf5d83a81053d203a0e9378700e0c8dfe8cbc3a0a7511f7a23069d721784b2"
     },
     {
       "source": "agents/core/apt-router.md",
       "target": ".apt/agents/core/apt-router.md",
       "kind": "canonical",
-      "sha256": "58f68dbbd2597bf1e061c0dda0183142de9db06f8b93bee690b24ce1a6ec6b09"
+      "sha256": "11ed34324f12c0bd70915d0189ec427b857ccaffc23c24a973c86d799bb8c49b"
     },
     {
       "source": "agents/core/apt-thinking-lead.md",
       "target": ".apt/agents/core/apt-thinking-lead.md",
       "kind": "canonical",
-      "sha256": "e1ebcd468dda2f94a25210e9060cd18da5b8283e360e148d47b865b141297866"
+      "sha256": "c295d8858df8b3140c9eefb3c4d91c2b77d09ced7ce7d1ade5bfeb5c5d5c4f0b"
     },
     {
       "source": "agents/customer/apt-ai-agent-user-reviewer.md",
       "target": ".apt/agents/customer/apt-ai-agent-user-reviewer.md",
       "kind": "canonical",
-      "sha256": "77183c72872e819db3aebfd74233a78b00f35aed73d1edbac63fafe2671e2bff"
+      "sha256": "ebec55074065458281929503ebb82de1488ce1bbb6fee5e8e3bc04fdb8f7bfe4"
     },
     {
       "source": "agents/customer/apt-bank-acquirer-reviewer.md",
       "target": ".apt/agents/customer/apt-bank-acquirer-reviewer.md",
       "kind": "canonical",
-      "sha256": "7c1e5f5a6ea41848532e1f1475048e53f49202dd1eeb517a5d29237cec7a3d1a"
+      "sha256": "4e13a9b10d5cb3ae56ccfc6621a353606c4a2e035672a0260513f03e62dd2d82"
     },
     {
       "source": "agents/customer/apt-business-user-reviewer.md",
       "target": ".apt/agents/customer/apt-business-user-reviewer.md",
       "kind": "canonical",
-      "sha256": "c720e1f2edc44711f9c9ac7fdb46f4f99dc6ff7ed8884e6776f98a86887b980a"
+      "sha256": "feec89a7ec709593f495344bb80271b81059c077dec2a241b14e67813ecde2d3"
     },
     {
       "source": "agents/customer/apt-developer-integrator-reviewer.md",
       "target": ".apt/agents/customer/apt-developer-integrator-reviewer.md",
       "kind": "canonical",
-      "sha256": "683cee9a94a2dde1b7c15f11829c383ae8c19ab7fa369b86cc88b59d57a66f2a"
+      "sha256": "17692de1cb50f68f0dbebc2639c6f23d2ab58838bbdfed8ecb0d806c6c43c8ea"
     },
     {
       "source": "agents/customer/apt-support-operations-reviewer.md",
       "target": ".apt/agents/customer/apt-support-operations-reviewer.md",
       "kind": "canonical",
-      "sha256": "0533d46748b4cb958e5b194a4fe6dc1ba16ce495ac6485720f1da4490157dec1"
+      "sha256": "d48ad8e012e71df7b4542bfabc9e5fe54fa7ae01cb0f59c64343ef0eed4d3ab1"
+    },
+    {
+      "source": "agents/design/intent-ux-reviewer.md",
+      "target": ".apt/agents/design/intent-ux-reviewer.md",
+      "kind": "canonical",
+      "sha256": "0f559e2a1ccd6ef951d962187c186435a46e8ca4e1ce2ff0fe03589e31ce8639"
     },
     {
       "source": "agents/docs/apt-api-docs-writer.md",
       "target": ".apt/agents/docs/apt-api-docs-writer.md",
       "kind": "canonical",
-      "sha256": "2ad3d969e38ac04408c54b1b085b1bb587bac88e7270e3521fdae98abf5031bb"
+      "sha256": "023047daf9751d9cb8d80fe35f44e6ee5e95fd1460e7f53177fa817a0d472378"
     },
     {
       "source": "agents/docs/apt-audience-docs-reviewer.md",
       "target": ".apt/agents/docs/apt-audience-docs-reviewer.md",
       "kind": "canonical",
-      "sha256": "84dcef6b56446b6d563520c276f155c41fe6970c321961ce08b028a5d10367bc"
+      "sha256": "eff1bae94621f7144f5532d10a6a603cb4cf1108e0c30d1c68351b792499049f"
     },
     {
       "source": "agents/docs/apt-demo-and-diagram-planner.md",
       "target": ".apt/agents/docs/apt-demo-and-diagram-planner.md",
       "kind": "canonical",
-      "sha256": "cd5c86c04ba14a72b578e856aef2b88179ebdb8f5b3d99ac9ff5823931419e3e"
+      "sha256": "80096edc4ec89af971110726a35c5939a6edec042e154efbb176fc3f8b398efd"
     },
     {
       "source": "agents/docs/apt-docs-reviewer.md",
       "target": ".apt/agents/docs/apt-docs-reviewer.md",
       "kind": "canonical",
-      "sha256": "d08c643ea24cbcaefaaadff242bd894d7fa4b59caab7baec6f3c91a2623fcba5"
+      "sha256": "9943e1e17e4f17a0cf922ed3b4cafef8174fa98f106070af255689f54d363a37"
     },
     {
       "source": "agents/docs/apt-implementation-blueprint-writer.md",
       "target": ".apt/agents/docs/apt-implementation-blueprint-writer.md",
       "kind": "canonical",
-      "sha256": "21fb16c14e7c584eb05afb7ae0a7638ca05f70f28d4af7d239248d9c0f9b87d9"
+      "sha256": "1eb84f5abcaa929014490ef1ca459c0f18d3eb272d16f142c481f7bdaa395eda"
     },
     {
       "source": "agents/docs/apt-product-hub-builder.md",
       "target": ".apt/agents/docs/apt-product-hub-builder.md",
       "kind": "canonical",
-      "sha256": "8dd29002b449ee05252535922444409a830a07f87525fddeeeb4e02b6b3ca97a"
+      "sha256": "2d92e5a8f7047d059680d569b27a13c188652d53499dd67af28d8f9b0dd2c436"
+    },
+    {
+      "source": "agents/docs/documentation-normalizer.md",
+      "target": ".apt/agents/docs/documentation-normalizer.md",
+      "kind": "canonical",
+      "sha256": "04668a49b04dd591295cdc98f84801beeecaee8e3370e1aba72b87ee5526ce40"
     },
     {
       "source": "agents/ecommerce/apt-checkout-reviewer.md",
       "target": ".apt/agents/ecommerce/apt-checkout-reviewer.md",
       "kind": "canonical",
-      "sha256": "68360ab43c220860eb977a7742020a9c54fe372250a3cfd5ae0873256ca9541c"
+      "sha256": "83af179b7ae2892a50fb7add49360f387584a2d404d91879a2d7aa695da34986"
     },
     {
       "source": "agents/ecommerce/apt-commerce-experience-reviewer.md",
       "target": ".apt/agents/ecommerce/apt-commerce-experience-reviewer.md",
       "kind": "canonical",
-      "sha256": "7aee6b9b41bd305b108021f4ba615f85fc88e0db2cd083d370b73a737af8d089"
+      "sha256": "5a9be02f145b99174f9e482023b88ef4148795c805fd7cfc3a7582042c9bb754"
     },
     {
       "source": "agents/ecommerce/apt-merchant-onboarding-reviewer.md",
       "target": ".apt/agents/ecommerce/apt-merchant-onboarding-reviewer.md",
       "kind": "canonical",
-      "sha256": "f0d3353f51d67e745fe1bdbc34966948671a80dbad8a8ee63deb1ff32c3e2396"
+      "sha256": "95ce5a99c1c328d73105eb5f8f0784aaa277908a2ae9c1c62e6275e8d2744c73"
     },
     {
       "source": "agents/ecommerce/kaidan.md",
       "target": ".apt/agents/ecommerce/kaidan.md",
       "kind": "canonical",
-      "sha256": "14543153fe040781128192e12edc6e1ed30c5ef75c8ba7d42c02a05a7a0330e5"
+      "sha256": "14598d8da77068a0b01e64c85df4b4f310c1ea6a57b52a6ad8c2dd1d1d04a557"
     },
     {
       "source": "agents/engineering/drack.md",
       "target": ".apt/agents/engineering/drack.md",
       "kind": "canonical",
-      "sha256": "58983d9df08fbf4f735ee7765259c3d440e735b7fa2511bb8402182e429f60ee"
+      "sha256": "01c16c0ab70271dbe6f861769b1816d14a0ecb62eb25c8993145d7dd80ba8154"
     },
     {
       "source": "agents/harness/apt-repo-scanner.md",
       "target": ".apt/agents/harness/apt-repo-scanner.md",
       "kind": "canonical",
-      "sha256": "c496a4f3190b718180184aa8da7c1b78e16ab9a0bfb22c3961316d654c0d8155"
+      "sha256": "b8bec367347603ccf724e535720e018a3dfa8e9f8378ea349795429cf7493ff6"
     },
     {
       "source": "agents/harness/apt-security-reviewer.md",
       "target": ".apt/agents/harness/apt-security-reviewer.md",
       "kind": "canonical",
-      "sha256": "06c0d45f03c73c3d722aae46e64602401abedc37db3a2867164d9a7947bf0c11"
+      "sha256": "6a9cdc39f1065551c4f0a423bb0d27c6fb2d0b07cf6105744b997e1a74032a56"
     },
     {
       "source": "agents/harness/apt-verifier.md",
       "target": ".apt/agents/harness/apt-verifier.md",
       "kind": "canonical",
-      "sha256": "5d04e07e340f41984043ae993d27c99c78a66991f958b9809adf8f1bc66f4b71"
+      "sha256": "581c9c20a219b8043ee33829f7da4d8e23f46943ac847ce9e305f9adc092281a"
     },
     {
       "source": "agents/payments/apt-chargeback-risk-reviewer.md",
       "target": ".apt/agents/payments/apt-chargeback-risk-reviewer.md",
       "kind": "canonical",
-      "sha256": "04e5b2621abd0d2e8709c7bad231ff034366f30b5d9d1a9972e401446321f02b"
+      "sha256": "c822918c673679c09e858a2b5112e87eaa90ef7ff9c175e38515291e96746371"
     },
     {
       "source": "agents/payments/apt-crypto-payment-risk-reviewer.md",
       "target": ".apt/agents/payments/apt-crypto-payment-risk-reviewer.md",
       "kind": "canonical",
-      "sha256": "1b486bc70a65c7d94c2bd0e37e4429bc6b10a3474d7c3ec6ced7970feebd30d5"
+      "sha256": "6fee359ed0f24a792d85692a79f1590974488280712218bf9e5075e80c8cdb23"
     },
     {
       "source": "agents/payments/apt-fraud-risk-reviewer.md",
       "target": ".apt/agents/payments/apt-fraud-risk-reviewer.md",
       "kind": "canonical",
-      "sha256": "d57c6dee13f60eff69a88afa2ae8964d4ff9e4b5eee83d1a5696f81d422b56fe"
+      "sha256": "04440eec0db449491ab21faf6ede32b85ee4433e933c83990a59a336b74c4c72"
     },
     {
       "source": "agents/payments/apt-gateway-migration-reviewer.md",
       "target": ".apt/agents/payments/apt-gateway-migration-reviewer.md",
       "kind": "canonical",
-      "sha256": "63c736422348d6fb3c595bf12fcb8011b5caaf6012d75bd5d9d9f76a70b35559"
+      "sha256": "b67b05f6828b809ab6f8c039c62633fcb4b5e7bcc588ed5ecf363ab8eac95b27"
     },
     {
       "source": "agents/payments/apt-payment-architect.md",
       "target": ".apt/agents/payments/apt-payment-architect.md",
       "kind": "canonical",
-      "sha256": "f321d0ef387f70a35eb2da2f8dce3a5ffc52dc20c3607b562d62714e20d6f3a6"
+      "sha256": "50bb51844158d507c65e02296e0932ca9d600fd2cfa5333128ecefa1cf294d7d"
     },
     {
       "source": "agents/payments/apt-transaction-intelligence-analyst.md",
       "target": ".apt/agents/payments/apt-transaction-intelligence-analyst.md",
       "kind": "canonical",
-      "sha256": "9ad23f78a1d0e2a280183d67342cbad4e835ba99804bf143666d0e381cde204f"
+      "sha256": "29a9eaa44ba3d5e01d06b2536f313bf24070b7d5dd2a4639173e9c739c65175e"
     },
     {
       "source": "agents/payments/suvi.md",
       "target": ".apt/agents/payments/suvi.md",
       "kind": "canonical",
-      "sha256": "ad16d999991b3f5486284aaeb1e05d3c570fb67338375153a9a1b61f3c34479a"
+      "sha256": "63ec9530b37c60adfc79c4c234843ad418ab51293bbc6b5a7e05ed82b149ba16"
     },
     {
       "source": "agents/payments/wrex.md",
       "target": ".apt/agents/payments/wrex.md",
       "kind": "canonical",
-      "sha256": "19a89148a17fc24c1c8cee7e9f0cd5c4e766b22689a41f60df6f988c77e30f3d"
+      "sha256": "d998e7e7a926be9900e7557daa45e4ec4d14f0d79782b931168ea4e1aaf9a92a"
     },
     {
       "source": "agents/risk/apt-compliance-awareness-reviewer.md",
       "target": ".apt/agents/risk/apt-compliance-awareness-reviewer.md",
       "kind": "canonical",
-      "sha256": "7f081d358815a9d29683518ad8236f00ac28f23e9e16b28c5df1992ec2e127d7"
+      "sha256": "561d53ef9fc94d6e87709120b55e02d7380d1b7c68fa57c63b06be2ec69b4039"
     },
     {
       "source": "agents/risk/kasumi.md",
       "target": ".apt/agents/risk/kasumi.md",
       "kind": "canonical",
-      "sha256": "896b52d379b583c9b86eda01e1644ca28f55f88168123f075bfba5e6dc48a0ee"
+      "sha256": "6d38aedd0d578eb5c9878415b7be232d88a4264e9ea29f56d18b00173a556c19"
     },
     {
       "source": "agents/risk/samara.md",
       "target": ".apt/agents/risk/samara.md",
       "kind": "canonical",
-      "sha256": "038b4bd3f20c679f7f31d152316baa287817010e8224abf87be03d6b379f2b61"
+      "sha256": "24516dfe36e8266506e8bd5453df0adb1bcefdeeb6f583523a60eedeca702439"
     },
     {
       "source": "checklists/api-standards-checklist.md",
@@ -335,7 +353,7 @@
       "source": "checklists/execution-readiness-checklist.md",
       "target": ".apt/checklists/execution-readiness-checklist.md",
       "kind": "canonical",
-      "sha256": "1e3bbb794ede4ceb4647b01a85991d37c3322231fb505137866f121f83e3c119"
+      "sha256": "3ec84caeff8e41f4b67114ee286d8a73c70b35776a8a7a3901365c30f244e2b5"
     },
     {
       "source": "checklists/knowledge-system-checklist.md",
@@ -401,7 +419,7 @@
       "source": "context-packs/apt-ui-pack.md",
       "target": ".apt/context-packs/apt-ui-pack.md",
       "kind": "canonical",
-      "sha256": "b22836268b6e3061699bf3241aaec939d05c610cf858c1e73582790e017e0fa2"
+      "sha256": "97d4e7d65cabbf5b3ffe396b59130984801abc015ae8a0c14ce7ffb1b404279f"
     },
     {
       "source": "context/cloudflare/README.md",
@@ -461,7 +479,7 @@
       "source": "governance/scorecard.md",
       "target": ".apt/governance/scorecard.md",
       "kind": "canonical",
-      "sha256": "17812d0405658d5e959313e5ddff61bda960775ac124acbdb26a973a2269188f"
+      "sha256": "ab8d968cf27342666fa99a8b8b875268f2b8ad1bc387078e464cca5e30fc8d08"
     },
     {
       "source": "governance/service-readiness-review.md",
@@ -473,7 +491,7 @@
       "source": "knowledge/okf/decisions/okf-adoption.md",
       "target": ".apt/knowledge/okf/decisions/okf-adoption.md",
       "kind": "canonical",
-      "sha256": "fa7ac5151c2e50489e827276906136fca0f669b4627d2e39e09c515fe17ab979"
+      "sha256": "3b3454fd324a0a39a60ac5deba114db243a3228eace886c68b3091cf6d5e5f5f"
     },
     {
       "source": "knowledge/okf/index.md",
@@ -485,43 +503,25 @@
       "source": "knowledge/okf/principles/knowledge-system.md",
       "target": ".apt/knowledge/okf/principles/knowledge-system.md",
       "kind": "canonical",
-      "sha256": "c35f41629829f8c9f6b9cfb126d30ec07c2ecd0c55699e425f73090f2e4ec4fa"
+      "sha256": "f3041cc2d328f8d6a48441458658df492217b96a192a66bd8d175b050ffb3304"
     },
     {
       "source": "knowledge/okf/skills/voice-of-customer.md",
       "target": ".apt/knowledge/okf/skills/voice-of-customer.md",
       "kind": "canonical",
-      "sha256": "9128ebb7dcb7a7543b2e55019c724696fcd33d38533d70f2269d22f022c42e4b"
+      "sha256": "d3c1419d5b2ec3822c3ffcde5d5795dcad96e4577c8bd921b7c7617d2a9f087b"
     },
     {
       "source": "knowledge/okf/workflows/cross-repo-guidance-sync.md",
       "target": ".apt/knowledge/okf/workflows/cross-repo-guidance-sync.md",
       "kind": "canonical",
-      "sha256": "794e49f662fb3794f0b5078b200e514b7ea442365f47ef3cca7752102256308c"
+      "sha256": "fc68ad06df0c7468f4f5f958bc9d3aca14876e4b2fe141d6632bc51146668708"
     },
     {
       "source": "platforms/claude/README.md",
       "target": ".apt/platforms/claude/README.md",
       "kind": "canonical",
       "sha256": "90598280b8df892e1583ae23fd09ecd85a84d0eebb2e1ccc4d1cb62b846fa420"
-    },
-    {
-      "source": "platforms/claude/source/agents/cloudflare-architect.md",
-      "target": ".apt/platforms/claude/source/agents/cloudflare-architect.md",
-      "kind": "canonical",
-      "sha256": "9aadadac37ee44cc47bce2742c50476cb3ae0b0caf2e172d103601388e8bcb50"
-    },
-    {
-      "source": "platforms/claude/source/agents/cloudflare-modernization-architect.md",
-      "target": ".apt/platforms/claude/source/agents/cloudflare-modernization-architect.md",
-      "kind": "canonical",
-      "sha256": "327495e171de1b158afa29a54eed4c31d3f14fcfb2ea459c6cd6b16db0c5b53b"
-    },
-    {
-      "source": "platforms/claude/source/agents/intent-ux-reviewer.md",
-      "target": ".apt/platforms/claude/source/agents/intent-ux-reviewer.md",
-      "kind": "canonical",
-      "sha256": "d27e4e8f0ff1148a83c32cf79d85336ca6515a3b91466d842373038ac6b6d047"
     },
     {
       "source": "platforms/codex/README.md",
@@ -593,7 +593,7 @@
       "source": "principles/api/ai-consumable-apis.md",
       "target": ".apt/principles/api/ai-consumable-apis.md",
       "kind": "canonical",
-      "sha256": "f41a1917b60817ef2ffb09eaf46776b0163ba951964bc739e29b4369adb49c72"
+      "sha256": "ebacf3eed83a2d8618d1968baff5faf1727459f72528b70fd1bbe5962cbe4f14"
     },
     {
       "source": "principles/api/api-auth.md",
@@ -623,7 +623,7 @@
       "source": "principles/api/api-versioning.md",
       "target": ".apt/principles/api/api-versioning.md",
       "kind": "canonical",
-      "sha256": "7c81938984dfdb93c977b44a864d6c154bbcf00786b6b63331dca00aef3a2b02"
+      "sha256": "fc9974b7960864347a5c426aae07d8fbd9e7edfb20ee120c456ceb9aa9768d9d"
     },
     {
       "source": "principles/api/graphql-review.md",
@@ -641,13 +641,13 @@
       "source": "principles/api/human-consumable-apis.md",
       "target": ".apt/principles/api/human-consumable-apis.md",
       "kind": "canonical",
-      "sha256": "de0075489a249d05c91ace3b541c16cb48b7bca8870dd02906cd13efb5c121dc"
+      "sha256": "025104729585d6a6bd61bf3d5e9fafc431da8331e007494c71d4fdb492a0abb0"
     },
     {
       "source": "principles/api/json-first-design.md",
       "target": ".apt/principles/api/json-first-design.md",
       "kind": "canonical",
-      "sha256": "2795908e734b8b66fc2e9ac4f0c0b721458e83d0b00242d7e929ca0978bc1767"
+      "sha256": "e7641901d19b6697b307952663e0e5448556aaeb34d7944101f21ed5905a6c35"
     },
     {
       "source": "principles/api/json-rpc-design.md",
@@ -659,19 +659,19 @@
       "source": "principles/api/modern-api-design.md",
       "target": ".apt/principles/api/modern-api-design.md",
       "kind": "canonical",
-      "sha256": "0365077750fd23bb3cfeb19f16316e7bf2423071a3822d51799b2f25b2c3e5e8"
+      "sha256": "6bd1d5cccae3c5ee14ea881faad2acd71390c4f2afbfba0b79ed83a87877f838"
     },
     {
       "source": "principles/api/README.md",
       "target": ".apt/principles/api/README.md",
       "kind": "canonical",
-      "sha256": "49c82b6f16b928a4328c68841913c3ef98f054609cc97c423e1514e9c92e29f1"
+      "sha256": "dca0bfa4b888e0e00a511e777c386cbab849286228e5aebf8a135afc6185300b"
     },
     {
       "source": "principles/api/rest-api-design.md",
       "target": ".apt/principles/api/rest-api-design.md",
       "kind": "canonical",
-      "sha256": "54263ae19f1ea2000e35384c88c8c574a19e4983c7f5abc835c3aaae8ad6fc32"
+      "sha256": "91037a684b871b36289c102696facbf8fd9ad4faf16405ef7b7fdbd711c6f59a"
     },
     {
       "source": "principles/api/webhook-design.md",
@@ -683,7 +683,7 @@
       "source": "principles/architecture/api-architecture.md",
       "target": ".apt/principles/architecture/api-architecture.md",
       "kind": "canonical",
-      "sha256": "2f39dbba4fe2da223aacfd55c764a75ecc0bf29ef9378c395f51e75a40cf3231"
+      "sha256": "10ec547dc2e854d1f641bd0fb87300753750103b25be3b27cdf36a548118290e"
     },
     {
       "source": "principles/architecture/cloudflare-hono-architecture.md",
@@ -695,43 +695,43 @@
       "source": "principles/architecture/event-driven-architecture.md",
       "target": ".apt/principles/architecture/event-driven-architecture.md",
       "kind": "canonical",
-      "sha256": "7028f30a71da7146313a84633dcfabc70775ee844828db8322060934f284b5e9"
+      "sha256": "021a3b3294b06e721d5022b258d74c4f4a350e12e142345b11eff26324d75adf"
     },
     {
       "source": "principles/architecture/integration-architecture.md",
       "target": ".apt/principles/architecture/integration-architecture.md",
       "kind": "canonical",
-      "sha256": "58f5277be568bb72167b3b347d12c0ee52915c191d7d1bce8508200c0e0c4318"
+      "sha256": "d2456b37a576b552f201061a4d7d59afbf7d2e547ae1e2d4418f2145f79e0965"
     },
     {
       "source": "principles/architecture/modernization-architecture.md",
       "target": ".apt/principles/architecture/modernization-architecture.md",
       "kind": "canonical",
-      "sha256": "a0e3ece0f9f578599a4ddcefd54817784c50e7e4b6f38a11f6fa46b66c23e1cf"
+      "sha256": "18409c8327f8a7710961b84dd114b42b5a87a59cbb286c27da4b0acf8ee842a3"
     },
     {
       "source": "principles/architecture/payment-architecture.md",
       "target": ".apt/principles/architecture/payment-architecture.md",
       "kind": "canonical",
-      "sha256": "b9de0c54049ef72e9e125d8dedcac32369f7b822b24a4a58b46ea8530bc804e2"
+      "sha256": "1c87ca7c052d5293ae806f6e9d01b80f6af6ce7db0fa5c3ab24ef46194a6ed32"
     },
     {
       "source": "principles/architecture/README.md",
       "target": ".apt/principles/architecture/README.md",
       "kind": "canonical",
-      "sha256": "259534e020ab8c6520b23e8e114f43f9297b288d3b355e14e8de472a4eb9abd7"
+      "sha256": "f83602b0a4f992459136ca75d08ab2aa5d06e24a960f87a3399b10a5e0fcb4e2"
     },
     {
       "source": "principles/architecture/system-architecture.md",
       "target": ".apt/principles/architecture/system-architecture.md",
       "kind": "canonical",
-      "sha256": "663ca6982e194c1a3dca3e626121d7d3128f9641d8b76fb70d555f5c65045a55"
+      "sha256": "61d8ea9e9ac6b61c78d947ad52bda651bfeefcd61ee4d9053b287e072034e6ee"
     },
     {
       "source": "principles/design/accessibility.md",
       "target": ".apt/principles/design/accessibility.md",
       "kind": "canonical",
-      "sha256": "05334e5b6270812db9fd7d058a62a86efcaf26df42c6b81f6235073239adbe20"
+      "sha256": "3e1e57ac51ea7acfdac1e6758ab41c2c38d59714ddb234e5978d7ae9aff8ce8d"
     },
     {
       "source": "principles/design/customer-journey-design.md",
@@ -749,43 +749,43 @@
       "source": "principles/design/intent-based-design.md",
       "target": ".apt/principles/design/intent-based-design.md",
       "kind": "canonical",
-      "sha256": "35af9d9a926932b351660a2e5fc38db6a57505d5b079ce6fdc58255d4d5b624d"
+      "sha256": "f02fd07a2b8919377a30547da032ab44d9060ffca192addd0a0de9c5d32bc7bf"
     },
     {
       "source": "principles/design/README.md",
       "target": ".apt/principles/design/README.md",
       "kind": "canonical",
-      "sha256": "90bfd30be84145c788aded461c59ca66acff2e74a9699de03271cc8145a7a8d8"
+      "sha256": "9067a68af876547a73c9fbdb6595a7fdb8a4d9e1583a2542f692295083b903bc"
     },
     {
       "source": "principles/design/role-based-experience.md",
       "target": ".apt/principles/design/role-based-experience.md",
       "kind": "canonical",
-      "sha256": "e696a61debb01bea9915e1a070079a5204af820c905bf2a1e5e6ec2184c3cf62"
+      "sha256": "2e87e1b48db01c217817fa53f056add3d5bc49b1f669306b91255800fdb93dd5"
     },
     {
       "source": "principles/design/ui-api-alignment.md",
       "target": ".apt/principles/design/ui-api-alignment.md",
       "kind": "canonical",
-      "sha256": "3c6481f44df3b3ecbdc4502bf5b621eb4bf3c2ff57c155d3a01ee288f962b758"
+      "sha256": "be967449f1da0cb19c2078c7c5f44338ec032bf7e3045fec40ec9a16848e009d"
     },
     {
       "source": "principles/documentation/ai-usage-examples.md",
       "target": ".apt/principles/documentation/ai-usage-examples.md",
       "kind": "canonical",
-      "sha256": "48c765b19761f116029971d4cbff676f69efb23b1578ae9f6e343aa898976390"
+      "sha256": "a72e847b8099b27adf769d9998764178f1ec26dc08f2b60813e6336b056d6e16"
     },
     {
       "source": "principles/documentation/api-examples.md",
       "target": ".apt/principles/documentation/api-examples.md",
       "kind": "canonical",
-      "sha256": "bc12920b57606da2bd005d669ad1e9d55ecb0caca1fe898a1ba776ce00d63449"
+      "sha256": "b5c78be5de85dfc0ffbd4d21da72d0f2c361624cf5ac1b995117fe21e604c384"
     },
     {
       "source": "principles/documentation/audience-layered-docs.md",
       "target": ".apt/principles/documentation/audience-layered-docs.md",
       "kind": "canonical",
-      "sha256": "1d8bbd8f2c17d8f1fdb71f191147246e2f5d56176e9e35e176c9079f73a75700"
+      "sha256": "4051defb6185ec5af56cb6be9e9af056743782b69509c669faa46f26477e6a05"
     },
     {
       "source": "principles/documentation/diagrams-and-demos.md",
@@ -797,25 +797,25 @@
       "source": "principles/documentation/implementation-blueprints.md",
       "target": ".apt/principles/documentation/implementation-blueprints.md",
       "kind": "canonical",
-      "sha256": "bf2951a61a1d99a531317d9e9e6583a919627bd0b46d2487929e57d4760960a7"
+      "sha256": "6e97beceeb06ec0ac3e0210f37303659a8fb087053ff50db02824e10771a6368"
     },
     {
       "source": "principles/documentation/migration-guides.md",
       "target": ".apt/principles/documentation/migration-guides.md",
       "kind": "canonical",
-      "sha256": "8c8ba26eaaa734ef1640aa1a6395f2aaf6722d6bae048db4da4ec648b7f52147"
+      "sha256": "4525b399b969fb7766e179cc454180b33b516ec8f1affb2cf7583b6509341136"
     },
     {
       "source": "principles/documentation/product-hub-standard.md",
       "target": ".apt/principles/documentation/product-hub-standard.md",
       "kind": "canonical",
-      "sha256": "4c5d6178a0c6dcb53c18fd1bc2f78eeb4f628f21319b8fb091e8757c8b99f73c"
+      "sha256": "cd103569e77e26ea80164eb526dff0c93cc6bc595a5a6b1b3a544eab38de1a99"
     },
     {
       "source": "principles/documentation/README.md",
       "target": ".apt/principles/documentation/README.md",
       "kind": "canonical",
-      "sha256": "052e19c726fb476d0d5591d0aa011f3a30bb724161ac61738e785445d8b3c411"
+      "sha256": "43e7345e77af734b818bedb4d9af2adcb3b74c0e79e261c1ea51fa136d47078c"
     },
     {
       "source": "principles/documentation/support-ready-docs.md",
@@ -827,19 +827,19 @@
       "source": "principles/ecommerce/cart-to-payment-flow.md",
       "target": ".apt/principles/ecommerce/cart-to-payment-flow.md",
       "kind": "canonical",
-      "sha256": "cb8c047ebafffc6b16e92c4b5cd6a95c2ac5ca49a8005f238e950d110fb6aa5f"
+      "sha256": "28f9a546d07dc75ea3e129c770aac06ec1096a4091ab92d521ea6412eb375d32"
     },
     {
       "source": "principles/ecommerce/checkout-design.md",
       "target": ".apt/principles/ecommerce/checkout-design.md",
       "kind": "canonical",
-      "sha256": "e7d087b696ef662a8527ef2429583b54d57f71d61109aafcf649a0c5e7610218"
+      "sha256": "ef89c6912f813d98a19ed98e3cd485e94c3a082fd57bf2f43aed528e2e8dc34b"
     },
     {
       "source": "principles/ecommerce/customer-payment-experience.md",
       "target": ".apt/principles/ecommerce/customer-payment-experience.md",
       "kind": "canonical",
-      "sha256": "fed407c9bcb6e614490a6d16e61270d2a4a7733b218e9f7ae0a01714bbab2321"
+      "sha256": "9b9a0aa5772e69c1a8d2e9435d635d4fe8837b4d148f4c5984e2b806e4d21518"
     },
     {
       "source": "principles/ecommerce/invoice-payments.md",
@@ -851,13 +851,13 @@
       "source": "principles/ecommerce/marketplace-payments.md",
       "target": ".apt/principles/ecommerce/marketplace-payments.md",
       "kind": "canonical",
-      "sha256": "a81621ab704a47501f7b6f0fa863d9e7c8cb73d3653243a171909e470a83896d"
+      "sha256": "aba6838d317050fcc78e807a5ca2df1b3bb54efcb83adf59d1eace6f87a6c3f0"
     },
     {
       "source": "principles/ecommerce/merchant-onboarding.md",
       "target": ".apt/principles/ecommerce/merchant-onboarding.md",
       "kind": "canonical",
-      "sha256": "6b7f720c16cbe9562393ff23e45e51c0c8f021af30dab880c7236aae33c09535"
+      "sha256": "76dd8ef93cbf2ca149d19dd63a2bda4ef8e3904909fffd6eb5b54a1ecc75cae2"
     },
     {
       "source": "principles/ecommerce/payment-links.md",
@@ -869,19 +869,19 @@
       "source": "principles/ecommerce/README.md",
       "target": ".apt/principles/ecommerce/README.md",
       "kind": "canonical",
-      "sha256": "3a2442b9e51c666e46e69295a911f0cb414669af82879ad079cc74321eb7e573"
+      "sha256": "0c6ffe69e8258e8a801f689da9ad32d4c3a8513cdd7101f474355a06bf193adf"
     },
     {
       "source": "principles/execution/delivery-increments.md",
       "target": ".apt/principles/execution/delivery-increments.md",
       "kind": "canonical",
-      "sha256": "4430d172f82859cf8233febb58a8f1417a62bbfd2f0b7b513fd12b6c8391922b"
+      "sha256": "1a86144c2f3dadcf706f5b68d1f988a0e0bcfc811b9cadb5d477e716d6877765"
     },
     {
       "source": "principles/execution/knowledge-and-learning.md",
       "target": ".apt/principles/execution/knowledge-and-learning.md",
       "kind": "canonical",
-      "sha256": "58e86fe09c84bb2c424712c8fe045475ecbcefbaa0eb1d903b77d63466f50ce9"
+      "sha256": "14c7bc1dd0e7c3dd0adcec0c913299a540ece64de103f3d5eb86d22b21aa1f77"
     },
     {
       "source": "principles/execution/operations-and-support.md",
@@ -893,13 +893,13 @@
       "source": "principles/execution/quality-and-testing.md",
       "target": ".apt/principles/execution/quality-and-testing.md",
       "kind": "canonical",
-      "sha256": "ae595d2cf56e4f8781fc08dd01c2d033464c97e9280941c788c78bc91ad93921"
+      "sha256": "5df34f572161bfa01fd8e8551fd3600dc7795da7bca9386c2429504eba45bb81"
     },
     {
       "source": "principles/execution/README.md",
       "target": ".apt/principles/execution/README.md",
       "kind": "canonical",
-      "sha256": "a7f46ea1995ae578de519946a3c8219ade50447e7c83d2e18bbbd6091541869b"
+      "sha256": "eb1fcc81da1b89d60b115300e044b15db45b67ce3c65d06c56e60907388b3800"
     },
     {
       "source": "principles/execution/release-and-change-management.md",
@@ -911,25 +911,25 @@
       "source": "principles/framework.md",
       "target": ".apt/principles/framework.md",
       "kind": "canonical",
-      "sha256": "7e68692b08cc496791e9e04675c40908a22c12fd53b77452454f0f0029af0d9e"
+      "sha256": "dfe0847c8694030dd5da7ea8c7dc6d110fdfc909044268869d82d28764fde857"
     },
     {
       "source": "principles/modernization/api-facade-design.md",
       "target": ".apt/principles/modernization/api-facade-design.md",
       "kind": "canonical",
-      "sha256": "c994e39d7b2659e8d64fd0e0b093cdbf46c9c2032fded9c03d3503b8b593bd38"
+      "sha256": "9df10ade77986ce977130e85571c6019634ca929f7bc4254681d9ae22f2de8c6"
     },
     {
       "source": "principles/modernization/backward-compatibility.md",
       "target": ".apt/principles/modernization/backward-compatibility.md",
       "kind": "canonical",
-      "sha256": "125f0f737f4c043fdf614ee543a7781ec54ec377e50a4b14454681025e8bb83f"
+      "sha256": "ad86be6d9943446c11c2bce663ae43fc882acb89ecc4d5b7e1778b441bc4b3a7"
     },
     {
       "source": "principles/modernization/deprecation-planning.md",
       "target": ".apt/principles/modernization/deprecation-planning.md",
       "kind": "canonical",
-      "sha256": "0e33fee7a653196031ff7de198012aff321f4806ff3505bec762b5a9190c00cb"
+      "sha256": "7c7a935b603990c0c259abf480cf7cd2cc09835e89cd116c6e8aa7486492c339"
     },
     {
       "source": "principles/modernization/dual-run-migration.md",
@@ -941,7 +941,7 @@
       "source": "principles/modernization/legacy-api-inventory.md",
       "target": ".apt/principles/modernization/legacy-api-inventory.md",
       "kind": "canonical",
-      "sha256": "359397a2ac1e176a93e53625d678c894acfb8c0303e5c303e82d1bfa2ccf180c"
+      "sha256": "32b5c0bbb28448ca3c03abc5896c816be7d9ca9ed30e016d10ac0a671e40a9d6"
     },
     {
       "source": "principles/modernization/nvp-to-rest.md",
@@ -953,7 +953,7 @@
       "source": "principles/modernization/parity-matrix.md",
       "target": ".apt/principles/modernization/parity-matrix.md",
       "kind": "canonical",
-      "sha256": "fb607d76e42c33fd83873dcc2934f03519a6a3136e4907fecb7e4ceb992b1544"
+      "sha256": "4cb81d4f4d00860880f98336a5cddf06237fa22365b964d65692c92d5e00f38b"
     },
     {
       "source": "principles/modernization/README.md",
@@ -989,13 +989,13 @@
       "source": "principles/payments/fraud-risk.md",
       "target": ".apt/principles/payments/fraud-risk.md",
       "kind": "canonical",
-      "sha256": "7e18e305165c81abe764ce0b4f1a6681e65246e0faef24fe258052a1c39c3280"
+      "sha256": "2cd3cca88b8a952e33dfdd8cbcecd62631671a653d7444e46ed30974b39baf0f"
     },
     {
       "source": "principles/payments/gateway-abstraction.md",
       "target": ".apt/principles/payments/gateway-abstraction.md",
       "kind": "canonical",
-      "sha256": "63df02d7705d5491e5ba56574b74fbb593d991f77d211b5575b1d064d74dc81f"
+      "sha256": "0cef409944589f01582597f162bffb8185dc0e1c370fcbf8929f9c6674c9de7f"
     },
     {
       "source": "principles/payments/hosted-payments.md",
@@ -1007,19 +1007,19 @@
       "source": "principles/payments/payment-lifecycle.md",
       "target": ".apt/principles/payments/payment-lifecycle.md",
       "kind": "canonical",
-      "sha256": "0d811ec928ffdbe98cfc4ab0813d70c37b3e093c7a439140736f427d2292d154"
+      "sha256": "12fcbf28bff2cc3386636761fc69ff39f3aaddb057f47731f194e31251b89ab0"
     },
     {
       "source": "principles/payments/README.md",
       "target": ".apt/principles/payments/README.md",
       "kind": "canonical",
-      "sha256": "7b790ef373ea8bc7a4353af5efd1d2bd5d12aa514f97436ca4c7f996ca0661ee"
+      "sha256": "3501cab1e686f3834bf6b08ad8bec15e0529b6ebf72dea71ef56510163806f94"
     },
     {
       "source": "principles/payments/reconciliation-funding.md",
       "target": ".apt/principles/payments/reconciliation-funding.md",
       "kind": "canonical",
-      "sha256": "2a139449cc17886776f086bd6ff8770b56d80566418ca921fd5bf32865e9c8ef"
+      "sha256": "d44420f1ca1fc01db3a950387a23d662daee84559f1b2720efb230ae36978389"
     },
     {
       "source": "principles/payments/recurring-and-subscriptions.md",
@@ -1031,7 +1031,7 @@
       "source": "principles/payments/refunds-voids-disputes.md",
       "target": ".apt/principles/payments/refunds-voids-disputes.md",
       "kind": "canonical",
-      "sha256": "5380fc30ee9587ccae3d69419d4110540bc25bc9e4e66bbf9c4133f9a0a84554"
+      "sha256": "7804ce1c9b96a3ba71f1ca8e64de0bd42e382b4ff9c23575f0f9ef0103c5f1c9"
     },
     {
       "source": "principles/payments/tokenization.md",
@@ -1043,31 +1043,31 @@
       "source": "principles/payments/transaction-intelligence.md",
       "target": ".apt/principles/payments/transaction-intelligence.md",
       "kind": "canonical",
-      "sha256": "826fdbc6d84766f19b047f4dac8ed05732e90e8180b5774619be27dd3bd8e314"
+      "sha256": "cbfeba14ebed13ac4acfe62c918b9331bccc643cb34ea0ecf68d0e77b2d335ee"
     },
     {
       "source": "principles/security-risk/compliance-awareness.md",
       "target": ".apt/principles/security-risk/compliance-awareness.md",
       "kind": "canonical",
-      "sha256": "baff1483678d2e6880412d295a2a291e36b26c314614ced3f74f38dc6660b7ae"
+      "sha256": "65946dc4632256ad1c95dbf229019432228ca1a7567a1f5a4ee5733955a23804"
     },
     {
       "source": "principles/security-risk/data-handling.md",
       "target": ".apt/principles/security-risk/data-handling.md",
       "kind": "canonical",
-      "sha256": "694fdffab039c71b480deb6e6e5d49dcba2d43b6dc07b05be3adc7243d018efa"
+      "sha256": "158f199e9de72944ffb56024de275ad219534df383d480f6920c351b879b3fda"
     },
     {
       "source": "principles/security-risk/fraud-risk-review.md",
       "target": ".apt/principles/security-risk/fraud-risk-review.md",
       "kind": "canonical",
-      "sha256": "d0f7626a8730456b4382aa1d41f4828f9e54524c3ee9b5a1edf113cd47b6517e"
+      "sha256": "9cfefb3acc2d5cd6e7d0d7dc75ef26cb9389ace1bb22fc8ad43cb2764e49ca64"
     },
     {
       "source": "principles/security-risk/permission-design.md",
       "target": ".apt/principles/security-risk/permission-design.md",
       "kind": "canonical",
-      "sha256": "1ed8b09f274e624e7a894366abd93ff3812a8986b55572cff82803d8a5d13372"
+      "sha256": "925281ddc44af599d479db49640cbdc155c098b12c5d4f16b6655332c3dc15fc"
     },
     {
       "source": "principles/security-risk/privacy-review.md",
@@ -1079,13 +1079,13 @@
       "source": "principles/security-risk/README.md",
       "target": ".apt/principles/security-risk/README.md",
       "kind": "canonical",
-      "sha256": "e1eaf903a16440190ba78186ae576eeaac82b565c3e13f431c7cd166db435297"
+      "sha256": "d5af13b53e5a62e436682777bb5a8648b63e8d67c8be8fe15acf8ccfb5d3f50a"
     },
     {
       "source": "principles/security-risk/security-review.md",
       "target": ".apt/principles/security-risk/security-review.md",
       "kind": "canonical",
-      "sha256": "c7ad3255346940e3685307be167debd21a3ae1551d9ac235dd3aa64714630c56"
+      "sha256": "1a42cd8bc9a8562320892284aee55b5be3242d68682b4a2e462832da648b00df"
     },
     {
       "source": "principles/thinking/assumption-checking.md",
@@ -1097,7 +1097,7 @@
       "source": "principles/thinking/beginner-clarity.md",
       "target": ".apt/principles/thinking/beginner-clarity.md",
       "kind": "canonical",
-      "sha256": "0c9e18d8a70c17321ed622583cab2943da42af126b8597ad14ab8c70b1f4b57a"
+      "sha256": "13e2ea70fec048e249198e2f232ca9ccd361d598626f0d56cf7c0f3288d29cf1"
     },
     {
       "source": "principles/thinking/decision-framing.md",
@@ -1109,7 +1109,7 @@
       "source": "principles/thinking/practical-thinking.md",
       "target": ".apt/principles/thinking/practical-thinking.md",
       "kind": "canonical",
-      "sha256": "f4235730329f284315b27960890b207bd5f639fe67abd7d6ec1a7116f87602ac"
+      "sha256": "bb4e319ef484539d9d5b4a28003056c8ffae42dc5b7a7e4683c45a3f3dd4a7ab"
     },
     {
       "source": "principles/thinking/README.md",
@@ -1133,7 +1133,7 @@
       "source": "prompts/audits/api-audit.md",
       "target": ".apt/prompts/audits/api-audit.md",
       "kind": "canonical",
-      "sha256": "c7f5357aa863086e62ffc21ff8458ffd402cd1c2c7c091ef9b0cc9497725cf04"
+      "sha256": "9d018c7eb92ee1bd362147d8dd2fd22131945f225895c501f08d7aed1826cc2b"
     },
     {
       "source": "prompts/migration/deprecation-plan.md",
@@ -1316,10 +1316,16 @@
       "sha256": "f40d2a7a1df7a60fa7a0b3b8302ab2ac41ab776eca638867cd847568f91c4096"
     },
     {
+      "source": "references/agent-catalog.json",
+      "target": ".apt/references/agent-catalog.json",
+      "kind": "canonical",
+      "sha256": "5869993d1f72cb4d586bb48c38f5bda134ab0cf17192b8a1e6db04bb55b1e0a6"
+    },
+    {
       "source": "references/agent-standards-contract.json",
       "target": ".apt/references/agent-standards-contract.json",
       "kind": "canonical",
-      "sha256": "a9c48595321321dfd72437e94656282210370441f07068dafc448b0ed4d5cd3d"
+      "sha256": "bb995e976c4d16c1bef3941de15f6fb80641280f95b1c7ec5784b1ede2045f74"
     },
     {
       "source": "references/ai-harness-contract.json",
@@ -1355,7 +1361,7 @@
       "source": "references/content-specialization-baseline.json",
       "target": ".apt/references/content-specialization-baseline.json",
       "kind": "canonical",
-      "sha256": "4bc8fba807db162704711e2dd173bb3f61168fdb56a612454b06d8f4166bc2c4"
+      "sha256": "ec3adcbef6fd06ad3ee7f9556314ff2c247f27cc7aac357d567f88f3b17a8564"
     },
     {
       "source": "references/design-lint-gates.json",
@@ -1373,7 +1379,7 @@
       "source": "references/graphify-portfolio.json",
       "target": ".apt/references/graphify-portfolio.json",
       "kind": "canonical",
-      "sha256": "ee9c2f540642dcfd0729aecf5d905c5172144a0a4a48de01c1b71d23375f37df"
+      "sha256": "c4e55f2da578ca3c05b746b018138e1e7b791dc80206f36537314185558c3683"
     },
     {
       "source": "references/installation.schema.json",
@@ -1397,7 +1403,7 @@
       "source": "references/project-profile.schema.json",
       "target": ".apt/references/project-profile.schema.json",
       "kind": "canonical",
-      "sha256": "2eded24db6e4d163c344cb288d54eec3ca4e3a0454be7afd0bfa00990552d894"
+      "sha256": "3a48b3833257ddede834d8063df8d88b1f35a60bc4d2d1296d110c0235960873"
     },
     {
       "source": "references/publication-manifest.json",
@@ -1409,13 +1415,13 @@
       "source": "references/workspace-consumers.json",
       "target": ".apt/references/workspace-consumers.json",
       "kind": "canonical",
-      "sha256": "8a9f2b1bd55029c9eb4725b2aae4b580b69849eaecd0137f2a8942127a805d14"
+      "sha256": "e0957277722255e970bdef37eafb310db8a0f30ac482eb18186ce4701eedffcd"
     },
     {
       "source": "skills/api/ai-consumable-api-design/SKILL.md",
       "target": ".apt/skills/api/ai-consumable-api-design/SKILL.md",
       "kind": "canonical",
-      "sha256": "92e97bce1578c56757a37947214bc77500ac2ae6abdc391f5e93bac0d4fad1fb"
+      "sha256": "7c3b7faa70db392fee6bfe3af6c4fbfd1faee7fb2fdd6c1da92193b58e4e5e89"
     },
     {
       "source": "skills/api/api-auth-design/SKILL.md",
@@ -1451,7 +1457,7 @@
       "source": "skills/api/intent-based-api-design/SKILL.md",
       "target": ".apt/skills/api/intent-based-api-design/SKILL.md",
       "kind": "canonical",
-      "sha256": "f3fae7b178835ad640c5494ba1ec4a0f031400613d063ebba91d7d01e11224c8"
+      "sha256": "75d997bf1a4dbd8b70ad4f70380838c34800f2db75a3372da0c67d29046dd5aa"
     },
     {
       "source": "skills/api/json-first-design/SKILL.md",
@@ -1469,7 +1475,7 @@
       "source": "skills/api/modern-api-design/SKILL.md",
       "target": ".apt/skills/api/modern-api-design/SKILL.md",
       "kind": "canonical",
-      "sha256": "36d40a5a162e4db03321de4bb54fa9d5940ce7bd66e2036354df1edb272177ad"
+      "sha256": "7c697be74613a78c986578e97a4a309377a839ac7246fa169415ee3c32adb323"
     },
     {
       "source": "skills/api/rest-api-design/SKILL.md",
@@ -1535,7 +1541,7 @@
       "source": "skills/design/intent-based-ui-design/SKILL.md",
       "target": ".apt/skills/design/intent-based-ui-design/SKILL.md",
       "kind": "canonical",
-      "sha256": "694d364c3f9444b748ea4c4697e49d4d0bdb44c1f0bfd8ad945b4f91c6c2060e"
+      "sha256": "ce17a18bf601a2377e9c2a6a84917df500e95a802babd4e93707b186ae29757f"
     },
     {
       "source": "skills/design/role-permission-flow-design/SKILL.md",
@@ -1547,19 +1553,19 @@
       "source": "skills/design/ui-api-alignment-review/SKILL.md",
       "target": ".apt/skills/design/ui-api-alignment-review/SKILL.md",
       "kind": "canonical",
-      "sha256": "d6d3e6e7feac28c5df2252a04e2bd537c1195fdcbb7b66dca80b3d1714706819"
+      "sha256": "1150141460ac974cb8634c512dc7d2bb376018baca67f1981eedac095f0792e5"
     },
     {
       "source": "skills/documentation/ai-example-builder/SKILL.md",
       "target": ".apt/skills/documentation/ai-example-builder/SKILL.md",
       "kind": "canonical",
-      "sha256": "47415aaeea95619092b759d8dc4de0886cfce0f2c0ed15972e1c7334da7bac25"
+      "sha256": "1ff7b00c80ec746bad4007e52e3a509019f7785d57fdbb96453824db1a139dc9"
     },
     {
       "source": "skills/documentation/api-example-builder/SKILL.md",
       "target": ".apt/skills/documentation/api-example-builder/SKILL.md",
       "kind": "canonical",
-      "sha256": "3b6e5ae55ccc244f0ea30522ed738d1ae304c68ecc56d369dce5306440551bba"
+      "sha256": "37b1008007741cfdce7f7946af1be39e19a90118b1f928bf06703d71c2385084"
     },
     {
       "source": "skills/documentation/api-guide-writer/SKILL.md",
@@ -1571,7 +1577,7 @@
       "source": "skills/documentation/audience-layered-docs/SKILL.md",
       "target": ".apt/skills/documentation/audience-layered-docs/SKILL.md",
       "kind": "canonical",
-      "sha256": "14a971b7b47cb4f4035a555a3b75669e0abf5346ecde9b431934ee45b833059f"
+      "sha256": "2e3f96e8e9cf3bcf88042c05e76f4b2dce4d0cca716e4754f65caa3b347ba97e"
     },
     {
       "source": "skills/documentation/business-guide-writer/SKILL.md",
@@ -1601,13 +1607,13 @@
       "source": "skills/documentation/implementation-blueprint-writer/SKILL.md",
       "target": ".apt/skills/documentation/implementation-blueprint-writer/SKILL.md",
       "kind": "canonical",
-      "sha256": "72a1d92e6fde8c6ad8531d74130930f8d04f7190f0821faaac49a7ccd0c0d907"
+      "sha256": "98f8771acb7d23c4cb30d02fe47e1270eb9810d140339e6c9a313dec09af2d0f"
     },
     {
       "source": "skills/documentation/migration-guide-writer/SKILL.md",
       "target": ".apt/skills/documentation/migration-guide-writer/SKILL.md",
       "kind": "canonical",
-      "sha256": "de2337a22bd3d3458ae84b210d62cb4c10cfae5c3afb73667bb00c31cf49e747"
+      "sha256": "5817ab395eac7d320525b3d208649d6df26f355a11808509e541dfa78e335d82"
     },
     {
       "source": "skills/documentation/operations-guide-writer/SKILL.md",
@@ -1625,7 +1631,7 @@
       "source": "skills/documentation/product-hub-builder/SKILL.md",
       "target": ".apt/skills/documentation/product-hub-builder/SKILL.md",
       "kind": "canonical",
-      "sha256": "8f3c9ff1f25960f1be894fcbcd3d85e75635e2231f526c92a4b06b0aa0445766"
+      "sha256": "b37b1cd3061fbc0e67996dc4cb2f6e7157ba04e84756178bf26a079658d5e483"
     },
     {
       "source": "skills/documentation/troubleshooting-guide-writer/SKILL.md",
@@ -1721,7 +1727,7 @@
       "source": "skills/modernization/api-contract-test-generator/SKILL.md",
       "target": ".apt/skills/modernization/api-contract-test-generator/SKILL.md",
       "kind": "canonical",
-      "sha256": "3667a6b6925eef80452235e58c106e18ad0056721dd299348b76a7cae42fc3ff"
+      "sha256": "0e78711de06daaf5e2ee5e5a832966c767262fa921e6b8349761e9c605485fbb"
     },
     {
       "source": "skills/modernization/api-deprecation-planner/SKILL.md",
@@ -1733,7 +1739,7 @@
       "source": "skills/modernization/api-modernization-planner/SKILL.md",
       "target": ".apt/skills/modernization/api-modernization-planner/SKILL.md",
       "kind": "canonical",
-      "sha256": "359546f1a86862a9f1a528e6166f10f24f3b148496f7ba2086d0495d5de155c6"
+      "sha256": "998b38c61cc27ddb3989a38f084093a4c6ec42a8aeba4ca43263f9234f05d588"
     },
     {
       "source": "skills/modernization/dual-run-migration-planner/SKILL.md",
@@ -1745,13 +1751,13 @@
       "source": "skills/modernization/legacy-api-inventory/SKILL.md",
       "target": ".apt/skills/modernization/legacy-api-inventory/SKILL.md",
       "kind": "canonical",
-      "sha256": "a0aa8a2cc045d4870e05717c3445a2b8a901bfb34dac63c985c22488b67723d8"
+      "sha256": "3f21bc52e667761b09d290af5b032a7e86d5d2212fbe024aecd0a35cf964eb71"
     },
     {
       "source": "skills/modernization/legacy-api-parity-reviewer/SKILL.md",
       "target": ".apt/skills/modernization/legacy-api-parity-reviewer/SKILL.md",
       "kind": "canonical",
-      "sha256": "4b0a37e70f6e5c905308b6b80e01596451c9ae4617cb64959446e5a16cf313bf"
+      "sha256": "fbf7038cc75724adc1671541752a678374db37a573e0ea882ddc1d62388fa7f2"
     },
     {
       "source": "skills/modernization/nvp-to-rest-mapper/SKILL.md",
@@ -1775,7 +1781,7 @@
       "source": "skills/payments/accept-suite-review/SKILL.md",
       "target": ".apt/skills/payments/accept-suite-review/SKILL.md",
       "kind": "canonical",
-      "sha256": "a3bff4760eb28e354165491e7f596cc515aa904928cafe0dd964cc1126572d19"
+      "sha256": "44454d57607b6dc49998525f1b016ac2af133a24e2b10c695d5cff3704c74662"
     },
     {
       "source": "skills/payments/authorization-capture-settlement-review/SKILL.md",
@@ -1793,19 +1799,19 @@
       "source": "skills/payments/avs-cvv-analysis/SKILL.md",
       "target": ".apt/skills/payments/avs-cvv-analysis/SKILL.md",
       "kind": "canonical",
-      "sha256": "71678ee6b42b0808c7a637a8a0214bd98d5a889b68ae85d958c35c9e67cbc9a0"
+      "sha256": "345058a3071bc16dd92a09e12cbe30a4e6d362b5b6803069b662867ee4a72988"
     },
     {
       "source": "skills/payments/chargeback-risk-review/SKILL.md",
       "target": ".apt/skills/payments/chargeback-risk-review/SKILL.md",
       "kind": "canonical",
-      "sha256": "1029964c07ef5064b2411617aa67dabb2d82a9c25daf34f947248b613d982592"
+      "sha256": "4b7b3678ed9259f3f0b9d15d57939794f41382a0b37722da984696e296cefdd4"
     },
     {
       "source": "skills/payments/cybersource-review/SKILL.md",
       "target": ".apt/skills/payments/cybersource-review/SKILL.md",
       "kind": "canonical",
-      "sha256": "7980891adb5485ee540e1531992e71431b9c3b54dcd0c05249ac5cd81896598a"
+      "sha256": "0d98e92f0635d2af3527ff22bd7f4c2d6596e199ad950662186fcd4d72793bc7"
     },
     {
       "source": "skills/payments/decline-analysis/SKILL.md",
@@ -1847,19 +1853,19 @@
       "source": "skills/payments/response-code-analysis/SKILL.md",
       "target": ".apt/skills/payments/response-code-analysis/SKILL.md",
       "kind": "canonical",
-      "sha256": "6522989cae9c535e6221a98e72a62e57e36b02c972cdabffb1e017a186f80b8f"
+      "sha256": "83777d1f5b012011b2b91c8ba685fd44ca9199e095ae135a32bc19a761d47889"
     },
     {
       "source": "skills/payments/retry-strategy-review/SKILL.md",
       "target": ".apt/skills/payments/retry-strategy-review/SKILL.md",
       "kind": "canonical",
-      "sha256": "78fd0cc531328e264e4506867f40e93d2bb34c68ca43f7aecf6d22a743420d30"
+      "sha256": "0c25972ed93fcc2512758b5c937adccee50a5b2e70f7308f0c2368a4d2de3d72"
     },
     {
       "source": "skills/payments/settlement-funding-review/SKILL.md",
       "target": ".apt/skills/payments/settlement-funding-review/SKILL.md",
       "kind": "canonical",
-      "sha256": "f42dae8f55c622a44d99a4676642c8b752d6e64a2180f90e4a53dec3536e3f8d"
+      "sha256": "b0efcb3bf1dbef36e5e2cff9044edb34c83e191e70c29eea64b910347853d7ae"
     },
     {
       "source": "skills/payments/tokenization-review/SKILL.md",
@@ -1871,19 +1877,19 @@
       "source": "skills/payments/transaction-intelligence-analysis/SKILL.md",
       "target": ".apt/skills/payments/transaction-intelligence-analysis/SKILL.md",
       "kind": "canonical",
-      "sha256": "88e0e3bdc7e1d0f6a046fde800b50949ffe7fe0f2064491b23796c50970b3847"
+      "sha256": "2d546084c5702565fe8a1d53d42aab412086c4364e4161c60a3b7b5b218aef94"
     },
     {
       "source": "skills/payments/visa-acceptance-review/SKILL.md",
       "target": ".apt/skills/payments/visa-acceptance-review/SKILL.md",
       "kind": "canonical",
-      "sha256": "fdd462e2c24b81c80885f43313ef9f7bcd09ca5ce6c7440e3c9eeb8dea319ce4"
+      "sha256": "4858a539205080550501a431849f0857e3795a29609f0e3a9a826697db94534a"
     },
     {
       "source": "skills/security-risk/data-handling-review/SKILL.md",
       "target": ".apt/skills/security-risk/data-handling-review/SKILL.md",
       "kind": "canonical",
-      "sha256": "95914f2da991c49231c283dc7cbc202c55524e559dc4c0b500cb3f73adfa2714"
+      "sha256": "9129c5ae8c07b619293420377ff9641602c69ee2d0f6ad21d739592000d9c46c"
     },
     {
       "source": "skills/security-risk/permission-review/SKILL.md",
@@ -1907,7 +1913,7 @@
       "source": "skills/service-readiness/escalation-path-review/SKILL.md",
       "target": ".apt/skills/service-readiness/escalation-path-review/SKILL.md",
       "kind": "canonical",
-      "sha256": "f85146e125f7f34fc9862662b0ff6abe4436ecde1b93e1f837ebf02e6dfe727a"
+      "sha256": "39b5d8bac049ee1d6893889622de5f2602ad6ff4d880fb16427fbd857bcc9f02"
     },
     {
       "source": "skills/service-readiness/kb-article-writer/SKILL.md",
@@ -1931,7 +1937,7 @@
       "source": "skills/service-readiness/release-communication-writer/SKILL.md",
       "target": ".apt/skills/service-readiness/release-communication-writer/SKILL.md",
       "kind": "canonical",
-      "sha256": "210a09f02ed957cc2f96e6eb1d847767952a47dd746e50376857f6085dcae6d1"
+      "sha256": "4a3105a07a8ce590fd115783d1133e200657e1e00d44b6690f8e4667304c6c29"
     },
     {
       "source": "skills/service-readiness/support-readiness-review/SKILL.md",
@@ -1961,7 +1967,7 @@
       "source": "skills/thinking/problem-framing/SKILL.md",
       "target": ".apt/skills/thinking/problem-framing/SKILL.md",
       "kind": "canonical",
-      "sha256": "e97c13c43cfd0a3688257618ca1506e5d4d139fe01e81cb869f92150956f6450"
+      "sha256": "6485fe31879f9995552f252df2ff358d624b8b8f23a40bd5e93c6f8a4159d82d"
     },
     {
       "source": "skills/thinking/tradeoff-analysis/SKILL.md",
@@ -2267,7 +2273,7 @@
       "source": "templates/product/README.md",
       "target": ".apt/templates/product/README.md",
       "kind": "canonical",
-      "sha256": "e9ce46adfa8917d799c59b5af9710030045724a690a891aff118591e516b3679"
+      "sha256": "d2f317b479735ad972c00feb72decedfb24b058a7ebf3bf9b157021cd489920b"
     },
     {
       "source": "templates/project-adoption-template.md",
@@ -2306,400 +2312,352 @@
       "sha256": "5e490ed137da6204cde7d5d48584ffb364011e208a4bc2fc5e511c693143012f"
     },
     {
-      "source": "platforms/claude/source/agents/ai-output-auditor.md",
-      "target": ".claude/agents/ai-output-auditor.md",
-      "kind": "platform",
-      "sha256": "422b2106fc5bd8ad453bc514db32c960361915c269176f219688fa1d2df699bd"
-    },
-    {
-      "source": "platforms/claude/source/agents/api-architect.md",
-      "target": ".claude/agents/api-architect.md",
-      "kind": "platform",
-      "sha256": "4b3e296b710f2280fac014c1a9aaface98101892bbba606fecd58e3c7bdbca64"
-    },
-    {
-      "source": "platforms/claude/source/agents/api-experience-reviewer.md",
-      "target": ".claude/agents/api-experience-reviewer.md",
-      "kind": "platform",
-      "sha256": "c90239768f0036e558f1bf53c9e60aac1ebe6b4438fd51584db1f557183598c5"
-    },
-    {
       "source": "platforms/claude/source/agents/customer/apt-ai-agent-user-reviewer.md",
       "target": ".claude/agents/apt-ai-agent-user-reviewer.md",
-      "kind": "platform",
-      "sha256": "e35858f58b8702a1807f261b6ae89c4b1f528489f3441bbfc244f88ef53f9e35"
+      "kind": "platform-agent",
+      "sha256": "fd5630945580a5c27cee8c0d0052273fb6715315e417eac205bb7930781e8665"
     },
     {
       "source": "platforms/claude/source/agents/api/apt-ai-consumable-api-reviewer.md",
       "target": ".claude/agents/apt-ai-consumable-api-reviewer.md",
-      "kind": "platform",
-      "sha256": "1e35e62e0955cdc0d1bb06bfda94a0d591b2f836e3a9811a16cd5ca938756a9f"
+      "kind": "platform-agent",
+      "sha256": "542dd6246450519a4e9348e0bc2b38673b2ed612f132fe7063e81ff99af11cef"
     },
     {
       "source": "platforms/claude/source/agents/architecture/apt-api-architect.md",
       "target": ".claude/agents/apt-api-architect.md",
-      "kind": "platform",
-      "sha256": "d5e362fbe624d406e0d9866ca4a5e5c1ea1e0a82db5ba593ac1d176597657a94"
+      "kind": "platform-agent",
+      "sha256": "a7651e3a7795e9eb132dadf9385ce1868162ee644ffa13ac104b5077a8f53b9f"
     },
     {
       "source": "platforms/claude/source/agents/api/apt-api-bridge-reviewer.md",
       "target": ".claude/agents/apt-api-bridge-reviewer.md",
-      "kind": "platform",
-      "sha256": "6c41d8d3a6224f04f33bf4e68f99e0db6e868ff153d9a81d0651d8491e9e0c71"
+      "kind": "platform-agent",
+      "sha256": "53d6ae406dc0f87a7ffeedd8856c429f2f9ca34e46c31337451bd96bb9326ce0"
     },
     {
       "source": "platforms/claude/source/agents/docs/apt-api-docs-writer.md",
       "target": ".claude/agents/apt-api-docs-writer.md",
-      "kind": "platform",
-      "sha256": "2b560d2ae9f00df7b5f1cfce76620720549106207bd706b7cf2b9fa4ff97f61c"
+      "kind": "platform-agent",
+      "sha256": "4c52188c22274c77cae1dc4e002f187416c9a52c3db2da512420bb0e701bdf5d"
     },
     {
       "source": "platforms/claude/source/agents/api/apt-api-migration-planner.md",
       "target": ".claude/agents/apt-api-migration-planner.md",
-      "kind": "platform",
-      "sha256": "9fb87741dcb41ac705d96bda9bef8b054e18cc2a0e57cdceded137feeb81786b"
+      "kind": "platform-agent",
+      "sha256": "59dae6bab08fabbee639f5d55266ed6e41af91aa04387dfc9d4a7f862ae62f2b"
     },
     {
       "source": "platforms/claude/source/agents/apt-architecture-lead.md",
       "target": ".claude/agents/apt-architecture-lead.md",
-      "kind": "platform",
-      "sha256": "5bf01a977d85a21383f6d6287e0a8491ac96d73fea1631b4bba2dde08f290000"
+      "kind": "platform-agent",
+      "sha256": "f1bfa4f867d6f163b9ff7171c9346ef8a801e951d7443b4a16de9718aae7a51e"
     },
     {
       "source": "platforms/claude/source/agents/docs/apt-audience-docs-reviewer.md",
       "target": ".claude/agents/apt-audience-docs-reviewer.md",
-      "kind": "platform",
-      "sha256": "2218bb5f6f833d8aa6e2c959244f20db9b7ffcd902194bd602a2d84a58e61b0f"
-    },
-    {
-      "source": "platforms/claude/source/agents/apt-auditor.md",
-      "target": ".claude/agents/apt-auditor.md",
-      "kind": "platform",
-      "sha256": "2ac963fd88756651709ab16e0d0bba78f18b40c63756b015de1beba3ddd7e44e"
+      "kind": "platform-agent",
+      "sha256": "45ae3f420fc08e05c767a5decc5af79f89b60699ad34391a8d8607f6e1d77647"
     },
     {
       "source": "platforms/claude/source/agents/customer/apt-bank-acquirer-reviewer.md",
       "target": ".claude/agents/apt-bank-acquirer-reviewer.md",
-      "kind": "platform",
-      "sha256": "8a99e8a33f79ffb8a0cd3c315da5acd4bfcfad4ff87c1798cca3235f91e1c552"
+      "kind": "platform-agent",
+      "sha256": "f319511e2fd3dc30a24fedbac5e79e59132918d7ddccf3c2cf40c3eb563a4158"
     },
     {
       "source": "platforms/claude/source/agents/beginner-reviewers/apt-beginner-user-reviewer.md",
       "target": ".claude/agents/apt-beginner-user-reviewer.md",
-      "kind": "platform",
-      "sha256": "c30c381f802407cd9d6aa127e57a52dba8691c08eff99b1b5a9e8842ddab03cd"
+      "kind": "platform-agent",
+      "sha256": "65b6edca9d5c74e5e5348f93cb4aada0b1cefd2a5857ff3aff339e289a642a9f"
     },
     {
       "source": "platforms/claude/source/agents/customer/apt-business-user-reviewer.md",
       "target": ".claude/agents/apt-business-user-reviewer.md",
-      "kind": "platform",
-      "sha256": "b5c1a5f89373832fbe1ee5f49ac9f327a7e46f2dfefbc8c701e6f0277410fc71"
+      "kind": "platform-agent",
+      "sha256": "7737b9e7f14d47827aa2e2b70ecfabe84c0c033a92ed2fc557313fb4ba7b2613"
     },
     {
       "source": "platforms/claude/source/agents/payments/apt-chargeback-risk-reviewer.md",
       "target": ".claude/agents/apt-chargeback-risk-reviewer.md",
-      "kind": "platform",
-      "sha256": "99838031f52e865754800394af11735008eabc0902807e34048060ecce4b3d99"
+      "kind": "platform-agent",
+      "sha256": "307997ddc5aa13b012d2c3fb4dcb22393ffa0685a55083453e421747748aec46"
     },
     {
       "source": "platforms/claude/source/agents/ecommerce/apt-checkout-reviewer.md",
       "target": ".claude/agents/apt-checkout-reviewer.md",
-      "kind": "platform",
-      "sha256": "775a26c6c75a95220350df52f71ce87d2c670d3f98875ed0ca51530423e9e7d9"
+      "kind": "platform-agent",
+      "sha256": "556f9ea3c3090e3cadd85103cb213ca30db211ea687d764ae70e8b816921c0cd"
     },
     {
       "source": "platforms/claude/source/agents/ecommerce/apt-commerce-experience-reviewer.md",
       "target": ".claude/agents/apt-commerce-experience-reviewer.md",
-      "kind": "platform",
-      "sha256": "0269ad81e743f140f29306ef73421292550df132d4d863f239828569eb0c232d"
+      "kind": "platform-agent",
+      "sha256": "5174d42afcb79677368005d40d806fa89b571ab423b7b829daeea3f5fe035d05"
     },
     {
       "source": "platforms/claude/source/agents/risk/apt-compliance-awareness-reviewer.md",
       "target": ".claude/agents/apt-compliance-awareness-reviewer.md",
-      "kind": "platform",
-      "sha256": "3279cdc98e1761141847fc77b929ff4021d05f5bd24f628c3fa972d83ad69827"
+      "kind": "platform-agent",
+      "sha256": "2ba32549754c5f9247ccb4672e32037475414a3211633b559105fc050063d9c3"
     },
     {
       "source": "platforms/claude/source/agents/payments/apt-crypto-payment-risk-reviewer.md",
       "target": ".claude/agents/apt-crypto-payment-risk-reviewer.md",
-      "kind": "platform",
-      "sha256": "07ed384e8b60e256406469232c82342c06a16553b773290438c6afa990321dcb"
+      "kind": "platform-agent",
+      "sha256": "5f8e75a7d979ed8d4eb32ebc7d98dbed6cafb7f90827c3bd8bbf7e391c4341f1"
     },
     {
       "source": "platforms/claude/source/agents/docs/apt-demo-and-diagram-planner.md",
       "target": ".claude/agents/apt-demo-and-diagram-planner.md",
-      "kind": "platform",
-      "sha256": "e138f30e28d4030f8c7f360317d87b865268ca7c68ff30953e993bd839a807c4"
+      "kind": "platform-agent",
+      "sha256": "55c88e3ba3f17a529ac68b708c776122688bdd76942417afda899fe048d9df88"
     },
     {
       "source": "platforms/claude/source/agents/apt-design-lead.md",
       "target": ".claude/agents/apt-design-lead.md",
-      "kind": "platform",
-      "sha256": "bf0fc71cf7c5068c25b793b04c0ebc7600d6b16565b8c6a714909c0aacc171de"
+      "kind": "platform-agent",
+      "sha256": "b64389a99c2ad55c77b29c72ccd285de01a82f226757291a79fb03a02d68cb3f"
     },
     {
       "source": "platforms/claude/source/agents/customer/apt-developer-integrator-reviewer.md",
       "target": ".claude/agents/apt-developer-integrator-reviewer.md",
-      "kind": "platform",
-      "sha256": "e079239c4eb2a255adcd4da14c8453861a9c0a18bdea0132a4c616d1cdb32b6e"
+      "kind": "platform-agent",
+      "sha256": "19c705006b3175c73271f781c83d9060c58bc9a5bdf90c67b3fcf315f5c98d95"
     },
     {
       "source": "platforms/claude/source/agents/docs/apt-docs-reviewer.md",
       "target": ".claude/agents/apt-docs-reviewer.md",
-      "kind": "platform",
-      "sha256": "59e2ee7212e8ed238ed7201db3d2470b63286d27582b6de78e133f6e444c310e"
+      "kind": "platform-agent",
+      "sha256": "adf3e934d39cc703fa9534a25137cd047d85fa362b408f81dbbe57a8ea60f494"
     },
     {
       "source": "platforms/claude/source/agents/apt-execution-lead.md",
       "target": ".claude/agents/apt-execution-lead.md",
-      "kind": "platform",
-      "sha256": "77cedb820db514f2eedfee92d0d933ddb90f6b8949585201af6549cfe057a905"
+      "kind": "platform-agent",
+      "sha256": "f66497e1a7b181415de45af446f50f8ed91db2163c10a137e4acef0cb767c369"
     },
     {
       "source": "platforms/claude/source/agents/payments/apt-fraud-risk-reviewer.md",
       "target": ".claude/agents/apt-fraud-risk-reviewer.md",
-      "kind": "platform",
-      "sha256": "4d90f9415db91b0e3ab53e9a7b100e01d813d58904fb9f9c17300d464080ae49"
+      "kind": "platform-agent",
+      "sha256": "1f9a35de198f854a4e1c7ac1cd1b05585f0ae4fe77270d5bba6c62b8973fe967"
     },
     {
       "source": "platforms/claude/source/agents/payments/apt-gateway-migration-reviewer.md",
       "target": ".claude/agents/apt-gateway-migration-reviewer.md",
-      "kind": "platform",
-      "sha256": "571999a3c7ea14033d673776580e4cccf35b8108e887d98fc4efb3aa7820de41"
+      "kind": "platform-agent",
+      "sha256": "dbe0be0619b48da215c1dc5d2b0eddd736d4bedc87a96d0f57dab0ad88683a71"
     },
     {
       "source": "platforms/claude/source/agents/docs/apt-implementation-blueprint-writer.md",
       "target": ".claude/agents/apt-implementation-blueprint-writer.md",
-      "kind": "platform",
-      "sha256": "6f476452eda880a9f0da520ece095192e56f975da775c4b052660e8a04800e14"
+      "kind": "platform-agent",
+      "sha256": "a69c3d11b4ea4ae02e58c8774818082d3e658d3742f1a5d81b8417789749f69f"
     },
     {
       "source": "platforms/claude/source/agents/ecommerce/apt-merchant-onboarding-reviewer.md",
       "target": ".claude/agents/apt-merchant-onboarding-reviewer.md",
-      "kind": "platform",
-      "sha256": "9edbf4f948f0861dcc6780141efdce394f7b0fcb85fc6b9853e595f67969fea6"
+      "kind": "platform-agent",
+      "sha256": "f3769a2c39df27f9f434ec6f67c1982f9d828f890d37c1e9412153e411fde510"
     },
     {
       "source": "platforms/claude/source/agents/api/apt-modern-api-designer.md",
       "target": ".claude/agents/apt-modern-api-designer.md",
-      "kind": "platform",
-      "sha256": "627a188e5bd527ba3f2d16fd9b22f8c7ea03457a1f321952739bd08851036e0c"
+      "kind": "platform-agent",
+      "sha256": "a4acea9c5cd9bdaed85d376840094fc9a69436978fd77d92ad71becff6b78c6e"
     },
     {
       "source": "platforms/claude/source/agents/architecture/apt-modernization-architect.md",
       "target": ".claude/agents/apt-modernization-architect.md",
-      "kind": "platform",
-      "sha256": "7bf2bc03549bae808b521879217a41df5379fdca0ac58ab2412a9136134479fc"
+      "kind": "platform-agent",
+      "sha256": "1a00a5fa06fe8bc6f784143ed49a0a645c05f6fa7dd931216fec463a834fdb88"
     },
     {
       "source": "platforms/claude/source/agents/beginner-reviewers/apt-new-developer-reviewer.md",
       "target": ".claude/agents/apt-new-developer-reviewer.md",
-      "kind": "platform",
-      "sha256": "b970b29d84fe2bbdd05df7e38640cdac30958d6491035caeb2debff84a693c74"
+      "kind": "platform-agent",
+      "sha256": "f5bff15933f6ea06a9080aadbef78c4c7c22a3f1eb4ffe1c1488886a74cffd5c"
     },
     {
       "source": "platforms/claude/source/agents/beginner-reviewers/apt-new-merchant-reviewer.md",
       "target": ".claude/agents/apt-new-merchant-reviewer.md",
-      "kind": "platform",
-      "sha256": "9ceae393f9f7ed240dca002e36e20c0e40d905bbaa8e57b598ccf2d349a8d36c"
+      "kind": "platform-agent",
+      "sha256": "a97036314ec27d1087ecbe182665c17d31819087edf3c2b11897473b7ab032ae"
     },
     {
       "source": "platforms/claude/source/agents/beginner-reviewers/apt-new-support-agent-reviewer.md",
       "target": ".claude/agents/apt-new-support-agent-reviewer.md",
-      "kind": "platform",
-      "sha256": "dcf76db9a9b3b6cca0ef1d8044dd29661252697ed0c6f749a6051ada70d56144"
+      "kind": "platform-agent",
+      "sha256": "146075da9046c16c5af3e5e61daf7b8bb809488efe17b8fa88e9bcd620525eee"
     },
     {
       "source": "platforms/claude/source/agents/payments/apt-payment-architect.md",
       "target": ".claude/agents/apt-payment-architect.md",
-      "kind": "platform",
-      "sha256": "7766f29243ec63c4d9672c02ee0f5547b47a617190a921f898ac9f991b34e5a1"
+      "kind": "platform-agent",
+      "sha256": "78bb836850f9b8cee08ca8fe42a2f11233dfc2cb0008300a485aacc1af366679"
     },
     {
       "source": "platforms/claude/source/agents/apt-principal.md",
       "target": ".claude/agents/apt-principal.md",
-      "kind": "platform",
-      "sha256": "81f2f365b06563e9c7f357e2b51808aae55142855903ab4731b9cec36b0d2584"
+      "kind": "platform-agent",
+      "sha256": "068ee4d1e8a0c038a24547d9ecc01dd98982afee60b5299a55cbdcd78e7e35d2"
     },
     {
-      "source": "platforms/claude/source/agents/apt-principles-reviewer.md",
+      "source": "platforms/claude/source/agents/core/apt-principles-reviewer.md",
       "target": ".claude/agents/apt-principles-reviewer.md",
-      "kind": "platform",
-      "sha256": "948e06797ba2e5f841283bc113def7693e012e62ca857ec510e4f9f0ee0ee727"
+      "kind": "platform-agent",
+      "sha256": "ca19e589a18824f089a4355a65f075f7276d3d91f0e69ac2162317067a2f44f8"
     },
     {
       "source": "platforms/claude/source/agents/docs/apt-product-hub-builder.md",
       "target": ".claude/agents/apt-product-hub-builder.md",
-      "kind": "platform",
-      "sha256": "6bca2935006bec6185d096354b5fb7279eb90f217c660001dc688621cc278bb7"
-    },
-    {
-      "source": "platforms/claude/source/agents/apt-readiness-auditor.md",
-      "target": ".claude/agents/apt-readiness-auditor.md",
-      "kind": "platform",
-      "sha256": "b33edafeb19361efeb2c75e58a523785c7097174fd61659eaa17714b33dccdc6"
+      "kind": "platform-agent",
+      "sha256": "91ca162e74a4fcc93865d9668ab9fca1a1af9f17b8fbb220fb82a71d50293bbc"
     },
     {
       "source": "platforms/claude/source/agents/harness/apt-repo-scanner.md",
       "target": ".claude/agents/apt-repo-scanner.md",
-      "kind": "platform",
-      "sha256": "2272c8640354eb6a8d0adea1c262d4c2e1d27c97b15a25289eadbd6f115f0ab3"
+      "kind": "platform-agent",
+      "sha256": "92c7244f8926428c80c104542106c59184099f857604d2520957606b0632c292"
     },
     {
       "source": "platforms/claude/source/agents/apt-router.md",
       "target": ".claude/agents/apt-router.md",
-      "kind": "platform",
-      "sha256": "000ca07df217d9d6830cbacf654f49bb5663fe001ceb88652d9c530d3e8aa20c"
+      "kind": "platform-agent",
+      "sha256": "055785a4ea099c9413ecea96f489323f23d3923549949687e6c36e52b5b5101c"
     },
     {
       "source": "platforms/claude/source/agents/harness/apt-security-reviewer.md",
       "target": ".claude/agents/apt-security-reviewer.md",
-      "kind": "platform",
-      "sha256": "2e691fe1aba2458368920588ac4869026ad9359dca5fa4f02975719710135cc0"
+      "kind": "platform-agent",
+      "sha256": "e0776ce674c9eb0cde21b6530d3a09bf30d4eeaaa16e445967b4beabfeda2d8b"
     },
     {
       "source": "platforms/claude/source/agents/customer/apt-support-operations-reviewer.md",
       "target": ".claude/agents/apt-support-operations-reviewer.md",
-      "kind": "platform",
-      "sha256": "fef5d82c77537c66e0189881e74b6ebfebe86e5a98237cb18c9e978ce3be9e3a"
+      "kind": "platform-agent",
+      "sha256": "79121e403dcf8a9a285a621788f1c4ee9559959d9646a59ee5101bbe0125e269"
     },
     {
       "source": "platforms/claude/source/agents/apt-thinking-lead.md",
       "target": ".claude/agents/apt-thinking-lead.md",
-      "kind": "platform",
-      "sha256": "f2f7e393d94e5d4256eaa2139bfcaa9f1fd93caf9568448f0b739df24723d1ef"
+      "kind": "platform-agent",
+      "sha256": "cb3ad996b2c797da8aadd214757c0a9b6be81533cc50988b13279becf77b99bc"
     },
     {
       "source": "platforms/claude/source/agents/payments/apt-transaction-intelligence-analyst.md",
       "target": ".claude/agents/apt-transaction-intelligence-analyst.md",
-      "kind": "platform",
-      "sha256": "fed62c3a9e778c63689d997f13e3320c136fa052bf7c3860121ed358a2d2c07a"
+      "kind": "platform-agent",
+      "sha256": "406eb7604407d3c861cd30f38539190c312390bc381fb2357b44b10a20341ba1"
     },
     {
       "source": "platforms/claude/source/agents/harness/apt-verifier.md",
       "target": ".claude/agents/apt-verifier.md",
-      "kind": "platform",
-      "sha256": "d049fcc3eb923c98c4b7c9f6ddda1db8c4f87872a5371ec23da2c7680cebfe1a"
+      "kind": "platform-agent",
+      "sha256": "b8890a7528c48fc2834350741113ba498f7e4b2a83e5edb981ec1952ad31df4c"
     },
     {
-      "source": "platforms/claude/source/agents/cloudflare-architect.md",
-      "target": ".claude/agents/cloudflare-architect.md",
-      "kind": "platform",
-      "sha256": "0fee9d7925706501ae50b333832b62c3191241238a9718acdcbd0919ab5ae699"
-    },
-    {
-      "source": "platforms/claude/source/agents/cloudflare-modernization-architect.md",
-      "target": ".claude/agents/cloudflare-modernization-architect.md",
-      "kind": "platform",
-      "sha256": "ad79574f7613a074fb1cc96a405d1f676fbcf703034178f5b76bff4fa10c1a52"
-    },
-    {
-      "source": "platforms/claude/source/agents/cloudflare-react-hono-architect.md",
-      "target": ".claude/agents/cloudflare-react-hono-architect.md",
-      "kind": "platform",
-      "sha256": "0e260d2bd0a99f3bc98b09a174f0d3a67ddb117dddb16140741ae3b0aef2a600"
-    },
-    {
-      "source": "platforms/claude/source/agents/documentation-architect.md",
-      "target": ".claude/agents/documentation-architect.md",
-      "kind": "platform",
-      "sha256": "ac1d759113f5d0223003dcbbd9dfd836ff3e99a00ade19440ff9450ca743e8ce"
-    },
-    {
-      "source": "platforms/claude/source/agents/documentation-normalizer.md",
+      "source": "platforms/claude/source/agents/docs/documentation-normalizer.md",
       "target": ".claude/agents/documentation-normalizer.md",
-      "kind": "platform",
-      "sha256": "d232741a5a3e1e6a8783c55060f746e055680fe40883a6289ca204e9783871dd"
+      "kind": "platform-agent",
+      "sha256": "a56bd43ea2e92c806283fe725d1b0cda49484a9edaa179e287ee7b5ce1553b4c"
     },
     {
       "source": "platforms/claude/source/agents/drack.md",
       "target": ".claude/agents/drack.md",
-      "kind": "platform",
-      "sha256": "5e496baa9755d1c786c46666e0ece63bac0964a1fbe332ae03140f3644337e9a"
-    },
-    {
-      "source": "platforms/claude/source/agents/frontend-implementer.md",
-      "target": ".claude/agents/frontend-implementer.md",
-      "kind": "platform",
-      "sha256": "1a47f5625d8acab6823f1d8ff7c58288383c55655c59a53cca8fb3956a31126c"
+      "kind": "platform-agent",
+      "sha256": "926a8bb2ca1f738f29ca50db95fe8da8ca89170a49a87d04d106844aa1553a31"
     },
     {
       "source": "platforms/claude/source/agents/glyph.md",
       "target": ".claude/agents/glyph.md",
-      "kind": "platform",
-      "sha256": "6a1aa8bdcdcc9e1c6e57d11797cecf21ab0714074983faa412e405a379ba3b05"
+      "kind": "platform-agent",
+      "sha256": "a7f3c3ee9dee17594674b609ab9569c36792318e5ed37c9774dfacf67442da60"
     },
     {
-      "source": "platforms/claude/source/agents/intent-ux-reviewer.md",
+      "source": "platforms/claude/source/agents/design/intent-ux-reviewer.md",
       "target": ".claude/agents/intent-ux-reviewer.md",
-      "kind": "platform",
-      "sha256": "8a9d970710ccffc5746ccee6f4870ce091c1f1a5838a1d1a0da7821085a1e963"
+      "kind": "platform-agent",
+      "sha256": "024d4905e71b080b2e46e6b97b39eb365348486994894bf9d9ac94ea3442aa7e"
     },
     {
       "source": "platforms/claude/source/agents/javik.md",
       "target": ".claude/agents/javik.md",
-      "kind": "platform",
-      "sha256": "0fce58d5d609677511ef8a1f2cce317c8f69ffcbf1b0cd2dc8de539ff5967c50"
+      "kind": "platform-agent",
+      "sha256": "a2deb84746e0592b6ede9a7fd1059ae6ad8b198fa556b774897d940ca84d6043"
     },
     {
       "source": "platforms/claude/source/agents/kaidan.md",
       "target": ".claude/agents/kaidan.md",
-      "kind": "platform",
-      "sha256": "a2f99d9cfffe5f463aa4b786630fde7f7b642f14d91fa3e5672466e9b055b3c5"
+      "kind": "platform-agent",
+      "sha256": "261b22c7913c31c00e8d3d0735cadd86d8c55ae5dd615c667979cc94ac3de0a3"
     },
     {
       "source": "platforms/claude/source/agents/kasumi.md",
       "target": ".claude/agents/kasumi.md",
-      "kind": "platform",
-      "sha256": "810b95c3593fcf9b5b536d713e9ecbacfda3865ea04302f13693eb01bbd8dcc2"
+      "kind": "platform-agent",
+      "sha256": "3953669c479418ba94dd2c49624673b33436235dfdcd87643ccb964c6a10eeee"
     },
     {
       "source": "platforms/claude/source/agents/miranda.md",
       "target": ".claude/agents/miranda.md",
-      "kind": "platform",
-      "sha256": "71e810e4759c06c44a1d8d662a8ebbbcde63cab0e92692dff729996e27e3617a"
-    },
-    {
-      "source": "platforms/claude/source/agents/repo-standardizer.md",
-      "target": ".claude/agents/repo-standardizer.md",
-      "kind": "platform",
-      "sha256": "4b33664790ac7a7050fa6a0df9b71ac6497933b103988190888d4356ba6489a8"
+      "kind": "platform-agent",
+      "sha256": "47d11e284f217b0f42121809622cf14edb800c379cede7ff6585faf31810374b"
     },
     {
       "source": "platforms/claude/source/agents/samara.md",
       "target": ".claude/agents/samara.md",
-      "kind": "platform",
-      "sha256": "e8950daf0a9eb1fac4cabe76669da69d94411257f66315c627dfa7fbfb2574f0"
-    },
-    {
-      "source": "platforms/claude/source/agents/service-readiness-reviewer.md",
-      "target": ".claude/agents/service-readiness-reviewer.md",
-      "kind": "platform",
-      "sha256": "46e226244860dd8dd1f1318c4372a97e0aef4a98d1bd84b9e2cb7fd8318e092f"
+      "kind": "platform-agent",
+      "sha256": "40d6ce7bb8aefdbff26f8ecd46e4476978a478bb9cd0398a4d1d4519b2a74465"
     },
     {
       "source": "platforms/claude/source/agents/suvi.md",
       "target": ".claude/agents/suvi.md",
-      "kind": "platform",
-      "sha256": "db9e49d9d703a24f658d92215c80241b021271bfee0ef01784862d4bb2a36054"
-    },
-    {
-      "source": "platforms/claude/source/agents/test-engineer.md",
-      "target": ".claude/agents/test-engineer.md",
-      "kind": "platform",
-      "sha256": "9102efa0bfde97af217eb8ba210b49e2462915f86d1fe7c22df56e830de9228c"
+      "kind": "platform-agent",
+      "sha256": "da1538feb5d16dfbd5356b6fca0bdb8a8c95b8a512812dd9f9e13ee28d4d378d"
     },
     {
       "source": "platforms/claude/source/agents/wrex.md",
       "target": ".claude/agents/wrex.md",
-      "kind": "platform",
-      "sha256": "6717354fbcd1cf03070c5b0aa6fcb80f96374d8a91f08ca56816570cb6d287ae"
+      "kind": "platform-agent",
+      "sha256": "740ccf91b4d14701d4a1958d9a5816dd1b90c8de35c547ac70378f7d42d93fe5"
+    },
+    {
+      "source": "commands/edi.md",
+      "target": ".claude/commands/edi.md",
+      "kind": "command",
+      "sha256": "ad200151d2538d8fa73362c0b64117b29a1a92537b53e89adb4093105be3e584"
+    },
+    {
+      "source": "hooks/pretooluse-bash-guard.mjs",
+      "target": ".claude/hooks/pretooluse-bash-guard.mjs",
+      "kind": "hook",
+      "sha256": "13d4b87c57658f835bb5ffa0c1f18c5dbcbd45686f0e0364f7b4a4ff42f6e47b"
+    },
+    {
+      "source": "hooks/pretooluse-managed-file-guard.mjs",
+      "target": ".claude/hooks/pretooluse-managed-file-guard.mjs",
+      "kind": "hook",
+      "sha256": "1583a0d212378231632530dc1a3fed3d304395ea71337c14e34abfe63a7f0fb7"
+    },
+    {
+      "source": "hooks/stop-verify-gate.mjs",
+      "target": ".claude/hooks/stop-verify-gate.mjs",
+      "kind": "hook",
+      "sha256": "d68d2f63f22e77c8c517a753f7760f431e1851bff21c0ed8da30ea0903725d38"
+    },
+    {
+      "source": "hooks/subagentstop-evidence.mjs",
+      "target": ".claude/hooks/subagentstop-evidence.mjs",
+      "kind": "hook",
+      "sha256": "3472b64f32dad7ff34fe07cec321cef19c3d9a3a78caf1f51714b45cbde10067"
     },
     {
       "source": "platforms/claude/source/settings.json",
       "target": ".claude/settings.json",
       "kind": "platform",
-      "sha256": "1208de3685f658aec8c7079f605cf83ab1cea5ff6894ceb4a682b5785a632f9f"
+      "sha256": "abdb1949761fe302642f5b5a42ff6b0ededa0d20733bda45673b3c13af19b2ff"
     },
     {
       "source": "platforms/codex/source/skills/api-review/SKILL.md",
@@ -2711,7 +2669,7 @@
       "source": "skills/api/ai-consumable-api-design/SKILL.md",
       "target": ".claude/skills/api/ai-consumable-api-design/SKILL.md",
       "kind": "platform",
-      "sha256": "92e97bce1578c56757a37947214bc77500ac2ae6abdc391f5e93bac0d4fad1fb"
+      "sha256": "7c3b7faa70db392fee6bfe3af6c4fbfd1faee7fb2fdd6c1da92193b58e4e5e89"
     },
     {
       "source": "skills/api/api-auth-design/SKILL.md",
@@ -2747,7 +2705,7 @@
       "source": "skills/api/intent-based-api-design/SKILL.md",
       "target": ".claude/skills/api/intent-based-api-design/SKILL.md",
       "kind": "platform",
-      "sha256": "f3fae7b178835ad640c5494ba1ec4a0f031400613d063ebba91d7d01e11224c8"
+      "sha256": "75d997bf1a4dbd8b70ad4f70380838c34800f2db75a3372da0c67d29046dd5aa"
     },
     {
       "source": "skills/api/json-first-design/SKILL.md",
@@ -2765,7 +2723,7 @@
       "source": "skills/api/modern-api-design/SKILL.md",
       "target": ".claude/skills/api/modern-api-design/SKILL.md",
       "kind": "platform",
-      "sha256": "36d40a5a162e4db03321de4bb54fa9d5940ce7bd66e2036354df1edb272177ad"
+      "sha256": "7c697be74613a78c986578e97a4a309377a839ac7246fa169415ee3c32adb323"
     },
     {
       "source": "skills/api/rest-api-design/SKILL.md",
@@ -2849,7 +2807,7 @@
       "source": "skills/design/intent-based-ui-design/SKILL.md",
       "target": ".claude/skills/design/intent-based-ui-design/SKILL.md",
       "kind": "platform",
-      "sha256": "694d364c3f9444b748ea4c4697e49d4d0bdb44c1f0bfd8ad945b4f91c6c2060e"
+      "sha256": "ce17a18bf601a2377e9c2a6a84917df500e95a802babd4e93707b186ae29757f"
     },
     {
       "source": "skills/design/role-permission-flow-design/SKILL.md",
@@ -2861,19 +2819,19 @@
       "source": "skills/design/ui-api-alignment-review/SKILL.md",
       "target": ".claude/skills/design/ui-api-alignment-review/SKILL.md",
       "kind": "platform",
-      "sha256": "d6d3e6e7feac28c5df2252a04e2bd537c1195fdcbb7b66dca80b3d1714706819"
+      "sha256": "1150141460ac974cb8634c512dc7d2bb376018baca67f1981eedac095f0792e5"
     },
     {
       "source": "skills/documentation/ai-example-builder/SKILL.md",
       "target": ".claude/skills/documentation/ai-example-builder/SKILL.md",
       "kind": "platform",
-      "sha256": "47415aaeea95619092b759d8dc4de0886cfce0f2c0ed15972e1c7334da7bac25"
+      "sha256": "1ff7b00c80ec746bad4007e52e3a509019f7785d57fdbb96453824db1a139dc9"
     },
     {
       "source": "skills/documentation/api-example-builder/SKILL.md",
       "target": ".claude/skills/documentation/api-example-builder/SKILL.md",
       "kind": "platform",
-      "sha256": "3b6e5ae55ccc244f0ea30522ed738d1ae304c68ecc56d369dce5306440551bba"
+      "sha256": "37b1008007741cfdce7f7946af1be39e19a90118b1f928bf06703d71c2385084"
     },
     {
       "source": "skills/documentation/api-guide-writer/SKILL.md",
@@ -2885,7 +2843,7 @@
       "source": "skills/documentation/audience-layered-docs/SKILL.md",
       "target": ".claude/skills/documentation/audience-layered-docs/SKILL.md",
       "kind": "platform",
-      "sha256": "14a971b7b47cb4f4035a555a3b75669e0abf5346ecde9b431934ee45b833059f"
+      "sha256": "2e3f96e8e9cf3bcf88042c05e76f4b2dce4d0cca716e4754f65caa3b347ba97e"
     },
     {
       "source": "skills/documentation/business-guide-writer/SKILL.md",
@@ -2915,13 +2873,13 @@
       "source": "skills/documentation/implementation-blueprint-writer/SKILL.md",
       "target": ".claude/skills/documentation/implementation-blueprint-writer/SKILL.md",
       "kind": "platform",
-      "sha256": "72a1d92e6fde8c6ad8531d74130930f8d04f7190f0821faaac49a7ccd0c0d907"
+      "sha256": "98f8771acb7d23c4cb30d02fe47e1270eb9810d140339e6c9a313dec09af2d0f"
     },
     {
       "source": "skills/documentation/migration-guide-writer/SKILL.md",
       "target": ".claude/skills/documentation/migration-guide-writer/SKILL.md",
       "kind": "platform",
-      "sha256": "de2337a22bd3d3458ae84b210d62cb4c10cfae5c3afb73667bb00c31cf49e747"
+      "sha256": "5817ab395eac7d320525b3d208649d6df26f355a11808509e541dfa78e335d82"
     },
     {
       "source": "skills/documentation/operations-guide-writer/SKILL.md",
@@ -2939,7 +2897,7 @@
       "source": "skills/documentation/product-hub-builder/SKILL.md",
       "target": ".claude/skills/documentation/product-hub-builder/SKILL.md",
       "kind": "platform",
-      "sha256": "8f3c9ff1f25960f1be894fcbcd3d85e75635e2231f526c92a4b06b0aa0445766"
+      "sha256": "b37b1cd3061fbc0e67996dc4cb2f6e7157ba04e84756178bf26a079658d5e483"
     },
     {
       "source": "skills/documentation/troubleshooting-guide-writer/SKILL.md",
@@ -3035,7 +2993,7 @@
       "source": "skills/modernization/api-contract-test-generator/SKILL.md",
       "target": ".claude/skills/modernization/api-contract-test-generator/SKILL.md",
       "kind": "platform",
-      "sha256": "3667a6b6925eef80452235e58c106e18ad0056721dd299348b76a7cae42fc3ff"
+      "sha256": "0e78711de06daaf5e2ee5e5a832966c767262fa921e6b8349761e9c605485fbb"
     },
     {
       "source": "skills/modernization/api-deprecation-planner/SKILL.md",
@@ -3047,7 +3005,7 @@
       "source": "skills/modernization/api-modernization-planner/SKILL.md",
       "target": ".claude/skills/modernization/api-modernization-planner/SKILL.md",
       "kind": "platform",
-      "sha256": "359546f1a86862a9f1a528e6166f10f24f3b148496f7ba2086d0495d5de155c6"
+      "sha256": "998b38c61cc27ddb3989a38f084093a4c6ec42a8aeba4ca43263f9234f05d588"
     },
     {
       "source": "skills/modernization/dual-run-migration-planner/SKILL.md",
@@ -3059,13 +3017,13 @@
       "source": "skills/modernization/legacy-api-inventory/SKILL.md",
       "target": ".claude/skills/modernization/legacy-api-inventory/SKILL.md",
       "kind": "platform",
-      "sha256": "a0aa8a2cc045d4870e05717c3445a2b8a901bfb34dac63c985c22488b67723d8"
+      "sha256": "3f21bc52e667761b09d290af5b032a7e86d5d2212fbe024aecd0a35cf964eb71"
     },
     {
       "source": "skills/modernization/legacy-api-parity-reviewer/SKILL.md",
       "target": ".claude/skills/modernization/legacy-api-parity-reviewer/SKILL.md",
       "kind": "platform",
-      "sha256": "4b0a37e70f6e5c905308b6b80e01596451c9ae4617cb64959446e5a16cf313bf"
+      "sha256": "fbf7038cc75724adc1671541752a678374db37a573e0ea882ddc1d62388fa7f2"
     },
     {
       "source": "skills/modernization/nvp-to-rest-mapper/SKILL.md",
@@ -3089,7 +3047,7 @@
       "source": "skills/payments/accept-suite-review/SKILL.md",
       "target": ".claude/skills/payments/accept-suite-review/SKILL.md",
       "kind": "platform",
-      "sha256": "a3bff4760eb28e354165491e7f596cc515aa904928cafe0dd964cc1126572d19"
+      "sha256": "44454d57607b6dc49998525f1b016ac2af133a24e2b10c695d5cff3704c74662"
     },
     {
       "source": "skills/payments/authorization-capture-settlement-review/SKILL.md",
@@ -3107,19 +3065,19 @@
       "source": "skills/payments/avs-cvv-analysis/SKILL.md",
       "target": ".claude/skills/payments/avs-cvv-analysis/SKILL.md",
       "kind": "platform",
-      "sha256": "71678ee6b42b0808c7a637a8a0214bd98d5a889b68ae85d958c35c9e67cbc9a0"
+      "sha256": "345058a3071bc16dd92a09e12cbe30a4e6d362b5b6803069b662867ee4a72988"
     },
     {
       "source": "skills/payments/chargeback-risk-review/SKILL.md",
       "target": ".claude/skills/payments/chargeback-risk-review/SKILL.md",
       "kind": "platform",
-      "sha256": "1029964c07ef5064b2411617aa67dabb2d82a9c25daf34f947248b613d982592"
+      "sha256": "4b7b3678ed9259f3f0b9d15d57939794f41382a0b37722da984696e296cefdd4"
     },
     {
       "source": "skills/payments/cybersource-review/SKILL.md",
       "target": ".claude/skills/payments/cybersource-review/SKILL.md",
       "kind": "platform",
-      "sha256": "7980891adb5485ee540e1531992e71431b9c3b54dcd0c05249ac5cd81896598a"
+      "sha256": "0d98e92f0635d2af3527ff22bd7f4c2d6596e199ad950662186fcd4d72793bc7"
     },
     {
       "source": "skills/payments/decline-analysis/SKILL.md",
@@ -3161,19 +3119,19 @@
       "source": "skills/payments/response-code-analysis/SKILL.md",
       "target": ".claude/skills/payments/response-code-analysis/SKILL.md",
       "kind": "platform",
-      "sha256": "6522989cae9c535e6221a98e72a62e57e36b02c972cdabffb1e017a186f80b8f"
+      "sha256": "83777d1f5b012011b2b91c8ba685fd44ca9199e095ae135a32bc19a761d47889"
     },
     {
       "source": "skills/payments/retry-strategy-review/SKILL.md",
       "target": ".claude/skills/payments/retry-strategy-review/SKILL.md",
       "kind": "platform",
-      "sha256": "78fd0cc531328e264e4506867f40e93d2bb34c68ca43f7aecf6d22a743420d30"
+      "sha256": "0c25972ed93fcc2512758b5c937adccee50a5b2e70f7308f0c2368a4d2de3d72"
     },
     {
       "source": "skills/payments/settlement-funding-review/SKILL.md",
       "target": ".claude/skills/payments/settlement-funding-review/SKILL.md",
       "kind": "platform",
-      "sha256": "f42dae8f55c622a44d99a4676642c8b752d6e64a2180f90e4a53dec3536e3f8d"
+      "sha256": "b0efcb3bf1dbef36e5e2cff9044edb34c83e191e70c29eea64b910347853d7ae"
     },
     {
       "source": "skills/payments/tokenization-review/SKILL.md",
@@ -3185,13 +3143,13 @@
       "source": "skills/payments/transaction-intelligence-analysis/SKILL.md",
       "target": ".claude/skills/payments/transaction-intelligence-analysis/SKILL.md",
       "kind": "platform",
-      "sha256": "88e0e3bdc7e1d0f6a046fde800b50949ffe7fe0f2064491b23796c50970b3847"
+      "sha256": "2d546084c5702565fe8a1d53d42aab412086c4364e4161c60a3b7b5b218aef94"
     },
     {
       "source": "skills/payments/visa-acceptance-review/SKILL.md",
       "target": ".claude/skills/payments/visa-acceptance-review/SKILL.md",
       "kind": "platform",
-      "sha256": "fdd462e2c24b81c80885f43313ef9f7bcd09ca5ce6c7440e3c9eeb8dea319ce4"
+      "sha256": "4858a539205080550501a431849f0857e3795a29609f0e3a9a826697db94534a"
     },
     {
       "source": "platforms/codex/source/skills/repo-standardization/SKILL.md",
@@ -3203,7 +3161,7 @@
       "source": "skills/security-risk/data-handling-review/SKILL.md",
       "target": ".claude/skills/security-risk/data-handling-review/SKILL.md",
       "kind": "platform",
-      "sha256": "95914f2da991c49231c283dc7cbc202c55524e559dc4c0b500cb3f73adfa2714"
+      "sha256": "9129c5ae8c07b619293420377ff9641602c69ee2d0f6ad21d739592000d9c46c"
     },
     {
       "source": "skills/security-risk/permission-review/SKILL.md",
@@ -3227,7 +3185,7 @@
       "source": "skills/service-readiness/escalation-path-review/SKILL.md",
       "target": ".claude/skills/service-readiness/escalation-path-review/SKILL.md",
       "kind": "platform",
-      "sha256": "f85146e125f7f34fc9862662b0ff6abe4436ecde1b93e1f837ebf02e6dfe727a"
+      "sha256": "39b5d8bac049ee1d6893889622de5f2602ad6ff4d880fb16427fbd857bcc9f02"
     },
     {
       "source": "skills/service-readiness/kb-article-writer/SKILL.md",
@@ -3251,7 +3209,7 @@
       "source": "skills/service-readiness/release-communication-writer/SKILL.md",
       "target": ".claude/skills/service-readiness/release-communication-writer/SKILL.md",
       "kind": "platform",
-      "sha256": "210a09f02ed957cc2f96e6eb1d847767952a47dd746e50376857f6085dcae6d1"
+      "sha256": "4a3105a07a8ce590fd115783d1133e200657e1e00d44b6690f8e4667304c6c29"
     },
     {
       "source": "skills/service-readiness/support-readiness-review/SKILL.md",
@@ -3281,7 +3239,7 @@
       "source": "skills/thinking/problem-framing/SKILL.md",
       "target": ".claude/skills/thinking/problem-framing/SKILL.md",
       "kind": "platform",
-      "sha256": "e97c13c43cfd0a3688257618ca1506e5d4d139fe01e81cb869f92150956f6450"
+      "sha256": "6485fe31879f9995552f252df2ff358d624b8b8f23a40bd5e93c6f8a4159d82d"
     },
     {
       "source": "skills/thinking/tradeoff-analysis/SKILL.md",
@@ -3296,6 +3254,318 @@
       "sha256": "698d0bbd325463c87788ea03791e7b6e20780b4ae22fa3ba69139e24c32ed675"
     },
     {
+      "source": "platforms/codex/source/agents/customer/apt-ai-agent-user-reviewer.md",
+      "target": ".codex/agents/apt-ai-agent-user-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "3bb9379dae98f2b8eeb42fbcbff8e6406edc092a3016acac97eba24acc6204f9"
+    },
+    {
+      "source": "platforms/codex/source/agents/api/apt-ai-consumable-api-reviewer.md",
+      "target": ".codex/agents/apt-ai-consumable-api-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "577a409b4ecb3b324598f4eb731954f21bd6225907733570aaa78526197bbaac"
+    },
+    {
+      "source": "platforms/codex/source/agents/architecture/apt-api-architect.md",
+      "target": ".codex/agents/apt-api-architect.md",
+      "kind": "platform-agent",
+      "sha256": "c88acd9ea81229f68794166f6c63f284bfa763dccde07ad87f2c823d8d55c5b5"
+    },
+    {
+      "source": "platforms/codex/source/agents/api/apt-api-bridge-reviewer.md",
+      "target": ".codex/agents/apt-api-bridge-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "5078a83b430d3bd6b7cd04a7d8429c719258fb04f0151e1fd27d4de2807942c7"
+    },
+    {
+      "source": "platforms/codex/source/agents/docs/apt-api-docs-writer.md",
+      "target": ".codex/agents/apt-api-docs-writer.md",
+      "kind": "platform-agent",
+      "sha256": "256816abc4cf62e9be66b20de9cf52f746e34f800a857e61501daf3e969cd5bd"
+    },
+    {
+      "source": "platforms/codex/source/agents/api/apt-api-migration-planner.md",
+      "target": ".codex/agents/apt-api-migration-planner.md",
+      "kind": "platform-agent",
+      "sha256": "35d97f1516d537ad7527c5e9900f5e3657a834f6fa99ce99d3754a811c338587"
+    },
+    {
+      "source": "platforms/codex/source/agents/apt-architecture-lead.md",
+      "target": ".codex/agents/apt-architecture-lead.md",
+      "kind": "platform-agent",
+      "sha256": "2aef7097812ebc089d0622dcea71d9d16c8e807817fec768b6f0affae69351cc"
+    },
+    {
+      "source": "platforms/codex/source/agents/docs/apt-audience-docs-reviewer.md",
+      "target": ".codex/agents/apt-audience-docs-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "22e670e98ea8f7b69d99835b5d7f8ad824090f249dea3e3068a579637c4dfd63"
+    },
+    {
+      "source": "platforms/codex/source/agents/customer/apt-bank-acquirer-reviewer.md",
+      "target": ".codex/agents/apt-bank-acquirer-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "a67777a75c01348315983fa4e2e5307dbc647f3727016f07dae3489d3e63649f"
+    },
+    {
+      "source": "platforms/codex/source/agents/beginner-reviewers/apt-beginner-user-reviewer.md",
+      "target": ".codex/agents/apt-beginner-user-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "ad7adb0ef42fc65d9f64beccd6d70bcf5ee788de8ea24670e9163929f944996f"
+    },
+    {
+      "source": "platforms/codex/source/agents/customer/apt-business-user-reviewer.md",
+      "target": ".codex/agents/apt-business-user-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "fe202517c1545fc0b7199fb0bc73a594bd9b408eeee8be462c96bbb92bca8865"
+    },
+    {
+      "source": "platforms/codex/source/agents/payments/apt-chargeback-risk-reviewer.md",
+      "target": ".codex/agents/apt-chargeback-risk-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "ac439aa21b88c6b921f77c57cf4d1dae1f3143177bccc30ac64712d635bf3c0a"
+    },
+    {
+      "source": "platforms/codex/source/agents/ecommerce/apt-checkout-reviewer.md",
+      "target": ".codex/agents/apt-checkout-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "170f2d17a39524b61911418651f88e651f2c1a31c62a8d2dd38a2714dc818012"
+    },
+    {
+      "source": "platforms/codex/source/agents/ecommerce/apt-commerce-experience-reviewer.md",
+      "target": ".codex/agents/apt-commerce-experience-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "866dd44d0252de3ff69fb9466d1f60c7bed322744fe87c6ce14abe37845d3849"
+    },
+    {
+      "source": "platforms/codex/source/agents/risk/apt-compliance-awareness-reviewer.md",
+      "target": ".codex/agents/apt-compliance-awareness-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "6ef91f05e79348b811366441ef230a3654f576e9a5b5e70c083904b20c312b87"
+    },
+    {
+      "source": "platforms/codex/source/agents/payments/apt-crypto-payment-risk-reviewer.md",
+      "target": ".codex/agents/apt-crypto-payment-risk-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "e8942450da69ea243b29ff67f6e08ccd49a0aca13b365519835640e8b09f57ea"
+    },
+    {
+      "source": "platforms/codex/source/agents/docs/apt-demo-and-diagram-planner.md",
+      "target": ".codex/agents/apt-demo-and-diagram-planner.md",
+      "kind": "platform-agent",
+      "sha256": "eda59a870d22a7f778eba647c6cbd20f3a09c958a70312c92546dd0eebd3a08f"
+    },
+    {
+      "source": "platforms/codex/source/agents/apt-design-lead.md",
+      "target": ".codex/agents/apt-design-lead.md",
+      "kind": "platform-agent",
+      "sha256": "01b6c8a0da5e17f20df86c87a9776d820e44ad3f1df48e26dea48dc9e9c1f22c"
+    },
+    {
+      "source": "platforms/codex/source/agents/customer/apt-developer-integrator-reviewer.md",
+      "target": ".codex/agents/apt-developer-integrator-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "dc8b3ad8558e91fbf871ef7f1803c1686e96df38edd1e9e3db3809eb7ad55957"
+    },
+    {
+      "source": "platforms/codex/source/agents/docs/apt-docs-reviewer.md",
+      "target": ".codex/agents/apt-docs-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "341520f37cacc3116ab031e14c1807ccbd626c05a3a3fe61ddeb565a67810424"
+    },
+    {
+      "source": "platforms/codex/source/agents/apt-execution-lead.md",
+      "target": ".codex/agents/apt-execution-lead.md",
+      "kind": "platform-agent",
+      "sha256": "addbbffed3e7a34a05121604fa004d62b6646915966df0b9e88842a106be329c"
+    },
+    {
+      "source": "platforms/codex/source/agents/payments/apt-fraud-risk-reviewer.md",
+      "target": ".codex/agents/apt-fraud-risk-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "a8ed2947b81ec5dcaa21ed22b085ee874df86c1d480f21823a6c20035139c8a8"
+    },
+    {
+      "source": "platforms/codex/source/agents/payments/apt-gateway-migration-reviewer.md",
+      "target": ".codex/agents/apt-gateway-migration-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "44ebd26a671d85bf96fe9afcd711a3896eb86b2b91c0b26c77372e8c7f080d95"
+    },
+    {
+      "source": "platforms/codex/source/agents/docs/apt-implementation-blueprint-writer.md",
+      "target": ".codex/agents/apt-implementation-blueprint-writer.md",
+      "kind": "platform-agent",
+      "sha256": "474fe5276d5a4806ee54037a70bad02d5b5f42673a843886263248524c103779"
+    },
+    {
+      "source": "platforms/codex/source/agents/ecommerce/apt-merchant-onboarding-reviewer.md",
+      "target": ".codex/agents/apt-merchant-onboarding-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "8f2ec6aaf669f002dfe41bd77bbd4e2ed572b32a4db1237fc98cfcc58b8b6402"
+    },
+    {
+      "source": "platforms/codex/source/agents/api/apt-modern-api-designer.md",
+      "target": ".codex/agents/apt-modern-api-designer.md",
+      "kind": "platform-agent",
+      "sha256": "77e854ebe79a220544f9ed36f5b81701217a27d40173e33dfc813b2dec6e51f1"
+    },
+    {
+      "source": "platforms/codex/source/agents/architecture/apt-modernization-architect.md",
+      "target": ".codex/agents/apt-modernization-architect.md",
+      "kind": "platform-agent",
+      "sha256": "93304ed9f182f0134c4e7a9c8a9afa6567576a428dcdfed991aed61fcbac64a2"
+    },
+    {
+      "source": "platforms/codex/source/agents/beginner-reviewers/apt-new-developer-reviewer.md",
+      "target": ".codex/agents/apt-new-developer-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "b926ab2b77805ce22f1e93e1bdc6f8d73ceb22e446cf298241ab4153e0fc0d64"
+    },
+    {
+      "source": "platforms/codex/source/agents/beginner-reviewers/apt-new-merchant-reviewer.md",
+      "target": ".codex/agents/apt-new-merchant-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "1312c764dd189eeb0c1b2df611253a68ce3b9e6d91383d06a2d5775d1c1574e1"
+    },
+    {
+      "source": "platforms/codex/source/agents/beginner-reviewers/apt-new-support-agent-reviewer.md",
+      "target": ".codex/agents/apt-new-support-agent-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "ffbbf757148ce9c699bc927e5d0e9f6cda1e21c8d509352f38d2508a10bd7f29"
+    },
+    {
+      "source": "platforms/codex/source/agents/payments/apt-payment-architect.md",
+      "target": ".codex/agents/apt-payment-architect.md",
+      "kind": "platform-agent",
+      "sha256": "9a2b3b6971b51857f50fd4500709c7fc2a01ef0df011d8c946ce9a1e05a3e622"
+    },
+    {
+      "source": "platforms/codex/source/agents/apt-principal.md",
+      "target": ".codex/agents/apt-principal.md",
+      "kind": "platform-agent",
+      "sha256": "fd39b7b868e85e747274be5b504973b017d9f56cccbd7cc3160853384bb3b6e4"
+    },
+    {
+      "source": "platforms/codex/source/agents/core/apt-principles-reviewer.md",
+      "target": ".codex/agents/apt-principles-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "7c277f3a41579621bb77ec1b436de678fc08328024ee68a72db6adf9f787b998"
+    },
+    {
+      "source": "platforms/codex/source/agents/docs/apt-product-hub-builder.md",
+      "target": ".codex/agents/apt-product-hub-builder.md",
+      "kind": "platform-agent",
+      "sha256": "31820ee6cf6be6916640558ae83a6337e9dde933036248e1d49898c7d7f399b5"
+    },
+    {
+      "source": "platforms/codex/source/agents/harness/apt-repo-scanner.md",
+      "target": ".codex/agents/apt-repo-scanner.md",
+      "kind": "platform-agent",
+      "sha256": "db7824e7f9c758a3ff01b08fda35aeed96fd37a2b8165236d3efa8d198ef41b1"
+    },
+    {
+      "source": "platforms/codex/source/agents/apt-router.md",
+      "target": ".codex/agents/apt-router.md",
+      "kind": "platform-agent",
+      "sha256": "399021295e0d2cb34ce2c79548e802b784e6e07175fcaae4be7ecf85a21074e1"
+    },
+    {
+      "source": "platforms/codex/source/agents/harness/apt-security-reviewer.md",
+      "target": ".codex/agents/apt-security-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "889fa231cc5a2800cf519a99a42c608911388a74a4d25a687c27ca6aa68bf8b9"
+    },
+    {
+      "source": "platforms/codex/source/agents/customer/apt-support-operations-reviewer.md",
+      "target": ".codex/agents/apt-support-operations-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "59124526ceb3c66e4c889ec98ad9387a3a4e3fd46e165f363c30459424c7afb2"
+    },
+    {
+      "source": "platforms/codex/source/agents/apt-thinking-lead.md",
+      "target": ".codex/agents/apt-thinking-lead.md",
+      "kind": "platform-agent",
+      "sha256": "0fa973babfb7ec0d65c2e1e266af12024121aba55c5e7e9cd1af359990913c9d"
+    },
+    {
+      "source": "platforms/codex/source/agents/payments/apt-transaction-intelligence-analyst.md",
+      "target": ".codex/agents/apt-transaction-intelligence-analyst.md",
+      "kind": "platform-agent",
+      "sha256": "060be10cb2e8f49d473e1b58312d9d27acb8eb2013bc3a408cdcf58adfaa4df8"
+    },
+    {
+      "source": "platforms/codex/source/agents/harness/apt-verifier.md",
+      "target": ".codex/agents/apt-verifier.md",
+      "kind": "platform-agent",
+      "sha256": "28b53c96f8818e07fea5ca791a42ca435191217b79ac91d3796b7c2f89381f5d"
+    },
+    {
+      "source": "platforms/codex/source/agents/docs/documentation-normalizer.md",
+      "target": ".codex/agents/documentation-normalizer.md",
+      "kind": "platform-agent",
+      "sha256": "321b38b6c79549a3e85b6dc9dea818f70569022d42a1a11421f1cbbafc321cec"
+    },
+    {
+      "source": "platforms/codex/source/agents/drack.md",
+      "target": ".codex/agents/drack.md",
+      "kind": "platform-agent",
+      "sha256": "0f4f3be2e12f9d2f655bd6fdee40768d49dbd8c19d848aa9884c05abd17624ab"
+    },
+    {
+      "source": "platforms/codex/source/agents/glyph.md",
+      "target": ".codex/agents/glyph.md",
+      "kind": "platform-agent",
+      "sha256": "b4958277b66b5aa93e8ee9f5a8cb6385560a88295f591592a596f3276fd84df2"
+    },
+    {
+      "source": "platforms/codex/source/agents/design/intent-ux-reviewer.md",
+      "target": ".codex/agents/intent-ux-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "4bdcc225a7946c911bf0ee990b6666540095ad885b8f05282630514c2bb6b438"
+    },
+    {
+      "source": "platforms/codex/source/agents/javik.md",
+      "target": ".codex/agents/javik.md",
+      "kind": "platform-agent",
+      "sha256": "d587d06022426b7b689efeeb3c2eb99246aaeb9d52ebb1994b562405990fa667"
+    },
+    {
+      "source": "platforms/codex/source/agents/kaidan.md",
+      "target": ".codex/agents/kaidan.md",
+      "kind": "platform-agent",
+      "sha256": "82b6f2eac9a7f830e426b2d3474094bdb9336a1dd3769cb2ea81dafa9b386965"
+    },
+    {
+      "source": "platforms/codex/source/agents/kasumi.md",
+      "target": ".codex/agents/kasumi.md",
+      "kind": "platform-agent",
+      "sha256": "aa0c16a673f00867f190292e3a6b703d14bec977671b758cec0659a5302cf52e"
+    },
+    {
+      "source": "platforms/codex/source/agents/miranda.md",
+      "target": ".codex/agents/miranda.md",
+      "kind": "platform-agent",
+      "sha256": "86980f5290c930d8f4fd998e7ffe6b2f2e2ae6a8deb0db7d1ae3a2e1ac5da6d8"
+    },
+    {
+      "source": "platforms/codex/source/agents/samara.md",
+      "target": ".codex/agents/samara.md",
+      "kind": "platform-agent",
+      "sha256": "fb80748fa033f3a534a315abd03edbcbe5c43a998e457b322a025cb320f17d58"
+    },
+    {
+      "source": "platforms/codex/source/agents/suvi.md",
+      "target": ".codex/agents/suvi.md",
+      "kind": "platform-agent",
+      "sha256": "f27165f62f90fa321ad8f94fb3b2cba3d24987a736a9a88b3c89125d0ec148b1"
+    },
+    {
+      "source": "platforms/codex/source/agents/wrex.md",
+      "target": ".codex/agents/wrex.md",
+      "kind": "platform-agent",
+      "sha256": "d579fea1161072e07f5c501c53a2c901a7e5b7a93d1ccd5bb187f90bd95a0ac3"
+    },
+    {
       "source": "platforms/codex/source/skills/api-review/SKILL.md",
       "target": ".codex/skills/api-review/SKILL.md",
       "kind": "platform",
@@ -3305,7 +3575,7 @@
       "source": "skills/api/ai-consumable-api-design/SKILL.md",
       "target": ".codex/skills/api/ai-consumable-api-design/SKILL.md",
       "kind": "platform",
-      "sha256": "92e97bce1578c56757a37947214bc77500ac2ae6abdc391f5e93bac0d4fad1fb"
+      "sha256": "7c3b7faa70db392fee6bfe3af6c4fbfd1faee7fb2fdd6c1da92193b58e4e5e89"
     },
     {
       "source": "skills/api/api-auth-design/SKILL.md",
@@ -3341,7 +3611,7 @@
       "source": "skills/api/intent-based-api-design/SKILL.md",
       "target": ".codex/skills/api/intent-based-api-design/SKILL.md",
       "kind": "platform",
-      "sha256": "f3fae7b178835ad640c5494ba1ec4a0f031400613d063ebba91d7d01e11224c8"
+      "sha256": "75d997bf1a4dbd8b70ad4f70380838c34800f2db75a3372da0c67d29046dd5aa"
     },
     {
       "source": "skills/api/json-first-design/SKILL.md",
@@ -3359,7 +3629,7 @@
       "source": "skills/api/modern-api-design/SKILL.md",
       "target": ".codex/skills/api/modern-api-design/SKILL.md",
       "kind": "platform",
-      "sha256": "36d40a5a162e4db03321de4bb54fa9d5940ce7bd66e2036354df1edb272177ad"
+      "sha256": "7c697be74613a78c986578e97a4a309377a839ac7246fa169415ee3c32adb323"
     },
     {
       "source": "skills/api/rest-api-design/SKILL.md",
@@ -3443,7 +3713,7 @@
       "source": "skills/design/intent-based-ui-design/SKILL.md",
       "target": ".codex/skills/design/intent-based-ui-design/SKILL.md",
       "kind": "platform",
-      "sha256": "694d364c3f9444b748ea4c4697e49d4d0bdb44c1f0bfd8ad945b4f91c6c2060e"
+      "sha256": "ce17a18bf601a2377e9c2a6a84917df500e95a802babd4e93707b186ae29757f"
     },
     {
       "source": "skills/design/role-permission-flow-design/SKILL.md",
@@ -3455,19 +3725,19 @@
       "source": "skills/design/ui-api-alignment-review/SKILL.md",
       "target": ".codex/skills/design/ui-api-alignment-review/SKILL.md",
       "kind": "platform",
-      "sha256": "d6d3e6e7feac28c5df2252a04e2bd537c1195fdcbb7b66dca80b3d1714706819"
+      "sha256": "1150141460ac974cb8634c512dc7d2bb376018baca67f1981eedac095f0792e5"
     },
     {
       "source": "skills/documentation/ai-example-builder/SKILL.md",
       "target": ".codex/skills/documentation/ai-example-builder/SKILL.md",
       "kind": "platform",
-      "sha256": "47415aaeea95619092b759d8dc4de0886cfce0f2c0ed15972e1c7334da7bac25"
+      "sha256": "1ff7b00c80ec746bad4007e52e3a509019f7785d57fdbb96453824db1a139dc9"
     },
     {
       "source": "skills/documentation/api-example-builder/SKILL.md",
       "target": ".codex/skills/documentation/api-example-builder/SKILL.md",
       "kind": "platform",
-      "sha256": "3b6e5ae55ccc244f0ea30522ed738d1ae304c68ecc56d369dce5306440551bba"
+      "sha256": "37b1008007741cfdce7f7946af1be39e19a90118b1f928bf06703d71c2385084"
     },
     {
       "source": "skills/documentation/api-guide-writer/SKILL.md",
@@ -3479,7 +3749,7 @@
       "source": "skills/documentation/audience-layered-docs/SKILL.md",
       "target": ".codex/skills/documentation/audience-layered-docs/SKILL.md",
       "kind": "platform",
-      "sha256": "14a971b7b47cb4f4035a555a3b75669e0abf5346ecde9b431934ee45b833059f"
+      "sha256": "2e3f96e8e9cf3bcf88042c05e76f4b2dce4d0cca716e4754f65caa3b347ba97e"
     },
     {
       "source": "skills/documentation/business-guide-writer/SKILL.md",
@@ -3509,13 +3779,13 @@
       "source": "skills/documentation/implementation-blueprint-writer/SKILL.md",
       "target": ".codex/skills/documentation/implementation-blueprint-writer/SKILL.md",
       "kind": "platform",
-      "sha256": "72a1d92e6fde8c6ad8531d74130930f8d04f7190f0821faaac49a7ccd0c0d907"
+      "sha256": "98f8771acb7d23c4cb30d02fe47e1270eb9810d140339e6c9a313dec09af2d0f"
     },
     {
       "source": "skills/documentation/migration-guide-writer/SKILL.md",
       "target": ".codex/skills/documentation/migration-guide-writer/SKILL.md",
       "kind": "platform",
-      "sha256": "de2337a22bd3d3458ae84b210d62cb4c10cfae5c3afb73667bb00c31cf49e747"
+      "sha256": "5817ab395eac7d320525b3d208649d6df26f355a11808509e541dfa78e335d82"
     },
     {
       "source": "skills/documentation/operations-guide-writer/SKILL.md",
@@ -3533,7 +3803,7 @@
       "source": "skills/documentation/product-hub-builder/SKILL.md",
       "target": ".codex/skills/documentation/product-hub-builder/SKILL.md",
       "kind": "platform",
-      "sha256": "8f3c9ff1f25960f1be894fcbcd3d85e75635e2231f526c92a4b06b0aa0445766"
+      "sha256": "b37b1cd3061fbc0e67996dc4cb2f6e7157ba04e84756178bf26a079658d5e483"
     },
     {
       "source": "skills/documentation/troubleshooting-guide-writer/SKILL.md",
@@ -3629,7 +3899,7 @@
       "source": "skills/modernization/api-contract-test-generator/SKILL.md",
       "target": ".codex/skills/modernization/api-contract-test-generator/SKILL.md",
       "kind": "platform",
-      "sha256": "3667a6b6925eef80452235e58c106e18ad0056721dd299348b76a7cae42fc3ff"
+      "sha256": "0e78711de06daaf5e2ee5e5a832966c767262fa921e6b8349761e9c605485fbb"
     },
     {
       "source": "skills/modernization/api-deprecation-planner/SKILL.md",
@@ -3641,7 +3911,7 @@
       "source": "skills/modernization/api-modernization-planner/SKILL.md",
       "target": ".codex/skills/modernization/api-modernization-planner/SKILL.md",
       "kind": "platform",
-      "sha256": "359546f1a86862a9f1a528e6166f10f24f3b148496f7ba2086d0495d5de155c6"
+      "sha256": "998b38c61cc27ddb3989a38f084093a4c6ec42a8aeba4ca43263f9234f05d588"
     },
     {
       "source": "skills/modernization/dual-run-migration-planner/SKILL.md",
@@ -3653,13 +3923,13 @@
       "source": "skills/modernization/legacy-api-inventory/SKILL.md",
       "target": ".codex/skills/modernization/legacy-api-inventory/SKILL.md",
       "kind": "platform",
-      "sha256": "a0aa8a2cc045d4870e05717c3445a2b8a901bfb34dac63c985c22488b67723d8"
+      "sha256": "3f21bc52e667761b09d290af5b032a7e86d5d2212fbe024aecd0a35cf964eb71"
     },
     {
       "source": "skills/modernization/legacy-api-parity-reviewer/SKILL.md",
       "target": ".codex/skills/modernization/legacy-api-parity-reviewer/SKILL.md",
       "kind": "platform",
-      "sha256": "4b0a37e70f6e5c905308b6b80e01596451c9ae4617cb64959446e5a16cf313bf"
+      "sha256": "fbf7038cc75724adc1671541752a678374db37a573e0ea882ddc1d62388fa7f2"
     },
     {
       "source": "skills/modernization/nvp-to-rest-mapper/SKILL.md",
@@ -3683,7 +3953,7 @@
       "source": "skills/payments/accept-suite-review/SKILL.md",
       "target": ".codex/skills/payments/accept-suite-review/SKILL.md",
       "kind": "platform",
-      "sha256": "a3bff4760eb28e354165491e7f596cc515aa904928cafe0dd964cc1126572d19"
+      "sha256": "44454d57607b6dc49998525f1b016ac2af133a24e2b10c695d5cff3704c74662"
     },
     {
       "source": "skills/payments/authorization-capture-settlement-review/SKILL.md",
@@ -3701,19 +3971,19 @@
       "source": "skills/payments/avs-cvv-analysis/SKILL.md",
       "target": ".codex/skills/payments/avs-cvv-analysis/SKILL.md",
       "kind": "platform",
-      "sha256": "71678ee6b42b0808c7a637a8a0214bd98d5a889b68ae85d958c35c9e67cbc9a0"
+      "sha256": "345058a3071bc16dd92a09e12cbe30a4e6d362b5b6803069b662867ee4a72988"
     },
     {
       "source": "skills/payments/chargeback-risk-review/SKILL.md",
       "target": ".codex/skills/payments/chargeback-risk-review/SKILL.md",
       "kind": "platform",
-      "sha256": "1029964c07ef5064b2411617aa67dabb2d82a9c25daf34f947248b613d982592"
+      "sha256": "4b7b3678ed9259f3f0b9d15d57939794f41382a0b37722da984696e296cefdd4"
     },
     {
       "source": "skills/payments/cybersource-review/SKILL.md",
       "target": ".codex/skills/payments/cybersource-review/SKILL.md",
       "kind": "platform",
-      "sha256": "7980891adb5485ee540e1531992e71431b9c3b54dcd0c05249ac5cd81896598a"
+      "sha256": "0d98e92f0635d2af3527ff22bd7f4c2d6596e199ad950662186fcd4d72793bc7"
     },
     {
       "source": "skills/payments/decline-analysis/SKILL.md",
@@ -3755,19 +4025,19 @@
       "source": "skills/payments/response-code-analysis/SKILL.md",
       "target": ".codex/skills/payments/response-code-analysis/SKILL.md",
       "kind": "platform",
-      "sha256": "6522989cae9c535e6221a98e72a62e57e36b02c972cdabffb1e017a186f80b8f"
+      "sha256": "83777d1f5b012011b2b91c8ba685fd44ca9199e095ae135a32bc19a761d47889"
     },
     {
       "source": "skills/payments/retry-strategy-review/SKILL.md",
       "target": ".codex/skills/payments/retry-strategy-review/SKILL.md",
       "kind": "platform",
-      "sha256": "78fd0cc531328e264e4506867f40e93d2bb34c68ca43f7aecf6d22a743420d30"
+      "sha256": "0c25972ed93fcc2512758b5c937adccee50a5b2e70f7308f0c2368a4d2de3d72"
     },
     {
       "source": "skills/payments/settlement-funding-review/SKILL.md",
       "target": ".codex/skills/payments/settlement-funding-review/SKILL.md",
       "kind": "platform",
-      "sha256": "f42dae8f55c622a44d99a4676642c8b752d6e64a2180f90e4a53dec3536e3f8d"
+      "sha256": "b0efcb3bf1dbef36e5e2cff9044edb34c83e191e70c29eea64b910347853d7ae"
     },
     {
       "source": "skills/payments/tokenization-review/SKILL.md",
@@ -3779,13 +4049,13 @@
       "source": "skills/payments/transaction-intelligence-analysis/SKILL.md",
       "target": ".codex/skills/payments/transaction-intelligence-analysis/SKILL.md",
       "kind": "platform",
-      "sha256": "88e0e3bdc7e1d0f6a046fde800b50949ffe7fe0f2064491b23796c50970b3847"
+      "sha256": "2d546084c5702565fe8a1d53d42aab412086c4364e4161c60a3b7b5b218aef94"
     },
     {
       "source": "skills/payments/visa-acceptance-review/SKILL.md",
       "target": ".codex/skills/payments/visa-acceptance-review/SKILL.md",
       "kind": "platform",
-      "sha256": "fdd462e2c24b81c80885f43313ef9f7bcd09ca5ce6c7440e3c9eeb8dea319ce4"
+      "sha256": "4858a539205080550501a431849f0857e3795a29609f0e3a9a826697db94534a"
     },
     {
       "source": "platforms/codex/source/skills/repo-standardization/SKILL.md",
@@ -3797,7 +4067,7 @@
       "source": "skills/security-risk/data-handling-review/SKILL.md",
       "target": ".codex/skills/security-risk/data-handling-review/SKILL.md",
       "kind": "platform",
-      "sha256": "95914f2da991c49231c283dc7cbc202c55524e559dc4c0b500cb3f73adfa2714"
+      "sha256": "9129c5ae8c07b619293420377ff9641602c69ee2d0f6ad21d739592000d9c46c"
     },
     {
       "source": "skills/security-risk/permission-review/SKILL.md",
@@ -3821,7 +4091,7 @@
       "source": "skills/service-readiness/escalation-path-review/SKILL.md",
       "target": ".codex/skills/service-readiness/escalation-path-review/SKILL.md",
       "kind": "platform",
-      "sha256": "f85146e125f7f34fc9862662b0ff6abe4436ecde1b93e1f837ebf02e6dfe727a"
+      "sha256": "39b5d8bac049ee1d6893889622de5f2602ad6ff4d880fb16427fbd857bcc9f02"
     },
     {
       "source": "skills/service-readiness/kb-article-writer/SKILL.md",
@@ -3845,7 +4115,7 @@
       "source": "skills/service-readiness/release-communication-writer/SKILL.md",
       "target": ".codex/skills/service-readiness/release-communication-writer/SKILL.md",
       "kind": "platform",
-      "sha256": "210a09f02ed957cc2f96e6eb1d847767952a47dd746e50376857f6085dcae6d1"
+      "sha256": "4a3105a07a8ce590fd115783d1133e200657e1e00d44b6690f8e4667304c6c29"
     },
     {
       "source": "skills/service-readiness/support-readiness-review/SKILL.md",
@@ -3875,7 +4145,7 @@
       "source": "skills/thinking/problem-framing/SKILL.md",
       "target": ".codex/skills/thinking/problem-framing/SKILL.md",
       "kind": "platform",
-      "sha256": "e97c13c43cfd0a3688257618ca1506e5d4d139fe01e81cb869f92150956f6450"
+      "sha256": "6485fe31879f9995552f252df2ff358d624b8b8f23a40bd5e93c6f8a4159d82d"
     },
     {
       "source": "skills/thinking/tradeoff-analysis/SKILL.md",
@@ -3899,7 +4169,7 @@
       "source": "prompts/audits/api-audit.md",
       "target": ".gemini/commands/audits/api-audit.md",
       "kind": "platform",
-      "sha256": "c7f5357aa863086e62ffc21ff8458ffd402cd1c2c7c091ef9b0cc9497725cf04"
+      "sha256": "9d018c7eb92ee1bd362147d8dd2fd22131945f225895c501f08d7aed1826cc2b"
     },
     {
       "source": "prompts/migration/deprecation-plan.md",
@@ -4085,7 +4355,7 @@
       "source": "platforms/github-copilot/copilot-instructions.md",
       "target": ".github/copilot-instructions.md",
       "kind": "instruction",
-      "sha256": "fdbf0d942ac08882cfe0597557b52586f3cca4b80239f8b9d1a8d142c1c0716e"
+      "sha256": "016d67565d2f94c618909c1f26ac4194c8e2b0efdafb42a281a3a1f8ce7de713"
     },
     {
       "source": "prompts/apply-apt-principles.md",
@@ -4097,7 +4367,7 @@
       "source": "prompts/audits/api-audit.md",
       "target": ".github/prompts/audits/api-audit.md",
       "kind": "platform",
-      "sha256": "c7f5357aa863086e62ffc21ff8458ffd402cd1c2c7c091ef9b0cc9497725cf04"
+      "sha256": "9d018c7eb92ee1bd362147d8dd2fd22131945f225895c501f08d7aed1826cc2b"
     },
     {
       "source": "prompts/migration/deprecation-plan.md",
@@ -4289,7 +4559,7 @@
       "source": "skills/api/ai-consumable-api-design/SKILL.md",
       "target": ".github/skills/api/ai-consumable-api-design/SKILL.md",
       "kind": "platform",
-      "sha256": "92e97bce1578c56757a37947214bc77500ac2ae6abdc391f5e93bac0d4fad1fb"
+      "sha256": "7c3b7faa70db392fee6bfe3af6c4fbfd1faee7fb2fdd6c1da92193b58e4e5e89"
     },
     {
       "source": "skills/api/api-auth-design/SKILL.md",
@@ -4325,7 +4595,7 @@
       "source": "skills/api/intent-based-api-design/SKILL.md",
       "target": ".github/skills/api/intent-based-api-design/SKILL.md",
       "kind": "platform",
-      "sha256": "f3fae7b178835ad640c5494ba1ec4a0f031400613d063ebba91d7d01e11224c8"
+      "sha256": "75d997bf1a4dbd8b70ad4f70380838c34800f2db75a3372da0c67d29046dd5aa"
     },
     {
       "source": "skills/api/json-first-design/SKILL.md",
@@ -4343,7 +4613,7 @@
       "source": "skills/api/modern-api-design/SKILL.md",
       "target": ".github/skills/api/modern-api-design/SKILL.md",
       "kind": "platform",
-      "sha256": "36d40a5a162e4db03321de4bb54fa9d5940ce7bd66e2036354df1edb272177ad"
+      "sha256": "7c697be74613a78c986578e97a4a309377a839ac7246fa169415ee3c32adb323"
     },
     {
       "source": "skills/api/rest-api-design/SKILL.md",
@@ -4427,7 +4697,7 @@
       "source": "skills/design/intent-based-ui-design/SKILL.md",
       "target": ".github/skills/design/intent-based-ui-design/SKILL.md",
       "kind": "platform",
-      "sha256": "694d364c3f9444b748ea4c4697e49d4d0bdb44c1f0bfd8ad945b4f91c6c2060e"
+      "sha256": "ce17a18bf601a2377e9c2a6a84917df500e95a802babd4e93707b186ae29757f"
     },
     {
       "source": "skills/design/role-permission-flow-design/SKILL.md",
@@ -4439,19 +4709,19 @@
       "source": "skills/design/ui-api-alignment-review/SKILL.md",
       "target": ".github/skills/design/ui-api-alignment-review/SKILL.md",
       "kind": "platform",
-      "sha256": "d6d3e6e7feac28c5df2252a04e2bd537c1195fdcbb7b66dca80b3d1714706819"
+      "sha256": "1150141460ac974cb8634c512dc7d2bb376018baca67f1981eedac095f0792e5"
     },
     {
       "source": "skills/documentation/ai-example-builder/SKILL.md",
       "target": ".github/skills/documentation/ai-example-builder/SKILL.md",
       "kind": "platform",
-      "sha256": "47415aaeea95619092b759d8dc4de0886cfce0f2c0ed15972e1c7334da7bac25"
+      "sha256": "1ff7b00c80ec746bad4007e52e3a509019f7785d57fdbb96453824db1a139dc9"
     },
     {
       "source": "skills/documentation/api-example-builder/SKILL.md",
       "target": ".github/skills/documentation/api-example-builder/SKILL.md",
       "kind": "platform",
-      "sha256": "3b6e5ae55ccc244f0ea30522ed738d1ae304c68ecc56d369dce5306440551bba"
+      "sha256": "37b1008007741cfdce7f7946af1be39e19a90118b1f928bf06703d71c2385084"
     },
     {
       "source": "skills/documentation/api-guide-writer/SKILL.md",
@@ -4463,7 +4733,7 @@
       "source": "skills/documentation/audience-layered-docs/SKILL.md",
       "target": ".github/skills/documentation/audience-layered-docs/SKILL.md",
       "kind": "platform",
-      "sha256": "14a971b7b47cb4f4035a555a3b75669e0abf5346ecde9b431934ee45b833059f"
+      "sha256": "2e3f96e8e9cf3bcf88042c05e76f4b2dce4d0cca716e4754f65caa3b347ba97e"
     },
     {
       "source": "skills/documentation/business-guide-writer/SKILL.md",
@@ -4493,13 +4763,13 @@
       "source": "skills/documentation/implementation-blueprint-writer/SKILL.md",
       "target": ".github/skills/documentation/implementation-blueprint-writer/SKILL.md",
       "kind": "platform",
-      "sha256": "72a1d92e6fde8c6ad8531d74130930f8d04f7190f0821faaac49a7ccd0c0d907"
+      "sha256": "98f8771acb7d23c4cb30d02fe47e1270eb9810d140339e6c9a313dec09af2d0f"
     },
     {
       "source": "skills/documentation/migration-guide-writer/SKILL.md",
       "target": ".github/skills/documentation/migration-guide-writer/SKILL.md",
       "kind": "platform",
-      "sha256": "de2337a22bd3d3458ae84b210d62cb4c10cfae5c3afb73667bb00c31cf49e747"
+      "sha256": "5817ab395eac7d320525b3d208649d6df26f355a11808509e541dfa78e335d82"
     },
     {
       "source": "skills/documentation/operations-guide-writer/SKILL.md",
@@ -4517,7 +4787,7 @@
       "source": "skills/documentation/product-hub-builder/SKILL.md",
       "target": ".github/skills/documentation/product-hub-builder/SKILL.md",
       "kind": "platform",
-      "sha256": "8f3c9ff1f25960f1be894fcbcd3d85e75635e2231f526c92a4b06b0aa0445766"
+      "sha256": "b37b1cd3061fbc0e67996dc4cb2f6e7157ba04e84756178bf26a079658d5e483"
     },
     {
       "source": "skills/documentation/troubleshooting-guide-writer/SKILL.md",
@@ -4613,7 +4883,7 @@
       "source": "skills/modernization/api-contract-test-generator/SKILL.md",
       "target": ".github/skills/modernization/api-contract-test-generator/SKILL.md",
       "kind": "platform",
-      "sha256": "3667a6b6925eef80452235e58c106e18ad0056721dd299348b76a7cae42fc3ff"
+      "sha256": "0e78711de06daaf5e2ee5e5a832966c767262fa921e6b8349761e9c605485fbb"
     },
     {
       "source": "skills/modernization/api-deprecation-planner/SKILL.md",
@@ -4625,7 +4895,7 @@
       "source": "skills/modernization/api-modernization-planner/SKILL.md",
       "target": ".github/skills/modernization/api-modernization-planner/SKILL.md",
       "kind": "platform",
-      "sha256": "359546f1a86862a9f1a528e6166f10f24f3b148496f7ba2086d0495d5de155c6"
+      "sha256": "998b38c61cc27ddb3989a38f084093a4c6ec42a8aeba4ca43263f9234f05d588"
     },
     {
       "source": "skills/modernization/dual-run-migration-planner/SKILL.md",
@@ -4637,13 +4907,13 @@
       "source": "skills/modernization/legacy-api-inventory/SKILL.md",
       "target": ".github/skills/modernization/legacy-api-inventory/SKILL.md",
       "kind": "platform",
-      "sha256": "a0aa8a2cc045d4870e05717c3445a2b8a901bfb34dac63c985c22488b67723d8"
+      "sha256": "3f21bc52e667761b09d290af5b032a7e86d5d2212fbe024aecd0a35cf964eb71"
     },
     {
       "source": "skills/modernization/legacy-api-parity-reviewer/SKILL.md",
       "target": ".github/skills/modernization/legacy-api-parity-reviewer/SKILL.md",
       "kind": "platform",
-      "sha256": "4b0a37e70f6e5c905308b6b80e01596451c9ae4617cb64959446e5a16cf313bf"
+      "sha256": "fbf7038cc75724adc1671541752a678374db37a573e0ea882ddc1d62388fa7f2"
     },
     {
       "source": "skills/modernization/nvp-to-rest-mapper/SKILL.md",
@@ -4667,7 +4937,7 @@
       "source": "skills/payments/accept-suite-review/SKILL.md",
       "target": ".github/skills/payments/accept-suite-review/SKILL.md",
       "kind": "platform",
-      "sha256": "a3bff4760eb28e354165491e7f596cc515aa904928cafe0dd964cc1126572d19"
+      "sha256": "44454d57607b6dc49998525f1b016ac2af133a24e2b10c695d5cff3704c74662"
     },
     {
       "source": "skills/payments/authorization-capture-settlement-review/SKILL.md",
@@ -4685,19 +4955,19 @@
       "source": "skills/payments/avs-cvv-analysis/SKILL.md",
       "target": ".github/skills/payments/avs-cvv-analysis/SKILL.md",
       "kind": "platform",
-      "sha256": "71678ee6b42b0808c7a637a8a0214bd98d5a889b68ae85d958c35c9e67cbc9a0"
+      "sha256": "345058a3071bc16dd92a09e12cbe30a4e6d362b5b6803069b662867ee4a72988"
     },
     {
       "source": "skills/payments/chargeback-risk-review/SKILL.md",
       "target": ".github/skills/payments/chargeback-risk-review/SKILL.md",
       "kind": "platform",
-      "sha256": "1029964c07ef5064b2411617aa67dabb2d82a9c25daf34f947248b613d982592"
+      "sha256": "4b7b3678ed9259f3f0b9d15d57939794f41382a0b37722da984696e296cefdd4"
     },
     {
       "source": "skills/payments/cybersource-review/SKILL.md",
       "target": ".github/skills/payments/cybersource-review/SKILL.md",
       "kind": "platform",
-      "sha256": "7980891adb5485ee540e1531992e71431b9c3b54dcd0c05249ac5cd81896598a"
+      "sha256": "0d98e92f0635d2af3527ff22bd7f4c2d6596e199ad950662186fcd4d72793bc7"
     },
     {
       "source": "skills/payments/decline-analysis/SKILL.md",
@@ -4739,19 +5009,19 @@
       "source": "skills/payments/response-code-analysis/SKILL.md",
       "target": ".github/skills/payments/response-code-analysis/SKILL.md",
       "kind": "platform",
-      "sha256": "6522989cae9c535e6221a98e72a62e57e36b02c972cdabffb1e017a186f80b8f"
+      "sha256": "83777d1f5b012011b2b91c8ba685fd44ca9199e095ae135a32bc19a761d47889"
     },
     {
       "source": "skills/payments/retry-strategy-review/SKILL.md",
       "target": ".github/skills/payments/retry-strategy-review/SKILL.md",
       "kind": "platform",
-      "sha256": "78fd0cc531328e264e4506867f40e93d2bb34c68ca43f7aecf6d22a743420d30"
+      "sha256": "0c25972ed93fcc2512758b5c937adccee50a5b2e70f7308f0c2368a4d2de3d72"
     },
     {
       "source": "skills/payments/settlement-funding-review/SKILL.md",
       "target": ".github/skills/payments/settlement-funding-review/SKILL.md",
       "kind": "platform",
-      "sha256": "f42dae8f55c622a44d99a4676642c8b752d6e64a2180f90e4a53dec3536e3f8d"
+      "sha256": "b0efcb3bf1dbef36e5e2cff9044edb34c83e191e70c29eea64b910347853d7ae"
     },
     {
       "source": "skills/payments/tokenization-review/SKILL.md",
@@ -4763,13 +5033,13 @@
       "source": "skills/payments/transaction-intelligence-analysis/SKILL.md",
       "target": ".github/skills/payments/transaction-intelligence-analysis/SKILL.md",
       "kind": "platform",
-      "sha256": "88e0e3bdc7e1d0f6a046fde800b50949ffe7fe0f2064491b23796c50970b3847"
+      "sha256": "2d546084c5702565fe8a1d53d42aab412086c4364e4161c60a3b7b5b218aef94"
     },
     {
       "source": "skills/payments/visa-acceptance-review/SKILL.md",
       "target": ".github/skills/payments/visa-acceptance-review/SKILL.md",
       "kind": "platform",
-      "sha256": "fdd462e2c24b81c80885f43313ef9f7bcd09ca5ce6c7440e3c9eeb8dea319ce4"
+      "sha256": "4858a539205080550501a431849f0857e3795a29609f0e3a9a826697db94534a"
     },
     {
       "source": "platforms/codex/source/skills/repo-standardization/SKILL.md",
@@ -4781,7 +5051,7 @@
       "source": "skills/security-risk/data-handling-review/SKILL.md",
       "target": ".github/skills/security-risk/data-handling-review/SKILL.md",
       "kind": "platform",
-      "sha256": "95914f2da991c49231c283dc7cbc202c55524e559dc4c0b500cb3f73adfa2714"
+      "sha256": "9129c5ae8c07b619293420377ff9641602c69ee2d0f6ad21d739592000d9c46c"
     },
     {
       "source": "skills/security-risk/permission-review/SKILL.md",
@@ -4805,7 +5075,7 @@
       "source": "skills/service-readiness/escalation-path-review/SKILL.md",
       "target": ".github/skills/service-readiness/escalation-path-review/SKILL.md",
       "kind": "platform",
-      "sha256": "f85146e125f7f34fc9862662b0ff6abe4436ecde1b93e1f837ebf02e6dfe727a"
+      "sha256": "39b5d8bac049ee1d6893889622de5f2602ad6ff4d880fb16427fbd857bcc9f02"
     },
     {
       "source": "skills/service-readiness/kb-article-writer/SKILL.md",
@@ -4829,7 +5099,7 @@
       "source": "skills/service-readiness/release-communication-writer/SKILL.md",
       "target": ".github/skills/service-readiness/release-communication-writer/SKILL.md",
       "kind": "platform",
-      "sha256": "210a09f02ed957cc2f96e6eb1d847767952a47dd746e50376857f6085dcae6d1"
+      "sha256": "4a3105a07a8ce590fd115783d1133e200657e1e00d44b6690f8e4667304c6c29"
     },
     {
       "source": "skills/service-readiness/support-readiness-review/SKILL.md",
@@ -4859,7 +5129,7 @@
       "source": "skills/thinking/problem-framing/SKILL.md",
       "target": ".github/skills/thinking/problem-framing/SKILL.md",
       "kind": "platform",
-      "sha256": "e97c13c43cfd0a3688257618ca1506e5d4d139fe01e81cb869f92150956f6450"
+      "sha256": "6485fe31879f9995552f252df2ff358d624b8b8f23a40bd5e93c6f8a4159d82d"
     },
     {
       "source": "skills/thinking/tradeoff-analysis/SKILL.md",
@@ -4895,6 +5165,6 @@
   "localContext": "docs/project-context.md",
   "lastOperation": {
     "type": "sync",
-    "at": "2026-08-30T15:57:21.773Z"
+    "at": "2026-08-31T01:28:04.863Z"
   }
 }

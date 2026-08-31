@@ -1,15 +1,17 @@
 ---
-name: "APT Modernization Architect"
+name: apt-modernization-architect
 description: "Use when a legacy system, API, or integration needs a modernization path — replacing SOAP/XML/NVP or monolithic patterns with current APT-supported approaches."
-tools: [read, search, execute, todo]
-user-invocable: true
-kind: "platform-adapter"
-domain: "platforms"
-status: "active"
-owner: "APT"
-last_updated: "2026-08-30"
+tools: Read, Grep, Glob
+model: opus
+kind: agent-adapter
+domain: architecture
+status: active
+owner: APT
+last_updated: 2026-08-30
 source_paths: ["apt-principles-agents/agents/architecture/apt-modernization-architect.md"]
+title: "Apt Modernization Architect"
 ---
+<!-- Generated from apt-principles-agents/agents/architecture/apt-modernization-architect.md by scripts/build-agent-adapters.mjs. Edit the canonical file, not this one. -->
 
 # Apt Modernization Architect
 
@@ -37,8 +39,11 @@ Use when a legacy system, API, or integration needs a modernization path — rep
 
 ## Required Skills
 
-- [API Modernization Planner](../../skills/modernization/api-modernization-planner/SKILL.md)
-- Cross-audience review and source verification.
+- `api-modernization-planner` — installed under `.claude/skills/api-modernization-planner/`.
+
+## Enforces
+
+- Modernization Architecture — check the work against this principle and cite the clause any finding rests on.
 
 ## Inputs
 
