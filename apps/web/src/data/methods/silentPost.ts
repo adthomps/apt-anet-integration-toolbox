@@ -14,6 +14,11 @@ export const silentPostMethod: MethodData & { id?: string; displayMethods?: stri
   id: 'silentPost',
   name: 'Silent Post',
   category: 'hosted',
+  vasCounterparts: [
+    { id: 'saMerchantPost', role: 'primary', note: 'For Secure Acceptance flows.' },
+    { id: 'webhooks', role: 'alternate', note: 'For other flows.' },
+  ],
+  demoRoute: '/reference/silent-post/activity',
   badge: { type: 'legacy', text: 'Legacy Notification' },
   description: 'Legacy server-to-server transaction notification for SIM and DPM. Authorize.net POSTs a form-encoded result to a configured URL after processing — no signature header, so environment and authenticity can only be inferred, not cryptographically verified.',
   hasDemo: false,

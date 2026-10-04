@@ -13,18 +13,9 @@
 
 ## Method Scope
 
-The unified method registry is limited to:
+The method registry (`methodData` in `apps/web/src/data/index.ts`) is the source of truth for which methods the toolbox covers; `README.md` lists them by category. Content for each method follows `docs/content-conventions.md`.
 
-- `acceptjs`
-- `acceptui`
-- `accepthosted`
-- `acceptcustomer`
-- `sim`
-- `dpm`
-- `simpleCheckout`
-- `invoicing`
-
-Unified Checkout and Visa webhook flows were removed from this consolidation pass because they were incomplete. (This is unrelated to the Authorize.net Webhooks event notification service described below, which is retained and independent of any single integration method.)
+Unified Checkout and Visa webhook flows were removed from this consolidation pass because they were incomplete. Visa Acceptance Solutions methods, including Unified Checkout, are covered by the sibling `apt-vas-integration-toolbox`, and each method's `vasCounterparts` field links to its VAS SMB counterpart. (This is unrelated to the Authorize.net Webhooks event notification service described below, which is retained and independent of any single integration method.)
 
 ## Runtime Flow
 

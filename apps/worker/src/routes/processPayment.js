@@ -1,7 +1,7 @@
 // workers/src/routes/processPayment.js
 // Secure, PCI-compliant /process-payment endpoint for AcceptJS/AcceptUI
 import { z } from 'zod';
-import { logDebug, logError, logInfo } from '../utils/safeLogger.js';
+import { logDebug, logInfo } from '../utils/safeLogger.js';
 import { fail, ok, validationError } from '../utils/httpResponse.js';
 import {
   getAuthorizeNetApiEndpoint,
@@ -102,12 +102,13 @@ export function registerProcessPaymentRoute(app) {
     const requestedDebugMode = url.searchParams.get('debugMode') === 'true';
     const env = c.req.query('environmentName') || c.env.AUTHORIZE_NET_ENVIRONMENT || 'sandbox';
     const flavor = c.req.query('gatewayFlavor') || 'general';
-    const correlationId = c.req.header('x-debug-correlation-id') || createCorrelationId();
-    const uiFlow = c.req.header('x-ui-flow') || 'unknown';
+    const candidate = c.req.header('x-debug-correlation-id');
+    const correlationId = candidate && /^[A-Za-z0-9_-]{1,80}$/.test(candidate) ? candidate : createCorrelationId();
+    const uiFlow = ['acceptjs-v1','acceptui-v3'].includes(c.req.header('x-ui-flow')) ? c.req.header('x-ui-flow') : 'unknown';
     const creds = resolveAuthorizeNetCredentials(c.env, { environmentName: env, gatewayFlavor: flavor });
     const apiLoginId = creds.apiLoginId;
     const transactionKey = creds.transactionKey;
-    const debugMode = requestedDebugMode;
+    const debugMode = requestedDebugMode && creds.credentialSet === 'CAS';
     const endpoint = getAuthorizeNetApiEndpoint(creds.credentialSet);
     const routingInfo = {
       requestedEnvironment: env,
@@ -167,6 +168,12 @@ export function registerProcessPaymentRoute(app) {
     if (!amount) {
       return fail(c, 'MISSING_AMOUNT', 'Missing amount', 400);
     }
+    // Operator-entered demo amount, not server-owned order pricing.
+    const AMOUNT_PATTERN = /^(?:0|[1-9]\d{0,8})(?:\.\d{1,2})?$/;
+    if (!AMOUNT_PATTERN.test(String(amount)) || Number(amount) <= 0) {
+      return fail(c, 'INVALID_AMOUNT', 'Enter a positive decimal amount with at most two decimal places', 400);
+    }
+    amount = Number(amount).toFixed(2);
     // Build Authorize.net createTransactionRequest
     const payload = {
       createTransactionRequest: {
@@ -189,119 +196,95 @@ export function registerProcessPaymentRoute(app) {
     logDebug('process-payment', 'Payload to Authorize.net prepared', redactedPayload, debugMode);
     if (debugMode) debugInfo.apiPayload = redactedPayload;
 
-    let apiResponseRaw = null;
-    let apiResponseParsed = null;
-    try {
-      // Log step: about to send request
-      if (debugMode) debugInfo.step = 'Sending request to Authorize.net';
-      const apiRes = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json, text/xml, application/xml',
-        },
-        body: JSON.stringify(payload)
-      });
-      apiResponseRaw = await apiRes.text();
-      // Log the raw response
-      logDebug('process-payment', 'Raw response from Authorize.net', { apiResponseRaw }, debugMode);
-      // Strip BOM and invisible characters before parsing
-      let cleanResponse = apiResponseRaw.replace(/^[\uFEFF\u200B\u200C\u200D\u200E\u200F]+/, '');
-      // Try to parse as JSON
-      try {
-        apiResponseParsed = JSON.parse(cleanResponse);
-      } catch (parseErr) {
-        debugInfo.parseError = parseErr && parseErr.message ? parseErr.message : String(parseErr);
-        // Try to extract resultCode and message from XML if present
-        const resultCodeMatch = cleanResponse.match(/<resultCode>([^<]+)<\/resultCode>/);
-        const codeMatch = cleanResponse.match(/<code>([^<]+)<\/code>/);
-        const textMatch = cleanResponse.match(/<text>([^<]+)<\/text>/);
-        if (resultCodeMatch) {
-          apiResponseParsed = {
-            messages: {
-              resultCode: resultCodeMatch[1],
-              message: [
-                {
-                  code: codeMatch ? codeMatch[1] : '',
-                  text: textMatch ? textMatch[1] : '',
-                },
-              ],
-            },
-          };
-        }
-      }
-      debugInfo.gatewayHttpStatus = apiRes.status;
-      debugInfo.gatewayHttpOk = apiRes.ok;
-      if (!apiRes.ok) {
-        debugInfo.apiError = `Status: ${apiRes.status} ${apiRes.statusText}`;
-        debugInfo.apiErrorBody = apiResponseRaw;
-      }
-      if (!apiResponseRaw) {
-        debugInfo.apiResponseRaw = 'No response received from Authorize.net';
-      } else {
-        debugInfo.apiResponseRaw = apiResponseRaw;
-      }
-      debugInfo.apiResponseParsed = apiResponseParsed;
-      // Log the parsed response
-      logDebug('process-payment', 'Parsed response', { apiResponseParsed }, debugMode);
-      // Always return debugInfo, even on failure
-      if (apiResponseParsed && apiResponseParsed.messages && apiResponseParsed.messages.resultCode === 'Ok') {
-        return ok(c, {
-          gatewayResponse: apiResponseParsed,
-          correlationId,
-          debugInfo: debugMode
-            ? debugInfo
-            : {
-              correlationId,
-              uiFlow,
-              routing: routingInfo,
-              gatewayHttpStatus: apiRes.status,
-            },
-        });
-      } else {
-        // Attach gateway error message if present
-        if (apiResponseParsed && apiResponseParsed.messages && apiResponseParsed.messages.message) {
-          debugInfo.gatewayMessages = apiResponseParsed.messages.message;
-        }
-        if (!Object.keys(debugInfo).length) {
-          debugInfo.status = 'Payment failed, no additional error details returned.';
-        }
-        return fail(c, 'PAYMENT_FAILED', 'Payment gateway declined or did not approve the transaction', 400, {
-          correlationId,
-          uiFlow,
-          routing: routingInfo,
-          gatewayResponse: apiResponseParsed,
-          debugInfo: debugMode
-            ? debugInfo
-            : {
-              correlationId,
-              uiFlow,
-              routing: routingInfo,
-              gatewayHttpStatus: debugInfo.gatewayHttpStatus,
-              status: 'Payment failed. Enable debugMode=true for full diagnostics.',
-            },
-        });
-      }
-    } catch (err) {
-      logError('process-payment', 'Error from payment gateway', { correlationId, uiFlow, error: String(err) });
-      debugInfo.error = String(err);
-      if (!Object.keys(debugInfo).length) {
-        debugInfo.status = 'Payment failed, no additional error details returned.';
-      }
-      return fail(c, 'PAYMENT_GATEWAY_ERROR', 'Payment gateway error', 502, {
+    // Only approved payments succeed. Every other outcome is a failure envelope
+    // that tells the caller to review status before trying again.
+    const finish = (payment, httpStatus) => {
+      const safeDebug = {
         correlationId,
         uiFlow,
         routing: routingInfo,
-        cause: String(err),
+        ...(httpStatus ? { gatewayHttpStatus: httpStatus } : {}),
+      };
+      const data = {
+        ...payment,
+        correlationId,
         debugInfo: debugMode
-          ? debugInfo
-          : {
-            correlationId,
-            uiFlow,
-            routing: routingInfo,
-            status: 'Payment gateway error. Enable debugMode=true for full diagnostics.',
-          },
+          ? { ...safeDebug, requestBody: redactProcessPaymentBody(body), apiPayload: redactedPayload }
+          : safeDebug,
+      };
+      if (payment.paymentStatus === 'approved') return ok(c, data);
+      const status = payment.paymentStatus;
+      return fail(
+        c,
+        `PAYMENT_${status.toUpperCase()}`,
+        `Payment outcome: ${status}. Review status before another attempt.`,
+        status === 'unknown' ? 502 : 400,
+        data
+      );
+    };
+
+    // Transport failures, oversized or non-JSON responses are 'unknown', never
+    // 'declined': the gateway may still have processed the payment.
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(GATEWAY_TIMEOUT_MS),
+        redirect: 'error',
       });
+      const raw = await response.text();
+      if (raw.length > MAX_GATEWAY_RESPONSE_CHARS || !response.ok) {
+        return finish({ paymentStatus: 'unknown' }, response.status);
+      }
+      let result;
+      try {
+        result = JSON.parse(raw.replace(/^\uFEFF/, ''));
+      } catch {
+        return finish({ paymentStatus: 'unknown' }, response.status);
+      }
+      return finish(normalizePayment(result), response.status);
+    } catch {
+      return finish({ paymentStatus: 'unknown' });
     }
   });
+}
+
+const GATEWAY_TIMEOUT_MS = 25000;
+const MAX_GATEWAY_RESPONSE_CHARS = 1_000_000;
+
+function classifyPayment(code, transactionId, isDuplicate, resultCode) {
+  // Duplicate-window errors mean an earlier attempt may have succeeded.
+  if (isDuplicate) return 'unknown';
+  if (code === '1' && transactionId) return 'approved';
+  if (code === '2') return 'declined';
+  if (code === '4') return 'held';
+  if (code === '3' || resultCode === 'Error') return 'rejected';
+  return 'unknown';
+}
+
+export function normalizePayment(result) {
+  const tx = result?.transactionResponse;
+  const code = String(tx?.responseCode || '');
+  const transactionId =
+    typeof tx?.transId === 'string' && /^[0-9]{1,30}$/.test(tx.transId) && tx.transId !== '0'
+      ? tx.transId
+      : undefined;
+  const isDuplicate = Boolean(tx?.errors?.some((e) => String(e.errorCode) === '11'));
+  const paymentStatus = classifyPayment(code, transactionId, isDuplicate, result?.messages?.resultCode);
+
+  // Allowlist gateway fields: never echo raw gateway responses or provider message text.
+  const transactionResponse = {
+    ...(code ? { responseCode: code } : {}),
+    ...(transactionId ? { transId: transactionId } : {}),
+  };
+  return {
+    paymentStatus,
+    ...(transactionId ? { transactionId } : {}),
+    responseCode: code,
+    gatewayResponse: {
+      messages: { resultCode: result?.messages?.resultCode === 'Ok' ? 'Ok' : 'Error' },
+      transactionResponse,
+    },
+  };
 }

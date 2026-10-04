@@ -4,6 +4,11 @@ import type { MethodData, ApiExamples, ComparisonCard, AIStarterContent } from '
 export const acceptjsMethod: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   name: 'AcceptJS',
   category: 'hosted',
+  vasCounterparts: [
+    { id: 'microform', role: 'primary', note: 'Keeps a custom checkout layout with hosted card fields.' },
+    { id: 'unifiedCheckout', role: 'alternate', note: 'Token-return mode plus a backend sale, when the custom form need not be kept.' },
+  ],
+  featureMatrix: { group: 'hosted-modern', label: 'Accept.js' },
   badge: { type: 'saq-aep', text: 'SAQ A-EP' },
   description: 'Client-side tokenization for custom payment form integration. Card data enters your page before tokenization.',
   tags: ['Custom Forms', 'Tokenization'],

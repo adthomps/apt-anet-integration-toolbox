@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import TestInfoCard from './TestInfoCard';
 import DemoEnvironmentBanner from './DemoEnvironmentBanner';
 import { getIframeCommunicatorUrl } from "@/lib/utils";
+import { isFromHostedFrame, parseHostedMessage } from "@/lib/anetHostedMessages";
 import { AUTHORIZE_NET_TEST_CARDS, AUTHORIZE_NET_TEST_ACH, AUTHORIZE_NET_SCENARIO_NOTES } from './testInfoData';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -163,21 +164,16 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
   };
 
 
+  // Latest handleGetProfile (defined below); the message listener calls it without re-subscribing.
+  const handleGetProfileRef = useRef<(() => Promise<void>) | null>(null);
+
   // Handle messages from the iFrameCommunicator
   const handleIframeMessage = useCallback((event: MessageEvent) => {
-    console.log('📨 Accept Customer received message from iframe:', event.data);
-    
-    // Parse the message if it's a string
-    let messageData = event.data;
-    if (typeof event.data === 'string') {
-      try {
-        messageData = JSON.parse(event.data);
-      } catch {
-        messageData = { action: event.data };
-      }
-    }
-    
-    // Handle different message types from Accept Customer
+    if (!isFromHostedFrame(event, [lightboxIframeRef.current, iframeRef.current])) return;
+
+    // Authorize.net sends query-string text ("action=successfulSave"), not JSON.
+    const messageData = parseHostedMessage(event.data);
+    if (!messageData) return;
     if (messageData.action === 'cancel') {
       console.log('🚫 Profile action cancelled by user');
       setShowLightbox(false);
@@ -187,18 +183,19 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
         description: "Profile action was cancelled.",
       });
     } else if (messageData.action === 'resizeWindow') {
-      console.log('📐 Resize request:', messageData);
+      // Fixed-size demo frames do not accept remote resize instructions.
     } else if (messageData.action === 'successfulSave') {
       console.log('✅ Profile saved successfully');
       setShowLightbox(false);
       setShowIframe(false);
       toast({
         title: "Success",
-        description: "Profile updated successfully.",
+        description: "Hosted form completed. Refresh the profile to verify changes.",
       });
       loadCustomerProfiles();
+      if (fetchProfileId || selectedCustomerId) void handleGetProfileRef.current?.();
     }
-  }, [toast]);
+  }, [toast, fetchProfileId, selectedCustomerId]);
 
   // Set up message listener for iframe communication
   useEffect(() => {
@@ -334,6 +331,8 @@ const AcceptCustomerForm: React.FC<AcceptCustomerFormProps> = ({ onBack, onOverv
       setLoading(false);
     }
   };
+  handleGetProfileRef.current = handleGetProfile;
+
 
   const handleManageProfile = async () => {
     // For editPayment/editShipping, we need the payment/shipping ID and customer profile ID

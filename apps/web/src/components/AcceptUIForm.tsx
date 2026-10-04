@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
@@ -16,14 +16,6 @@ import { useFlavor, type GatewaySelection } from '@/hooks/use-flavor';
 import { ArrowLeft, ShieldCheck, CreditCard, User, Eye, EyeOff, Code, ChevronDown, BookOpen, Sparkles, GitBranch, FileText, Monitor } from 'lucide-react';
 import { postJSON, getAuthConfig } from '@/lib/api';
 import PaymentResponseDisplay from './PaymentResponseDisplay';
-
-declare global {
-  interface Window {
-    Accept: {
-      dispatchData: (paymentForm: any, responseHandler: any) => void;
-    };
-  }
-}
 
 interface CustomerInfo {
   firstName: string;
@@ -315,7 +307,11 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
     };
   }, [authConfig, debugMode, environmentName, flowCorrelationId, gatewayFlavor, toast]);
 
+  const paymentAttempt = useRef(false);
+  const [reviewRequired, setReviewRequired] = useState(false);
   const processPayment = async () => {
+    // One attempt per token: block double clicks and any retry after an unknown/held outcome.
+    if (paymentAttempt.current || reviewRequired) return;
     if (!paymentToken) {
       toast({
         title: "Error",
@@ -323,6 +319,13 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         variant: "destructive"
       });
       return;
+    }
+    paymentAttempt.current = true;
+    setPaymentToken(null);
+    // Clear the consumed token from the hidden Accept UI response fields.
+    for (const id of ['dataValue', 'dataDescriptor']) {
+      const field = document.getElementById(id) as HTMLInputElement | null;
+      if (field) field.value = '';
     }
 
     setIsProcessing(true);
@@ -359,6 +362,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         },
       });
 
+      if (['unknown','held'].includes(data?.details?.paymentStatus)) setReviewRequired(true);
       const shouldShowDebug = debugMode || !data?.success;
       if (shouldShowDebug) {
         setDebugInfo((prev: any) => ({
@@ -372,7 +376,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
       } else {
         setDebugInfo(null);
       }
-      if (data?.success) {
+      if (data?.success && data.paymentStatus === 'approved') {
         const tx = data.gatewayResponse?.transactionResponse || {};
         const mappedResponse = {
           ...data,
@@ -451,6 +455,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         variant: "destructive"
       });
     } finally {
+      paymentAttempt.current = false;
       setIsProcessing(false);
     }
   };
@@ -458,6 +463,15 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
       <div className="max-w-5xl mx-auto space-y-6">
+        {reviewRequired && (
+          <Alert className="border-warning/30 bg-warning/10">
+            <AlertTitle>Outcome requires review</AlertTitle>
+            <AlertDescription className="text-sm">
+              The gateway result is unknown or held for review. Check the transaction status in the merchant
+              interface before starting another payment. Retrying is disabled until you reload the page.
+            </AlertDescription>
+          </Alert>
+        )}
         {/* Header (optional) */}
         {!hideHero && (
           <div className="flex flex-col md:flex-row items-start justify-between gap-4">
@@ -837,7 +851,7 @@ const AcceptUIForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
 
               <Button
                 onClick={processPayment}
-                disabled={isProcessing}
+                disabled={isProcessing || reviewRequired}
                 className="w-full shadow-button bg-gradient-primary"
                 size="lg"
               >

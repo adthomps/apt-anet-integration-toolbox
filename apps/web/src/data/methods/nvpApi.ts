@@ -5,6 +5,11 @@ export const nvpApiMethod: MethodData & { id?: string; displayMethods?: string[]
   id: 'nvpApi',
   name: 'AIM / NVP API',
   category: 'direct-api',
+  vasCounterparts: [
+    { id: 'restPayments', role: 'primary' },
+    { id: 'simpleOrderApi', role: 'legacy', note: 'Legacy toolkit; not recommended for new builds.' },
+  ],
+  featureMatrix: { group: 'direct-legacy', label: 'AIM / NVP API' },
   badge: { type: 'legacy', text: 'Legacy NVP' },
   description: 'Legacy Name-Value Pair (NVP) API for direct server-to-server payment processing. AIM (Advanced Integration Method) sends raw card data and transaction fields as a key=value POST directly from your server to Authorize.net. Predecessor to the XML/JSON API.',
   hasDemo: false,

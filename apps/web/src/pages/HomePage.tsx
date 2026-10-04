@@ -1,33 +1,19 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ShieldCheck, CheckCircle, ShieldAlert, Play, BookOpen, Code2, Ban } from 'lucide-react';
+import { Play, BookOpen, FileText } from 'lucide-react';
 import { comparisonCards, type ComparisonCard } from '@/data';
+import { getBadgeClass, getBadgeIcon } from '@/lib/badge';
+import PciLegend from '@/components/PciLegend';
 
 // ── Category filtering (driven by MethodData.category, not hardcoded IDs) ────
 
 const hostedCards = comparisonCards.filter(c => c.category === 'hosted');
 const directCards = comparisonCards.filter(c => c.category === 'direct-api');
 const isvCards    = comparisonCards.filter(c => c.category === 'isv');
-
-// ── Badge helper ─────────────────────────────────────────────────────────────
-
-const getBadgeClass = (type?: string) => {
-  if (type === 'saq-a') return 'bg-success/10 text-success border-success/30';
-  if (type === 'saq-aep') return 'bg-warning/10 text-warning border-warning/30';
-  if (type === 'api-protocol') return 'bg-primary/10 text-primary border-primary/30';
-  return 'bg-muted text-muted-foreground border-muted-foreground/30';
-};
-
-const getBadgeIcon = (type?: string) => {
-  if (type === 'saq-a') return ShieldCheck;
-  if (type === 'saq-aep') return ShieldAlert;
-  if (type === 'api-protocol') return Code2;
-  return Ban;
-};
 
 // ── Shared MethodCard component ───────────────────────────────────────────────
 
@@ -41,23 +27,22 @@ const MethodCard: React.FC<MethodCardProps> = ({ card, overviewOnly = false }) =
   const badge = card?.badge;
   const pciScope = card?.pciScope || '';
   const description = card?.description || '';
-  const displayMethods = Array.isArray(card?.displayMethods) ? card.displayMethods : [];
-  const keyFeatures = Array.isArray(card?.keyFeatures) ? card.keyFeatures : [];
-  const bestUseCases = Array.isArray(card?.bestUseCases) ? card.bestUseCases : [];
+  // Cards stay scannable: the full lists are on the Overview page.
+  const keyFeatures = (Array.isArray(card?.keyFeatures) ? card.keyFeatures : []).slice(0, 3);
+  const bestUseCases = (Array.isArray(card?.bestUseCases) ? card.bestUseCases : []).slice(0, 3);
   const hasDemo = card?.hasDemo !== false;
-  const isWebhookCard = card?.id === 'restApi';
-  const isSilentPostCard = card?.id === 'silentPost';
+  // demoRoute (e.g. an activity dashboard) wins over the default demo page.
+  const demoTarget = card?.demoRoute ?? (hasDemo ? `/demo/${card.id}` : null);
   const BadgeIcon = getBadgeIcon(badge?.type);
-  const isDirectApi = badge?.type === 'api-protocol' || badge?.type === 'legacy';
 
   return (
     <Card className="border-primary/20 flex flex-col">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 flex-wrap">
+        <CardTitle className="flex items-center gap-2 flex-wrap text-xl">
           <span>{card.name}</span>
           {badge ? (
             <Badge variant="outline" className={`gap-1 shrink-0 ${getBadgeClass(badge.type)}`}>
-              <BadgeIcon className="h-3 w-3" />
+              <BadgeIcon aria-hidden className="h-3 w-3" />
               {badge.text}
             </Badge>
           ) : (
@@ -72,19 +57,6 @@ const MethodCard: React.FC<MethodCardProps> = ({ card, overviewOnly = false }) =
         <CardDescription className="mt-2">{description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 flex-1">
-        {!isDirectApi && displayMethods.length > 0 && (
-          <div>
-            <h4 className="font-medium mb-2">Display Methods:</h4>
-            <ul className="text-sm text-muted-foreground space-y-1">
-              {displayMethods.map((method, idx) => (
-                <li key={idx} className="flex items-center gap-2">
-                  <CheckCircle className="h-3 w-3 text-primary" />
-                  {method}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
         {keyFeatures.length > 0 && (
           <div>
             <h4 className="font-medium mb-2">Key Features:</h4>
@@ -117,27 +89,14 @@ const MethodCard: React.FC<MethodCardProps> = ({ card, overviewOnly = false }) =
           <BookOpen className="h-4 w-4" />
           Overview
         </Button>
-        {!overviewOnly && (hasDemo ? (
-          <Button
-            onClick={() => navigate(isWebhookCard ? '/reference/webhooks/activity' : `/demo/${card.id}`)}
-            className="flex-1 gap-1"
-          >
-            <Play className="h-4 w-4" />
-            Demo
-          </Button>
-        ) : isWebhookCard ? (
-          <Button onClick={() => navigate('/reference/webhooks/activity')} className="flex-1 gap-1">
-            <Play className="h-4 w-4" />
-            Demo
-          </Button>
-        ) : isSilentPostCard ? (
-          <Button onClick={() => navigate('/reference/silent-post/activity')} className="flex-1 gap-1">
+        {!overviewOnly && (demoTarget ? (
+          <Button onClick={() => navigate(demoTarget)} className="flex-1 gap-1">
             <Play className="h-4 w-4" />
             Demo
           </Button>
         ) : (
           <Button variant="secondary" onClick={() => navigate(`/guides/${card.id}`)} className="flex-1 gap-1">
-            <BookOpen className="h-4 w-4" />
+            <FileText aria-hidden className="h-4 w-4" />
             Guides
           </Button>
         ))}
@@ -154,10 +113,18 @@ const HomePage: React.FC = () => {
       <div className="max-w-6xl mx-auto space-y-8">
 
         {/* Header */}
-        <div className="space-y-1">
-          <h1 className="text-3xl font-bold">API Methods</h1>
+        <div className="space-y-3">
+          <h1 className="text-3xl font-bold">Methods</h1>
           <p className="text-muted-foreground">
             Compare Accept Suite, hosted, legacy, and direct API integration methods for Authorize.net.
+          </p>
+          <PciLegend />
+          <p className="text-sm text-muted-foreground">
+            Not sure which to pick?{' '}
+            <Link to="/feature-matrix" className="font-medium text-primary hover:underline">
+              Compare them in the Feature Matrix
+            </Link>
+            .
           </p>
         </div>
 
@@ -175,7 +142,7 @@ const HomePage: React.FC = () => {
             <p className="text-sm text-muted-foreground mb-4">
               Full method catalog including hosted payment methods, direct API protocols, and OAuth/ISV platform integrations.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {comparisonCards.map(card => <MethodCard key={card.id} card={card} />)}
             </div>
           </TabsContent>
@@ -186,7 +153,7 @@ const HomePage: React.FC = () => {
               Integration methods where Authorize.net (or a hosted form/button) collects payment data.
               Includes the modern Accept Suite and legacy hosted methods.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {hostedCards.map(card => <MethodCard key={card.id} card={card} />)}
             </div>
           </TabsContent>
@@ -196,7 +163,7 @@ const HomePage: React.FC = () => {
             <p className="text-sm text-muted-foreground mb-4">
               The Authorize.net API protocol families used alongside hosted methods to build complete payment workflows.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {directCards.map(card => <MethodCard key={card.id} card={card} />)}
             </div>
           </TabsContent>

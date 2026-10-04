@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository is an APT-applied Authorize.net integration toolbox. Agents must preserve the eight retained methods, keep sandbox behavior explicit, and maintain PCI-safe boundaries while improving docs, demos, Worker APIs, and validation.
+This repository is an APT-applied Authorize.net integration toolbox. Agents must preserve the methods in the registry (`methodData` in `apps/web/src/data/index.ts`, listed in `README.md`), keep sandbox behavior explicit, and maintain PCI-safe boundaries while improving docs, demos, Worker APIs, and validation.
 
 ## Required Context
 
@@ -49,7 +49,7 @@ Use the narrowest useful validation first, then run the repo validation set befo
 
 ## Definition of Done
 
-- The retained method registry still contains only `acceptjs`, `acceptui`, `accepthosted`, `acceptcustomer`, `sim`, `dpm`, `simpleCheckout`, and `invoicing`.
+- The method registry (`methodData` in `apps/web/src/data/index.ts`) and the method list in `README.md` match. Methods are only added or removed when the task asks for it.
 - Unified Checkout and Visa webhook references remain absent except for intentional removal notes.
 - Validation commands have run or any inability to run them is documented.
 - APT docs and project context remain consistent with the implemented behavior.

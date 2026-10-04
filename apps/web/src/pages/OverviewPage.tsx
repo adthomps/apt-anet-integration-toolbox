@@ -1,12 +1,14 @@
 
 
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { methodData } from '@/data';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowRight, ShieldCheck, ShieldAlert, Ban, Code2 } from 'lucide-react';
+import { ArrowRight, Ban, Code2 } from 'lucide-react';
+import { getBadgeClass, getBadgeIcon } from '@/lib/badge';
 import MethodTopNav from '@/components/MethodTopNav';
+import VasCounterpartsCard from '@/components/VasCounterpartsCard';
 
 const OverviewPage: React.FC = () => {
   const { methodId } = useParams<{ methodId: string }>();
@@ -18,10 +20,11 @@ const OverviewPage: React.FC = () => {
       <div className="max-w-2xl mx-auto py-10">
         <Card>
           <CardHeader>
-            <CardTitle>Not Found</CardTitle>
+            <h1 className="text-2xl font-semibold leading-none tracking-tight">Method not found</h1>
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground">No overview found for this method.</p>
+            <Link to="/" className="mt-3 inline-block text-sm font-medium text-primary hover:underline">Browse all methods</Link>
           </CardContent>
         </Card>
       </div>
@@ -29,16 +32,8 @@ const OverviewPage: React.FC = () => {
   }
 
   const badgeType = data.badge.type;
-  const badgeClass =
-    badgeType === 'saq-a' ? 'bg-success/10 text-success border-success/30' :
-    badgeType === 'saq-aep' ? 'bg-warning/10 text-warning border-warning/30' :
-    badgeType === 'api-protocol' ? 'bg-primary/10 text-primary border-primary/30' :
-    'bg-muted text-muted-foreground border-muted-foreground/30';
-  const BadgeIcon =
-    badgeType === 'saq-a' ? ShieldCheck :
-    badgeType === 'saq-aep' ? ShieldAlert :
-    badgeType === 'api-protocol' ? Code2 :
-    Ban;
+  const badgeClass = getBadgeClass(badgeType);
+  const BadgeIcon = getBadgeIcon(badgeType);
 
 
   return (
@@ -57,7 +52,7 @@ const OverviewPage: React.FC = () => {
           </div>
           <p className="text-muted-foreground max-w-2xl">{data.description}</p>
           {data.tags && (
-            <div className="flex gap-2 pt-2">
+            <div className="flex gap-2 flex-wrap pt-2">
               {data.tags.map(tag => (
                 <Badge key={tag} variant="outline" className="text-xs">{tag}</Badge>
               ))}
@@ -68,7 +63,7 @@ const OverviewPage: React.FC = () => {
         {/* How It Works */}
         <Card className="bg-primary/5 border-primary/20">
           <CardHeader className="pb-4">
-            <CardTitle className="text-base">How It Works</CardTitle>
+            <CardTitle as="h2" className="text-base">How It Works</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2 flex-wrap">
@@ -91,7 +86,7 @@ const OverviewPage: React.FC = () => {
         {/* Integration Architecture */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Integration Architecture</CardTitle>
+            <CardTitle as="h2" className="text-base">Integration Architecture</CardTitle>
             <CardDescription>{data.integrationArchitecture.dataFlow}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -101,7 +96,7 @@ const OverviewPage: React.FC = () => {
             <div className="grid md:grid-cols-2 gap-6">
               {/* Components */}
               <div className="space-y-3">
-                <h4 className="text-sm font-medium text-foreground">Components</h4>
+                <h3 className="text-sm font-medium text-foreground">Components</h3>
                 <div className="grid gap-2">
                   {data.integrationArchitecture.components.map((component, index) => (
                     <div key={index} className="bg-background border rounded-lg p-3 flex items-start gap-3">
@@ -118,7 +113,7 @@ const OverviewPage: React.FC = () => {
               </div>
               {/* Implementation Steps */}
               <div className="space-y-3">
-                <h4 className="text-sm font-medium text-foreground">Implementation Steps</h4>
+                <h3 className="text-sm font-medium text-foreground">Implementation Steps</h3>
                 <ol className="space-y-2 text-sm text-muted-foreground">
                   {data.integrationDetails.map((step, index) => (
                     <li key={index} className="flex gap-2">
@@ -148,7 +143,7 @@ const OverviewPage: React.FC = () => {
           {/* Available Options */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Available Options</CardTitle>
+              <CardTitle as="h2" className="text-base">Available Options</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-2 text-sm text-muted-foreground">
@@ -164,7 +159,7 @@ const OverviewPage: React.FC = () => {
           {/* Best Use Cases */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Best Use Cases</CardTitle>
+              <CardTitle as="h2" className="text-base">Best Use Cases</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-2 text-sm text-muted-foreground">
@@ -182,7 +177,7 @@ const OverviewPage: React.FC = () => {
         {/* Security & Compliance */}
         <Card className={data.warnings.length > 0 ? 'border-warning/20' : ''}>
           <CardHeader>
-            <CardTitle className="text-base">Security & Compliance</CardTitle>
+            <CardTitle as="h2" className="text-base">Security & Compliance</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2 text-sm text-muted-foreground">
@@ -200,7 +195,7 @@ const OverviewPage: React.FC = () => {
         {data.apiSupport && (
           <Card>
             <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
+              <CardTitle as="h2" className="text-base flex items-center gap-2">
                 <Code2 className="h-4 w-4 text-primary" />
                 API Support
               </CardTitle>
@@ -237,11 +232,13 @@ const OverviewPage: React.FC = () => {
           </Card>
         )}
 
+        <VasCounterpartsCard method={data} />
+
         {/* Warnings (if any) */}
         {data.warnings.length > 0 && (
           <Card className="bg-warning/5 border-warning/20">
             <CardHeader className="pb-2">
-              <CardTitle className="text-base flex items-center gap-2 text-warning">
+              <CardTitle as="h2" className="text-base flex items-center gap-2 text-warning">
                 <Ban className="h-4 w-4" />
                 Do Not Do This
               </CardTitle>

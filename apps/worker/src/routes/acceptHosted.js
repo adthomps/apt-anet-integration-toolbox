@@ -293,22 +293,27 @@ export function registerAcceptHostedRoutes(app) {
       const result = await safeParseResponse(resp);
       const root = result?.getHostedPaymentPageResponse ?? result;
 
+      // Debug output must never carry merchant credentials, on success or failure.
+      const redactedTokenRequest = {
+        ...tokenRequest,
+        getHostedPaymentPageRequest: {
+          ...tokenRequest.getHostedPaymentPageRequest,
+          merchantAuthentication: { name: '[REDACTED]', transactionKey: '[REDACTED]' },
+        },
+      };
+
       if (root?.messages?.resultCode === 'Ok' && typeof root?.token === 'string' && root.token.length > 0) {
         const token = root.token;
         return ok(c, {
           token,
           displayMode,
           gatewayUrl: hostedPaymentUrl,
+          // Lets iframe/lightbox flows look up the payment via /payment-status?referenceId=.
+          referenceId,
           ...(debug
             ? {
                 debug: {
-                  request: {
-                    ...tokenRequest,
-                    getHostedPaymentPageRequest: {
-                      ...tokenRequest.getHostedPaymentPageRequest,
-                      merchantAuthentication: { name: '[REDACTED]', transactionKey: '[REDACTED]' },
-                    },
-                  },
+                  request: redactedTokenRequest,
                   response: root,
                   flavor,
                   credentialSet: creds.credentialSet,
@@ -332,7 +337,7 @@ export function registerAcceptHostedRoutes(app) {
         resultCode: messages?.resultCode,
         errorCode,
         errorText,
-        ...(debug ? { debug: { request: tokenRequest, response: root } } : {}),
+        ...(debug ? { debug: { request: redactedTokenRequest, response: root } } : {}),
       });
 
     } catch (error) {

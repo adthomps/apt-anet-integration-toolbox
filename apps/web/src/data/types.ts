@@ -45,6 +45,21 @@ export interface ApiSupport {
 /** Top-level grouping used by HomePage tabs and any future category filtering. */
 export type MethodCategory = 'hosted' | 'direct-api' | 'isv';
 
+/**
+ * A Visa Acceptance Solutions (SMB) method that replaces this Authorize.Net method.
+ * primary = recommended landing spot, alternate = viable with trade-offs,
+ * legacy = structural match not recommended for new builds.
+ * IDs are method IDs in apt-vas-integration-toolbox.
+ */
+export interface VasCounterpart {
+  id: string;
+  role: 'primary' | 'alternate' | 'legacy';
+  note?: string;
+}
+
+/** Feature matrix table a method appears in. */
+export type FeatureMatrixGroup = 'hosted-modern' | 'hosted-legacy' | 'direct-modern' | 'direct-legacy';
+
 export interface MethodData {
   name: string;
   badge: MethodBadge;
@@ -54,6 +69,14 @@ export interface MethodData {
   tags: string[];
   /** Whether this method has an interactive demo page. Defaults to true when absent. */
   hasDemo?: boolean;
+  /** Overrides where the home page Demo button goes (e.g. an activity dashboard). Shows a Demo button even when hasDemo is false. */
+  demoRoute?: string;
+  /** Places this method as a column in the feature matrix. Its cells come from content/feature-matrix.json keyed by method ID. */
+  featureMatrix?: { group: FeatureMatrixGroup; label: string };
+  /** VAS SMB methods that replace this one. [] = no VAS equivalent yet; undefined = not yet assessed. */
+  vasCounterparts?: VasCounterpart[];
+  /** Context shown with the counterparts, e.g. why there is no equivalent. */
+  vasCounterpartNote?: string;
   howItWorks: {
     steps: MethodStep[];
   };
@@ -82,4 +105,5 @@ export interface ComparisonCard {
   keyFeatures: string[];
   bestUseCases: string[];
   hasDemo?: boolean;
+  demoRoute?: string;
 }

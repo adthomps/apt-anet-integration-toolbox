@@ -8,14 +8,14 @@ const methodRoutePrefixes = ["/overview/", "/demo/", "/guides/", "/api/", "/ai/"
 
 const navigation = [
   {
-    label: "API Methods",
+    label: "Methods",
     to: "/",
     icon: Grid2X2,
     isActive: (pathname: string) =>
       pathname === "/" || methodRoutePrefixes.some((prefix) => pathname.startsWith(prefix)),
   },
   {
-    label: "API Feature Matrix",
+    label: "Feature Matrix",
     to: "/feature-matrix",
     icon: ShieldCheck,
     isActive: (pathname: string) => pathname === "/feature-matrix",

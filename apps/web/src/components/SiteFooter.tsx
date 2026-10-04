@@ -30,9 +30,9 @@ const getFooterMethodId = (pathname: string) => {
 };
 
 const linkClassName = cn(
-  "rounded-sm text-sm text-zinc-300 transition-colors hover:text-zinc-100",
+  "rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-  "focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950",
+  "focus-visible:ring-offset-2 focus-visible:ring-offset-background",
 );
 
 const SiteFooter = () => {
@@ -46,25 +46,25 @@ const SiteFooter = () => {
   ];
 
   return (
-    <footer className="mt-10 border-t border-zinc-800 bg-zinc-950 text-zinc-100">
+    <footer className="mt-10 border-t border-border bg-card text-foreground">
       <div className="mx-auto w-full max-w-6xl px-6 py-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4">
           <section className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
               Applied Practical Thinking
             </p>
             <div className="flex items-center gap-2">
               <ShieldCheck aria-hidden className="h-5 w-5 text-primary" />
-              <h2 className="text-base font-semibold leading-none text-zinc-100">Authorize.net Integration Toolbox Information & Testing</h2>
+              <h2 className="text-base font-semibold leading-none text-foreground">Authorize.net Integration Toolbox Information & Testing</h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-zinc-300">
+            <p className="max-w-sm text-sm leading-6 text-muted-foreground">
               Practical integration reference for Authorize.net integration and API implementation workflows, and
               operational troubleshooting.
             </p>
           </section>
 
           <nav aria-label="Footer primary navigation" className="space-y-3">
-            <h3 className="text-sm font-semibold text-zinc-200">Navigation</h3>
+            <h3 className="text-sm font-semibold text-foreground">Navigation</h3>
             <ul className="space-y-2">
               {navigationLinks.map((link) => (
                 <li key={link.to}>
@@ -77,7 +77,7 @@ const SiteFooter = () => {
           </nav>
 
           <nav aria-label="Footer resources" className="space-y-3">
-            <h3 className="text-sm font-semibold text-zinc-200">Resources</h3>
+            <h3 className="text-sm font-semibold text-foreground">Resources</h3>
             <ul className="space-y-2">
               {resourceLinks.map((link) => (
                 <li key={link.to}>
@@ -90,7 +90,7 @@ const SiteFooter = () => {
           </nav>
 
           <nav aria-label="Footer policies" className="space-y-3">
-            <h3 className="text-sm font-semibold text-zinc-200">Policies</h3>
+            <h3 className="text-sm font-semibold text-foreground">Policies</h3>
             <ul className="space-y-2">
               {policyLinks.map((link) => (
                 <li key={link.to}>
@@ -104,8 +104,8 @@ const SiteFooter = () => {
         </div>
       </div>
 
-      <div className="border-t border-zinc-800">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-6 py-4 text-xs text-zinc-400 md:flex-row md:items-center md:justify-between">
+      <div className="border-t border-border">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-6 py-4 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Applied Practical Thinking. All rights reserved.</p>
           <p>Sandbox implementation reference and support-ready documentation.</p>
         </div>

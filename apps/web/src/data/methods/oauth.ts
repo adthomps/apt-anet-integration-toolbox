@@ -5,6 +5,10 @@ export const oauthMethod: MethodData & { id?: string; displayMethods?: string[];
   id: 'oauth',
   name: 'OAuth 2.0 Authorization',
   category: 'isv',
+
+  vasCounterparts: [],
+
+  vasCounterpartNote: 'No VAS SMB method mapped yet. VAS portfolio "meta keys" are a candidate for partner access.',
   badge: { type: 'api-protocol', text: 'Partner Authorization' },
   description: 'Authorize merchants through OAuth 2.0 for partner and ISV flows using Solution ID attribution and token exchange.',
   hasDemo: true,

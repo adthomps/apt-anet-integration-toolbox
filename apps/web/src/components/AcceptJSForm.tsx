@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import TestInfoCard from './TestInfoCard';
 import DemoEnvironmentBanner from './DemoEnvironmentBanner';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -187,6 +187,8 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
       };
     }
     (window as any).Accept.dispatchData(secureData, (response: any) => {
+      setCardFields(prev => Object.fromEntries(Object.keys(prev).map(key => [key, ''])) as typeof prev);
+      setBankFields(prev => ({...prev, routingNumber:'',accountNumber:'',nameOnAccount:''}));
       const tokenizationResponse = {
         messages: response?.messages,
         opaqueData: redactOpaqueData(response?.opaqueData),
@@ -221,8 +223,13 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
     });
   };
 
+  const paymentAttempt = useRef(false);
+  const [reviewRequired, setReviewRequired] = useState(false);
   const processPayment = async () => {
-    if (!paymentToken) return;
+    // One attempt per token: block double clicks and any retry after an unknown/held outcome.
+    if (paymentAttempt.current || reviewRequired || !paymentToken) return;
+    paymentAttempt.current = true;
+    setPaymentToken(null);
     setIsProcessing(true);
     try {
       const correlationId = flowCorrelationId || createCorrelationId();
@@ -265,7 +272,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         setShowDebug(true);
       }
 
-      if (data?.success) {
+      if (data?.success && data.paymentStatus === 'approved') {
         setPaymentResponse({
           ...data,
           rawResponse: data.gatewayResponse || data,
@@ -277,6 +284,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         toast({ title: 'Payment Processed', description: `Transaction ID: ${data.transactionId}` });
         setPaymentToken(null);
       } else {
+        if (['unknown','held'].includes(data?.details?.paymentStatus)) setReviewRequired(true);
         setPaymentResponse({
           ...data,
           rawResponse: data.gatewayResponse || data.details?.gatewayResponse || data,
@@ -287,6 +295,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
         toast({ title: 'Payment Failed', description: data?.error || 'Payment could not be processed', variant: 'destructive' });
       }
     } catch (err: any) {
+      setReviewRequired(true);
       if (debugMode) {
         setDebugInfo((prev: any) => ({
           ...prev,
@@ -296,6 +305,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
       }
       toast({ title: 'Error', description: err.message, variant: 'destructive' });
     } finally {
+      paymentAttempt.current = false;
       setIsProcessing(false);
     }
   };
@@ -303,6 +313,15 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background p-6">
       <div className="max-w-5xl mx-auto space-y-6">
+        {reviewRequired && (
+          <Alert className="border-warning/30 bg-warning/10">
+            <AlertTitle>Outcome requires review</AlertTitle>
+            <AlertDescription className="text-sm">
+              The gateway result is unknown or held for review. Check the transaction status in the merchant
+              interface before starting another payment. Retrying is disabled until you reload the page.
+            </AlertDescription>
+          </Alert>
+        )}
 
         {/* Header */}
         {!hideHero && (
@@ -654,7 +673,7 @@ const AcceptJSForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram, on
               </div>
               <div className="space-y-1"><Label>Data Descriptor</Label><Input value={paymentToken.opaqueData.dataDescriptor} readOnly className="font-mono text-sm" /></div>
               <div className="space-y-1"><Label>Data Value (nonce)</Label><textarea className="w-full font-mono text-xs p-2 bg-muted rounded border resize-none" rows={3} value={paymentToken.opaqueData.dataValue} readOnly /></div>
-              <Button onClick={processPayment} disabled={isProcessing} className="w-full shadow-button bg-gradient-primary" size="lg">
+              <Button onClick={processPayment} disabled={isProcessing || reviewRequired} className="w-full shadow-button bg-gradient-primary" size="lg">
                 {isProcessing ? 'Processing Payment…' : 'Process Payment'}
               </Button>
             </CardContent>

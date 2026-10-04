@@ -4,7 +4,7 @@ import type { MethodData, ApiExamples, ComparisonCard, AIStarterContent } from '
 export const acceptuiv2Method: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   name: 'AcceptUI v2 (Legacy)',
   category: 'hosted',
-  badge: { type: 'saq-a', text: 'SAQ-A' },
+  badge: { type: 'saq-a', text: 'SAQ A' },
   description: 'Legacy AcceptUI v2 lightbox reference. Active toolbox support uses /v3/AcceptUI.js.',
   tags: ['Lightbox', 'Hosted UI'],
   displayMethods: [
@@ -64,7 +64,7 @@ export const acceptuiv2Method: MethodData & { displayMethods?: string[]; keyFeat
     'Hosted UI acceptable',
   ],
   securityCompliance: [
-    'SAQ-A compliant hosted collection',
+    'SAQ A compliant hosted collection',
     'No card data on your servers',
     'Iframe-based secure modal',
     'Authorize.net hosted UI',

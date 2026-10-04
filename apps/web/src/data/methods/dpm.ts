@@ -13,6 +13,11 @@ const dpmMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatu
   id: 'dpm',
   name: 'Direct Post Method (DPM)',
   category: 'hosted',
+  vasCounterparts: [
+    { id: 'microform', role: 'primary', note: 'Modern replacement for a merchant-hosted form.' },
+    { id: 'saSilentOrderPost', role: 'legacy', note: 'Same model as DPM; not recommended for new builds.' },
+  ],
+  featureMatrix: { group: 'hosted-legacy', label: 'DPM' },
   badge: { type: 'saq-aep', text: 'SAQ A-EP' },
   description: 'Merchant-hosted payment form that posts directly to Authorize.net. Offers more control over UI but increases PCI scope and complexity.',
   tags: ['merchant-hosted', 'legacy', 'PCI-increased'],

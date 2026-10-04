@@ -21,6 +21,12 @@ This example demonstrates how to implement the iframe communicator required for 
 ## What this does
 Browsers block cross-domain JavaScript communication between an iframe and its parent page. The iframe communicator is a simple HTML page you host on your domain to relay messages from the Accept Hosted iframe to your parent application using JavaScript postMessage.
 
+## Message format and the receiving function
+- The hosted form sends plain query-string text, not JSON: `action=resizeWindow&width=698&height=697`, `action=cancel`, `action=successfulSave` (Accept Customer), and `action=transactResponse&response={...JSON...}`.
+- The global object the communicator calls (`AuthorizeNetPopup` in the example below, `AuthorizeNetIFrame` in the quickstart) is defined by your own page. Use either name, as long as your page and your communicator agree.
+- This toolbox uses a different relay: its `/iFrameCommunicator.html` forwards each message to the top window with `postMessage` (same origin only). The page checks the origin and that the sender is nested in its own payment iframe, parses the text, and then confirms any `transactResponse` server-side before showing a result.
+- A `transactResponse` in the browser is a claim, not proof of payment. Verify the transaction on your server (or via webhooks) before fulfilling the order.
+
 ## Tips
 - Always use HTTPS for the communicator URL.
 - Host the communicator on the same domain as your parent app to avoid browser security issues.

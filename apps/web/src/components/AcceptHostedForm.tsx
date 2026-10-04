@@ -19,6 +19,8 @@ import { useFlavor } from '@/hooks/use-flavor';
 import { ArrowLeft, ShieldCheck, CreditCard, User, MapPin, ExternalLink, UserCheck, ChevronDown, Code, Globe, Monitor, X, BookOpen, Sparkles, GitBranch, FileText, Palette, Mail, Receipt, Lock, Settings2 } from "lucide-react";
 import { postJSON } from "@/lib/api";
 import { getIframeCommunicatorUrl } from "@/lib/utils";
+import { isFromHostedFrame, parseHostedMessage } from "@/lib/anetHostedMessages";
+import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import AcceptHeader from "./AcceptHeader";
 
@@ -114,6 +116,12 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
   const lightboxIframeRef = useRef<HTMLIFrameElement>(null);
   // Ref for embedded iframe
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  // Reference ID the Worker stored for this hosted payment; lets the result page poll status.
+  const [hostedReferenceId, setHostedReferenceId] = useState<string | null>(null);
+  // Height requested by the hosted form (resizeWindow), applied to the embedded iframe.
+  const [embeddedFrameHeight, setEmbeddedFrameHeight] = useState<number | null>(null);
+  // A transactResponse is acted on once per opened form.
+  const completionHandled = useRef(false);
   // Processing step state
   const [processingStep, setProcessingStep] = useState<string | null>(null);
 
@@ -155,6 +163,68 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
   const updateHostedSetting = <K extends keyof typeof hostedSettings>(key: K, value: (typeof hostedSettings)[K]) => {
     setHostedSettings((prev) => ({ ...prev, [key]: value }));
   };
+
+  // Customer fields were wired to this handler but it was never defined, so typing threw
+  // a ReferenceError and the inputs could not change. Clears the field's error as the user edits.
+  const handleCustomerInfoChange = (field: keyof CustomerInfo, value: string) => {
+    setCustomerInfo((prev) => ({ ...prev, [field]: value }));
+    setValidationErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
+  const navigate = useNavigate();
+
+  // Listen for hosted-form messages relayed by /iFrameCommunicator.html while an
+  // iframe or lightbox payment form is open. Redirect mode does not use messages.
+  useEffect(() => {
+    if (!showIframe && !showLightbox) return;
+    completionHandled.current = false;
+
+    const closeHostedForm = () => {
+      setShowIframe(false);
+      setShowLightbox(false);
+      setGeneratedToken(null);
+      setEmbeddedFrameHeight(null);
+    };
+
+    const handleMessage = (event: MessageEvent) => {
+      if (!isFromHostedFrame(event, [iframeRef.current, lightboxIframeRef.current])) return;
+      const message = parseHostedMessage(event.data);
+      if (!message) return;
+
+      if (message.action === 'resizeWindow') {
+        if (message.height) setEmbeddedFrameHeight(Math.min(Math.max(message.height, 400), 1400));
+      } else if (message.action === 'cancel') {
+        closeHostedForm();
+        toast({ title: "Payment cancelled", description: "The hosted payment form was closed without paying." });
+      } else if (message.action === 'transactResponse') {
+        if (completionHandled.current) return;
+        completionHandled.current = true;
+        closeHostedForm();
+        // The browser response is only a claim: the result page starts as pending and
+        // confirms the outcome with the Worker before showing it.
+        if (!message.transId && !hostedReferenceId) {
+          toast({
+            title: "Outcome requires review",
+            description: "The payment form finished but returned no transaction ID. Check the merchant interface before trying again.",
+            variant: "destructive",
+          });
+          return;
+        }
+        const params = new URLSearchParams({ source: 'accept-hosted' });
+        if (message.transId) params.set('transId', message.transId);
+        if (hostedReferenceId) params.set('referenceId', hostedReferenceId);
+        navigate(`/payment-result?${params.toString()}`);
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [showIframe, showLightbox, hostedReferenceId, navigate, toast]);
 
   const validateForm = (): boolean => {
     try {
@@ -300,6 +370,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
 
         setGeneratedToken(data.token);
         setGatewayUrl(data.gatewayUrl);
+        setHostedReferenceId(typeof data.referenceId === "string" ? data.referenceId : null);
         setShowDebug(true);
 
         // If debug mode, stop here and don't redirect
@@ -638,7 +709,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                       <Label htmlFor="hp-bg-color">Accent Color (hostedPaymentStyleOptions.bgColor)</Label>
                       <Input
                         id="hp-bg-color"
-                        placeholder="#3F8FCD (default)"
+                        placeholder="#3F8FCD (default)" /* design-check-ignore: gateway colour value, not styling */
                         value={hostedSettings.bgColor}
                         onChange={(e) => updateHostedSetting('bgColor', e.target.value)}
                         className="mono"
@@ -1378,6 +1449,7 @@ const AcceptHostedForm = ({ onBack, onOverview, onApi, onGuides, onAI, onDiagram
                   ref={iframeRef}
                   name="embedded_payment_iframe"
                   className="w-full min-h-[600px] border-0"
+                  style={embeddedFrameHeight ? { height: embeddedFrameHeight } : undefined}
                   src="about:blank"
                 />
                 {/* Hidden form to POST token to iframe */}

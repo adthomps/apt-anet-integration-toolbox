@@ -72,7 +72,8 @@ type BaseHostedDemoCard = {
 
 type SimpleCheckoutType = 'dummyProduct' | 'dummyService' | 'dummyDonate';
 
-type SimpleCheckoutDemoCard = BaseHostedDemoCard & {
+// Simple Checkout cards carry one QR image per card, not the base sandbox/production pair.
+type SimpleCheckoutDemoCard = Omit<BaseHostedDemoCard, 'qr'> & {
   environment: GatewayEnvironment;
   checkoutType: SimpleCheckoutType;
   htmlButton: { action: string; linkId: string; buttonText: string };

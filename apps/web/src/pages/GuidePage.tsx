@@ -3,7 +3,8 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { guidesContent, methodData } from '@/data';
 import { Badge } from '@/components/ui/badge';
-import { ShieldCheck, ShieldAlert, BookOpen, Code2, Ban, Users, Wrench, Settings } from 'lucide-react';
+import { BookOpen, Code2, Users, Settings } from 'lucide-react';
+import { getBadgeClass, getBadgeIcon } from '@/lib/badge';
 import GuideCard from '@/components/GuideCard';
 import MethodTopNav from '@/components/MethodTopNav';
 import type { ParsedGuide, GuideCategory } from '@/lib/guideParser';
@@ -53,15 +54,8 @@ const GuidePage: React.FC = () => {
   const guides: ParsedGuide[] = guidesContent[methodId ?? '']?.guides || [];
   const method = methodData[methodId ?? ''];
   const badgeType = method?.badge?.type;
-  const badgeClass =
-    badgeType === 'saq-a' ? 'bg-success/10 text-success border-success/30' :
-    badgeType === 'saq-aep' ? 'bg-warning/10 text-warning border-warning/30' :
-    badgeType === 'api-protocol' ? 'bg-primary/10 text-primary border-primary/30' :
-    'bg-muted text-muted-foreground border-muted-foreground/30';
-  const BadgeIcon =
-    badgeType === 'saq-a' ? ShieldCheck :
-    badgeType === 'saq-aep' ? ShieldAlert :
-    badgeType === 'api-protocol' ? Code2 : Ban;
+  const badgeClass = getBadgeClass(badgeType);
+  const BadgeIcon = getBadgeIcon(badgeType);
 
   // Group guides by category
   const grouped = CATEGORIES.map(cat => ({
@@ -90,7 +84,7 @@ const GuidePage: React.FC = () => {
             </div>
             <p className="text-muted-foreground max-w-2xl">{method.description}</p>
             {method.tags && (
-              <div className="flex gap-2 pt-2">
+              <div className="flex gap-2 flex-wrap pt-2">
                 {method.tags.map(tag => (
                   <Badge key={tag} variant="outline" className="text-xs">{tag}</Badge>
                 ))}

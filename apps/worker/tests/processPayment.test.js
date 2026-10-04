@@ -19,6 +19,7 @@ async function testFetch(path, options, envOverrides = {}) {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe('ProcessPayment Route', () => {
@@ -51,7 +52,9 @@ describe('ProcessPayment Route', () => {
     const json = await res.json();
     expect(json.success).toBe(true);
     expect(json.data.gatewayResponse?.messages?.resultCode).toBe('Ok');
-    expect(json.data.debugInfo).toEqual({});
+    expect(json.data.debugInfo.correlationId).toBeTruthy();
+    expect(json.data.debugInfo.requestBody).toBeUndefined();
+    expect(json.data.debugInfo.apiPayload).toBeUndefined();
   });
 
   it('POST /process-payment returns redacted debug details in sandbox debug mode', async () => {
@@ -121,7 +124,9 @@ describe('ProcessPayment Route', () => {
     expect(res.status).toBe(200);
     const json = await res.json();
     expect(json.success).toBe(true);
-    expect(json.data.debugInfo).toEqual({});
+    expect(json.data.debugInfo.correlationId).toBeTruthy();
+    expect(json.data.debugInfo.requestBody).toBeUndefined();
+    expect(json.data.debugInfo.apiPayload).toBeUndefined();
     expect(JSON.stringify(json.data.debugInfo)).not.toContain('opaque-token');
   });
 
@@ -137,5 +142,57 @@ describe('ProcessPayment Route', () => {
     expect(json.success).toBe(false);
     expect(json.error.message).toMatch(/invalid request payload/i);
     expect(json.error.details?.fieldErrors?.opaqueData).toBeDefined();
+  });
+});
+
+describe('ProcessPayment outcome normalization', () => {
+  const postPayment = (amount = '10.00') =>
+    testFetch('/process-payment', {
+      method: 'POST',
+      body: JSON.stringify({ amount, opaqueData: { dataValue: 'nonce' } }),
+    });
+
+  it.each([
+    ['2', 'declined'],
+    ['3', 'rejected'],
+    ['4', 'held'],
+    ['9', 'unknown'],
+  ])('normalizes business response code %s to %s', async (code, status) => {
+    const gatewayBody = {
+      messages: { resultCode: 'Ok' },
+      transactionResponse: { responseCode: code, transId: '123', secret: 'must-not-echo' },
+    };
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(gatewayBody))));
+
+    const data = await (await postPayment()).json();
+
+    expect(data.success).toBe(false);
+    expect(data.error.details.paymentStatus).toBe(status);
+    expect(JSON.stringify(data)).not.toContain('must-not-echo');
+  });
+
+  it.each(['-1', '0', '1.234', '1e2', 'NaN'])('rejects invalid demo amount %s', async (amount) => {
+    const gateway = vi.fn();
+    vi.stubGlobal('fetch', gateway);
+
+    const response = await postPayment(amount);
+
+    expect(response.status).toBe(400);
+    expect(gateway).not.toHaveBeenCalled();
+  });
+
+  it('treats malformed and transport failures as unknown', async () => {
+    const gateways = [
+      vi.fn().mockResolvedValue(new Response('<resultCode>Ok</resultCode>')),
+      vi.fn().mockRejectedValue(Error('sensitive detail')),
+    ];
+    for (const gateway of gateways) {
+      vi.stubGlobal('fetch', gateway);
+
+      const data = await (await postPayment('1.00')).json();
+
+      expect(data.error.details.paymentStatus).toBe('unknown');
+      expect(JSON.stringify(data)).not.toContain('sensitive detail');
+    }
   });
 });

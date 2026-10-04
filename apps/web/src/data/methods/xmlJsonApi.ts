@@ -5,6 +5,11 @@ export const xmlJsonApiMethod: MethodData & { id?: string; displayMethods?: stri
   id: 'xmlJsonApi',
   name: 'XML / JSON API',
   category: 'direct-api',
+  vasCounterparts: [
+    { id: 'restPayments', role: 'primary' },
+    { id: 'apiAuth', role: 'alternate', note: 'Credential model change for every server API call.' },
+  ],
+  featureMatrix: { group: 'direct-modern', label: 'XML / JSON API' },
   badge: { type: 'api-protocol', text: 'Server API' },
   description: 'The core Authorize.net server API for programmatic payments, CIM profile management, ARB subscriptions, reporting, and fraud management.',
   hasDemo: false,

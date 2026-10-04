@@ -1,41 +1,36 @@
 import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import data from '@/content/feature-matrix.json';
+import { methodData } from '@/data';
+import type { FeatureMatrixGroup } from '@/data/types';
 
 type MatrixRow = Record<string, string>;
 const rows = data as MatrixRow[];
 
 // ── Column definitions ──────────────────────────────────────────────────────
+// Columns come from the method registry: a method appears when its MethodData
+// sets featureMatrix. Cell text lives in feature-matrix.json, keyed by method ID.
 
 interface Col { key: string; label: string }
 
-// Hosted — Modern Accept Suite
-const MODERN_HOSTED_COLS: Col[] = [
-  { key: 'acceptJs',       label: 'Accept.js' },
-  { key: 'acceptUi',       label: 'Accept UI' },
-  { key: 'acceptHosted',   label: 'Accept Hosted' },
-  { key: 'acceptCustomer', label: 'Accept Customer' },
-];
+const colsFor = (group: FeatureMatrixGroup): Col[] =>
+  Object.entries(methodData)
+    .filter(([, method]) => method.featureMatrix?.group === group)
+    .map(([id, method]) => ({ key: id, label: method.featureMatrix!.label }));
 
-// Hosted — Legacy Hosted Methods
-const LEGACY_HOSTED_COLS: Col[] = [
-  { key: 'sim',            label: 'SIM' },
-  { key: 'dpm',            label: 'DPM' },
-  { key: 'simpleCheckout', label: 'Simple Checkout' },
-  { key: 'invoicing',      label: 'Invoicing' },
-];
+const MODERN_HOSTED_COLS = colsFor('hosted-modern');
+const LEGACY_HOSTED_COLS = colsFor('hosted-legacy');
+const MODERN_DIRECT_COLS = colsFor('direct-modern');
+const LEGACY_DIRECT_COLS = colsFor('direct-legacy');
 
-// Direct — Modern
-const MODERN_DIRECT_COLS: Col[] = [
-  { key: 'xmlJsonApi', label: 'XML / JSON API' },
-  { key: 'restApi',    label: 'REST / Webhooks' },
-];
-
-// Direct — Legacy
-const LEGACY_DIRECT_COLS: Col[] = [
-  { key: 'soapApi', label: 'SOAP API' },
-  { key: 'nvpApi',  label: 'AIM / NVP API' },
-];
+if (import.meta.env.DEV) {
+  const missing = [...MODERN_HOSTED_COLS, ...LEGACY_HOSTED_COLS, ...MODERN_DIRECT_COLS, ...LEGACY_DIRECT_COLS]
+    .filter((col) => !rows.some((row) => col.key in row))
+    .map((col) => col.key);
+  if (missing.length > 0) {
+    console.warn('feature-matrix.json has no cells for:', missing.join(', '));
+  }
+}
 
 // ── Table renderer ───────────────────────────────────────────────────────────
 

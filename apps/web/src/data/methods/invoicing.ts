@@ -6,6 +6,10 @@ const invoicingMethod: MethodData & { id?: string; displayMethods?: string[]; ke
   id: 'invoicing',
   name: 'Invoicing',
   category: 'hosted',
+  vasCounterparts: [
+    { id: 'invoicing', role: 'primary' },
+  ],
+  featureMatrix: { group: 'hosted-legacy', label: 'Invoicing' },
   badge: { type: 'saq-a', text: 'SAQ A' },
   description: 'Send invoices and accept payments online. Authorize.net handles the invoice delivery, payment collection, and notifications.',
   displayMethods: ['Merchant portal, email invoice, hosted payment page'],

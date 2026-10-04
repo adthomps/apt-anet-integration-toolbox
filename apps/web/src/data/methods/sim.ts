@@ -14,6 +14,10 @@ const simMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatu
   id: 'sim',
   name: 'Server Integration Method (SIM)',
   category: 'hosted',
+  vasCounterparts: [
+    { id: 'saHostedCheckout', role: 'primary' },
+  ],
+  featureMatrix: { group: 'hosted-legacy', label: 'SIM' },
   badge: { type: 'saq-a', text: 'SAQ A' },
   description: 'Legacy hosted payment form. Authorize.net hosts the payment page and handles all payment data, reducing PCI scope. Simple to implement but limited in customization.',
   tags: ['hosted', 'legacy', 'PCI-minimized'],

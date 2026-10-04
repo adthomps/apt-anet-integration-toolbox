@@ -41,15 +41,15 @@ if (Test-Path .\scripts\smoke-customer-profile-flow.ps1) {
   $null = powershell -NoLogo -NonInteractive -ExecutionPolicy Bypass -File .\scripts\smoke-customer-profile-flow.ps1 -WorkerBase $WorkerBase | Out-Null
   if ($LASTEXITCODE -eq 0) { Add-Result 'Customer Profile Flow' $true 'OK' } else { Add-Result 'Customer Profile Flow' $false "ExitCode=$LASTEXITCODE" }
 } else {
-  Add-Result 'Customer Profile Flow' $true 'Skipped (script not found)'
+  Write-Host 'SKIPPED Customer Profile Flow: script missing'
 }
 
-if (Test-Path .\scripts\smoke-hosted-profile-token.ps1) {
-  $defaultCustomerProfileId = if ($defaultCustomerProfileIdFromDev) { $defaultCustomerProfileIdFromDev } else { 524732491 }
+if ((Test-Path .\scripts\smoke-hosted-profile-token.ps1) -and $defaultCustomerProfileIdFromDev) {
+  $defaultCustomerProfileId = if ($defaultCustomerProfileIdFromDev) { $defaultCustomerProfileIdFromDev } else { $null }
   $null = powershell -NoLogo -NonInteractive -ExecutionPolicy Bypass -File .\scripts\smoke-hosted-profile-token.ps1 -WorkerBase $WorkerBase -CustomerProfileId $defaultCustomerProfileId | Out-Null
   if ($LASTEXITCODE -eq 0) { Add-Result 'Hosted Profile Token' $true "OK (profileId=$defaultCustomerProfileId)" } else { Add-Result 'Hosted Profile Token' $false "ExitCode=$LASTEXITCODE (profileId=$defaultCustomerProfileId)" }
 } else {
-  Add-Result 'Hosted Profile Token' $true 'Skipped (script not found)'
+  Write-Host 'SKIPPED Hosted Profile Token: no explicit fixture ID or script'
 }
 
 $null = powershell -NoLogo -NonInteractive -ExecutionPolicy Bypass -File .\scripts\smoke-hosted-return-routes.ps1 -WorkerBase $WorkerBase | Out-Null

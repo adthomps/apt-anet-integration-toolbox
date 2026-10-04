@@ -128,12 +128,12 @@ const ReceiptMethodsPage: React.FC = () => {
             <CardTitle className="flex items-center gap-2">
               {isApproved ? (
                 <>
-                  <BadgeCheck className="h-5 w-5 text-green-600" />
+                  <BadgeCheck className="h-5 w-5 text-success" />
                   Payment Successful
                 </>
               ) : (
                 <>
-                  <AlertTriangle className="h-5 w-5 text-amber-600" />
+                  <AlertTriangle className="h-5 w-5 text-warning" />
                   Payment Status: {receipt.status}
                 </>
               )}

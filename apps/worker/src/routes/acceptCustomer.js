@@ -8,6 +8,17 @@ import {
   resolveAuthorizeNetCredentials,
 } from '../utils/authorizeNetCredentials.js';
 
+// Debug output for failed gateway calls: result codes only. Never echo the
+// gateway request (it carries merchantAuthentication) or the raw response.
+function failureDebug(responseData) {
+  return {
+    operation: 'profile',
+    responseReceived: Boolean(responseData),
+    resultCode: responseData?.messages?.resultCode,
+    messageCode: responseData?.messages?.message?.[0]?.code,
+  };
+}
+
 const createCustomerProfileSchema = z.object({
   gatewayFlavor: z.string().optional(),
   environmentName: z.string().optional(),
@@ -126,7 +137,7 @@ export function registerAcceptCustomerRoutes(app) {
       } catch (dbErr) {
         logWarn('accept-customer', 'DB store profile error', { error: String(dbErr) });
       }
-      return ok(c, { customerProfileId, debug: debug ? { request: cimRequest, response: responseData } : undefined });
+      return ok(c, { customerProfileId, debug: debug ? { operation: 'profile', responseReceived: true } : undefined });
     } catch (err) {
       return fail(c, 'INTERNAL_ERROR', String(err), 500);
     }
@@ -183,10 +194,10 @@ export function registerAcceptCustomerRoutes(app) {
           country: addr.country,
           phoneNumber: addr.phoneNumber,
         }));
-        return ok(c, { profile: { customerProfileId: profile.customerProfileId, merchantCustomerId: profile.merchantCustomerId, description: profile.description, email: profile.email, paymentProfiles, shippingAddresses }, debug: debug ? { request: apiRequest, response: responseData } : undefined });
+        return ok(c, { profile: { customerProfileId: profile.customerProfileId, merchantCustomerId: profile.merchantCustomerId, description: profile.description, email: profile.email, paymentProfiles, shippingAddresses }, debug: debug ? { operation: 'profile', responseReceived: true } : undefined });
       }
       const errMsg = responseData.messages?.message?.[0]?.text || 'Failed to fetch customer profile';
-      return fail(c, 'CUSTOMER_PROFILE_ERROR', errMsg, 400, debug ? { request: apiRequest, response: responseData } : undefined);
+      return fail(c, 'CUSTOMER_PROFILE_ERROR', errMsg, 400, debug ? failureDebug(responseData) : undefined);
     } catch (err) {
       return fail(c, 'INTERNAL_ERROR', String(err), 500);
     }
@@ -255,10 +266,10 @@ export function registerAcceptCustomerRoutes(app) {
           editShipping: `${baseCustomerUrl}/manage`,
         };
         const gatewayUrl = gatewayUrlMap[pageType] || gatewayUrlMap.manage;
-        return ok(c, { token: responseData.token, gatewayUrl, referenceId, pageType, displayMode, debug: debug ? { request: tokenRequest, response: responseData, settings } : undefined });
+        return ok(c, { token: responseData.token, gatewayUrl, referenceId, pageType, displayMode, debug: debug ? { operation: 'profile', responseReceived: true } : undefined });
       }
       const errMsg = responseData.messages?.message?.[0]?.text || 'Failed to generate token';
-      return fail(c, 'HOSTED_PROFILE_TOKEN_ERROR', errMsg, 400, debug ? { request: tokenRequest, response: responseData } : undefined);
+      return fail(c, 'HOSTED_PROFILE_TOKEN_ERROR', errMsg, 400, debug ? failureDebug(responseData) : undefined);
     } catch (err) {
       return fail(c, 'INTERNAL_ERROR', String(err), 500);
     }
@@ -299,7 +310,7 @@ export function registerAcceptCustomerRoutes(app) {
         const errMsg = tx?.errors?.[0]?.errorText || 'Transaction declined';
         return fail(c, 'TRANSACTION_DECLINED', errMsg, 400);
       }
-      return ok(c, { transactionId: tx.transId, authCode: tx.authCode, accountNumber: tx.accountNumber, accountType: tx.accountType, debug: debug ? { request: transactionRequest, response: responseData } : undefined });
+      return ok(c, { transactionId: tx.transId, authCode: tx.authCode, accountNumber: tx.accountNumber, accountType: tx.accountType, debug: debug ? { operation: 'profile', responseReceived: true } : undefined });
     } catch (err) {
       return fail(c, 'INTERNAL_ERROR', String(err), 500);
     }

@@ -5,6 +5,11 @@ export const soapApiMethod: MethodData & { id?: string; displayMethods?: string[
   id: 'soapApi',
   name: 'SOAP API',
   category: 'direct-api',
+  vasCounterparts: [
+    { id: 'restPayments', role: 'primary' },
+    { id: 'simpleOrderApi', role: 'legacy', note: 'Legacy toolkit; not recommended for new builds.' },
+  ],
+  featureMatrix: { group: 'direct-legacy', label: 'SOAP API' },
   badge: { type: 'legacy', text: 'Legacy' },
   description: 'Legacy WSDL-based API for CIM profile management, ARB subscriptions, and reporting. Supported but receives no new features — use XML/JSON API for all new development.',
   hasDemo: false,

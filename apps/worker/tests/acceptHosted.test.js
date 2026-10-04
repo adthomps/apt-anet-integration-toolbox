@@ -12,6 +12,7 @@ async function testFetch(path, options, env = {}) {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe('Accept Hosted Routes', () => {
@@ -62,6 +63,7 @@ describe('Accept Hosted Routes', () => {
     const json = await res.json();
     expect(json.success).toBe(true);
     expect(json.data.token).toBe('mock-hosted-token');
+    expect(json.data.referenceId).toMatch(/^[A-Za-z0-9]+$/);
   });
 
   it('POST /accept-hosted-token sends the CAPTCHA-enabled hosted payment setting', async () => {
@@ -127,5 +129,33 @@ describe('Accept Hosted Routes', () => {
     const json = await res.json();
     expect(json.success).toBe(false);
     expect(json.error.message).toMatch(/invalid request payload/i);
+  });
+
+  it('POST /accept-hosted-token never returns credentials in debug output on gateway errors', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            getHostedPaymentPageResponse: {
+              messages: { resultCode: 'Error', message: [{ code: 'E00007', text: 'Authentication failed.' }] },
+            },
+          })
+        )
+      )
+    );
+    const res = await testFetch(
+      '/accept-hosted-token',
+      {
+        method: 'POST',
+        body: JSON.stringify({ debug: true, customerInfo: { email: 'buyer@example.com', amount: '10.00' } }),
+        headers: { 'Content-Type': 'application/json' },
+      },
+      { ANET_API_LOGIN_ID_CAS: 'login-id', ANET_TRANSACTION_KEY_CAS: 'fixture-secret' }
+    );
+    const text = await res.text();
+    expect(res.status).toBe(400);
+    expect(text).not.toContain('fixture-secret');
+    expect(text).toContain('[REDACTED]');
   });
 });

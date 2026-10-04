@@ -5,22 +5,16 @@ import { aiPromptsContent, methodData } from '@/data';
 import AIPromptCard from '@/components/AIPromptCard';
 import MethodTopNav from '@/components/MethodTopNav';
 import { Badge } from '@/components/ui/badge';
-import { ShieldCheck, ShieldAlert, Bot, Code2, Ban } from 'lucide-react';
+import { Bot } from 'lucide-react';
+import { getBadgeClass, getBadgeIcon } from '@/lib/badge';
 
 const AIExamplesPage: React.FC = () => {
   const { methodId } = useParams<{ methodId: string }>();
   const prompts = aiPromptsContent[methodId ?? '']?.prompts || [];
   const method = methodData[methodId ?? ''];
   const badgeType = method?.badge?.type;
-  const badgeClass =
-    badgeType === 'saq-a' ? 'bg-success/10 text-success border-success/30' :
-    badgeType === 'saq-aep' ? 'bg-warning/10 text-warning border-warning/30' :
-    badgeType === 'api-protocol' ? 'bg-primary/10 text-primary border-primary/30' :
-    'bg-muted text-muted-foreground border-muted-foreground/30';
-  const BadgeIcon =
-    badgeType === 'saq-a' ? ShieldCheck :
-    badgeType === 'saq-aep' ? ShieldAlert :
-    badgeType === 'api-protocol' ? Code2 : Ban;
+  const badgeClass = getBadgeClass(badgeType);
+  const BadgeIcon = getBadgeIcon(badgeType);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-primary/5 p-6">
@@ -39,7 +33,7 @@ const AIExamplesPage: React.FC = () => {
             </div>
             <p className="text-muted-foreground max-w-2xl">{method.description}</p>
             {method.tags && (
-              <div className="flex gap-2 pt-2">
+              <div className="flex gap-2 flex-wrap pt-2">
                 {method.tags.map(tag => (
                   <Badge key={tag} variant="outline" className="text-xs">{tag}</Badge>
                 ))}

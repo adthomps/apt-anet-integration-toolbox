@@ -5,6 +5,8 @@ export const medusaMethod: MethodData & { id?: string; displayMethods?: string[]
   id: 'medusa',
   name: 'Medusa Commerce',
   category: 'isv',
+  vasCounterparts: [],
+  vasCounterpartNote: 'No VAS SMB platform plugin is mapped yet.',
   badge: { type: 'api-protocol', text: 'Headless' },
   description: 'Authorize.net payment provider plugin for Medusa v2. Handles authorize, capture, refund, and cancel through Medusa\'s payment module using the XML/JSON API with Accept.js tokenization on the client.',
   hasDemo: false,

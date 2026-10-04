@@ -4,16 +4,13 @@ APT-style monorepo for Authorize.net integration documentation, demos, and sandb
 
 This repo applies APT principles in **Apply** mode. The canonical source is the sibling `../apt-principles-agents` repo, matching https://github.com/adthomps/apt-principles-agents. Local adoption records live in `docs/apt/`.
 
-This repo combines the retained Accept Suite flows with hosted/legacy method references:
+The method registry (`methodData` in `apps/web/src/data/index.ts`) is the source of truth for which methods the toolbox covers. It currently holds 15 methods:
 
-- Accept.js
-- Accept UI
-- Accept Hosted
-- Accept Customer
-- Server Integration Method (SIM)
-- Direct Post Method (DPM)
-- Simple Checkout
-- Invoicing
+- Hosted: Accept.js, Accept UI, Accept Hosted, Accept Customer, Server Integration Method (SIM), Direct Post Method (DPM), Simple Checkout, Invoicing, Silent Post
+- Direct API: XML / JSON API, SOAP API, REST / Webhooks, AIM / NVP API
+- ISV & platforms: OAuth 2.0, Medusa Commerce
+
+When adding or removing a method, update the registry and this list together.
 
 Unified Checkout and Visa webhook work were intentionally removed from this consolidation pass because those flows were incomplete. They can be reintroduced later as a clean method module.
 
@@ -43,12 +40,21 @@ pnpm validate:apt
 
 `pnpm validate:ai` runs the APT AI-readiness validator against this repo. `pnpm validate:apt` runs lint, typecheck, tests, build, Worker dry-run build, and AI-readiness validation.
 
+## Dependency Notes
+
+- `package.json` pins `@swc/core` to `1.15.33` through `pnpm.overrides`. Version 1.16.x adds a cache-directory permission check that fails in sandboxed Windows environments, which breaks `vite build`.
+- Changing `pnpm.overrides` (or other pnpm settings) makes pnpm want to delete and reinstall every `node_modules` folder. `pnpm install --lockfile-only` can still empty the root `node_modules`. To change these settings safely:
+  1. Stop running dev servers (`pnpm dev:*`).
+  2. Run `pnpm install` and let it reinstall.
+  3. Run `pnpm install --frozen-lockfile` to confirm the lockfile and `package.json` agree. Cloudflare Pages CI uses a frozen install, so a mismatch fails the deploy.
+
 ## Runtime Names
 
 - Repo: `apt-anet-integration-toolbox`
 - Pages project: `apt-anet-integration-toolbox`
 - Worker: `apt-anet-integration-toolbox-worker` (currently the only deployed Worker — serves both sandbox and production traffic; `apps/worker/wrangler.toml` also defines an `[env.sandbox]` block for a future separate deployment, not yet deployed)
 - Frontend API env: `VITE_API_BASE`
+- Optional VAS toolbox link env: `VITE_VAS_TOOLBOX_URL` (each method Overview shows its Visa Acceptance Solutions SMB counterparts; names link to the VAS toolbox when this is set, and show as plain text otherwise)
 - Worker API base path: `/api/*`
 - KV binding: `APT_ANET_INTEGRATION_KV`
 - D1 binding: `APT_ANET_INTEGRATION_D1`

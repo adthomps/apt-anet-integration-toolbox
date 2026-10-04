@@ -13,6 +13,10 @@ const simpleCheckoutMethod: MethodData & { id?: string; displayMethods?: string[
   id: 'simpleCheckout',
   name: 'Simple Checkout',
   category: 'hosted',
+  vasCounterparts: [
+    { id: 'payByLink', role: 'primary' },
+  ],
+  featureMatrix: { group: 'hosted-legacy', label: 'Simple Checkout' },
   badge: { type: 'saq-a', text: 'SAQ A' },
   description: 'Add Buy Now or Donate buttons to your site for quick, simple payments. Authorize.net hosts the checkout and processes the payment.',
   tags: ['hosted', 'no-code', 'simple'],

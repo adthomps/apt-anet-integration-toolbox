@@ -4,8 +4,13 @@ import type { MethodData, ApiExamples, ComparisonCard, AIStarterContent } from '
 export const acceptcustomerMethod: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   name: 'Accept Customer (CIM)',
   category: 'hosted',
-  badge: { type: 'saq-a', text: 'SAQ-A' },
-  description: 'Secure stored payment profiles with hosted forms (SAQ-A) + Direct API for charging. No card data touches your servers.',
+  vasCounterparts: [
+    { id: 'tms', role: 'primary', note: 'Stores profiles; the hosted profile-management UI has no direct equivalent.' },
+    { id: 'unifiedCheckout', role: 'alternate', note: 'Card capture only.' },
+  ],
+  featureMatrix: { group: 'hosted-modern', label: 'Accept Customer' },
+  badge: { type: 'saq-a', text: 'SAQ A' },
+  description: 'Secure stored payment profiles with hosted forms (SAQ A) + Direct API for charging. No card data touches your servers.',
   tags: ['CIM', 'Profiles'],
   displayMethods: [
     'Hosted Profile Form',
@@ -41,7 +46,7 @@ export const acceptcustomerMethod: MethodData & { displayMethods?: string[]; key
     flow: 'Create Profile (API) -> Add Payment (Hosted) -> Charge Profile (API)',
     components: [
       { name: 'CIM API', icon: Database, description: 'Creates and manages customer profiles' },
-      { name: 'Hosted Profile Form', icon: ShieldCheck, description: 'Securely collects payment methods (SAQ-A)' },
+      { name: 'Hosted Profile Form', icon: ShieldCheck, description: 'Securely collects payment methods (SAQ A)' },
       { name: 'Token Vault', icon: Vault, description: 'Stores encrypted payment profiles' },
       { name: 'Transaction API', icon: CreditCard, description: 'Charges stored profiles on demand' },
     ],
@@ -63,7 +68,7 @@ export const acceptcustomerMethod: MethodData & { displayMethods?: string[]; key
     'Returning customer experiences',
   ],
   securityCompliance: [
-    'SAQ-A compliant hosted collection',
+    'SAQ A compliant hosted collection',
     'No card data on your servers',
     'Tokenized vault storage',
     'Secure recurring billing',

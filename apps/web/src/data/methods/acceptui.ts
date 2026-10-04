@@ -4,7 +4,11 @@ import type { MethodData, ApiExamples, ComparisonCard, AIStarterContent } from '
 export const acceptuiMethod: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   name: 'AcceptUI',
   category: 'hosted',
-  badge: { type: 'saq-a', text: 'SAQ-A' },
+  vasCounterparts: [
+    { id: 'unifiedCheckout', role: 'primary' },
+  ],
+  featureMatrix: { group: 'hosted-modern', label: 'Accept UI' },
+  badge: { type: 'saq-a', text: 'SAQ A' },
   description: 'Hosted modal lightbox for quick and secure payment integration. No card data touches your page.',
   tags: ['Lightbox', 'Hosted UI'],
   displayMethods: [
@@ -64,7 +68,7 @@ export const acceptuiMethod: MethodData & { displayMethods?: string[]; keyFeatur
     'Hosted UI acceptable',
   ],
   securityCompliance: [
-    'SAQ-A compliant hosted collection',
+    'SAQ A compliant hosted collection',
     'No card data on your servers',
     'Iframe-based secure modal',
     'Authorize.net hosted UI',

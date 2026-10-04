@@ -68,6 +68,15 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // APT tokens: modal scrim and chart series.
+        overlay: "hsl(var(--overlay))",
+        chart: {
+          1: "hsl(var(--chart-1))",
+          2: "hsl(var(--chart-2))",
+          3: "hsl(var(--chart-3))",
+          4: "hsl(var(--chart-4))",
+          5: "hsl(var(--chart-5))",
+        },
       },
       backgroundImage: {
         "gradient-primary": "var(--gradient-primary)",
@@ -76,6 +85,15 @@ export default {
       boxShadow: {
         card: "var(--shadow-card)",
         button: "var(--shadow-button)",
+        "elevation-1": "var(--elevation-1)",
+        "elevation-2": "var(--elevation-2)",
+        "elevation-3": "var(--elevation-3)",
+        "elevation-4": "var(--elevation-4)",
+      },
+      transitionDuration: {
+        fast: "var(--motion-fast)",
+        medium: "var(--motion-medium)",
+        slow: "var(--motion-slow)",
       },
       borderRadius: {
         lg: "var(--radius)",

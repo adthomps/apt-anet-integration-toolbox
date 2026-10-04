@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, FileText, BookOpen, Code, Sparkles, GitBranch, Monitor } from 'lucide-react';
 import { methodData, apiExamples, aiPromptsContent } from '@/data';
@@ -25,60 +25,57 @@ function contentLength(value: unknown): number {
 }
 
 const MethodTopNav: React.FC<MethodTopNavProps> = ({ activeTab }) => {
-  const navigate = useNavigate();
   const { methodId } = useParams<{ methodId: string }>();
   const key = methodId ?? '';
 
   const method = methodData[key];
-  const hasDemo = method ? (method as any).hasDemo !== false : true;
+  const hasDemo = method ? method.hasDemo !== false : true;
 
   // Only show a tab when the method actually has content for it — an empty
   // "No API examples found for this method" page is a documentation gap, not
-  // a real view, so the button for it is hidden rather than shown broken.
-  const hasApiExamples = contentLength(apiExamples[key]?.examples) > 0;
-  const hasAiExamples = contentLength(aiPromptsContent[key]?.prompts) > 0;
-  const hasDiagrams = contentLength(methodContent[key]?.diagrams) > 0;
-
+  // a real view, so the tab for it is hidden rather than shown broken.
   const tabAvailability: Record<string, boolean> = {
     overview: true,
     guides: true,
-    api: hasApiExamples,
-    ai: hasAiExamples,
-    diagrams: hasDiagrams,
+    api: contentLength(apiExamples[key]?.examples) > 0,
+    ai: contentLength(aiPromptsContent[key]?.prompts) > 0,
+    diagrams: contentLength(methodContent[key]?.diagrams) > 0,
     demo: hasDemo,
   };
 
-  const visibleTabs = tabConfig.filter(t => tabAvailability[t.key] !== false);
-
-  const handleTab = (tab: string) => {
-    if (!methodId) return;
-    if (tab === 'demo') {
-      navigate(`/demo/${methodId}`);
-    } else {
-      navigate(`${tabConfig.find(t => t.key === tab)?.path}${methodId}`);
-    }
-  };
+  const visibleTabs = tabConfig.filter((t) => tabAvailability[t.key] !== false);
 
   return (
     <div className="flex flex-col md:flex-row items-start justify-between gap-4 mb-6">
-      <Button variant="ghost" size="sm" onClick={() => navigate('/')} className="gap-1 -ml-2">
-        <ArrowLeft className="h-4 w-4" />
-        Back
+      <Button asChild variant="ghost" size="sm" className="gap-1 -ml-2">
+        <Link to="/">
+          <ArrowLeft aria-hidden className="h-4 w-4" />
+          All methods
+        </Link>
       </Button>
-      <div className="flex bg-muted rounded-lg p-1 shrink-0">
-        {visibleTabs.map(tab => (
-          <Button
-            key={tab.key}
-            variant={activeTab === tab.key ? 'secondary' : 'ghost'}
-            size="sm"
-            onClick={() => handleTab(tab.key)}
-            className="rounded-md gap-1"
-          >
-            <tab.icon className="h-3 w-3" />
-            {tab.label}
-          </Button>
-        ))}
-      </div>
+      {methodId && (
+        <nav aria-label={`${method?.name ?? 'Method'} sections`} className="max-w-full overflow-x-auto">
+          <div className="flex bg-muted rounded-lg p-1 w-max">
+            {visibleTabs.map((tab) => {
+              const active = activeTab === tab.key;
+              return (
+                <Button
+                  key={tab.key}
+                  asChild
+                  variant={active ? 'secondary' : 'ghost'}
+                  size="sm"
+                  className="rounded-md gap-1"
+                >
+                  <Link to={`${tab.path}${methodId}`} aria-current={active ? 'page' : undefined}>
+                    <tab.icon aria-hidden className="h-3 w-3" />
+                    {tab.label}
+                  </Link>
+                </Button>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </div>
   );
 };

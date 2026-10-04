@@ -44,9 +44,8 @@ const PaymentResult = () => {
   const [transactionDetails, setTransactionDetails] = useState<TransactionDetails>({});
 
   useEffect(() => {
-    const statusParam = searchParams.get('status');
-    const responseCodeParam = searchParams.get('responseCode');
-    setStatus(normalizeStatus(statusParam, responseCodeParam));
+    // Browser return parameters are claims, not payment evidence.
+    setStatus('pending');
 
     // Extract all transaction details from URL params
     const details = {

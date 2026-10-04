@@ -7,22 +7,39 @@
 </head>
 <body>
   <script>
-    window.addEventListener("message", function(event) {
-      // Only accept messages from Authorize.net
-      const authorizedOrigins = [
+    // Relays Authorize.net hosted-form messages (action=...) to the toolbox page.
+    // The hosted form loads this page inside its own iframe, so window.parent is the
+    // Authorize.net frame and window.top is the toolbox page on this page's origin.
+    (function () {
+      var authorizedOrigins = [
         "https://accept.authorize.net",
         "https://test.authorize.net"
       ];
-      
-      if (!authorizedOrigins.includes(event.origin)) {
-        return;
+
+      function forward(text) {
+        // Only plain "action=..." text is relayed, and only to this page's own origin.
+        if (typeof text !== "string" || text.indexOf("action=") !== 0) return;
+        if (window.top && window.top !== window) {
+          window.top.postMessage(text, window.location.origin);
+        }
       }
 
-      // Forward message to parent window
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage(event.data, "*");
+      window.addEventListener("message", function (event) {
+        if (authorizedOrigins.indexOf(event.origin) === -1 || event.source !== window.parent) {
+          return;
+        }
+        forward(event.data);
+      }, false);
+
+      // Authorize.net can also deliver the message in the URL hash when this page loads.
+      if (window.location.hash && window.location.hash.length > 1) {
+        try {
+          forward(decodeURIComponent(window.location.hash.substring(1)));
+        } catch (e) {
+          forward(window.location.hash.substring(1));
+        }
       }
-    }, false);
+    })();
   </script>
 </body>
 </html>

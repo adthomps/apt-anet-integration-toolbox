@@ -4,7 +4,12 @@ import type { MethodData, ApiExamples, ComparisonCard, AIStarterContent } from '
 export const accepthostedMethod: MethodData & { displayMethods?: string[]; keyFeatures?: string[]; pciScope?: string } = {
   name: 'Accept Hosted',
   category: 'hosted',
-  badge: { type: 'saq-a', text: 'SAQ-A' },
+  vasCounterparts: [
+    { id: 'saHostedCheckout', role: 'primary', note: 'Closest structural match: a full hosted payment page.' },
+    { id: 'unifiedCheckout', role: 'alternate', note: 'Modern hosted target.' },
+  ],
+  featureMatrix: { group: 'hosted-modern', label: 'Accept Hosted' },
+  badge: { type: 'saq-a', text: 'SAQ A' },
   description: 'Flexible hosted payment with multiple display methods and customer profile support. No card data touches your servers.',
   tags: ['Hosted Page', 'Profiles'],
   displayMethods: [
@@ -66,7 +71,7 @@ export const accepthostedMethod: MethodData & { displayMethods?: string[]; keyFe
     'Flexible display requirements',
   ],
   securityCompliance: [
-    'SAQ-A compliant hosted collection',
+    'SAQ A compliant hosted collection',
     'No card data on your servers',
     'PCI DSS Level 1 compliant',
     'Webhook transaction verification',

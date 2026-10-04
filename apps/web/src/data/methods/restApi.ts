@@ -5,6 +5,11 @@ export const restApiMethod: MethodData & { id?: string; displayMethods?: string[
   id: 'restApi',
   name: 'REST / Webhooks',
   category: 'direct-api',
+  vasCounterparts: [
+    { id: 'webhooks', role: 'primary' },
+  ],
+  featureMatrix: { group: 'direct-modern', label: 'REST / Webhooks' },
+  demoRoute: '/reference/webhooks/activity',
   badge: { type: 'api-protocol', text: 'Event-Driven' },
   description: 'Event-driven webhooks for authoritative payment notifications and OAuth 2.0 for ISV/partner authorization and merchant boarding.',
   hasDemo: false,
