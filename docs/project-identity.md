@@ -6,4 +6,4 @@ status: active
 
 # Authorize.Net Integration Toolbox
 
-Authorize.Net integration demos, implementation, and documentation.
+Authorize.Net API and hosted-solution definitions, demos, and samples. Feeds apt-anet-training.
