@@ -2092,7 +2092,7 @@
       "source": "skills/design/apt-contrast-check/check-contrast.mjs",
       "target": ".apt/skills/design/apt-contrast-check/check-contrast.mjs",
       "kind": "canonical",
-      "sha256": "a344feefeed5d32d7b8bd74a194a2dcfd77ac614281a80d924c02bd5d3c79db3"
+      "sha256": "61e94f405c00683eb970d71960210367e54f3228e6de9711d137868c4efc8607"
     },
     {
       "source": "skills/design/apt-contrast-check/SKILL.md",
@@ -3808,7 +3808,7 @@
       "source": "skills/design/apt-contrast-check/check-contrast.mjs",
       "target": ".claude/skills/design/apt-contrast-check/check-contrast.mjs",
       "kind": "platform",
-      "sha256": "a344feefeed5d32d7b8bd74a194a2dcfd77ac614281a80d924c02bd5d3c79db3"
+      "sha256": "61e94f405c00683eb970d71960210367e54f3228e6de9711d137868c4efc8607"
     },
     {
       "source": "skills/design/apt-contrast-check/SKILL.md",
@@ -4948,7 +4948,7 @@
       "source": "skills/design/apt-contrast-check/check-contrast.mjs",
       "target": ".codex/skills/design/apt-contrast-check/check-contrast.mjs",
       "kind": "platform",
-      "sha256": "a344feefeed5d32d7b8bd74a194a2dcfd77ac614281a80d924c02bd5d3c79db3"
+      "sha256": "61e94f405c00683eb970d71960210367e54f3228e6de9711d137868c4efc8607"
     },
     {
       "source": "skills/design/apt-contrast-check/SKILL.md",
@@ -6112,7 +6112,7 @@
       "source": "skills/design/apt-contrast-check/check-contrast.mjs",
       "target": ".cursor/skills/design/apt-contrast-check/check-contrast.mjs",
       "kind": "platform",
-      "sha256": "a344feefeed5d32d7b8bd74a194a2dcfd77ac614281a80d924c02bd5d3c79db3"
+      "sha256": "61e94f405c00683eb970d71960210367e54f3228e6de9711d137868c4efc8607"
     },
     {
       "source": "skills/design/apt-contrast-check/SKILL.md",
@@ -7756,7 +7756,7 @@
       "source": "skills/design/apt-contrast-check/check-contrast.mjs",
       "target": ".github/skills/design/apt-contrast-check/check-contrast.mjs",
       "kind": "platform",
-      "sha256": "a344feefeed5d32d7b8bd74a194a2dcfd77ac614281a80d924c02bd5d3c79db3"
+      "sha256": "61e94f405c00683eb970d71960210367e54f3228e6de9711d137868c4efc8607"
     },
     {
       "source": "skills/design/apt-contrast-check/SKILL.md",
@@ -8285,6 +8285,6 @@
   "localContext": "docs/project-context.md",
   "lastOperation": {
     "type": "sync",
-    "at": "2026-10-11T14:32:33.887Z"
+    "at": "2026-10-11T15:24:38.336Z"
   }
 }
