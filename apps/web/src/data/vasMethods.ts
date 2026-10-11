@@ -16,4 +16,4 @@ export const vasMethodNames: Record<string, string> = {
 };
 
 /** Base URL of the VAS toolbox; unset renders plain names. */
-export const vasToolboxUrl = (import.meta.env.VITE_VAS_TOOLBOX_URL as string | undefined)?.replace(//$/, '') || '';
+export const vasToolboxUrl = (import.meta.env.VITE_VAS_TOOLBOX_URL as string | undefined)?.replace(/\/$/, '') || '';

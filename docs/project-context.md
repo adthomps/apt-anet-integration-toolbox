@@ -93,3 +93,7 @@ Project-specific conventions:
 - Worker tests are currently weighted toward negative-path checks and need broader happy-path coverage;
 - migration SQL includes duplicated table blocks and should be normalized in a follow-up;
 - this repo handles payment workflows, so changes must maintain PCI-safe boundaries and avoid plaintext card handling.
+
+## VAS mapping synchronization (2026-10-11)
+
+The static /vas-map page and method cards match the 13 offered VAS methods. Additional products are planning rows only. Support/evidence/readiness are separate. See vas-method-map.md and the independently passed vas-mapping-sync package. No ANET method, demo or Worker route changes.

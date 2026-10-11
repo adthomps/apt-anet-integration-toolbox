@@ -8,7 +8,7 @@
   "repo_profile": "docs/apt/working-backwards/profile.md",
   "persona": "Merchant Integration Developer; Platform Developer",
   "rubric_version": "1.1.0",
-  "current_stage": "implementation",
+  "current_stage": "implementation-complete",
   "stages": {
     "press-release": {
       "status": "drafted",

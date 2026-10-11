@@ -20,7 +20,7 @@ const ROLE_CLASS: Record<VasCounterpart['role'], string> = {
 
 export const VasName: React.FC<{ id: string }> = ({ id }) => {
   const name = vasMethodNames[id] ?? id;
-  if (!vasToolboxUrl) return <span className="font-medium text-foreground">{name}</span>;
+  if (!vasToolboxUrl || !vasMethodNames[id]) return <span className="font-medium text-foreground">{name}</span>;
   return (
     <a
       href={`${vasToolboxUrl}/overview/${id}`}
