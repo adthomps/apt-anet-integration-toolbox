@@ -231,7 +231,9 @@ export function registerProcessPaymentRoute(app) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(GATEWAY_TIMEOUT_MS),
-        redirect: 'error',
+        // Workers supports follow/manual only. Never forward payment credentials
+        // through a redirect; non-2xx responses remain unknown below.
+        redirect: 'manual',
       });
       const raw = await response.text();
       if (raw.length > MAX_GATEWAY_RESPONSE_CHARS || !response.ok) {

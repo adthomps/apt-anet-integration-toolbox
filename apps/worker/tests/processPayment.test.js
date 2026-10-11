@@ -48,6 +48,7 @@ describe('ProcessPayment Route', () => {
     });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][1].redirect).toBe('manual');
     expect(res.status).toBe(200);
     const json = await res.json();
     expect(json.success).toBe(true);
@@ -194,5 +195,23 @@ describe('ProcessPayment outcome normalization', () => {
       expect(data.error.details.paymentStatus).toBe('unknown');
       expect(JSON.stringify(data)).not.toContain('sensitive detail');
     }
+  });
+
+  it('does not follow gateway redirects or classify their bodies as approvals', async () => {
+    const gateway = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      messages: { resultCode: 'Ok' },
+      transactionResponse: { responseCode: '1', transId: '123' },
+    }), { status: 307, headers: { Location: 'https://example.com/redirect' } }));
+    vi.stubGlobal('fetch', gateway);
+
+    const response = await postPayment();
+    const data = await response.json();
+
+    expect(response.status).toBe(502);
+    expect(data.error.details.paymentStatus).toBe('unknown');
+    expect(data.error.details.debugInfo.gatewayHttpStatus).toBe(307);
+    expect(gateway).toHaveBeenCalledTimes(1);
+    expect(gateway.mock.calls[0][1].redirect).toBe('manual');
+    expect(data.error.details.transactionId).toBeUndefined();
   });
 });
