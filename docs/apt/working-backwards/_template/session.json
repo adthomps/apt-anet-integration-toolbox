@@ -1,0 +1,59 @@
+{
+  "session_id": "",
+  "created_at": "",
+  "updated_at": "",
+  "repo": "apt-anet-integration-toolbox",
+  "feature_idea": "",
+  "profile": "integration-toolbox",
+  "repo_profile": "docs/apt/working-backwards/profile.md",
+  "persona": "",
+  "rubric_version": "1.1.0",
+  "current_stage": "press-release",
+  "stages": {
+    "press-release": {
+      "status": "in-progress",
+      "critic_verdict": null,
+      "revision_count": 0,
+      "artifact_path": "press-release.md",
+      "artifact_id": ""
+    },
+    "external-faq": {
+      "status": "pending",
+      "critic_verdict": null,
+      "revision_count": 0,
+      "artifact_path": "faq-external.md",
+      "artifact_id": ""
+    },
+    "internal-faq": {
+      "status": "pending",
+      "critic_verdict": null,
+      "revision_count": 0,
+      "artifact_path": "faq-internal.md",
+      "artifact_id": ""
+    },
+    "requirements": {
+      "status": "pending",
+      "critic_verdict": null,
+      "revision_count": 0,
+      "artifact_path": "requirements.md",
+      "artifact_id": ""
+    },
+    "engineering-prompt": {
+      "status": "pending",
+      "critic_verdict": null,
+      "revision_count": 0,
+      "artifact_path": "engineering-handoff.md",
+      "artifact_id": ""
+    },
+    "readiness": {
+      "status": "pending",
+      "critic_verdict": null,
+      "revision_count": 0,
+      "artifact_path": "readiness.md",
+      "artifact_id": ""
+    }
+  },
+  "open_items": [],
+  "blockers": [],
+  "invocation_log": []
+}

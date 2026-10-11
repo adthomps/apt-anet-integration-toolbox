@@ -33,21 +33,21 @@ Content should be specific to sandbox integration behavior. Avoid unsupported pr
 
 This toolbox follows the APT v2 design system: dark-first, card-based, low-noise, semantic tokens only.
 
-- **Source of truth:** `applied-practical-thinking/apps/web/docs/design/static/APT-TOKENS.json` (values) and `apps/web/docs/design/versions/v2/APT-DESIGN-SYSTEM.md` (rules). Doctrine lives in `apt-principles-agents`.
-- **Implementation:** `apps/web/src/index.css` mirrors the APT values. `:root` is the dark theme, and `.light` is the secondary theme. `tailwind.config.ts` exposes them as classes (`bg-background`, `text-muted-foreground`, `bg-overlay`, `shadow-elevation-2`, `duration-fast`, `chart-1`…`chart-5`).
+- **Source of truth:** `apt-principles-agents/design/tokens/APT-TOKENS.json` (values, APT-019) and `applied-practical-thinking/apps/web/docs/design/versions/v2/APT-DESIGN-SYSTEM.md` (rules). The `design` manifest syncs them into `.apt/design/`; the version is `designVersion` in `.apt/installation.json`.
+- **Implementation:** `apps/web/src/index.css` imports the generated `.apt/design/generated/apt-tokens.dark-first.css` and defines only the toolbox extensions below. `:root` is the dark theme, and `.light` is the secondary theme. `tailwind.config.ts` exposes them as classes (`bg-background`, `text-muted-foreground`, `bg-overlay`, `shadow-elevation-2`, `duration-fast`, `chart-1`…`chart-5`).
 - **Status colors:** `success`, `warning`, and `destructive` are canonical APT tokens (APT-018); never define product-specific status colors.
-- **Toolbox extensions:** `primary-glow` / `gradient-*` (primary-action emphasis) are not in the APT contract. They are marked in `index.css`; do not add more without a reason recorded here.
+- **Toolbox extensions:** `primary-glow` / `gradient-*` (primary-action emphasis) are not in the APT contract. They are the only tokens defined in `index.css`; do not add more without a reason recorded here.
 - **Radius:** `--radius` is the APT base, 0.5rem. Use the `rounded-sm|md|lg` scale, not arbitrary values.
-- **Motion:** use `duration-fast|medium|slow` (150/200/300ms). Motion should clarify a state change, never decorate.
-- **Accent:** APT allows accent only for restricted support contexts, never for hover/focus states, primary buttons, or body text. `pnpm check:design` enforces the hover/focus rule.
+- **Motion:** use `duration-fast|medium|slow` (140/220/360ms since design 2.1.1). Motion should clarify a state change, never decorate.
+- **Accent:** since design 2.1.1, accent is the hover and highlight for menus, dropdown options, sidebar items, and ghost or outline buttons. It is never a keyboard focus indicator (`focus-visible:bg-accent`), a primary button, or body text. `pnpm check:design` enforces the focus-visible rule.
 
 ### Enforcement
 
-`pnpm check:design` fails on raw Tailwind palette colors (including `zinc`, `neutral`, `stone`), `white`/`black` utilities, and raw hex values in `apps/web/src`. A line that carries data rather than styling (for example a colour value the user sends to a payment gateway) can opt out with a `design-check-ignore` comment.
+`pnpm check:design` runs the shared `.apt/design/bin/apt-design-check.mjs` with `apt-design.json` (Tier 1). It fails on contrast below WCAG AA, on any token that differs from the synced canonical values, and on raw Tailwind palette colors (including `zinc`, `neutral`, `stone`), `white`/`black` utilities, and raw hex values in `apps/web/src`. A line that carries data rather than styling (for example a colour value the user sends to a payment gateway) can opt out with a `design-check-ignore` comment.
 
 ### Contrast
 
-Every text token meets WCAG AA on every surface in its theme (APT-017 and APT-018 in `applied-practical-thinking/docs/DECISION_LOG.md`). Dark primary `220 70% 61%` is 5.14:1 on the background and 4.68:1 on cards; on muted, secondary or elevated surfaces, links use `text-foreground` with an underline. Dark muted text is `220 10% 60%`. `pnpm check:design` enforces the required pairs. When APT tokens change, copy the new values into `apps/web/src/index.css`.
+Every text token meets WCAG AA on every surface in its theme (APT-017 and APT-018 in `applied-practical-thinking/docs/DECISION_LOG.md`). Dark primary `220 70% 61%` is 5.14:1 on the background and 4.68:1 on cards; on muted, secondary or elevated surfaces, links use `text-foreground` with an underline. Dark muted text is `220 10% 60%`. `pnpm check:design` enforces every pair. When APT tokens change, run `node ../apt-principles-agents/scripts/apt-assets.mjs sync --target . --apply`, then `pnpm check:design`; never copy values into `index.css`.
 
 ## UI Principles
 

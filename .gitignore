@@ -36,3 +36,4 @@ reports/
 *.sw?
 .apt-backups/
 graphify-out/
+.wb-critic.lock

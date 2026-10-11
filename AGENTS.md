@@ -27,6 +27,10 @@ For focused changes, also read the nearest app/package files and any content und
 - Update docs when commands, route contracts, deployment settings, or method scope changes.
 - Record validation commands and unresolved risks in the final response or audit report.
 
+## Working Backwards
+
+New developer-facing work (a new method or demo, guidance that changes what a developer builds, or a change to counterpart mappings) needs a Working Backwards package before code, using the shared `integration-toolbox` profile and this repository's profile. See [docs/apt/working-backwards/README.md](docs/apt/working-backwards/README.md) and [docs/apt/personas/README.md](docs/apt/personas/README.md). Build waits for an independent critic PASS. Changes to a method's VAS counterparts are matched in `apt-vas-integration-toolbox`.
+
 ## Validation
 
 Use the narrowest useful validation first, then run the repo validation set before completing broad changes:
@@ -37,6 +41,7 @@ Use the narrowest useful validation first, then run the repo validation set befo
 - `pnpm build`
 - `pnpm --filter @apt-anet-integration/worker build`
 - `pnpm validate:ai`
+- After changing `vasCounterparts`, a method name, or the method registry, run `pnpm check:alignment` in `../apt-vas-integration-toolbox`; it checks both toolboxes and the migration catalog.
 
 ## Agent Routing
 

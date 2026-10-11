@@ -5,8 +5,8 @@ export const accepthostedMethod: MethodData & { displayMethods?: string[]; keyFe
   name: 'Accept Hosted',
   category: 'hosted',
   vasCounterparts: [
-    { id: 'saHostedCheckout', role: 'primary', note: 'Closest structural match: a full hosted payment page.' },
-    { id: 'unifiedCheckout', role: 'alternate', note: 'Modern hosted target.' },
+    { id: 'unifiedCheckout', role: 'primary', note: 'Recommended hosted target (migration catalog: hosted-checkout-to-unified-checkout, Conditional).' },
+    { id: 'saHostedCheckout', role: 'alternate', note: 'Closest structural match, but a VAS Enterprise reference.' },
   ],
   featureMatrix: { group: 'hosted-modern', label: 'Accept Hosted' },
   badge: { type: 'saq-a', text: 'SAQ A' },

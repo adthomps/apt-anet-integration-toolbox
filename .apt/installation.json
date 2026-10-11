@@ -3,7 +3,7 @@
   "source": {
     "repository": "apt-principles-agents",
     "version": "1.0.0",
-    "commit": "1fd70ab26c81a68d2cf6a9b89935c3247c39938c"
+    "commit": "8d6ecd41060b00a9e9bf98b51075e286c0e8a402"
   },
   "manifests": [
     "core",
@@ -17,14 +17,17 @@
     "training",
     "migration",
     "modernization",
-    "ai-development"
+    "ai-development",
+    "working-backwards",
+    "design"
   ],
   "platforms": [
     "codex",
     "claude",
     "copilot",
     "gemini",
-    "cursor"
+    "cursor",
+    "none"
   ],
   "managedFiles": [
     {
@@ -94,6 +97,12 @@
       "sha256": "c0f2873fb7787f7c745673cc8d8242635eadfa9f2c9c5e93b121072252be8d00"
     },
     {
+      "source": "agents/core/apt-agent-skill-steward.md",
+      "target": ".apt/agents/core/apt-agent-skill-steward.md",
+      "kind": "canonical",
+      "sha256": "45932a358a6545e95dcfc8ba18e68ec5d6fca651440dc19c2f483d68c4aded8e"
+    },
+    {
       "source": "agents/core/apt-architecture-lead.md",
       "target": ".apt/agents/core/apt-architecture-lead.md",
       "kind": "canonical",
@@ -122,6 +131,12 @@
       "target": ".apt/agents/core/apt-principles-reviewer.md",
       "kind": "canonical",
       "sha256": "15cf5d83a81053d203a0e9378700e0c8dfe8cbc3a0a7511f7a23069d721784b2"
+    },
+    {
+      "source": "agents/core/apt-principles-steward.md",
+      "target": ".apt/agents/core/apt-principles-steward.md",
+      "kind": "canonical",
+      "sha256": "dbccfdc28b65b4d9c0d186a829f7f4591313708c396aa07270030b2da8390f3e"
     },
     {
       "source": "agents/core/apt-router.md",
@@ -158,6 +173,24 @@
       "target": ".apt/agents/customer/apt-developer-integrator-reviewer.md",
       "kind": "canonical",
       "sha256": "17692de1cb50f68f0dbebc2639c6f23d2ab58838bbdfed8ecb0d806c6c43c8ea"
+    },
+    {
+      "source": "agents/customer/apt-isv-tech-partner-reviewer.md",
+      "target": ".apt/agents/customer/apt-isv-tech-partner-reviewer.md",
+      "kind": "canonical",
+      "sha256": "c08f2d391a8fb128d8b2b53b91ab49e16fd0001f773d361065fe41f8e90ec47e"
+    },
+    {
+      "source": "agents/customer/apt-payer-reviewer.md",
+      "target": ".apt/agents/customer/apt-payer-reviewer.md",
+      "kind": "canonical",
+      "sha256": "89818fdb9741dc8b4e48b0ff22289bf3541b8ee7a9cbc311a8e8860f4145d505"
+    },
+    {
+      "source": "agents/customer/apt-referral-iso-partner-reviewer.md",
+      "target": ".apt/agents/customer/apt-referral-iso-partner-reviewer.md",
+      "kind": "canonical",
+      "sha256": "92c4c83120a7c0313ce6d4fd828c00ab5b2b894d523e16f2bdc3566674e8dfca"
     },
     {
       "source": "agents/customer/apt-support-operations-reviewer.md",
@@ -313,7 +346,7 @@
       "source": "agents/harness/apt-ui-reviewer.md",
       "target": ".apt/agents/harness/apt-ui-reviewer.md",
       "kind": "canonical",
-      "sha256": "eaa74996f8e4c662a6437496955a054fbbd3dcb8568f6ab9c99a0d1b2a584458"
+      "sha256": "2044d74dbc1f65a6b044ecce06a051edd18b0a1aabb7a25cc9d2c7a221267296"
     },
     {
       "source": "agents/harness/apt-verifier.md",
@@ -388,6 +421,42 @@
       "sha256": "de33465b9ce97886b3111e12b70c55077debb0796a5e29ae0b6f5c77d82fbc76"
     },
     {
+      "source": "agents/working-backwards/apt-wb-critic.md",
+      "target": ".apt/agents/working-backwards/apt-wb-critic.md",
+      "kind": "canonical",
+      "sha256": "6d90a0cccb12f958b419388eed597bf2bb4a9d985b24f0d2959f10b37b4af9f3"
+    },
+    {
+      "source": "agents/working-backwards/apt-wb-faq-writer.md",
+      "target": ".apt/agents/working-backwards/apt-wb-faq-writer.md",
+      "kind": "canonical",
+      "sha256": "2d73c40f5282f24f0ddd3cd289bdc1caf0b260ea823fc066bef7941085c6fb0f"
+    },
+    {
+      "source": "agents/working-backwards/apt-wb-orchestrator.md",
+      "target": ".apt/agents/working-backwards/apt-wb-orchestrator.md",
+      "kind": "canonical",
+      "sha256": "5b12e053257a64ba24115387e943d0191a24e1a4b042bf160190f074375a20e7"
+    },
+    {
+      "source": "agents/working-backwards/apt-wb-press-release-writer.md",
+      "target": ".apt/agents/working-backwards/apt-wb-press-release-writer.md",
+      "kind": "canonical",
+      "sha256": "32a694291e7d0134c923a4b5196b77283ef58c322bad43b4b34932c1703028e7"
+    },
+    {
+      "source": "agents/working-backwards/apt-wb-requirements-writer.md",
+      "target": ".apt/agents/working-backwards/apt-wb-requirements-writer.md",
+      "kind": "canonical",
+      "sha256": "7050ab9c03665a0e52d7785783963ad6ec0037148f61fb9a0fdf78923246b87d"
+    },
+    {
+      "source": "agents/working-backwards/README.md",
+      "target": ".apt/agents/working-backwards/README.md",
+      "kind": "canonical",
+      "sha256": "4058d24030a16bf00375be4911fe0eb8777d2e1660b702e6adcc09fcf249ec69"
+    },
+    {
       "source": "checklists/ai-agent-review-checklist.md",
       "target": ".apt/checklists/ai-agent-review-checklist.md",
       "kind": "canonical",
@@ -409,7 +478,7 @@
       "source": "checklists/design-review-checklist.md",
       "target": ".apt/checklists/design-review-checklist.md",
       "kind": "canonical",
-      "sha256": "9764cf2746b70be97c7be1ee146d5a4ffb38723382bc5894c42972cdbf95f663"
+      "sha256": "dc32a89a632bda6d05cd18fc3b89cf43250b384cad4e4233724761c4bd6b55f3"
     },
     {
       "source": "checklists/documentation-checklist.md",
@@ -452,6 +521,12 @@
       "target": ".apt/checklists/thinking-review-checklist.md",
       "kind": "canonical",
       "sha256": "42462b58e4eec8594003469c5835392c678406e03b311b5c1bdb83259bf67a6e"
+    },
+    {
+      "source": "checklists/working-backwards-package-readiness-checklist.md",
+      "target": ".apt/checklists/working-backwards-package-readiness-checklist.md",
+      "kind": "canonical",
+      "sha256": "c829d2fde9b86c8f039ccf48158c841c18ac536ed4311d602e9259738acb5205"
     },
     {
       "source": "context-packs/apt-agent-pack.md",
@@ -518,6 +593,216 @@
       "target": ".apt/context/ui/README.md",
       "kind": "canonical",
       "sha256": "afaa0ed38cbbeac7a75d284c9816c634d71379dd309c7dca336851d57ed0a8b0"
+    },
+    {
+      "source": "context/working-backwards/README.md",
+      "target": ".apt/context/working-backwards/README.md",
+      "kind": "canonical",
+      "sha256": "23301eda0f04ea0efe651424a1ee90926e7b77ed1c6502d19637f30a565ff002"
+    },
+    {
+      "source": "design/bin/apt-design-check.mjs",
+      "target": ".apt/design/bin/apt-design-check.mjs",
+      "kind": "canonical",
+      "sha256": "b9429d77ac750652b9ba9f90054d50a09705a8b898cc06aeea1f8c89c2c5af5a"
+    },
+    {
+      "source": "design/CHANGELOG.md",
+      "target": ".apt/design/CHANGELOG.md",
+      "kind": "canonical",
+      "sha256": "072e43f9d85e80a1737451b0bac3c48db6adcb08b15b6d9fa96904ad713ee1ed"
+    },
+    {
+      "source": "design/generated/apt-preview.html",
+      "target": ".apt/design/generated/apt-preview.html",
+      "kind": "canonical",
+      "sha256": "429a680eb647bb809c511e00bf8cb9d6a7303ce12e282f9fd3b88f8bfbc6d23a"
+    },
+    {
+      "source": "design/generated/apt-theme.css",
+      "target": ".apt/design/generated/apt-theme.css",
+      "kind": "canonical",
+      "sha256": "dd15f397be2029e05881180d9683c608e016a7aa04a475a311768583f57dcb6e"
+    },
+    {
+      "source": "design/generated/apt-tokens.css",
+      "target": ".apt/design/generated/apt-tokens.css",
+      "kind": "canonical",
+      "sha256": "692ce9bf6eaf012a8cc786cce38343a8c3a0c938019fdd341352ead4d9d1a5a6"
+    },
+    {
+      "source": "design/generated/apt-tokens.dark-first.css",
+      "target": ".apt/design/generated/apt-tokens.dark-first.css",
+      "kind": "canonical",
+      "sha256": "4c0b7f98259c4863f86a17a2e7434c03f3683038b6c760d969c1daf8a5c069dc"
+    },
+    {
+      "source": "design/generated/tailwind-preset.cjs",
+      "target": ".apt/design/generated/tailwind-preset.cjs",
+      "kind": "canonical",
+      "sha256": "04c4fdf4850116b262f73d73ca72475445caef199c824ea710e72b725e0594c7"
+    },
+    {
+      "source": "design/generated/tokens.ts",
+      "target": ".apt/design/generated/tokens.ts",
+      "kind": "canonical",
+      "sha256": "f79472ae790eea559244eaf9a3b5587799684869dcbbf5f85250221f37cb21bc"
+    },
+    {
+      "source": "design/README.md",
+      "target": ".apt/design/README.md",
+      "kind": "canonical",
+      "sha256": "e8763341f6436d1f5d226c6a3e4dfa3d6b5046cb127566d44ca879236c28e03c"
+    },
+    {
+      "source": "design/tokens/APT-TOKENS-CONTRACT.json",
+      "target": ".apt/design/tokens/APT-TOKENS-CONTRACT.json",
+      "kind": "canonical",
+      "sha256": "0e5916712fe9e475ce4e2be84fc0b3db4ed96829a83d64e2caaea5a9f8f5460e"
+    },
+    {
+      "source": "design/tokens/APT-TOKENS.json",
+      "target": ".apt/design/tokens/APT-TOKENS.json",
+      "kind": "canonical",
+      "sha256": "339770c91d3b298a1a9e21de2d089c90a551e2d6d023040573adfd2683e5c2b2"
+    },
+    {
+      "source": "design/VERSION",
+      "target": ".apt/design/VERSION",
+      "kind": "canonical",
+      "sha256": "9f6271951edca02e0c8a669a79930626717b77f0443ad8a327b93a52e4194829"
+    },
+    {
+      "source": "examples/ui/account-auth-settings-pattern.md",
+      "target": ".apt/examples/ui/account-auth-settings-pattern.md",
+      "kind": "canonical",
+      "sha256": "acc9d812a08670d9c7d3c52d3e08b380797e30539583e0ce7f39de73d057912c"
+    },
+    {
+      "source": "examples/ui/chart-data-visualization-pattern.md",
+      "target": ".apt/examples/ui/chart-data-visualization-pattern.md",
+      "kind": "canonical",
+      "sha256": "96c0f3b66c9d10abd569436761ca17a878ea884a9f7350d587354218c715b625"
+    },
+    {
+      "source": "examples/ui/content-insights-card-pattern.md",
+      "target": ".apt/examples/ui/content-insights-card-pattern.md",
+      "kind": "canonical",
+      "sha256": "2e0fc529177155751a9c900b3686fa527f03c762c1c6e0dbd261c7622a65b85b"
+    },
+    {
+      "source": "examples/ui/dashboard-layout-pattern.md",
+      "target": ".apt/examples/ui/dashboard-layout-pattern.md",
+      "kind": "canonical",
+      "sha256": "3736dcf85b5bde2609ea85e3294c2084b37be04785bc0512886aac8da3cce1b7"
+    },
+    {
+      "source": "examples/ui/design-reference-kit.md",
+      "target": ".apt/examples/ui/design-reference-kit.md",
+      "kind": "canonical",
+      "sha256": "77d228947475d40c127af7f58e54611a5a4ac36c4be4d351b7fe7ccdb11ed990"
+    },
+    {
+      "source": "examples/ui/design-system-primitives-pattern.md",
+      "target": ".apt/examples/ui/design-system-primitives-pattern.md",
+      "kind": "canonical",
+      "sha256": "a497da7160080799c765b6422426b5c74f798d14ffd4cf91164570f5164aa7be"
+    },
+    {
+      "source": "examples/ui/docs-principles-browser-pattern.md",
+      "target": ".apt/examples/ui/docs-principles-browser-pattern.md",
+      "kind": "canonical",
+      "sha256": "ba8b3aae9dc5164df764451c9af5c56af1363676265c86f6fb6349b2aafa65f8"
+    },
+    {
+      "source": "examples/ui/feedback-alert-toast-pattern.md",
+      "target": ".apt/examples/ui/feedback-alert-toast-pattern.md",
+      "kind": "canonical",
+      "sha256": "7f103839be33c808fd0f0c87bf3031c57d38d52d1e2dc9cd5969f167d7770eb5"
+    },
+    {
+      "source": "examples/ui/footer-layout-pattern.md",
+      "target": ".apt/examples/ui/footer-layout-pattern.md",
+      "kind": "canonical",
+      "sha256": "f99c3769b2bc2783f6fa5be38a659489d3a194b7ea3f2b5e65bbf75a3dc84d61"
+    },
+    {
+      "source": "examples/ui/navigation-layout-pattern.md",
+      "target": ".apt/examples/ui/navigation-layout-pattern.md",
+      "kind": "canonical",
+      "sha256": "0bf1c08a99b03326726a4f736ce7bf0b03a2aa8babf8a5448fc138ddd5fc0148"
+    },
+    {
+      "source": "examples/ui/product-portfolio-surface-pattern.md",
+      "target": ".apt/examples/ui/product-portfolio-surface-pattern.md",
+      "kind": "canonical",
+      "sha256": "c325cd722a1052ac1b8f8fb3871dd52f3a98664ac3cffa5584fe1c79fdad898b"
+    },
+    {
+      "source": "examples/ui/transactional-email-pattern.md",
+      "target": ".apt/examples/ui/transactional-email-pattern.md",
+      "kind": "canonical",
+      "sha256": "eacf38c8eb3c77aaed6e60f943707f052a6b7c763b8ce8f2270987d4ce43af31"
+    },
+    {
+      "source": "examples/working-backwards/booking-data-export/critic-review.md",
+      "target": ".apt/examples/working-backwards/booking-data-export/critic-review.md",
+      "kind": "canonical",
+      "sha256": "1b1d5e4915b2b3bcd8b93aae049932c5232975ff6b163e8d36bb17347d6c403f"
+    },
+    {
+      "source": "examples/working-backwards/booking-data-export/engineering-handoff.md",
+      "target": ".apt/examples/working-backwards/booking-data-export/engineering-handoff.md",
+      "kind": "canonical",
+      "sha256": "2fa9806e003f6298cf923e737eb32d67333b02f3810fa867d814aeed8926cd81"
+    },
+    {
+      "source": "examples/working-backwards/booking-data-export/faq-external.md",
+      "target": ".apt/examples/working-backwards/booking-data-export/faq-external.md",
+      "kind": "canonical",
+      "sha256": "da5aa5f27a3572429509c82b17c72980b016cb3cbc41b813e2e4a64a7e0c42cf"
+    },
+    {
+      "source": "examples/working-backwards/booking-data-export/faq-internal.md",
+      "target": ".apt/examples/working-backwards/booking-data-export/faq-internal.md",
+      "kind": "canonical",
+      "sha256": "f19288a77732c3ab6438676a246e5fa5b5055e7cf82defad4dc148f4e1b17f48"
+    },
+    {
+      "source": "examples/working-backwards/booking-data-export/press-release.md",
+      "target": ".apt/examples/working-backwards/booking-data-export/press-release.md",
+      "kind": "canonical",
+      "sha256": "8c961ac615bd8925aa83926939a13b0bb4fcd0f73611fc5d8a54f22259a6a24b"
+    },
+    {
+      "source": "examples/working-backwards/booking-data-export/readiness.md",
+      "target": ".apt/examples/working-backwards/booking-data-export/readiness.md",
+      "kind": "canonical",
+      "sha256": "f1b2bc979c27388f5a9309f320df937342f37f275d1bdb87fde2f9a6bc992ef3"
+    },
+    {
+      "source": "examples/working-backwards/booking-data-export/README.md",
+      "target": ".apt/examples/working-backwards/booking-data-export/README.md",
+      "kind": "canonical",
+      "sha256": "cb0521af056b5b7431fe82ac0a9cefcdb19c96f5c4ab4520018e1e84b22642a9"
+    },
+    {
+      "source": "examples/working-backwards/booking-data-export/requirements.md",
+      "target": ".apt/examples/working-backwards/booking-data-export/requirements.md",
+      "kind": "canonical",
+      "sha256": "6a3297fe29ef30dc7a9aa2b6f6fb1b9ccd0bc8e67172e688ad55996aa375a366"
+    },
+    {
+      "source": "examples/working-backwards/booking-data-export/session.json",
+      "target": ".apt/examples/working-backwards/booking-data-export/session.json",
+      "kind": "canonical",
+      "sha256": "a5217b55f9a5071af37e0766f0cda75c356c6851ef964a26c0f1778d23c9cb80"
+    },
+    {
+      "source": "examples/working-backwards/README.md",
+      "target": ".apt/examples/working-backwards/README.md",
+      "kind": "canonical",
+      "sha256": "36326c1e753f5e65b8170b8ecbe4070bf45a264395ced0f0de0640ba7aa20c97"
     },
     {
       "source": "governance/architecture-review.md",
@@ -679,13 +964,13 @@
       "source": "principles/ai/agent-design.md",
       "target": ".apt/principles/ai/agent-design.md",
       "kind": "canonical",
-      "sha256": "7aeaeb1163b2073304e790acc1cc645e06927eb897823737635710ae71a08581"
+      "sha256": "b8262265b0303f84e3e62759e41221d569063a44aaed686914eab56a118121f9"
     },
     {
       "source": "principles/ai/ai-safety-and-evaluation.md",
       "target": ".apt/principles/ai/ai-safety-and-evaluation.md",
       "kind": "canonical",
-      "sha256": "a8f4b5c20a5279611ff0a2a37cc3d386e78febc3084d3115c3e6d021798956f1"
+      "sha256": "c09064e05211fce398bf4f8688aa00d0bc258caab5c18935d03da8aea6a0fc5c"
     },
     {
       "source": "principles/ai/local-llm-routing.md",
@@ -703,7 +988,7 @@
       "source": "principles/ai/prompt-engineering.md",
       "target": ".apt/principles/ai/prompt-engineering.md",
       "kind": "canonical",
-      "sha256": "d81f1fee66f22fbc252e33866ccb47861d1757b997e401d1d0e6487842d39da4"
+      "sha256": "1358ca68f2cb81c8669978e9463b88024fe8ca8b8598ecb01d63b587bc5dcc28"
     },
     {
       "source": "principles/ai/README.md",
@@ -715,7 +1000,7 @@
       "source": "principles/ai/skill-design.md",
       "target": ".apt/principles/ai/skill-design.md",
       "kind": "canonical",
-      "sha256": "39b400e4f864d0b6676c28025fe39ef5126622a157407ee3f0dfa9f5be8b3e30"
+      "sha256": "5c9ffb70cdb08685644395cd2b57f8efe58b80ac2cdd63e7b00e0817c59eb7fc"
     },
     {
       "source": "principles/ai/swarm-review.md",
@@ -733,7 +1018,7 @@
       "source": "principles/api/api-auth.md",
       "target": ".apt/principles/api/api-auth.md",
       "kind": "canonical",
-      "sha256": "23e644f991ef03ae06d25d219cefcde8a23b23100e74f0a074abb4133ad9a87d"
+      "sha256": "918b80480b2b45b6283ab23a3c75aadbef6f773af30e8a2024a7a74a55cc0944"
     },
     {
       "source": "principles/api/api-errors.md",
@@ -889,13 +1174,13 @@
       "source": "principles/design/README.md",
       "target": ".apt/principles/design/README.md",
       "kind": "canonical",
-      "sha256": "8bae16a923d8ca48cbd856ecc40c63cfe221136d55477c4f47d95718b47608c9"
+      "sha256": "cc61a30f979fc611a2e343f014b0a22dab079963a1a8d6a27d2da8815d94c9b8"
     },
     {
       "source": "principles/design/role-based-experience.md",
       "target": ".apt/principles/design/role-based-experience.md",
       "kind": "canonical",
-      "sha256": "38334819c599449e236423351ee85264097820f10f523a33be060429c2200307"
+      "sha256": "7790ad75642d9188f19b8e665b409486896d10ebce12b39e696bae54a70315de"
     },
     {
       "source": "principles/design/ui-api-alignment.md",
@@ -973,7 +1258,7 @@
       "source": "principles/ecommerce/customer-payment-experience.md",
       "target": ".apt/principles/ecommerce/customer-payment-experience.md",
       "kind": "canonical",
-      "sha256": "9b9a0aa5772e69c1a8d2e9435d635d4fe8837b4d148f4c5984e2b806e4d21518"
+      "sha256": "3cca710bdf337adcdcc735e14d4ae8e5aba9242bac19c60a93d6564c7a267ceb"
     },
     {
       "source": "principles/ecommerce/invoice-payments.md",
@@ -985,13 +1270,13 @@
       "source": "principles/ecommerce/marketplace-payments.md",
       "target": ".apt/principles/ecommerce/marketplace-payments.md",
       "kind": "canonical",
-      "sha256": "aba6838d317050fcc78e807a5ca2df1b3bb54efcb83adf59d1eace6f87a6c3f0"
+      "sha256": "cf46c897bf4e9c82adf5107374b0c78ea12154be186957b20de80f487106cb8e"
     },
     {
       "source": "principles/ecommerce/merchant-onboarding.md",
       "target": ".apt/principles/ecommerce/merchant-onboarding.md",
       "kind": "canonical",
-      "sha256": "76dd8ef93cbf2ca149d19dd63a2bda4ef8e3904909fffd6eb5b54a1ecc75cae2"
+      "sha256": "5ec9a18d95b9be1f2fb0ebf3cff666785f7980c5237f725d483cb0bdef19e0e0"
     },
     {
       "source": "principles/ecommerce/payment-links.md",
@@ -1009,13 +1294,13 @@
       "source": "principles/execution/delivery-increments.md",
       "target": ".apt/principles/execution/delivery-increments.md",
       "kind": "canonical",
-      "sha256": "1a86144c2f3dadcf706f5b68d1f988a0e0bcfc811b9cadb5d477e716d6877765"
+      "sha256": "6a0f241383d0b6dfb25895e82a33eaf7601270d123d0d213a15fe1846594bb82"
     },
     {
       "source": "principles/execution/knowledge-and-learning.md",
       "target": ".apt/principles/execution/knowledge-and-learning.md",
       "kind": "canonical",
-      "sha256": "90c2dfda54893ab2dfde345614cd37870bd4f6a563e066a86dc25fce4a3f178a"
+      "sha256": "dfcedeb32bfac912b4dd62843d33108c777d93c4eb166705652be5d36cc2c2d7"
     },
     {
       "source": "principles/execution/operations-and-support.md",
@@ -1027,7 +1312,7 @@
       "source": "principles/execution/quality-and-testing.md",
       "target": ".apt/principles/execution/quality-and-testing.md",
       "kind": "canonical",
-      "sha256": "0e4b8c3036e3a2b7ac8e799a90ff57ecce8417fae766a81a6b5edebed24dc3ee"
+      "sha256": "5b599ff465f6dc998d241cabfa966cd4ce4d7f9add5f3809fa2ade3ccc9a0607"
     },
     {
       "source": "principles/execution/README.md",
@@ -1039,13 +1324,19 @@
       "source": "principles/execution/release-and-change-management.md",
       "target": ".apt/principles/execution/release-and-change-management.md",
       "kind": "canonical",
-      "sha256": "01ec11cab70f3eab04b264fbaea58a0e40c917c681dde59db9c153dcd7bd28f9"
+      "sha256": "23fd88ba91985039e84de0924257b3f6f80eace97547973c6bb78301c1ef69a5"
+    },
+    {
+      "source": "principles/execution/working-backwards.md",
+      "target": ".apt/principles/execution/working-backwards.md",
+      "kind": "canonical",
+      "sha256": "a5dc56443d5c19562191c0f7d81f77047b3aff0a029c4de9dae97200544a9585"
     },
     {
       "source": "principles/framework.md",
       "target": ".apt/principles/framework.md",
       "kind": "canonical",
-      "sha256": "dfe0847c8694030dd5da7ea8c7dc6d110fdfc909044268869d82d28764fde857"
+      "sha256": "0b82b7fa665d0d9050ffd2f2f52917955bae208a2be1c3a19fc947063ee6a4fe"
     },
     {
       "source": "principles/modernization/api-facade-design.md",
@@ -1153,19 +1444,19 @@
       "source": "principles/payments/reconciliation-funding.md",
       "target": ".apt/principles/payments/reconciliation-funding.md",
       "kind": "canonical",
-      "sha256": "d44420f1ca1fc01db3a950387a23d662daee84559f1b2720efb230ae36978389"
+      "sha256": "7c00ceb96bccc02f531971072482e3de146462098f50fb36fb9b198e9845feb6"
     },
     {
       "source": "principles/payments/recurring-and-subscriptions.md",
       "target": ".apt/principles/payments/recurring-and-subscriptions.md",
       "kind": "canonical",
-      "sha256": "e7e9835525c8de69fc1d8bceac63e62f86ac859392cb143dcdb7ca8621d84ddc"
+      "sha256": "da20cfe391e0b04d4a6c1b882003a13d11b15583e6e50f7a982eefa9c5ca50fc"
     },
     {
       "source": "principles/payments/refunds-voids-disputes.md",
       "target": ".apt/principles/payments/refunds-voids-disputes.md",
       "kind": "canonical",
-      "sha256": "7804ce1c9b96a3ba71f1ca8e64de0bd42e382b4ff9c23575f0f9ef0103c5f1c9"
+      "sha256": "0aa2e9208bace8328fd561b488cbdc119868f03867a8159d76a8d8a282978b1e"
     },
     {
       "source": "principles/payments/tokenization.md",
@@ -1207,7 +1498,7 @@
       "source": "principles/security-risk/privacy-review.md",
       "target": ".apt/principles/security-risk/privacy-review.md",
       "kind": "canonical",
-      "sha256": "1919899522523e5c512c058f1eab1ccd2d579aa5f82bfa0670778b3bee000015"
+      "sha256": "92c6742cdc733555342815c3fb438f553a884bc75f072aab362851ec38ef6b04"
     },
     {
       "source": "principles/security-risk/README.md",
@@ -1225,7 +1516,7 @@
       "source": "principles/thinking/assumption-checking.md",
       "target": ".apt/principles/thinking/assumption-checking.md",
       "kind": "canonical",
-      "sha256": "f1c4ed58c98541da2df2dd613992a8d3006c66b13a6a4a5b6cbe362a7a14806b"
+      "sha256": "7cd4062bf53e0aa9200f1fd71c1f7a4ffdea4b45836a0d5ad903c7d5b61c2dc7"
     },
     {
       "source": "principles/thinking/beginner-clarity.md",
@@ -1237,7 +1528,7 @@
       "source": "principles/thinking/decision-framing.md",
       "target": ".apt/principles/thinking/decision-framing.md",
       "kind": "canonical",
-      "sha256": "38f0a6904e79603758cb2a531364487955512ceca18430dac62dce1172cec297"
+      "sha256": "125fec3bd52e28428d52cfb46838a94a6f455a9ba9f08baa6d82dfbec9390729"
     },
     {
       "source": "principles/thinking/practical-thinking.md",
@@ -1255,7 +1546,7 @@
       "source": "principles/thinking/tradeoff-analysis.md",
       "target": ".apt/principles/thinking/tradeoff-analysis.md",
       "kind": "canonical",
-      "sha256": "ee623b63b6f906604f509938ca08bb5e298b4ff31866cfe3f504450a551bce49"
+      "sha256": "8611aa62bbb63aaec6a893d5727a8aac25db3a3f4a97bed931f2e062d41a1e3e"
     },
     {
       "source": "prompts/agent-harness-review-prompt.md",
@@ -1507,7 +1798,7 @@
       "source": "references/agent-catalog.json",
       "target": ".apt/references/agent-catalog.json",
       "kind": "canonical",
-      "sha256": "3f29509cef1505f6e38e69dde6ce4a10c4b7e52c4e05272c6b347e49d1140584"
+      "sha256": "0141dac13f4ea92cda5298cf01686f830834461fc673f4c10bbb247aff31d50f"
     },
     {
       "source": "references/agent-platform-capabilities.json",
@@ -1567,13 +1858,13 @@
       "source": "references/design-lint-gates.json",
       "target": ".apt/references/design-lint-gates.json",
       "kind": "canonical",
-      "sha256": "10a283c0d77d4f6ad7ff33785cf258e214abef1f5b1ce8af791ef1fc51d44eb0"
+      "sha256": "dfca03054755bde3dacbfc4412e4f4f1b2b6ee77576edc55121db21187e980bb"
     },
     {
       "source": "references/design-tokens.json",
       "target": ".apt/references/design-tokens.json",
       "kind": "canonical",
-      "sha256": "ec944a8eea7eb860c7ee8592b742b41a3b332fad8e2553e9b21bd82231c56bc0"
+      "sha256": "06fc31ed908bbc13637799d8deae25f9099cf834e8e9dc1da2f9da91539edd50"
     },
     {
       "source": "references/graphify-portfolio.json",
@@ -1585,7 +1876,7 @@
       "source": "references/installation.schema.json",
       "target": ".apt/references/installation.schema.json",
       "kind": "canonical",
-      "sha256": "66d0ca3481a32088f54da718c963deae92acff0d0a64a9f0b5613900888db030"
+      "sha256": "9f4e512c526a7f40b65f2e17117194c64fa19908a10d7a29324f7eea9b3240f1"
     },
     {
       "source": "references/knowledge-contracts.json",
@@ -1603,7 +1894,7 @@
       "source": "references/persona-register.json",
       "target": ".apt/references/persona-register.json",
       "kind": "canonical",
-      "sha256": "c363cf719a4c35dffabb98f9c608ef5fd14fa590035bbee0e18188cf2cda8496"
+      "sha256": "03736e14387342b4ea19a5965f00922a3cb0d9a3f303a0ba741c82cb8c98ea68"
     },
     {
       "source": "references/project-profile.schema.json",
@@ -1621,7 +1912,7 @@
       "source": "references/workspace-consumers.json",
       "target": ".apt/references/workspace-consumers.json",
       "kind": "canonical",
-      "sha256": "0f2cbd2918752ddeba5831adfdc91c12c677bc0e20e6571eb1a61df87f3a566e"
+      "sha256": "7e929674056f26d4b18e151c45d149139e98075793236ca518a5b08b0c02580c"
     },
     {
       "source": "references/workspace-knowledge.json",
@@ -2266,6 +2557,36 @@
       "sha256": "1923860b5b40b65e01e0520218b933f96f22c5ea9d9ccb887f234fd10ace86a5"
     },
     {
+      "source": "skills/working-backwards/adopt/SKILL.md",
+      "target": ".apt/skills/working-backwards/adopt/SKILL.md",
+      "kind": "canonical",
+      "sha256": "ce15f4469a2e014622595ae1c6c7894d8835d8c5915014718bbd7d2c79a204ad"
+    },
+    {
+      "source": "skills/working-backwards/critic-review/SKILL.md",
+      "target": ".apt/skills/working-backwards/critic-review/SKILL.md",
+      "kind": "canonical",
+      "sha256": "9f474dd93b3f2f7a05836b4885e8080054d5903f33be7574c8c787a15c8de806"
+    },
+    {
+      "source": "skills/working-backwards/package-status/SKILL.md",
+      "target": ".apt/skills/working-backwards/package-status/SKILL.md",
+      "kind": "canonical",
+      "sha256": "49b36929244185f9adbd291ebde418fc0155bbc20178cd4409a73f6f8ee00732"
+    },
+    {
+      "source": "skills/working-backwards/README.md",
+      "target": ".apt/skills/working-backwards/README.md",
+      "kind": "canonical",
+      "sha256": "d5dca85da26f3755f3b975a9f5efd093faf1db35ea90046b46b02e829b1dda81"
+    },
+    {
+      "source": "skills/working-backwards/run-session/SKILL.md",
+      "target": ".apt/skills/working-backwards/run-session/SKILL.md",
+      "kind": "canonical",
+      "sha256": "aeec54b766a719ff73322909010b0f82f071bbc530c46146880c9d24b24ea325"
+    },
+    {
       "source": "standards/ai/agent-harness-standard.md",
       "target": ".apt/standards/ai/agent-harness-standard.md",
       "kind": "canonical",
@@ -2281,7 +2602,7 @@
       "source": "standards/ai/hook-enforcement-standard.md",
       "target": ".apt/standards/ai/hook-enforcement-standard.md",
       "kind": "canonical",
-      "sha256": "ce37faafd526ab0f708936527185cdd887c46e37ed57dbff1d568ac2521e6d5e"
+      "sha256": "378a7e0f85a147fbf07c3c1527f4d1e071ccb0a85eed6942f9d692dbff1eef61"
     },
     {
       "source": "standards/ai/local-first-ai-standard.md",
@@ -2450,6 +2771,12 @@
       "target": ".apt/templates/decision-records/README.md",
       "kind": "canonical",
       "sha256": "52522e28b6091c5e71da4d58ab2358c9d50f189d5d1ac9a56365d2a435268e47"
+    },
+    {
+      "source": "templates/DESIGN.md",
+      "target": ".apt/templates/DESIGN.md",
+      "kind": "canonical",
+      "sha256": "cd6f681bd7e105f47c2d5d93d45332a923de4e7d38faaf9b301563ccccfa0972"
     },
     {
       "source": "templates/docs/ai-usage-examples.md",
@@ -2668,6 +2995,150 @@
       "sha256": "5e490ed137da6204cde7d5d48584ffb364011e208a4bc2fc5e511c693143012f"
     },
     {
+      "source": "templates/working-backwards/agent-role-contracts.md",
+      "target": ".apt/templates/working-backwards/agent-role-contracts.md",
+      "kind": "canonical",
+      "sha256": "b20704376b0fd9cb86a2474e9e300907fcce66f95bb5b02e63671d31d4e4e0f7"
+    },
+    {
+      "source": "templates/working-backwards/ai-task-contract.json",
+      "target": ".apt/templates/working-backwards/ai-task-contract.json",
+      "kind": "canonical",
+      "sha256": "23d6ba9a4b65edd78a60b3b0e69d60d427948f7f6359818bdb711d36b31c085a"
+    },
+    {
+      "source": "templates/working-backwards/critic-review.md",
+      "target": ".apt/templates/working-backwards/critic-review.md",
+      "kind": "canonical",
+      "sha256": "29897265202b9e51a1733737c202b9bcc4c285f3f96216047eda9274d9576315"
+    },
+    {
+      "source": "templates/working-backwards/critic-rubric-1.1.0.json",
+      "target": ".apt/templates/working-backwards/critic-rubric-1.1.0.json",
+      "kind": "canonical",
+      "sha256": "c5a2550837113fc4b9023efd08373f609608dc7b49609d49db9c8b136a2c26e1"
+    },
+    {
+      "source": "templates/working-backwards/critic-rubric.json",
+      "target": ".apt/templates/working-backwards/critic-rubric.json",
+      "kind": "canonical",
+      "sha256": "931cdcc7a38e61003761db0dd84d8b1c673d075178a5e1e6155fd0bc7c70d8d5"
+    },
+    {
+      "source": "templates/working-backwards/domains/game-development.md",
+      "target": ".apt/templates/working-backwards/domains/game-development.md",
+      "kind": "canonical",
+      "sha256": "56c2715cc06c6f0e1d9082440191b454d63487fd4e11ecb18282781bea548aec"
+    },
+    {
+      "source": "templates/working-backwards/domains/game-development.rubric.json",
+      "target": ".apt/templates/working-backwards/domains/game-development.rubric.json",
+      "kind": "canonical",
+      "sha256": "e4dc5d28539a49d51089c53e4d5458d3e284699f264b11e75523ce49fbb3318a"
+    },
+    {
+      "source": "templates/working-backwards/domains/integration-toolbox.md",
+      "target": ".apt/templates/working-backwards/domains/integration-toolbox.md",
+      "kind": "canonical",
+      "sha256": "ca0497724334066c196ee76e8d7e42797f3b976fc7533f15cb449707bb1ee82b"
+    },
+    {
+      "source": "templates/working-backwards/domains/integration-toolbox.rubric.json",
+      "target": ".apt/templates/working-backwards/domains/integration-toolbox.rubric.json",
+      "kind": "canonical",
+      "sha256": "31cf42bdba4f3d0e892fd75521149cd9f6cf6648bde68e07cfd80384c1e518cb"
+    },
+    {
+      "source": "templates/working-backwards/domains/payments.md",
+      "target": ".apt/templates/working-backwards/domains/payments.md",
+      "kind": "canonical",
+      "sha256": "2bda20271a6162b22404ec61f1a87910ab0aabe9a5fd64a6b0cc0af3256ba01c"
+    },
+    {
+      "source": "templates/working-backwards/domains/payments.rubric.json",
+      "target": ".apt/templates/working-backwards/domains/payments.rubric.json",
+      "kind": "canonical",
+      "sha256": "a65671af1c905ef5d5fbf75c818f45f5444a0a18f0b4f39a996bab1259fb2d9a"
+    },
+    {
+      "source": "templates/working-backwards/domains/README.md",
+      "target": ".apt/templates/working-backwards/domains/README.md",
+      "kind": "canonical",
+      "sha256": "fd6debb3691aa881220f165b787561507c5583f667af964bd42eb7ecdb855abc"
+    },
+    {
+      "source": "templates/working-backwards/engineering-handoff.md",
+      "target": ".apt/templates/working-backwards/engineering-handoff.md",
+      "kind": "canonical",
+      "sha256": "e6b63111012ad72157de3a0d881989b832011863c71bc389b05dd2ccf21eefe2"
+    },
+    {
+      "source": "templates/working-backwards/faq.md",
+      "target": ".apt/templates/working-backwards/faq.md",
+      "kind": "canonical",
+      "sha256": "01a0082b227a55b5ecd937b397db32ee46246e51226da8d5f51ed68e96b99d15"
+    },
+    {
+      "source": "templates/working-backwards/package-index.md",
+      "target": ".apt/templates/working-backwards/package-index.md",
+      "kind": "canonical",
+      "sha256": "8dee4434d87e80155212f0e17c3692abd96bcafc7673c7f12e2367815eb39729"
+    },
+    {
+      "source": "templates/working-backwards/press-release.md",
+      "target": ".apt/templates/working-backwards/press-release.md",
+      "kind": "canonical",
+      "sha256": "b7a899dc534baf6cce1c228f62f1fddb85df0ab9649bb96d9bcd94111211ce42"
+    },
+    {
+      "source": "templates/working-backwards/readiness.md",
+      "target": ".apt/templates/working-backwards/readiness.md",
+      "kind": "canonical",
+      "sha256": "1ca09d022020701a841c8051cdb3634e73465d974787a028bacbcf2eb1f25612"
+    },
+    {
+      "source": "templates/working-backwards/README.md",
+      "target": ".apt/templates/working-backwards/README.md",
+      "kind": "canonical",
+      "sha256": "7493eb2402dbe96ca1c504c1be1b508dacb9e2d5e47d0ccd14cb06b75e4dbf45"
+    },
+    {
+      "source": "templates/working-backwards/repo-profile.md",
+      "target": ".apt/templates/working-backwards/repo-profile.md",
+      "kind": "canonical",
+      "sha256": "c6e0211ce59f37301f261b3b0cb157127a3a862e22e5cd38bbd8c3e5c23d3226"
+    },
+    {
+      "source": "templates/working-backwards/repo-profile.rubric.json",
+      "target": ".apt/templates/working-backwards/repo-profile.rubric.json",
+      "kind": "canonical",
+      "sha256": "18a5e3fe17364b9daddafb5d5f1a33659a796fe4b7485a5e5e7f0cb1f2d73ce7"
+    },
+    {
+      "source": "templates/working-backwards/requirements.md",
+      "target": ".apt/templates/working-backwards/requirements.md",
+      "kind": "canonical",
+      "sha256": "f9c3f84e09adcabd10622df6216609b72281f93538f846e817b87ff282c1ef2e"
+    },
+    {
+      "source": "templates/working-backwards/session.json",
+      "target": ".apt/templates/working-backwards/session.json",
+      "kind": "canonical",
+      "sha256": "fbaee0dd882b11df29d920ed49ec6b62ce082576770c540fc1e25b237627802b"
+    },
+    {
+      "source": "templates/working-backwards/stage-gate-status.md",
+      "target": ".apt/templates/working-backwards/stage-gate-status.md",
+      "kind": "canonical",
+      "sha256": "c7424e857b8eca2abc8167b3c3f4a39f7dd422ea3ba2b5856ff5c6719f5b14b5"
+    },
+    {
+      "source": "platforms/claude/source/agents/apt-agent-skill-steward.md",
+      "target": ".claude/agents/apt-agent-skill-steward.md",
+      "kind": "platform-agent",
+      "sha256": "08a889ea36dabb6e3cdfb73e2961b7e8c2dc020e1484c19e263eacb2ab2589f2"
+    },
+    {
       "source": "platforms/claude/source/agents/customer/apt-ai-agent-user-reviewer.md",
       "target": ".claude/agents/apt-ai-agent-user-reviewer.md",
       "kind": "platform-agent",
@@ -2848,6 +3319,12 @@
       "sha256": "f01d1ebea331ea071a7bc897363b11ff7b0b43e13635d05dff124e16dcdd7c33"
     },
     {
+      "source": "platforms/claude/source/agents/customer/apt-isv-tech-partner-reviewer.md",
+      "target": ".claude/agents/apt-isv-tech-partner-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "b109f7bef3693d434a78ad5eeec28c8c8d9704a89869bd10d19544d5d23d8a7f"
+    },
+    {
       "source": "platforms/claude/source/agents/ecommerce/apt-merchant-onboarding-reviewer.md",
       "target": ".claude/agents/apt-merchant-onboarding-reviewer.md",
       "kind": "platform-agent",
@@ -2890,6 +3367,12 @@
       "sha256": "5550682e0d622879071b2da0980ec3563c694b32d8a1519fc2a9b5ee4f188f94"
     },
     {
+      "source": "platforms/claude/source/agents/customer/apt-payer-reviewer.md",
+      "target": ".claude/agents/apt-payer-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "a4e38477856b9e61f1fbd3a5a727096d67106ff766817d23ae71fb580a221e9e"
+    },
+    {
       "source": "platforms/claude/source/agents/payments/apt-payment-architect.md",
       "target": ".claude/agents/apt-payment-architect.md",
       "kind": "platform-agent",
@@ -2908,10 +3391,22 @@
       "sha256": "ca19e589a18824f089a4355a65f075f7276d3d91f0e69ac2162317067a2f44f8"
     },
     {
+      "source": "platforms/claude/source/agents/apt-principles-steward.md",
+      "target": ".claude/agents/apt-principles-steward.md",
+      "kind": "platform-agent",
+      "sha256": "9093bf0f4c1b7cdb5f411f0a4325d1dca010d37702ce9ff8b8827b6a9c85c3ff"
+    },
+    {
       "source": "platforms/claude/source/agents/docs/apt-product-hub-builder.md",
       "target": ".claude/agents/apt-product-hub-builder.md",
       "kind": "platform-agent",
       "sha256": "91ca162e74a4fcc93865d9668ab9fca1a1af9f17b8fbb220fb82a71d50293bbc"
+    },
+    {
+      "source": "platforms/claude/source/agents/customer/apt-referral-iso-partner-reviewer.md",
+      "target": ".claude/agents/apt-referral-iso-partner-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "4dd84731ab9b566b3e3202d3fbc21d6f673eacd62398fec0e442124cf9c16bf2"
     },
     {
       "source": "platforms/claude/source/agents/harness/apt-repair-agent.md",
@@ -2965,13 +3460,43 @@
       "source": "platforms/claude/source/agents/harness/apt-ui-reviewer.md",
       "target": ".claude/agents/apt-ui-reviewer.md",
       "kind": "platform-agent",
-      "sha256": "a7c4b751d448918d4998d352c22b5f71a2a6748174d7fb2410c59b5d2608ed84"
+      "sha256": "005abd2cedaef8db6b848f76ce384fe414eb5d2e46bd6be7e527a09bd5f11e8a"
     },
     {
       "source": "platforms/claude/source/agents/harness/apt-verifier.md",
       "target": ".claude/agents/apt-verifier.md",
       "kind": "platform-agent",
       "sha256": "b20e2faf1b0001ff534af9aa53a1c2ce578ea371364348aae1d6b7cac5e0419a"
+    },
+    {
+      "source": "platforms/claude/source/agents/working-backwards/apt-wb-critic.md",
+      "target": ".claude/agents/apt-wb-critic.md",
+      "kind": "platform-agent",
+      "sha256": "30a461ee68f562c808c361ad809ba15c34d5cd570f21da77f5472e8720aaeabd"
+    },
+    {
+      "source": "platforms/claude/source/agents/working-backwards/apt-wb-faq-writer.md",
+      "target": ".claude/agents/apt-wb-faq-writer.md",
+      "kind": "platform-agent",
+      "sha256": "ee833dd489c4fc8a6107d201f27d851fcd723067654ff466bb76e91b82c0d5b2"
+    },
+    {
+      "source": "platforms/claude/source/agents/working-backwards/apt-wb-orchestrator.md",
+      "target": ".claude/agents/apt-wb-orchestrator.md",
+      "kind": "platform-agent",
+      "sha256": "8ccb996e8709b3de5d5c0bacddabdbe56ba93e468ccaa847d98ce0cc0c7c0589"
+    },
+    {
+      "source": "platforms/claude/source/agents/working-backwards/apt-wb-press-release-writer.md",
+      "target": ".claude/agents/apt-wb-press-release-writer.md",
+      "kind": "platform-agent",
+      "sha256": "2402a851db2fd06f22fe1f69818e4b106c23f22d080a673e459ba4c2ecf39a35"
+    },
+    {
+      "source": "platforms/claude/source/agents/working-backwards/apt-wb-requirements-writer.md",
+      "target": ".claude/agents/apt-wb-requirements-writer.md",
+      "kind": "platform-agent",
+      "sha256": "255b02b8b4b5c9e49220671bec6fff3dc584ff5b9a652949163bcd49b44cca3d"
     },
     {
       "source": "platforms/claude/source/agents/docs/documentation-normalizer.md",
@@ -3056,6 +3581,12 @@
       "target": ".claude/hooks/pretooluse-managed-file-guard.mjs",
       "kind": "hook",
       "sha256": "1583a0d212378231632530dc1a3fed3d304395ea71337c14e34abfe63a7f0fb7"
+    },
+    {
+      "source": "hooks/pretooluse-wb-critic-guard.mjs",
+      "target": ".claude/hooks/pretooluse-wb-critic-guard.mjs",
+      "kind": "hook",
+      "sha256": "73f38c2f061bc33237a1c0cbf8204bd7fbaa77cb17b2570d70e33bc5fc6e6679"
     },
     {
       "source": "hooks/stop-verify-gate.mjs",
@@ -3754,6 +4285,42 @@
       "sha256": "698d0bbd325463c87788ea03791e7b6e20780b4ae22fa3ba69139e24c32ed675"
     },
     {
+      "source": "skills/working-backwards/adopt/SKILL.md",
+      "target": ".claude/skills/working-backwards/adopt/SKILL.md",
+      "kind": "platform",
+      "sha256": "ce15f4469a2e014622595ae1c6c7894d8835d8c5915014718bbd7d2c79a204ad"
+    },
+    {
+      "source": "skills/working-backwards/critic-review/SKILL.md",
+      "target": ".claude/skills/working-backwards/critic-review/SKILL.md",
+      "kind": "platform",
+      "sha256": "9f474dd93b3f2f7a05836b4885e8080054d5903f33be7574c8c787a15c8de806"
+    },
+    {
+      "source": "skills/working-backwards/package-status/SKILL.md",
+      "target": ".claude/skills/working-backwards/package-status/SKILL.md",
+      "kind": "platform",
+      "sha256": "49b36929244185f9adbd291ebde418fc0155bbc20178cd4409a73f6f8ee00732"
+    },
+    {
+      "source": "skills/working-backwards/README.md",
+      "target": ".claude/skills/working-backwards/README.md",
+      "kind": "platform",
+      "sha256": "d5dca85da26f3755f3b975a9f5efd093faf1db35ea90046b46b02e829b1dda81"
+    },
+    {
+      "source": "skills/working-backwards/run-session/SKILL.md",
+      "target": ".claude/skills/working-backwards/run-session/SKILL.md",
+      "kind": "platform",
+      "sha256": "aeec54b766a719ff73322909010b0f82f071bbc530c46146880c9d24b24ea325"
+    },
+    {
+      "source": "platforms/codex/source/agents/apt-agent-skill-steward.md",
+      "target": ".codex/agents/apt-agent-skill-steward.md",
+      "kind": "platform-agent",
+      "sha256": "604d5a452d19de9937f84884918a84d78e637f2ccd0d3d8893bfce3cbcab5821"
+    },
+    {
       "source": "platforms/codex/source/agents/customer/apt-ai-agent-user-reviewer.md",
       "target": ".codex/agents/apt-ai-agent-user-reviewer.md",
       "kind": "platform-agent",
@@ -3934,6 +4501,12 @@
       "sha256": "be4f811f7925ea71f6061993dd110419cd560c28df752fed38f13fe11d62a57e"
     },
     {
+      "source": "platforms/codex/source/agents/customer/apt-isv-tech-partner-reviewer.md",
+      "target": ".codex/agents/apt-isv-tech-partner-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "d3d4e7e230fdd4e133e2d3575e837a443ca5b5ce24ab8d5e1c2bd31703f6ad7e"
+    },
+    {
       "source": "platforms/codex/source/agents/ecommerce/apt-merchant-onboarding-reviewer.md",
       "target": ".codex/agents/apt-merchant-onboarding-reviewer.md",
       "kind": "platform-agent",
@@ -3976,6 +4549,12 @@
       "sha256": "ddf44a2a1858067a2c7ce27b4945e8b27c19efce09ca108f486c9e5f47cfeadd"
     },
     {
+      "source": "platforms/codex/source/agents/customer/apt-payer-reviewer.md",
+      "target": ".codex/agents/apt-payer-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "9c42067c39f9273ab37e1cc19521d089e25ea79630273e4af499c52acaf8ed2d"
+    },
+    {
       "source": "platforms/codex/source/agents/payments/apt-payment-architect.md",
       "target": ".codex/agents/apt-payment-architect.md",
       "kind": "platform-agent",
@@ -3994,10 +4573,22 @@
       "sha256": "7c277f3a41579621bb77ec1b436de678fc08328024ee68a72db6adf9f787b998"
     },
     {
+      "source": "platforms/codex/source/agents/apt-principles-steward.md",
+      "target": ".codex/agents/apt-principles-steward.md",
+      "kind": "platform-agent",
+      "sha256": "3c1c5f63a9dc7e3a3a6d761020f96ea07bbabe40601056a26e54f60c875ae0d6"
+    },
+    {
       "source": "platforms/codex/source/agents/docs/apt-product-hub-builder.md",
       "target": ".codex/agents/apt-product-hub-builder.md",
       "kind": "platform-agent",
       "sha256": "31820ee6cf6be6916640558ae83a6337e9dde933036248e1d49898c7d7f399b5"
+    },
+    {
+      "source": "platforms/codex/source/agents/customer/apt-referral-iso-partner-reviewer.md",
+      "target": ".codex/agents/apt-referral-iso-partner-reviewer.md",
+      "kind": "platform-agent",
+      "sha256": "5cfd17941ca239da450cc583f229e680a5bf3148e9337ff9b6a01862defabec8"
     },
     {
       "source": "platforms/codex/source/agents/harness/apt-repair-agent.md",
@@ -4051,13 +4642,43 @@
       "source": "platforms/codex/source/agents/harness/apt-ui-reviewer.md",
       "target": ".codex/agents/apt-ui-reviewer.md",
       "kind": "platform-agent",
-      "sha256": "5822a8d12a5349bf22514b11e312980e2aad27bf0998dd01f3df285dab9c0aeb"
+      "sha256": "3886878caed68e67f39c640c382ab7ed81dd9ad50ccd592bd0c97ccbf50552cc"
     },
     {
       "source": "platforms/codex/source/agents/harness/apt-verifier.md",
       "target": ".codex/agents/apt-verifier.md",
       "kind": "platform-agent",
       "sha256": "0420f0878b78b4861286c2286fdaa04e7adb1d2917dbad98fac598d637fcbe40"
+    },
+    {
+      "source": "platforms/codex/source/agents/working-backwards/apt-wb-critic.md",
+      "target": ".codex/agents/apt-wb-critic.md",
+      "kind": "platform-agent",
+      "sha256": "6ee335ea9450169efa27869654cf560f471d3ba7692653d94a87d160478a6e71"
+    },
+    {
+      "source": "platforms/codex/source/agents/working-backwards/apt-wb-faq-writer.md",
+      "target": ".codex/agents/apt-wb-faq-writer.md",
+      "kind": "platform-agent",
+      "sha256": "7dc5d29cdf1740af8b4cea463fe6438944be16427abc2fdad2cb0c17a93b8f04"
+    },
+    {
+      "source": "platforms/codex/source/agents/working-backwards/apt-wb-orchestrator.md",
+      "target": ".codex/agents/apt-wb-orchestrator.md",
+      "kind": "platform-agent",
+      "sha256": "7e408875ffc35023501eec35bba39cd50cc4a4d7a432ac089315c26e3256348a"
+    },
+    {
+      "source": "platforms/codex/source/agents/working-backwards/apt-wb-press-release-writer.md",
+      "target": ".codex/agents/apt-wb-press-release-writer.md",
+      "kind": "platform-agent",
+      "sha256": "62dfaa2a706f103af5d8f9f27751040e2953718922966241f2e569c5e8e87419"
+    },
+    {
+      "source": "platforms/codex/source/agents/working-backwards/apt-wb-requirements-writer.md",
+      "target": ".codex/agents/apt-wb-requirements-writer.md",
+      "kind": "platform-agent",
+      "sha256": "3edad6b4db1e81cdd9676bcf7c961117303f8e22c4f4db496364f09e376810f8"
     },
     {
       "source": "platforms/codex/source/agents/docs/documentation-normalizer.md",
@@ -4804,6 +5425,42 @@
       "sha256": "698d0bbd325463c87788ea03791e7b6e20780b4ae22fa3ba69139e24c32ed675"
     },
     {
+      "source": "skills/working-backwards/adopt/SKILL.md",
+      "target": ".codex/skills/working-backwards/adopt/SKILL.md",
+      "kind": "platform",
+      "sha256": "ce15f4469a2e014622595ae1c6c7894d8835d8c5915014718bbd7d2c79a204ad"
+    },
+    {
+      "source": "skills/working-backwards/critic-review/SKILL.md",
+      "target": ".codex/skills/working-backwards/critic-review/SKILL.md",
+      "kind": "platform",
+      "sha256": "9f474dd93b3f2f7a05836b4885e8080054d5903f33be7574c8c787a15c8de806"
+    },
+    {
+      "source": "skills/working-backwards/package-status/SKILL.md",
+      "target": ".codex/skills/working-backwards/package-status/SKILL.md",
+      "kind": "platform",
+      "sha256": "49b36929244185f9adbd291ebde418fc0155bbc20178cd4409a73f6f8ee00732"
+    },
+    {
+      "source": "skills/working-backwards/README.md",
+      "target": ".codex/skills/working-backwards/README.md",
+      "kind": "platform",
+      "sha256": "d5dca85da26f3755f3b975a9f5efd093faf1db35ea90046b46b02e829b1dda81"
+    },
+    {
+      "source": "skills/working-backwards/run-session/SKILL.md",
+      "target": ".codex/skills/working-backwards/run-session/SKILL.md",
+      "kind": "platform",
+      "sha256": "aeec54b766a719ff73322909010b0f82f071bbc530c46146880c9d24b24ea325"
+    },
+    {
+      "source": "platforms/cursor/source/agents/apt-agent-skill-steward.mdc",
+      "target": ".cursor/agents/apt-agent-skill-steward.mdc",
+      "kind": "platform-agent",
+      "sha256": "9fa0205e96ebc50a686177b0c239b6e39b7e68d537a69dd943d9bdeca2bb5bce"
+    },
+    {
       "source": "platforms/cursor/source/agents/customer/apt-ai-agent-user-reviewer.mdc",
       "target": ".cursor/agents/apt-ai-agent-user-reviewer.mdc",
       "kind": "platform-agent",
@@ -4984,6 +5641,12 @@
       "sha256": "7f11abe7540c8fa412e6c1b5b7fbc9d68e4d5427ca765a521e8dff6f1953a6ca"
     },
     {
+      "source": "platforms/cursor/source/agents/customer/apt-isv-tech-partner-reviewer.mdc",
+      "target": ".cursor/agents/apt-isv-tech-partner-reviewer.mdc",
+      "kind": "platform-agent",
+      "sha256": "1dca2a26541b6a1689d1f614de392ff0517dd98bfa5144cc4dfd8b705b048e05"
+    },
+    {
       "source": "platforms/cursor/source/agents/ecommerce/apt-merchant-onboarding-reviewer.mdc",
       "target": ".cursor/agents/apt-merchant-onboarding-reviewer.mdc",
       "kind": "platform-agent",
@@ -5026,6 +5689,12 @@
       "sha256": "9ec524c573b8071f11d14a0241319bf601fe032b0ee77a71786f0fedbefa22fe"
     },
     {
+      "source": "platforms/cursor/source/agents/customer/apt-payer-reviewer.mdc",
+      "target": ".cursor/agents/apt-payer-reviewer.mdc",
+      "kind": "platform-agent",
+      "sha256": "fea700d19d85a512c9c79fbc7f54eede686bdbbc7f8b80270b397f9fac4af0c2"
+    },
+    {
       "source": "platforms/cursor/source/agents/payments/apt-payment-architect.mdc",
       "target": ".cursor/agents/apt-payment-architect.mdc",
       "kind": "platform-agent",
@@ -5044,10 +5713,22 @@
       "sha256": "50e492a823f11b2e2be4185b50299dc752a11c112b64036ec7ced427d7a17347"
     },
     {
+      "source": "platforms/cursor/source/agents/apt-principles-steward.mdc",
+      "target": ".cursor/agents/apt-principles-steward.mdc",
+      "kind": "platform-agent",
+      "sha256": "3827e6f1c2a48860a06d7eb946f324fc4401d0bf75c7b6a4f55b681a861694e0"
+    },
+    {
       "source": "platforms/cursor/source/agents/docs/apt-product-hub-builder.mdc",
       "target": ".cursor/agents/apt-product-hub-builder.mdc",
       "kind": "platform-agent",
       "sha256": "e3268e12cc0e5d64fae6371d4d0d4d995ccac20142d37e9d6165ca80ac5151a4"
+    },
+    {
+      "source": "platforms/cursor/source/agents/customer/apt-referral-iso-partner-reviewer.mdc",
+      "target": ".cursor/agents/apt-referral-iso-partner-reviewer.mdc",
+      "kind": "platform-agent",
+      "sha256": "fc35afd0ab8745a67bc9137acb0a51283032f16aebaeb2d7aead5e1011bb1c9e"
     },
     {
       "source": "platforms/cursor/source/agents/harness/apt-repair-agent.mdc",
@@ -5101,13 +5782,43 @@
       "source": "platforms/cursor/source/agents/harness/apt-ui-reviewer.mdc",
       "target": ".cursor/agents/apt-ui-reviewer.mdc",
       "kind": "platform-agent",
-      "sha256": "9fbb5f7328e70519377c4ac5859c1cbc0fa7798606f34b949182662020aaf8db"
+      "sha256": "61042026e4029bbbb4f0bdf36abbc1e3ce107a493ee00186467246f5936d3c3d"
     },
     {
       "source": "platforms/cursor/source/agents/harness/apt-verifier.mdc",
       "target": ".cursor/agents/apt-verifier.mdc",
       "kind": "platform-agent",
       "sha256": "1e9814f873543fa90e732777f453f520d19bb9a2a89904e52b378d68599bc4b0"
+    },
+    {
+      "source": "platforms/cursor/source/agents/working-backwards/apt-wb-critic.mdc",
+      "target": ".cursor/agents/apt-wb-critic.mdc",
+      "kind": "platform-agent",
+      "sha256": "d86ec61939a8c78837a0c2368d42cc35b75d2dcb551d3b5bddc9ee8797b11c41"
+    },
+    {
+      "source": "platforms/cursor/source/agents/working-backwards/apt-wb-faq-writer.mdc",
+      "target": ".cursor/agents/apt-wb-faq-writer.mdc",
+      "kind": "platform-agent",
+      "sha256": "e1aa9ce89d9b9e9043ead444dda1dc7566d332e1efcec9b3ccbbbb39ce607237"
+    },
+    {
+      "source": "platforms/cursor/source/agents/working-backwards/apt-wb-orchestrator.mdc",
+      "target": ".cursor/agents/apt-wb-orchestrator.mdc",
+      "kind": "platform-agent",
+      "sha256": "930a7bc7f63ecfd7c12708eb3b0661db1dfa4cfbbde28473fcfb1c0c9fedbd91"
+    },
+    {
+      "source": "platforms/cursor/source/agents/working-backwards/apt-wb-press-release-writer.mdc",
+      "target": ".cursor/agents/apt-wb-press-release-writer.mdc",
+      "kind": "platform-agent",
+      "sha256": "2eb11cc368c8640712a42d3ba8798bd3ee883ce716d8791d54ba8d560dfbf0ad"
+    },
+    {
+      "source": "platforms/cursor/source/agents/working-backwards/apt-wb-requirements-writer.mdc",
+      "target": ".cursor/agents/apt-wb-requirements-writer.mdc",
+      "kind": "platform-agent",
+      "sha256": "526c756eeb2028d9a73807d1e20d32cf14c75e42768e97cb0ebdc69544c6e7ef"
     },
     {
       "source": "platforms/cursor/source/agents/docs/documentation-normalizer.mdc",
@@ -5884,6 +6595,36 @@
       "sha256": "fb5ae77e8436c942287d09eb9a6c7252ec470878817b0c78dc3c728491e56213"
     },
     {
+      "source": "skills/working-backwards/adopt/SKILL.md",
+      "target": ".cursor/skills/working-backwards/adopt/SKILL.md",
+      "kind": "platform",
+      "sha256": "ce15f4469a2e014622595ae1c6c7894d8835d8c5915014718bbd7d2c79a204ad"
+    },
+    {
+      "source": "skills/working-backwards/critic-review/SKILL.md",
+      "target": ".cursor/skills/working-backwards/critic-review/SKILL.md",
+      "kind": "platform",
+      "sha256": "9f474dd93b3f2f7a05836b4885e8080054d5903f33be7574c8c787a15c8de806"
+    },
+    {
+      "source": "skills/working-backwards/package-status/SKILL.md",
+      "target": ".cursor/skills/working-backwards/package-status/SKILL.md",
+      "kind": "platform",
+      "sha256": "49b36929244185f9adbd291ebde418fc0155bbc20178cd4409a73f6f8ee00732"
+    },
+    {
+      "source": "skills/working-backwards/README.md",
+      "target": ".cursor/skills/working-backwards/README.md",
+      "kind": "platform",
+      "sha256": "d5dca85da26f3755f3b975a9f5efd093faf1db35ea90046b46b02e829b1dda81"
+    },
+    {
+      "source": "skills/working-backwards/run-session/SKILL.md",
+      "target": ".cursor/skills/working-backwards/run-session/SKILL.md",
+      "kind": "platform",
+      "sha256": "aeec54b766a719ff73322909010b0f82f071bbc530c46146880c9d24b24ea325"
+    },
+    {
       "source": "prompts/agent-harness-review-prompt.md",
       "target": ".gemini/commands/agent-harness-review-prompt.md",
       "kind": "platform",
@@ -6130,6 +6871,12 @@
       "sha256": "f40d2a7a1df7a60fa7a0b3b8302ab2ac41ab776eca638867cd847568f91c4096"
     },
     {
+      "source": "platforms/github-copilot/source/agents/generated/apt-agent-skill-steward.agent.md",
+      "target": ".github/agents/apt-agent-skill-steward.agent.md",
+      "kind": "platform-agent",
+      "sha256": "4eb8bf9934398cef9477d5c81348ec949a2edd300f103158e1c7de7c650fabd4"
+    },
+    {
       "source": "platforms/github-copilot/source/agents/generated/customer/apt-ai-agent-user-reviewer.agent.md",
       "target": ".github/agents/apt-ai-agent-user-reviewer.agent.md",
       "kind": "platform-agent",
@@ -6310,6 +7057,12 @@
       "sha256": "9de709b42e14f3d5723c6cf1514dba26444961add81bf21a10853cde33bc8da7"
     },
     {
+      "source": "platforms/github-copilot/source/agents/generated/customer/apt-isv-tech-partner-reviewer.agent.md",
+      "target": ".github/agents/apt-isv-tech-partner-reviewer.agent.md",
+      "kind": "platform-agent",
+      "sha256": "e470dfb1aa23b9c3a5b07de1ba6d034e0b6a59561508d1f1b1ef9ea10fe4028f"
+    },
+    {
       "source": "platforms/github-copilot/source/agents/generated/ecommerce/apt-merchant-onboarding-reviewer.agent.md",
       "target": ".github/agents/apt-merchant-onboarding-reviewer.agent.md",
       "kind": "platform-agent",
@@ -6352,6 +7105,12 @@
       "sha256": "ce37bbe6fee8fa75785236646b278449ce2b8a33a206c389469242ebf12c0f89"
     },
     {
+      "source": "platforms/github-copilot/source/agents/generated/customer/apt-payer-reviewer.agent.md",
+      "target": ".github/agents/apt-payer-reviewer.agent.md",
+      "kind": "platform-agent",
+      "sha256": "c7d8c692bf36bc5b295aad48d0a075ca8999edf893bc28eeec2e93a37dbc6a01"
+    },
+    {
       "source": "platforms/github-copilot/source/agents/generated/payments/apt-payment-architect.agent.md",
       "target": ".github/agents/apt-payment-architect.agent.md",
       "kind": "platform-agent",
@@ -6370,10 +7129,22 @@
       "sha256": "43818508dce978cb3d580b6518a49a11f3a73f31db00224be064a65b0ad24550"
     },
     {
+      "source": "platforms/github-copilot/source/agents/generated/apt-principles-steward.agent.md",
+      "target": ".github/agents/apt-principles-steward.agent.md",
+      "kind": "platform-agent",
+      "sha256": "26c7c3078ecae2209c20cf7ad0fc30961329f4f70c966f0be88a855997ac2896"
+    },
+    {
       "source": "platforms/github-copilot/source/agents/generated/docs/apt-product-hub-builder.agent.md",
       "target": ".github/agents/apt-product-hub-builder.agent.md",
       "kind": "platform-agent",
       "sha256": "95537df5442de3e433efcff004deaa3583f0f9529847452765f4994258e32a3b"
+    },
+    {
+      "source": "platforms/github-copilot/source/agents/generated/customer/apt-referral-iso-partner-reviewer.agent.md",
+      "target": ".github/agents/apt-referral-iso-partner-reviewer.agent.md",
+      "kind": "platform-agent",
+      "sha256": "1fea9900e8ea860de0a20cdfafb0c409fcb04fd28d774f34711daaaa1a3c618a"
     },
     {
       "source": "platforms/github-copilot/source/agents/generated/harness/apt-repair-agent.agent.md",
@@ -6427,13 +7198,43 @@
       "source": "platforms/github-copilot/source/agents/generated/harness/apt-ui-reviewer.agent.md",
       "target": ".github/agents/apt-ui-reviewer.agent.md",
       "kind": "platform-agent",
-      "sha256": "f1756dc4f3d80aa4da352a0f86f1591355f0bfe3637f4dbf0ae75229de1be0a7"
+      "sha256": "34cfddecba767dad04228a792f2f287854497c3efe71804d3e4dbbf9c365c65d"
     },
     {
       "source": "platforms/github-copilot/source/agents/generated/harness/apt-verifier.agent.md",
       "target": ".github/agents/apt-verifier.agent.md",
       "kind": "platform-agent",
       "sha256": "eaace5e9ccdf16379f22b7c6052990dcf2f7f75edd83d4447bf77408677ab860"
+    },
+    {
+      "source": "platforms/github-copilot/source/agents/generated/working-backwards/apt-wb-critic.agent.md",
+      "target": ".github/agents/apt-wb-critic.agent.md",
+      "kind": "platform-agent",
+      "sha256": "6e70ffb2df470846757f37684e867c45be8ea4bcc5907cf880d7725aa84358a7"
+    },
+    {
+      "source": "platforms/github-copilot/source/agents/generated/working-backwards/apt-wb-faq-writer.agent.md",
+      "target": ".github/agents/apt-wb-faq-writer.agent.md",
+      "kind": "platform-agent",
+      "sha256": "f287625dacfe832d4eea7b5c91d60035a7035f42c506e640187cd6e9fc3ea87a"
+    },
+    {
+      "source": "platforms/github-copilot/source/agents/generated/working-backwards/apt-wb-orchestrator.agent.md",
+      "target": ".github/agents/apt-wb-orchestrator.agent.md",
+      "kind": "platform-agent",
+      "sha256": "0ab475d4ca4e763e3ab2895e57aedd2bd32c11dde32fc637ba3054e9f90169bb"
+    },
+    {
+      "source": "platforms/github-copilot/source/agents/generated/working-backwards/apt-wb-press-release-writer.agent.md",
+      "target": ".github/agents/apt-wb-press-release-writer.agent.md",
+      "kind": "platform-agent",
+      "sha256": "11d9f0dc0f1cc3bf0d215d9b5f02c17faf9102d43791895faf0894c1e6845351"
+    },
+    {
+      "source": "platforms/github-copilot/source/agents/generated/working-backwards/apt-wb-requirements-writer.agent.md",
+      "target": ".github/agents/apt-wb-requirements-writer.agent.md",
+      "kind": "platform-agent",
+      "sha256": "2529c0febd0941e617dae0a1c69be144bcc5564c3206f374ffec343c5c4e5c5d"
     },
     {
       "source": "platforms/github-copilot/source/agents/generated/docs/documentation-normalizer.agent.md",
@@ -7432,6 +8233,36 @@
       "sha256": "698d0bbd325463c87788ea03791e7b6e20780b4ae22fa3ba69139e24c32ed675"
     },
     {
+      "source": "skills/working-backwards/adopt/SKILL.md",
+      "target": ".github/skills/working-backwards/adopt/SKILL.md",
+      "kind": "platform",
+      "sha256": "ce15f4469a2e014622595ae1c6c7894d8835d8c5915014718bbd7d2c79a204ad"
+    },
+    {
+      "source": "skills/working-backwards/critic-review/SKILL.md",
+      "target": ".github/skills/working-backwards/critic-review/SKILL.md",
+      "kind": "platform",
+      "sha256": "9f474dd93b3f2f7a05836b4885e8080054d5903f33be7574c8c787a15c8de806"
+    },
+    {
+      "source": "skills/working-backwards/package-status/SKILL.md",
+      "target": ".github/skills/working-backwards/package-status/SKILL.md",
+      "kind": "platform",
+      "sha256": "49b36929244185f9adbd291ebde418fc0155bbc20178cd4409a73f6f8ee00732"
+    },
+    {
+      "source": "skills/working-backwards/README.md",
+      "target": ".github/skills/working-backwards/README.md",
+      "kind": "platform",
+      "sha256": "d5dca85da26f3755f3b975a9f5efd093faf1db35ea90046b46b02e829b1dda81"
+    },
+    {
+      "source": "skills/working-backwards/run-session/SKILL.md",
+      "target": ".github/skills/working-backwards/run-session/SKILL.md",
+      "kind": "platform",
+      "sha256": "aeec54b766a719ff73322909010b0f82f071bbc530c46146880c9d24b24ea325"
+    },
+    {
       "source": "CLAUDE.md",
       "target": "CLAUDE.md",
       "kind": "instruction",
@@ -7450,9 +8281,10 @@
       "sha256": "86bf9a43158f4400aa09d4caba98f2551d841725d30c3e7b6c939981330449a0"
     }
   ],
+  "designVersion": "2.1.2",
   "localContext": "docs/project-context.md",
   "lastOperation": {
     "type": "sync",
-    "at": "2026-10-05T00:45:55.931Z"
+    "at": "2026-10-11T14:32:33.887Z"
   }
 }

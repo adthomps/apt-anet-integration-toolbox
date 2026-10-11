@@ -1,0 +1,9 @@
+{
+  "$schema": "./.apt/references/apt-design.schema.json",
+  "tier": 1,
+  "css": "apps/web/src/index.css",
+  "lint": {
+    "roots": ["apps/web/src"],
+    "allowlist": ["apps/web/src/components/PaymentResponseDisplay.tsx", "apps/web/src/components/ui/chart.tsx"]
+  }
+}

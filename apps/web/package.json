@@ -9,7 +9,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
-    "check:design": "node ../../scripts/check-design-alignment.mjs",
+    "check:design": "pnpm --dir ../.. run check:design",
     "preview": "vite preview",
     "test": "vitest run"
   },

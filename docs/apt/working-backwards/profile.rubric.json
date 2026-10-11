@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "profile": "repo:apt-anet-integration-toolbox",
+  "extends": "critic-rubric@1.x",
+  "domain": "integration-toolbox@1.0.0",
+  "stages": {
+    "internal-faq": {
+      "dimensions": [
+        {
+          "id": "legacy-method-honesty",
+          "name": "Legacy Method Honesty",
+          "pass_criteria": "Any package touching SIM, DPM, or the NVP API states they are legacy, documented for reference and migration only, and not recommended for new builds.",
+          "fail_criteria": "A legacy method is presented as a recommended option for new integrations. Not applicable when no legacy method is in scope."
+        }
+      ]
+    },
+    "requirements": {
+      "dimensions": [
+        {
+          "id": "vas-counterpart-impact",
+          "name": "VAS Counterpart Impact",
+          "pass_criteria": "Requirements state the impact on the method's VAS SMB counterparts and include the matching change in apt-vas-integration-toolbox when a mapping changes.",
+          "fail_criteria": "A method or mapping changes with no statement of its VAS counterpart impact."
+        }
+      ]
+    }
+  }
+}
