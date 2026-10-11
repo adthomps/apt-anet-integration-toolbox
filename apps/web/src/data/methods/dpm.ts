@@ -15,7 +15,7 @@ const dpmMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatu
   category: 'hosted',
   vasCounterparts: [
     { id: 'microform', role: 'primary', note: 'Modern replacement for a merchant-hosted form.' },
-    { id: 'saSilentOrderPost', role: 'legacy', note: 'Same model as DPM; not recommended for new builds.' },
+    { id: 'unifiedCheckout', role: 'alternate', note: 'Use Unified Checkout when the existing custom form need not be kept; Microform is the primary target.' },
   ],
   featureMatrix: { group: 'hosted-legacy', label: 'DPM' },
   badge: { type: 'saq-aep', text: 'SAQ A-EP' },

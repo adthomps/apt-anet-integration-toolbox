@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 const methodRoutePrefixes = ["/overview/", "/demo/", "/guides/", "/api/", "/ai/", "/diagrams/"];
 
 const navigation = [
+  { label: "VAS Map", to: "/vas-map", icon: BookOpen, isActive: (pathname: string) => pathname === "/vas-map" },
   {
     label: "Methods",
     to: "/",

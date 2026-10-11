@@ -15,8 +15,7 @@ export const silentPostMethod: MethodData & { id?: string; displayMethods?: stri
   name: 'Silent Post',
   category: 'hosted',
   vasCounterparts: [
-    { id: 'saMerchantPost', role: 'primary', note: 'For Secure Acceptance flows.' },
-    { id: 'webhooks', role: 'alternate', note: 'For other flows.' },
+    { id: 'webhooks', role: 'primary', note: 'Notification migration target; event parity remains to verify.' },
   ],
   demoRoute: '/reference/silent-post/activity',
   badge: { type: 'legacy', text: 'Legacy Notification' },

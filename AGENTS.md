@@ -58,3 +58,7 @@ Use the narrowest useful validation first, then run the repo validation set befo
 - Unified Checkout and Visa webhook references remain absent except for intentional removal notes.
 - Validation commands have run or any inability to run them is documented.
 - APT docs and project context remain consistent with the implemented behavior.
+
+## Static VAS migration references
+
+Owner-requested static counterpart cards and /vas-map references to Unified Checkout and VAS Webhooks are permitted. This does not reintroduce their payment demos, Worker routes or runtime integration. Keep counterpart pairs, 13-name VAS mirror, support/catalog metadata, label-only products and productMappings synchronized with the VAS toolbox.

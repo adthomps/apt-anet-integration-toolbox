@@ -15,7 +15,7 @@ const simMethod: MethodData & { id?: string; displayMethods?: string[]; keyFeatu
   name: 'Server Integration Method (SIM)',
   category: 'hosted',
   vasCounterparts: [
-    { id: 'saHostedCheckout', role: 'primary' },
+    { id: 'unifiedCheckout', role: 'primary', note: 'Owner-provided SMB target; migration applicability to verify.' },
   ],
   featureMatrix: { group: 'hosted-legacy', label: 'SIM' },
   badge: { type: 'saq-a', text: 'SAQ A' },

@@ -1,0 +1,81 @@
+{
+  "session_id": "vas-mapping-sync",
+  "created_at": "2026-10-11",
+  "updated_at": "2026-10-11",
+  "repo": "apt-anet-integration-toolbox",
+  "feature_idea": "Synchronize ANET to VAS SMB mappings across both toolboxes",
+  "profile": "integration-toolbox",
+  "repo_profile": "docs/apt/working-backwards/profile.md",
+  "persona": "Merchant Integration Developer; Platform Developer",
+  "rubric_version": "1.1.0",
+  "current_stage": "implementation",
+  "stages": {
+    "press-release": {
+      "status": "drafted",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "press-release.md",
+      "artifact_id": ""
+    },
+    "external-faq": {
+      "status": "drafted",
+      "critic_verdict": "PASS",
+      "revision_count": 1,
+      "artifact_path": "faq-external.md",
+      "artifact_id": ""
+    },
+    "internal-faq": {
+      "status": "drafted",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "faq-internal.md",
+      "artifact_id": ""
+    },
+    "requirements": {
+      "status": "drafted",
+      "critic_verdict": "PASS",
+      "revision_count": 1,
+      "artifact_path": "requirements.md",
+      "artifact_id": ""
+    },
+    "engineering-prompt": {
+      "status": "drafted",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "engineering-handoff.md",
+      "artifact_id": ""
+    },
+    "readiness": {
+      "status": "drafted",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "readiness.md",
+      "artifact_id": ""
+    }
+  },
+  "open_items": [
+    {
+      "id": "catalog-applicability",
+      "owner": "migration catalog maintainer",
+      "status": "deferred",
+      "detail": "SIM and Silent Post applicability; preserve statuses"
+    },
+    {
+      "id": "browser-smoke",
+      "owner": "repository maintainer",
+      "status": "deferred",
+      "detail": "Prior browser rerun declined; static rendering tests for this surface"
+    }
+  ],
+  "blockers": [],
+  "invocation_log": [
+    {
+      "reviewer": "/root/anet_sync_critic",
+      "mode": "independent-return-only",
+      "verdict": "PASS",
+      "date": "2026-10-11",
+      "revision": 1,
+      "rubric_version": "1.1.0"
+    }
+  ]
+}

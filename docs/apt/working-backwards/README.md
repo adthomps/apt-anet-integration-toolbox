@@ -46,7 +46,7 @@ docs/apt/working-backwards/<feature-slug>/
 
 | Slug | Feature | Current stage | Build? |
 |---|---|---|---|
-| — | No packages yet | — | — |
+| vas-mapping-sync | ANET to VAS mapping synchronization | implementation | Independent PASS |
 
 ## Independent critic
 

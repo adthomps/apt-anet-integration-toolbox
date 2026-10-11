@@ -17,6 +17,7 @@ import DiagnosticsPage from "./pages/DiagnosticsPage";
 import SilentPostActivityPage from "./pages/SilentPostActivityPage";
 import ReturnPolicyPage from "./pages/ReturnPolicyPage";
 import CancelPolicyPage from "./pages/CancelPolicyPage";
+import VasMapPage from "./pages/VasMapPage";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 
@@ -43,6 +44,7 @@ const App = () => (
           <Route path="/api/:methodId" element={<ApiExamplesPage />} />
           <Route path="/ai/:methodId" element={<AIExamplesPage />} />
           <Route path="/diagrams/:methodId" element={<DiagramsPage />} />
+          <Route path="/vas-map" element={<VasMapPage />} />
           <Route path="/feature-matrix" element={<FeatureMatrixPage />} />
           <Route path="/reference" element={<ReferencePage />} />
           <Route path="/reference/:familyId" element={<ReferencePage />} />

@@ -6,7 +6,7 @@ export const acceptcustomerMethod: MethodData & { displayMethods?: string[]; key
   category: 'hosted',
   vasCounterparts: [
     { id: 'tms', role: 'primary', note: 'Stores profiles; the hosted profile-management UI has no direct equivalent.' },
-    { id: 'unifiedCheckout', role: 'alternate', note: 'Card capture only.' },
+    { id: 'unifiedCheckout', role: 'alternate', note: 'Card capture only; profiles move to TMS.' },
   ],
   featureMatrix: { group: 'hosted-modern', label: 'Accept Customer' },
   badge: { type: 'saq-a', text: 'SAQ A' },

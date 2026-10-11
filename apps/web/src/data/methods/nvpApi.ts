@@ -6,8 +6,7 @@ export const nvpApiMethod: MethodData & { id?: string; displayMethods?: string[]
   name: 'AIM / NVP API',
   category: 'direct-api',
   vasCounterparts: [
-    { id: 'restPayments', role: 'primary' },
-    { id: 'simpleOrderApi', role: 'legacy', note: 'Legacy toolkit; not recommended for new builds.' },
+    { id: 'restPayments', role: 'primary', note: 'Recommended REST migration target; operation parity remains to verify.' },
   ],
   featureMatrix: { group: 'direct-legacy', label: 'AIM / NVP API' },
   badge: { type: 'legacy', text: 'Legacy NVP' },

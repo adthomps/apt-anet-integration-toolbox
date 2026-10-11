@@ -194,3 +194,7 @@ Structured JSON endpoints should return:
 ```json
 { "success": false, "error": { "code": "INVALID_INPUT", "message": "Safe message" } }
 ```
+
+## VAS migration planning
+
+Use the VAS Map navigation entry (/vas-map) or each method’s Moving to VAS card. See [mapping guidance](docs/vas-method-map.md). Support, evidence and catalog readiness are separate; additional products are mapping-only.

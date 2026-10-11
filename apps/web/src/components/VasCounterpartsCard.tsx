@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { vasSupport } from '@/data/vasSupport';
 import { vasMethodNames, vasToolboxUrl } from '@/data/vasMethods';
 import type { MethodData, VasCounterpart } from '@/data/types';
 
@@ -17,7 +18,7 @@ const ROLE_CLASS: Record<VasCounterpart['role'], string> = {
   legacy: 'bg-muted text-muted-foreground border-muted-foreground/30',
 };
 
-const VasName: React.FC<{ id: string }> = ({ id }) => {
+export const VasName: React.FC<{ id: string }> = ({ id }) => {
   const name = vasMethodNames[id] ?? id;
   if (!vasToolboxUrl) return <span className="font-medium text-foreground">{name}</span>;
   return (
@@ -33,6 +34,11 @@ const VasName: React.FC<{ id: string }> = ({ id }) => {
   );
 };
 
+export const VasEvidence: React.FC<{id: string}> = ({id}) => {
+  const support = vasSupport[id];
+  return <p className="mt-1 text-xs text-muted-foreground">SMB Support: {support?.smbSupport === 'yes' ? 'Yes' : support?.smbSupport === 'no' ? 'No' : 'Unknown'}. Evidence: {support?.evidence === 'verified' ? 'Verified' : 'To verify'} (owner-provided). Migration readiness: {support?.catalog?.status ?? 'No catalog mapping linked'}.</p>;
+};
+
 /** Where this Authorize.Net method goes on Visa Acceptance Solutions (SMB). Hidden until assessed. */
 const VasCounterpartsCard: React.FC<{ method: MethodData }> = ({ method }) => {
   const counterparts = method.vasCounterparts;
@@ -43,11 +49,11 @@ const VasCounterpartsCard: React.FC<{ method: MethodData }> = ({ method }) => {
       <CardHeader>
         <CardTitle as="h2" className="text-base flex items-center gap-2">
           <ArrowLeftRight aria-hidden className="h-4 w-4 text-primary" />
-          Moving to Visa Acceptance Solutions (SMB)
+          Moving to VAS
         </CardTitle>
         <CardDescription>
           {method.vasCounterpartNote ??
-            'Planning aid, not a migration decision. VAS SMB availability is not yet verified.'}
+            'Planning aid. SMB support does not establish API parity, merchant entitlement or migration readiness.'}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -61,6 +67,7 @@ const VasCounterpartsCard: React.FC<{ method: MethodData }> = ({ method }) => {
                   <VasName id={cp.id} />
                   <Badge variant="outline" className={ROLE_CLASS[cp.role]}>{ROLE_LABEL[cp.role]}</Badge>
                 </div>
+                <VasEvidence id={cp.id} />
                 {cp.note && <p className="mt-1 text-muted-foreground">{cp.note}</p>}
               </li>
             ))}
