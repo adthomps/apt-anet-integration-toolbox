@@ -1,10 +1,11 @@
-// Mirror of the 13 offered VAS methods. Keep synchronized with apt-vas-integration-toolbox.
+// Mirror of the 14 registered VAS methods. Keep synchronized with apt-vas-integration-toolbox.
 export const vasMethodNames: Record<string, string> = {
   apiAuth: 'API Auth (HTTP Signature, JWT, MLE)',
   echeck: 'eCheck (ACH)',
   fraudManagement: 'Fraud Management',
   invoicing: 'Invoicing',
   microform: 'Microform Integration',
+  flexApi: 'Flex API v2',
   payByLink: 'Pay by Link',
   payerAuth: 'Payer Authentication (3DS)',
   recurringBilling: 'Recurring Billing',

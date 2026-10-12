@@ -1,6 +1,7 @@
-// Owner-provided support decisions, 2026-10-11. Evidence remains pending.
-export interface VasSupport { smbSupport: 'yes' | 'no' | 'unknown'; evidence: 'verified' | 'to-verify'; catalog?: {mappingId: string; status: string} }
+// Owner-provided support decisions, 2026-10-11. Evidence is claim-specific; only Unified Checkout listing is verified.
+export interface VasSupport { smbSupport: 'yes' | 'no' | 'unknown'; evidence: 'verified' | 'to-verify'; basis?: string; sourceUrl?: string; catalog?: {mappingId: string; status: string} }
 export const vasSupport: Record<string, VasSupport> = {
+  "flexApi": { "smbSupport": "unknown", "evidence": "to-verify", "basis": "Broader VAS reference; SMB applicability unestablished" },
   "apiAuth": {
     "smbSupport": "yes",
     "evidence": "to-verify",
@@ -79,7 +80,9 @@ export const vasSupport: Record<string, VasSupport> = {
   },
   "unifiedCheckout": {
     "smbSupport": "yes",
-    "evidence": "to-verify",
+    "evidence": "verified",
+    "basis": "SMB product listing inspected 2026-10-11; not API parity or entitlement",
+    "sourceUrl": "https://developer.plus.authorize.net/accept-payments/accept-payments-online.html",
     "catalog": {
       "mappingId": "hosted-checkout-to-unified-checkout",
       "status": "conditional"

@@ -97,3 +97,7 @@ Project-specific conventions:
 ## VAS mapping synchronization (2026-10-11)
 
 The static /vas-map page and method cards match the 13 offered VAS methods. Additional products are planning rows only. Support/evidence/readiness are separate. See vas-method-map.md and the independently passed vas-mapping-sync package. No ANET method, demo or Worker route changes.
+
+## VAS acceptance references (2026-10-11)
+
+The VAS mirror now contains 14 methods including Flex API v2, whose SMB support is Unknown and has no ANET counterpart or catalog link. Unified Checkout listing evidence is Verified (not API parity or entitlement); Microform owner Yes remains pending. The ANET registry retains 15 methods and all reverse mapping roles. Broader VAS original references and the three-option comparison live in the VAS toolbox. Working Backwards gate: ../apt-vas-integration-toolbox/docs/apt/working-backwards/acceptance-integration-options/critic-review.md (independent PASS). No payment demos or runtime routes are added.

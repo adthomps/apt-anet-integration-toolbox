@@ -36,7 +36,7 @@ export const VasName: React.FC<{ id: string }> = ({ id }) => {
 
 export const VasEvidence: React.FC<{id: string}> = ({id}) => {
   const support = vasSupport[id];
-  return <p className="mt-1 text-xs text-muted-foreground">SMB Support: {support?.smbSupport === 'yes' ? 'Yes' : support?.smbSupport === 'no' ? 'No' : 'Unknown'}. Evidence: {support?.evidence === 'verified' ? 'Verified' : 'To verify'} (owner-provided). Migration readiness: {support?.catalog?.status ?? 'No catalog mapping linked'}.</p>;
+  return <p className="mt-1 text-xs text-muted-foreground">SMB Support: {support?.smbSupport === 'yes' ? 'Yes' : support?.smbSupport === 'no' ? 'No' : 'Unknown'}. Evidence: {support?.evidence === 'verified' ? 'Verified' : 'To verify'} ({support?.basis ?? 'owner-provided; applicability to verify'}). Migration readiness: {support?.catalog?.status ?? 'No catalog mapping linked'}.{support?.sourceUrl && <> <a href={support.sourceUrl} target="_blank" rel="noreferrer" className="text-primary underline focus-visible:ring-2 focus-visible:ring-ring">Listing source<span className="sr-only"> (opens in a new tab)</span></a></>}</p>;
 };
 
 /** Where this Authorize.Net method goes on Visa Acceptance Solutions (SMB). Hidden until assessed. */

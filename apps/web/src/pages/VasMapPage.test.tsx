@@ -14,7 +14,7 @@ import { VasEvidence, VasName } from '@/components/VasCounterpartsCard';
 describe('ANET to VAS synchronization', () => {
   it('preserves membership and exact legacy destinations', () => {
     expect(Object.keys(methodData)).toHaveLength(15);
-    expect(Object.keys(vasMethodNames)).toHaveLength(13);
+    expect(Object.keys(vasMethodNames)).toHaveLength(14);
     const expected = {sim:[['unifiedCheckout','primary']], accepthosted:[['unifiedCheckout','primary']], dpm:[['microform','primary'],['unifiedCheckout','alternate']], soapApi:[['restPayments','primary']], nvpApi:[['restPayments','primary']], silentPost:[['webhooks','primary']]};
     Object.entries(expected).forEach(([id,pairs]) => expect(methodData[id].vasCounterparts?.map(cp => [cp.id,cp.role])).toEqual(pairs));
     Object.values(methodData).forEach(method => method.vasCounterparts?.forEach(cp => expect(vasMethodNames[cp.id]).toBeDefined()));
@@ -24,10 +24,12 @@ describe('ANET to VAS synchronization', () => {
     expect(methodData.acceptcustomer.vasCounterparts?.[1].note).toContain('profiles move to TMS');
   });
   it('keeps support evidence separate and handles missing metadata', () => {
-    expect(renderToStaticMarkup(<VasEvidence id="unifiedCheckout" />)).toContain('SMB Support: Yes. Evidence: To verify');
+    expect(renderToStaticMarkup(<VasEvidence id="unifiedCheckout" />)).toContain('SMB Support: Yes. Evidence: Verified');
     expect(renderToStaticMarkup(<VasEvidence id="missing" />)).toContain('SMB Support: Unknown. Evidence: To verify');
     expect(renderToStaticMarkup(<VasEvidence id="payerAuth" />)).toContain('No catalog mapping linked');
-    expect(Object.values(vasSupport).every(s => s.evidence === 'to-verify')).toBe(true);
+    expect(vasSupport.flexApi).toMatchObject({smbSupport:'unknown', evidence:'to-verify'});
+    expect(Object.entries(vasSupport).filter(([id]) => id !== 'unifiedCheckout').every(([,s]) => s.evidence === 'to-verify')).toBe(true);
+    expect(Object.values(methodData).every(m => !m.vasCounterparts?.some(cp => cp.id === 'flexApi'))).toBe(true);
     expect(renderToStaticMarkup(<VasName id="unifiedCheckout" />)).not.toContain('<a');
   });
   it('renders complete semantic map with mapping-only products and safe navigation', () => {
