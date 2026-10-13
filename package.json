@@ -21,10 +21,18 @@
     "validate:ai": "node ../apt-principles-agents/scripts/validate-ai-readiness.mjs --repo-root . --json",
     "validate:apt": "node scripts/validate-apt-readiness.mjs",
     "preview": "pnpm --filter @apt-anet-integration/web preview",
-    "deploy:worker": "pnpm --filter @apt-anet-integration/worker run deploy"
+    "deploy:worker": "pnpm --filter @apt-anet-integration/worker run deploy",
+    "test:ui": "playwright test --grep @smoke",
+    "audit:ui": "playwright test --grep @explore",
+    "typecheck:ui": "pnpm --filter @apt-anet-integration/web exec tsc --project ../../tsconfig.playwright.json",
+    "playwright:install": "playwright install chromium"
   },
   "devDependencies": {
-    "concurrently": "^8.2.0"
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.16.5",
+    "concurrently": "^8.2.0",
+    "typescript": "5.8.3"
   },
   "pnpm": {
     "overrides": {

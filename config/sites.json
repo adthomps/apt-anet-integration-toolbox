@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "explorer": "apt-anet-integration-toolbox",
+  "segment": "ANET",
+  "sites": [
+    {
+      "id": "toolbox-reference",
+      "name": "APT ANet Integration Toolbox",
+      "brand": "APT / Authorize.net",
+      "category": "developer",
+      "auth": "none",
+      "automation": "public-read-only",
+      "surfaces": [
+        "toolbox-reference"
+      ],
+      "environments": [
+        {
+          "name": "temp",
+          "url": "http://127.0.0.1:4187"
+        }
+      ],
+      "notes": "Local-only reference pilot; no payment demos or APIs."
+    }
+  ]
+}

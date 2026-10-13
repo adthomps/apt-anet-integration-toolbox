@@ -198,3 +198,7 @@ Structured JSON endpoints should return:
 ## VAS migration planning
 
 Use the VAS Map navigation entry (/vas-map) or each method’s Moving to VAS card. See [mapping guidance](docs/vas-method-map.md). Support, evidence and catalog readiness are separate; additional products are mapping-only.
+
+## Local Playwright audit pilot
+
+Run pnpm test:ui for three reference journeys and pnpm audit:ui for bounded accessibility/layout exploration. See docs/testing/playwright-pilot.md. Local reports remain ignored; no payment/API execution or deployment is included.

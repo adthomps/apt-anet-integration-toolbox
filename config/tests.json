@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "tests": [
+    {
+      "id": "TOOLBOX-OVERVIEW",
+      "task": "Find Accept Hosted overview",
+      "title": "find Accept Hosted overview",
+      "surface": "toolbox-reference",
+      "file": "tests/browser/journeys.spec.ts",
+      "projects": [
+        "desktop-light",
+        "desktop-dark",
+        "mobile-light",
+        "mobile-dark"
+      ],
+      "kind": "ui",
+      "environment": "sandbox"
+    },
+    {
+      "id": "TOOLBOX-GUIDES",
+      "task": "Open, read and collapse Accept Hosted Quickstart",
+      "title": "find Accept Hosted guides",
+      "surface": "toolbox-reference",
+      "file": "tests/browser/journeys.spec.ts",
+      "projects": [
+        "desktop-light",
+        "desktop-dark",
+        "mobile-light",
+        "mobile-dark"
+      ],
+      "kind": "ui",
+      "environment": "sandbox"
+    },
+    {
+      "id": "TOOLBOX-COMPARE",
+      "task": "Compare integration methods",
+      "title": "compare integration methods",
+      "surface": "toolbox-reference",
+      "file": "tests/browser/journeys.spec.ts",
+      "projects": [
+        "desktop-light",
+        "desktop-dark",
+        "mobile-light",
+        "mobile-dark"
+      ],
+      "kind": "ui",
+      "environment": "sandbox"
+    },
+    {
+      "id": "TOOLBOX-LEGEND",
+      "task": "Understand method badge definitions",
+      "title": "PCI legend preserves accessible term-description pairs",
+      "surface": "toolbox-reference",
+      "file": "tests/browser/acceptance.spec.ts",
+      "projects": [
+        "desktop-light",
+        "desktop-dark",
+        "mobile-light",
+        "mobile-dark"
+      ],
+      "kind": "ui",
+      "environment": "sandbox"
+    },
+    {
+      "id": "TOOLBOX-ROUTES",
+      "task": "Compare two routes to the feature matrix",
+      "title": "compare matrix navigation routes",
+      "surface": "toolbox-reference",
+      "file": "tests/browser/navigation-comparison.spec.ts",
+      "projects": [
+        "desktop-light",
+        "desktop-dark",
+        "mobile-light",
+        "mobile-dark"
+      ],
+      "kind": "ui",
+      "environment": "sandbox"
+    },
+    {
+      "id": "TOOLBOX-GUIDE-POINTER",
+      "task": "Collapse expanded Quickstart with pointer",
+      "title": "collapse Quickstart with pointer",
+      "surface": "toolbox-reference",
+      "file": "tests/browser/guide-pointer.spec.ts",
+      "projects": [
+        "desktop-light",
+        "desktop-dark",
+        "mobile-light",
+        "mobile-dark"
+      ],
+      "kind": "ui",
+      "environment": "sandbox"
+    }
+  ]
+}

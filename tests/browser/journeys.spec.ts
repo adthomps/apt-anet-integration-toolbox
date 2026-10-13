@@ -1,0 +1,43 @@
+import { test,expect,Journey,details,openHosted } from './fixtures';
+test('find Accept Hosted overview @smoke',details('TOOLBOX-OVERVIEW','Find Accept Hosted overview'),async({page},info)=>{
+  const j=new Journey(), button=await openHosted(page);
+  await j.click('Select Accept Hosted Overview',()=>button.click());
+  await expect(page).toHaveURL(/\/overview\/accepthosted$/);
+  await expect(page.getByRole('heading',{name:'Accept Hosted Overview',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'How It Works',exact:true})).toBeVisible();
+  await j.record(info);
+});
+test('find Accept Hosted guides @smoke',details('TOOLBOX-GUIDES','Find Accept Hosted guides'),async({page},info)=>{
+  const j=new Journey(),button=await openHosted(page);
+  await j.click('Select Accept Hosted Overview',()=>button.click());
+  const nav=page.getByRole('navigation',{name:'Accept Hosted sections',exact:true});
+  await j.click('Open Guides',()=>nav.getByRole('link',{name:'Guides',exact:true}).click());
+  await expect(page.getByRole('heading',{name:'Accept Hosted Guides',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Expand',exact:true}).first()).toBeVisible();
+  const title=page.getByRole('heading',{name:'Accept Hosted – Quickstart (15-Minute Success)',exact:true,level:3});
+  const card=title.locator('xpath=ancestor::div[contains(@class,"bg-card")][1]');
+  const prerequisites=card.getByRole('heading',{name:'Prerequisites',exact:true});
+  await expect(prerequisites).toHaveCount(0);
+  const expand=card.getByRole('button',{name:'Expand',exact:true});
+  await expand.focus();
+  await j.click('Expand Quickstart using keyboard Enter',()=>expand.press('Enter'));
+  await expect(prerequisites).toBeVisible();
+  await expect(card.getByRole('heading',{name:'Step 1: Request a Form Token (Server Side)',exact:true})).toBeVisible();
+  await expect(card.locator('pre').first()).toContainText('getHostedPaymentPageRequest');
+  await expect(card.locator('pre').first()).toContainText('apitest.authorize.net');
+  const checklist=card.getByRole('heading',{name:'Go-Live Checklist',exact:true});
+  await checklist.scrollIntoViewIfNeeded();await expect(checklist).toBeVisible();
+  const collapse=card.getByRole('button',{name:'Collapse',exact:true});
+  await collapse.focus();
+  await j.click('Collapse Quickstart using keyboard Enter',()=>collapse.press('Enter'));
+  await expect(prerequisites).toHaveCount(0);
+  await j.record(info);
+});
+test('compare integration methods @smoke',details('TOOLBOX-COMPARE','Compare integration methods'),async({page},info)=>{
+  const j=new Journey();await page.goto('/');
+  await j.click('Open Feature Matrix',()=>page.getByRole('link',{name:'Compare them in the Feature Matrix',exact:true}).click());
+  await expect(page.getByRole('heading',{name:'API Feature Matrix',exact:true})).toBeVisible();
+  await expect(page.getByRole('table').first()).toBeVisible();
+  await expect(page.getByText('Accept Hosted',{exact:true}).first()).toBeVisible();
+  await j.record(info);
+});
