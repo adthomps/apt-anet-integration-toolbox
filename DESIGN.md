@@ -63,3 +63,11 @@ Every text token meets WCAG AA on every surface in its theme (APT-017 and APT-01
 - API calls should use `apps/web/src/lib/api.ts`.
 - Errors should be safe, actionable, and consistent with Worker envelopes.
 - Hosted simulator assets in `apps/web/public/dpm-sim/` should remain inspectable and unchanged unless a simulator-specific fix is required.
+
+## Visual learning
+
+Diagram documents retain every Mermaid fence, headings, prose, and tables in source order. The static view offers a readable sequence description, source/copy, per-diagram SVG, and full Markdown download. Mermaid resolves colors from current semantic tokens; page CSS must not override its generated palette and make exports differ from the displayed diagram.
+
+The Accept Hosted and Accept.js walkthroughs are explicitly simulated learning surfaces, separate from live demos. Typed flow definitions provide directed participants, scenarios, overview copy, technical details, and source evidence to one shared player. Start paused; optional four-second playback stops at the last step. Manual navigation pauses, restart/scenario changes reset, and changing detail level preserves progress. The timer expresses teaching pace, not gateway latency.
+
+Use stacked controls and a vertical process list at narrow widths, visible keyboard focus, text status labels, restrained live announcements, and reduced-motion-safe transitions. Display independent notifications outside the selected browser sequence. Avoid fullscreen/zoom controls and graph libraries unless a demonstrated task requires them. Authoring and validation rules live in [visualization standards](docs/visualizations/standards.md).

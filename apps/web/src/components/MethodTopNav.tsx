@@ -2,7 +2,8 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, FileText, BookOpen, Code, Sparkles, GitBranch, Monitor } from 'lucide-react';
-import { methodData, apiExamples, aiPromptsContent } from '@/data';
+import { methodData } from '@/data';
+import { apiExamples, aiPromptsContent } from '@/data/content';
 import { methodContent } from '@/content';
 
 interface MethodTopNavProps {

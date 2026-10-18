@@ -1,0 +1,5 @@
+{
+  "rawBytes": 500000,
+  "gzipBytes": 160000,
+  "rationale": "Measured static entry graph after route/content splitting: about 414 kB raw and 128 kB gzip. Limits allow about 20% raw and 25% gzip headroom. Do not raise limits without a measured review."
+}

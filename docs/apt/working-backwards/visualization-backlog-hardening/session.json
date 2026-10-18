@@ -1,0 +1,85 @@
+{
+  "session_id": "visualization-backlog-hardening",
+  "created_at": "2026-10-18",
+  "updated_at": "2026-10-18",
+  "repo": "apt-anet-integration-toolbox",
+  "feature_idea": "Resolve mobile guide regression and prioritize measured loading, compatibility and validation hardening",
+  "profile": "integration-toolbox",
+  "repo_profile": "docs/apt/working-backwards/profile.md",
+  "persona": "Merchant Integration Developer (direction, unvalidated)",
+  "rubric_version": "1.1.0",
+  "current_stage": "implementation",
+  "stages": {
+    "press-release": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "press-release.md",
+      "artifact_id": "visualization-backlog-hardening/press-release.md"
+    },
+    "external-faq": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "faq-external.md",
+      "artifact_id": "visualization-backlog-hardening/faq-external.md"
+    },
+    "internal-faq": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "faq-internal.md",
+      "artifact_id": "visualization-backlog-hardening/faq-internal.md"
+    },
+    "requirements": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "requirements.md",
+      "artifact_id": "visualization-backlog-hardening/requirements.md"
+    },
+    "engineering-prompt": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 1,
+      "artifact_path": "engineering-handoff.md",
+      "artifact_id": "visualization-backlog-hardening/engineering-handoff.md"
+    },
+    "readiness": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "readiness.md",
+      "artifact_id": "visualization-backlog-hardening/readiness.md"
+    }
+  },
+  "open_items": [
+    {
+      "id": "O1",
+      "owner": "repository maintainer",
+      "description": "Run human comprehension study after protocol review",
+      "blocking": false
+    },
+    {
+      "id": "O2",
+      "owner": "repository maintainer",
+      "description": "Manual screen-reader validation where equipment and human operator available",
+      "blocking": false
+    },
+    {
+      "id": "O3",
+      "owner": "repository maintainer",
+      "description": "Actual Safari/iOS compatibility evidence; Playwright engine availability resolved by successful Firefox155/WebKit26.6 launches",
+      "blocking": false
+    }
+  ],
+  "blockers": [],
+  "invocation_log": [
+    "2026-10-18 writer: staged drafting under run-session skill; independent critic in fresh child session; no product implementation before full gate",
+    "2026-10-18 independent critic /root/hardening_package/critic returned press-release PASS; orchestrator transcribed exact evidence",
+    "2026-10-18 external FAQ, internal FAQ, requirements independently reviewed and PASS before next writer stage",
+    "2026-10-18 stage4 engineering/readiness reviewed together; corrected actual plural visualizations.spec.ts command before final independent PASS",
+    "2026-10-18 all six stages independent PASS base1.1.0/domain1.0.0/repo1.0.0; build approved traced local scope only; actual implementation checks pending",
+    "2026-10-18 local implementation complete: validate:apt, frozen install, UI typecheck, alignment, 72 Firefox/WebKit, 56 Chromium and 3 production-preview checks PASS; report docs/visualizations/hardening.md; O1/O2/O3 remain open, no deployment"
+  ]
+}

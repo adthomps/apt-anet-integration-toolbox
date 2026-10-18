@@ -47,6 +47,8 @@ docs/apt/working-backwards/<feature-slug>/
 | Slug | Feature | Current stage | Build? |
 |---|---|---|---|
 | vas-mapping-sync | ANET to VAS mapping synchronization | implementation | Independent PASS |
+| visual-experience-modernization | Ordered diagrams and simulated Accept Hosted / Accept.js walkthroughs | implementation handoff | Independent PASS; implementation validation required |
+| visualization-backlog-hardening | Mobile guide interaction, measured loading and compatibility/validation follow-ups | local implementation complete | Independent PASS; repository/browser validation PASS; O1/O2/O3 open |
 
 ## Independent critic
 

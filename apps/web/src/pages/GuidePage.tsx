@@ -1,7 +1,8 @@
 
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { guidesContent, methodData } from '@/data';
+import { methodData } from '@/data';
+import { guidesContent } from '@/data/content';
 import { Badge } from '@/components/ui/badge';
 import { BookOpen, Code2, Users, Settings } from 'lucide-react';
 import { getBadgeClass, getBadgeIcon } from '@/lib/badge';

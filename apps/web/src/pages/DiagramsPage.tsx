@@ -9,6 +9,9 @@ import { Badge } from '@/components/ui/badge';
 import { Share2 } from 'lucide-react';
 import { getBadgeClass, getBadgeIcon } from '@/lib/badge';
 import DiagramCard from '@/components/DiagramCard';
+import FlowWalkthrough from '@/components/FlowWalkthrough';
+import { acceptHostedFlow } from '@/data/flows/acceptHosted';
+import { acceptJsFlow } from '@/data/flows/acceptJs';
 
 const DiagramsPage: React.FC = () => {
   const { methodId } = useParams<{ methodId: string }>();
@@ -18,10 +21,11 @@ const DiagramsPage: React.FC = () => {
   const badgeType = method?.badge?.type;
   const badgeClass = getBadgeClass(badgeType);
   const BadgeIcon = getBadgeIcon(badgeType);
+  const flow = methodId === 'accepthosted' ? acceptHostedFlow : methodId === 'acceptjs' ? acceptJsFlow : undefined;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-primary/5 p-6">
-      <div className="max-w-5xl mx-auto space-y-6">
+    <main className="min-h-screen bg-gradient-to-br from-background via-muted/20 to-primary/5 p-4 sm:p-6">
+      <div className="max-w-5xl mx-auto min-w-0 space-y-6">
         <MethodTopNav activeTab="diagrams" />
 
         {/* Title, Badge, Tags, Description */}
@@ -55,6 +59,8 @@ const DiagramsPage: React.FC = () => {
           </div>
         )}
 
+        {flow && <FlowWalkthrough key={methodId} flow={flow} />}
+
         {diagrams.length === 0 ? (
           <div className="text-muted-foreground">No diagrams found for this method.</div>
         ) : (
@@ -70,7 +76,7 @@ const DiagramsPage: React.FC = () => {
           </div>
         )}
       </div>
-    </div>
+    </main>
   );
 };
 

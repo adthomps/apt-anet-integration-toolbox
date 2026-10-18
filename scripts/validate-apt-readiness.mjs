@@ -12,7 +12,9 @@ const commands = [
   ["pnpm", ["typecheck"]],
   ["pnpm", ["check:design"]],
   ["pnpm", ["test"]],
+  ["pnpm", ["test:bundle"]],
   ["pnpm", ["build"]],
+  ["pnpm", ["check:bundle"]],
   ["pnpm", ["--filter", "@apt-anet-integration/worker", "build"]],
   ["node", [path.resolve(repoRoot, "../apt-principles-agents/scripts/validate-project-profile.mjs"), "--repo-root", repoRoot]],
   ["node", [aptValidator, "--repo-root", repoRoot, "--json"]]

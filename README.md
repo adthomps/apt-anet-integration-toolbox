@@ -36,9 +36,13 @@ pnpm build
 pnpm test
 pnpm validate:ai
 pnpm validate:apt
+pnpm check:bundle
+pnpm test:bundle
 ```
 
 `pnpm validate:ai` runs the APT AI-readiness validator against this repo. `pnpm validate:apt` runs lint, typecheck, tests, build, Worker dry-run build, and AI-readiness validation.
+
+`pnpm check:bundle` requires a completed web build and checks the manifest's complete static JavaScript import graph against `scripts/web-bundle-budget.json`; dynamic route and Mermaid chunks are excluded. Budget helper tests and the budget check are included in `validate:apt` and the check workflow. See [loading and validation hardening](docs/visualizations/hardening.md).
 
 ## Dependency Notes
 

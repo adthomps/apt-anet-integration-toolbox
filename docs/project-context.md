@@ -101,3 +101,11 @@ The static /vas-map page and method cards match the 13 offered VAS methods. Addi
 ## VAS acceptance references (2026-10-11)
 
 The VAS mirror now contains 14 methods including Flex API v2, whose SMB support is Unknown and has no ANET counterpart or catalog link. Unified Checkout listing evidence is Verified (not API parity or entitlement); Microform owner Yes remains pending. The ANET registry retains 15 methods and all reverse mapping roles. Broader VAS original references and the three-option comparison live in the VAS toolbox. Working Backwards gate: ../apt-vas-integration-toolbox/docs/apt/working-backwards/acceptance-integration-options/critic-review.md (independent PASS). No payment demos or runtime routes are added.
+
+## Local Cloudflare
+
+Status: Partial. Blueprint: [docs/plans/local-cloudflare.md](plans/local-cloudflare.md).
+
+Local command: from `apps/worker`, `pnpm dev` runs `wrangler dev --local --port 8787`. The web app is `pnpm dev` on port 8081.
+
+Fix: the web client defaults to `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev` unless `VITE_API_BASE` is set. The default D1 and KV ids are remote and have no preview ids. Set `VITE_API_BASE=http://127.0.0.1:8787` and use a local env that does not require the remote database. Keep sandbox credentials in `.dev.vars`.

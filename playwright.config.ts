@@ -3,6 +3,7 @@ process.env.APT_RUN_ID ??= `${new Date().toISOString().replace(/[:.]/g, '-')}-${
 const baseURL = 'http://127.0.0.1:4187';
 export default defineConfig({
   testDir: './tests/browser', fullyParallel: false, workers: 1, retries: 0, timeout: 60000,
+  testIgnore: 'production-loading.spec.ts',
   outputDir: `reports/${process.env.APT_RUN_ID}/artifacts`,
   reporter: [['list'], ['html', {open:'never',outputFolder:`reports/${process.env.APT_RUN_ID}/html`}], ['json',{outputFile:`reports/${process.env.APT_RUN_ID}/playwright-results.json`}]],
   use: {baseURL, serviceWorkers:'block',trace:'retain-on-failure',screenshot:'only-on-failure'},

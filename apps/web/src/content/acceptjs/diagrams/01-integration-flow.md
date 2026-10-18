@@ -1,5 +1,7 @@
 # Accept.js Integration Flow
 
+Sandbox/reference architecture. Tokenization and charging are separate actions. The toolbox logs independently received webhook events; it does not implement order fulfillment. Notification delivery is not ordered after browser completion as drawn on the page.
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -19,7 +21,7 @@ sequenceDiagram
     Anet-->>Server: Synchronous transaction result
     Server-->>Browser: Show customer success or error page
     Anet-->>Server: Webhook — net.authorize.payment.authcapture.created
-    Server->>Server: Verify X-ANET-Signature, fulfill order
+    Server->>Server: Verify signature and log event
 ```
 
 ## Two Confirmation Signals
@@ -27,9 +29,9 @@ sequenceDiagram
 | Step | Signal | Use For |
 |---|---|---|
 | Step 8 | `createTransactionRequest` response | Immediate checkout UI feedback |
-| Step 10 | Webhook `authcapture.created` | Authoritative order fulfillment |
+| Step 10 | Webhook `authcapture.created` | Independent event notification; verify signature and evaluate merchant policy |
 
-Use both. The synchronous response is for UX. The webhook is the durable, signed confirmation — it fires even if the browser closes before your response arrives.
+The synchronous response supplies immediate payment feedback. Configured webhook delivery is independent of the browser and must be verified. This toolbox receiver logs events; fulfillment and reconciliation policy belong to a merchant implementation. The interactive walkthrough above models the inspected browser and Worker behavior without submitting a payment.
 
 ## Key Points
 

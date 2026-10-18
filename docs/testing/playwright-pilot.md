@@ -11,3 +11,14 @@ APT review rubric: user intent and goal clarity (DESIGN.md Product Intent); audi
 Agent responsibilities: coordinator owns scope/evidence; explorer reviews inventories; journey tester validates task outcomes; UX/APT and accessibility reviewers assess saved evidence; documentation author drafts only supported steps. Parallelize saved-evidence analysis; use isolated browser workers and predictable data for execution. Do not silently broaden scope into payment demos.
 
 Pilot acceptance: three outcomes pass in four environments; evidence is readable in Compass; candidates remain distinct from confirmed issues; first findings have a goal → steps → outcome → improvement → retest trace. Initial consumer contracts use version 1, compatible with existing explorers; no shared engine extraction is required yet.
+
+## Visualization and loading hardening
+
+- `pnpm test:ui` retains Chromium desktop/mobile light/dark smoke. The Quickstart pointer regression is now a required passing test with an ordinary click, not an expected failure.
+- `pnpm exec playwright test tests/browser/visualizations.spec.ts` covers both players and all retained diagram blocks in the four Chromium projects.
+- Install extra engines with `pnpm exec playwright install firefox webkit`, then run `pnpm test:ui:compat`. Its eight Firefox/WebKit projects cover desktop/narrow viewports and both themes. Narrow viewport projects are layout emulation, not actual mobile-device parity; Windows WebKit is not actual Safari/iOS testing.
+- Run `pnpm --filter @apt-anet-integration/web build`, then `pnpm check:bundle` and `pnpm test:ui:production`. The production suite verifies that the homepage defers documentation/demo/Mermaid payloads, direct routes load, and a failed route chunk offers recovery. Development-server tests alone cannot establish production chunk boundaries.
+
+Chromium source/copy tests use its native clipboard permission path. Firefox/WebKit use an explicitly injected `writeText` capture for application copy-contract coverage because the Chromium permission names are unsupported; that capture is not evidence of native OS clipboard behavior. Download checks validate SVG XML and concrete theme colors, plus full Markdown content. Every browser suite uses the same external/API/non-GET block and no live payment flows.
+
+Manual assistive-technology review and a developer comprehension study remain separate human work: use the [human review protocol](visualization-human-review.md). Actual results and limitations belong in the [hardening report](../visualizations/hardening.md); do not infer manual accessibility or measured comprehension improvement from automated green tests.

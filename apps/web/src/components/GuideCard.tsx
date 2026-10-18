@@ -29,13 +29,13 @@ const GuideCard: React.FC<GuideCardProps> = ({ guide, stepNumber, isLast }) => {
       </div>
       
       {/* Card Content */}
-      <Card className="flex-1">
+      <Card className="min-w-0 flex-1">
         <CardHeader className="pb-2">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex-1">
-              <CardTitle className="text-base flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-primary" />
-                {guide.title}
+          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4">
+            <div className="min-w-0 flex-1">
+              <CardTitle className="text-base flex items-start gap-2">
+                <BookOpen aria-hidden className="h-4 w-4 shrink-0 text-primary" />
+                <span className="min-w-0 break-words">{guide.title}</span>
               </CardTitle>
               {!expanded && guide.description && (
                 <CardDescription className="mt-1 line-clamp-2">
@@ -49,7 +49,8 @@ const GuideCard: React.FC<GuideCardProps> = ({ guide, stepNumber, isLast }) => {
                   variant="ghost"
                   size="sm"
                   onClick={() => setExpanded(!expanded)}
-                  className="gap-1 text-xs"
+                  className="scroll-mt-20 gap-1 text-xs"
+                  aria-expanded={expanded}
                 >
                   {expanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                   {expanded ? 'Collapse' : 'Expand'}

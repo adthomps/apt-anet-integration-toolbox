@@ -18,7 +18,7 @@ sequenceDiagram
     C->>A: Enters card data
     A->>A: Processes transaction
     A->>M: POST relay response to x_relay_url<br/>(transaction result fields)
-    M-->>A: HTML redirect response<br/>(&lt;html&gt;&lt;script&gt;window.location='...';&lt;/script&gt;&lt;/html&gt;)
+    M-->>A: HTML page containing a browser redirect
     A-->>B: Renders redirect HTML in browser
     B->>M: Customer lands on receipt/error page
 ```

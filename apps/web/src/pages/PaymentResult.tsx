@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { CheckCircle, XCircle, AlertCircle, ArrowLeft } from 'lucide-react';
+import { getJSON } from '@/lib/api';
 
 const FINAL_STATUSES = new Set(['approved', 'declined', 'cancelled', 'error']);
 
@@ -87,7 +88,6 @@ const PaymentResult = () => {
 
     const fetchStatusByTransaction = async (transactionId: string) => {
       try {
-        const { getJSON } = await import('@/lib/api');
         const resp = await getJSON(`/payment-status?transId=${encodeURIComponent(transactionId)}`);
         if (resp && resp.success) {
           mergeWorkerResult(resp as Record<string, unknown>);
@@ -99,7 +99,6 @@ const PaymentResult = () => {
 
     const fetchStatusByReferenceWithPolling = async (refId: string) => {
       try {
-        const { getJSON } = await import('@/lib/api');
         for (let attempt = 0; attempt < 8; attempt += 1) {
           if (cancelled) return;
           const resp = await getJSON(`/payment-status?referenceId=${encodeURIComponent(refId)}`);

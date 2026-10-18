@@ -1,7 +1,8 @@
 
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { apiExamples, methodData } from '@/data';
+import { methodData } from '@/data';
+import { apiExamples } from '@/data/content';
 import ApiExampleCard from '@/components/ApiExampleCard';
 import MethodTopNav from '@/components/MethodTopNav';
 import { Badge } from '@/components/ui/badge';

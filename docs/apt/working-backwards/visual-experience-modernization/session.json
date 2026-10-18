@@ -1,0 +1,76 @@
+{
+  "session_id": "visual-experience-modernization",
+  "created_at": "2026-10-18",
+  "updated_at": "2026-10-18",
+  "repo": "apt-anet-integration-toolbox",
+  "feature_idea": "Preserve ordered diagrams and add explicitly simulated Accept Hosted and Accept.js walkthroughs",
+  "profile": "integration-toolbox",
+  "repo_profile": "docs/apt/working-backwards/profile.md",
+  "persona": "Merchant Integration Developer (direction, unvalidated)",
+  "rubric_version": "1.1.0",
+  "current_stage": "implementation",
+  "stages": {
+    "press-release": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "press-release.md",
+      "artifact_id": "visual-experience-modernization/press-release.md"
+    },
+    "external-faq": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 2,
+      "artifact_path": "faq-external.md",
+      "artifact_id": "visual-experience-modernization/faq-external.md"
+    },
+    "internal-faq": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 1,
+      "artifact_path": "faq-internal.md",
+      "artifact_id": "visual-experience-modernization/faq-internal.md"
+    },
+    "requirements": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "requirements.md",
+      "artifact_id": "visual-experience-modernization/requirements.md"
+    },
+    "engineering-prompt": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "engineering-handoff.md",
+      "artifact_id": "visual-experience-modernization/engineering-handoff.md"
+    },
+    "readiness": {
+      "status": "complete",
+      "critic_verdict": "PASS",
+      "revision_count": 0,
+      "artifact_path": "readiness.md",
+      "artifact_id": "visual-experience-modernization/readiness.md"
+    }
+  },
+  "open_items": [
+    {
+      "id": "O1",
+      "owner": "repository maintainer",
+      "description": "Comprehension research and usage instrumentation deferred to first maintainer review after implementation",
+      "blocking": false
+    },
+    {
+      "id": "release-deferrals",
+      "owner": "repository maintainer",
+      "description": "Live sandbox smoke, deploy and rollback execution deferred; required local read-only smoke and implementation checks still pending",
+      "blocking": false
+    }
+  ],
+  "blockers": [],
+  "invocation_log": [
+    "2026-10-18 writer drafted stages in order, fresh independent critic reviewed each before next stage",
+    "2026-10-18 external FAQ revised for source filename then recorded-status lookup precision; internal FAQ wording aligned",
+    "2026-10-18 all independent verdicts PASS; approved to build, actual implementation checks not yet complete"
+  ]
+}

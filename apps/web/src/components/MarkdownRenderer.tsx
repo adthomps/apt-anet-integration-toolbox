@@ -301,7 +301,7 @@ const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className 
       }
 
       elements.push(
-        <div key={key++} className="my-3 overflow-x-auto rounded-lg border border-border">
+        <div key={key++} tabIndex={0} role="group" aria-label={`Scrollable table: ${headerRow.filter(Boolean).join(', ')}`} className="my-3 overflow-x-auto rounded-lg border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <table className="w-full text-sm border-collapse">
             {headerRow.length > 0 && (
               <thead>

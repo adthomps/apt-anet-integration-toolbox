@@ -1,99 +1,76 @@
-// Diagram markdown parser
+export type DiagramSection =
+  | { kind: 'markdown'; content: string }
+  | { kind: 'mermaid'; content: string; label: string; closed: boolean };
 
 export interface ParsedDiagram {
   title: string;
   description: string;
+  /** Single-block compatibility; new consumers use sections. */
   mermaidCode: string;
   keyPoints: string[];
   whenToUse: string[];
   rawMarkdown: string;
+  sections: DiagramSection[];
 }
 
-/**
- * Parse a diagram markdown file into structured data
- */
+/** Preserve every fence and the prose between them, including ordinary code fences. */
 export function parseDiagramMarkdown(markdown: string): ParsedDiagram {
-  const lines = markdown.split('\n');
-  
-  let title = '';
-  let description = '';
-  let mermaidCode = '';
-  const keyPoints: string[] = [];
-  const whenToUse: string[] = [];
-  
-  let currentSection = '';
-  let inMermaidBlock = false;
-  let mermaidLines: string[] = [];
-  
+  const lines = markdown.replace(/\r\n/g, '\n').split('\n');
+  const title = lines.find(line => /^# /.test(line))?.slice(2).trim() || 'Integration diagram';
+  const sections: DiagramSection[] = [];
+  let prose: string[] = [];
+  let heading = title;
+  const flush = () => {
+    if (prose.some(line => line.trim())) sections.push({ kind: 'markdown', content: prose.join('\n') });
+    prose = [];
+  };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    const trimmed = line.trim();
-    
-    // Title (# heading)
-    if (trimmed.startsWith('# ') && !title) {
-      title = trimmed.replace('# ', '');
+    const fence = /^\s*(`{3,}|~{3,})(.*)$/.exec(line);
+    if (!fence) {
+      if (/^#{1,6} /.test(line)) heading = line.replace(/^#{1,6} /, '').trim();
+      prose.push(line);
       continue;
     }
-    
-    // Section headers
-    if (trimmed.startsWith('## ')) {
-      currentSection = trimmed.replace('## ', '').toLowerCase();
-      continue;
+    const isMermaid = fence[2].trim() === 'mermaid';
+    const closing = new RegExp(`^\\s*${fence[1][0]}{${fence[1].length},}\\s*$`);
+    const content: string[] = [];
+    let closed = false;
+    if (isMermaid) flush();
+    else prose.push(line);
+    while (++i < lines.length) {
+      if (closing.test(lines[i])) { closed = true; break; }
+      content.push(lines[i]);
     }
-    
-    // Mermaid code block
-    if (trimmed === '```mermaid') {
-      inMermaidBlock = true;
-      continue;
-    }
-    
-    if (inMermaidBlock) {
-      if (trimmed === '```') {
-        inMermaidBlock = false;
-        mermaidCode = mermaidLines.join('\n');
-        mermaidLines = [];
-      } else {
-        mermaidLines.push(line);
-      }
-      continue;
-    }
-    
-    // Description (text after title, before first section)
-    if (!currentSection && title && trimmed && !trimmed.startsWith('#')) {
-      if (description) {
-        description += ' ' + trimmed;
-      } else {
-        description = trimmed;
-      }
-      continue;
-    }
-    
-    // List items in sections
-    if (trimmed.startsWith('- ')) {
-      const content = trimmed.replace(/^- \*\*([^*]+)\*\*:?\s*/, '$1: ').replace(/^- /, '');
-      
-      if (currentSection === 'key points') {
-        keyPoints.push(content);
-      } else if (currentSection === 'when to use') {
-        whenToUse.push(content);
-      }
-    }
+    if (isMermaid) sections.push({ kind: 'mermaid', content: content.join('\n'), label: heading, closed });
+    else prose.push(...content, ...(closed ? [lines[i]] : []));
   }
-  
-  return {
-    title,
-    description,
-    mermaidCode,
-    keyPoints: Array.isArray(keyPoints) ? keyPoints : [],
-    whenToUse: Array.isArray(whenToUse) ? whenToUse : [],
-    rawMarkdown: markdown,
+  flush();
+  const firstDiagram = sections.find(section => section.kind === 'mermaid');
+  const list = (name: string) => {
+    const section = markdown.split(new RegExp(`## ${name}\\s*\\r?\\n`, 'i'))[1]?.split(/\r?\n## /)[0] || '';
+    return section.split(/\r?\n/).filter(line => line.startsWith('- ')).map(line => line.slice(2));
   };
+  return { title, description: '', mermaidCode: firstDiagram?.content || '',
+    keyPoints: list('Key Points'), whenToUse: list('When to Use'), rawMarkdown: markdown, sections };
 }
 
-/**
- * Parse multiple diagram markdown files
- */
-export function parseDiagramsFromMarkdown(markdownFiles: string[] | Record<string, string>): ParsedDiagram[] {
-  const files = Array.isArray(markdownFiles) ? markdownFiles : Object.values(markdownFiles ?? {});
-  return files.map(parseDiagramMarkdown);
+export function parseDiagramsFromMarkdown(files: string[] | Record<string, string>): ParsedDiagram[] {
+  return (Array.isArray(files) ? files : Object.values(files ?? {})).map(parseDiagramMarkdown);
+}
+
+/** Readable sequence alternative; it is an explanation, never an executable Mermaid parser. */
+export function sequenceSummary(code: string): string[] {
+  const actors: Record<string, string> = {};
+  const lines = code.split('\n').map(line => line.trim());
+  for (const line of lines) {
+    const actor = /^participant\s+(\w+)(?:\s+as\s+(.+))?$/.exec(line);
+    if (actor) actors[actor[1]] = actor[2] || actor[1];
+  }
+  return lines.flatMap(line => {
+    const message = /^(\w+)\s*--?>>?\s*(\w+)\s*:\s*(.+)$/.exec(line);
+    if (message) return [`${actors[message[1]] || message[1]} → ${actors[message[2]] || message[2]}: ${message[3].replace(/<br\s*\/?\s*>/gi, ' ')}`];
+    const branch = /^(alt|else|opt|loop|par|and)\s+(.+)$/.exec(line);
+    return branch ? [`${branch[1]}: ${branch[2]}`] : [];
+  });
 }

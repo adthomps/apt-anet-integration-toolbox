@@ -1,7 +1,8 @@
 
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { aiPromptsContent, methodData } from '@/data';
+import { methodData } from '@/data';
+import { aiPromptsContent } from '@/data/content';
 import AIPromptCard from '@/components/AIPromptCard';
 import MethodTopNav from '@/components/MethodTopNav';
 import { Badge } from '@/components/ui/badge';

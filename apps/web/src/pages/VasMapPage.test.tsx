@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { MemoryRouter } from 'react-router-dom';
+import { StaticRouter } from 'react-router-dom/server';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { methodData } from '@/data';
@@ -33,7 +33,7 @@ describe('ANET to VAS synchronization', () => {
     expect(renderToStaticMarkup(<VasName id="unifiedCheckout" />)).not.toContain('<a');
   });
   it('renders complete semantic map with mapping-only products and safe navigation', () => {
-    const markup=renderToStaticMarkup(<MemoryRouter><VasMapPage /></MemoryRouter>);
+    const markup=renderToStaticMarkup(<StaticRouter location="/vas-map"><VasMapPage /></StaticRouter>);
     expect(markup).toContain('scope="col"'); expect(markup).toContain('scope="row"');
     expect(markup).toContain('overflow-x-auto'); expect(markup).toContain('<caption');
     expect(markup).toContain('href="/overview/sim"'); expect(markup).toContain('Visa SMB resource (unverified');

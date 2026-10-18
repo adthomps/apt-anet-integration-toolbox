@@ -56,3 +56,13 @@ Production resource creation and secret rotation are deployment activities, not 
 ## Security Boundary
 
 The repo is a sandbox/reference toolbox. It must not store raw cardholder data, real Authorize.net credentials, or production webhook secrets. Any production hardening must include a separate security review before deployment.
+
+## Visualization content and rendering
+
+The homepage loads the method registry and comparison metadata from `apps/web/src/data/index.ts`. Parsed guide/API/AI content lives in `data/content.ts` and loads with the relevant routes. Non-home routes use React lazy loading with a readable loading state and a route error boundary that preserves navigation and offers reload. `PaymentResult` imports the shared API helper normally within its deferred route; its API calls and status logic are unchanged. The Vite build manifest supports a budget over the entry's entire static JavaScript import closure, rather than only the largest file.
+
+Method diagram Markdown is parsed as ordered prose and Mermaid sections; each fenced diagram renders independently. Mermaid is lazy-loaded under strict security, with serialized theme configuration/rendering, unique render IDs, and stale-result protection. Current semantic tokens are embedded into generated SVG so downloads use the displayed theme. Existing method routes, source views, and document exports remain available.
+
+Accept Hosted and Accept.js add local typed definitions under `apps/web/src/data/flows/`, sharing `FlowWalkthrough` and a pure playback state machine. Overview and technical details use the same steps; scenarios are explicit simulated outcomes with implementation evidence. The player makes no network requests and has no connection to payment demo state. Hosted result lookup reads recorded D1/KV status; it must not be described as fresh gateway reconciliation. Independent notification guidance is outside the playback sequence and does not claim order fulfillment.
+
+See [visualization standards](docs/visualizations/standards.md), [audit and backlog](docs/visualizations/README.md), and the independently passed [Working Backwards package](docs/apt/working-backwards/visual-experience-modernization/README.md).

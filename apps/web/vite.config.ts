@@ -8,6 +8,9 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: Number(process.env.FRONTEND_PORT) || 8081,
+    hmr: mode === 'test' ? false : undefined,
+    // Vite 5 still creates the WS server when hmr=false; node tests do not need it.
+    ws: mode === 'test' ? false : undefined,
   },
   plugins: (() => {
     const p: any[] = [react()];
@@ -23,6 +26,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
+    manifest: true,
     chunkSizeWarningLimit: 700
   }
 }));

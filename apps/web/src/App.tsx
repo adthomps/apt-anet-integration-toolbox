@@ -1,41 +1,41 @@
+import { lazy, Suspense } from 'react';
+import { useLocation } from 'react-router-dom';
+import RouteBoundary from './components/RouteBoundary';
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage";
-import OverviewPage from "./pages/OverviewPage";
-import DemoPage from "./pages/DemoPage";
-import GuidePage from "./pages/GuidePage";
-import ApiExamplesPage from "./pages/ApiExamplesPage";
-import AIExamplesPage from "./pages/AIExamplesPage";
-import DiagramsPage from "./pages/DiagramsPage";
-import FeatureMatrixPage from "./pages/FeatureMatrixPage";
-import ReferencePage from "./pages/ReferencePage";
-import WebhookHealthPage from "./pages/WebhookHealthPage";
-import DiagnosticsPage from "./pages/DiagnosticsPage";
-import SilentPostActivityPage from "./pages/SilentPostActivityPage";
-import ReturnPolicyPage from "./pages/ReturnPolicyPage";
-import CancelPolicyPage from "./pages/CancelPolicyPage";
-import VasMapPage from "./pages/VasMapPage";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 
-import NotFound from "./pages/NotFound";
-import PaymentResult from "./pages/PaymentResult";
-import ReceiptMethodsPage from "./pages/ReceiptMethodsPage";
 
-import OrderDetails from "./pages/OrderDetails";
+
+const OverviewPage = lazy(() => import('./pages/OverviewPage'));
+const DemoPage = lazy(() => import('./pages/DemoPage'));
+const GuidePage = lazy(() => import('./pages/GuidePage'));
+const ApiExamplesPage = lazy(() => import('./pages/ApiExamplesPage'));
+const AIExamplesPage = lazy(() => import('./pages/AIExamplesPage'));
+const DiagramsPage = lazy(() => import('./pages/DiagramsPage'));
+const FeatureMatrixPage = lazy(() => import('./pages/FeatureMatrixPage'));
+const ReferencePage = lazy(() => import('./pages/ReferencePage'));
+const WebhookHealthPage = lazy(() => import('./pages/WebhookHealthPage'));
+const DiagnosticsPage = lazy(() => import('./pages/DiagnosticsPage'));
+const SilentPostActivityPage = lazy(() => import('./pages/SilentPostActivityPage'));
+const ReturnPolicyPage = lazy(() => import('./pages/ReturnPolicyPage'));
+const CancelPolicyPage = lazy(() => import('./pages/CancelPolicyPage'));
+const VasMapPage = lazy(() => import('./pages/VasMapPage'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const PaymentResult = lazy(() => import('./pages/PaymentResult'));
+const ReceiptMethodsPage = lazy(() => import('./pages/ReceiptMethodsPage'));
+const OrderDetails = lazy(() => import('./pages/OrderDetails'));
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <SiteHeader />
+const PageRoutes = () => {
+  const { pathname } = useLocation();
+  return <RouteBoundary key={pathname}><Suspense fallback={<main className="mx-auto max-w-5xl p-6" role="status">Loading page…</main>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/overview/:methodId" element={<OverviewPage />} />
@@ -59,6 +59,17 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+  </Suspense></RouteBoundary>;
+};
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <SiteHeader />
+        <PageRoutes />
         <SiteFooter />
       </BrowserRouter>
     </TooltipProvider>

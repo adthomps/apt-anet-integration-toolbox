@@ -25,7 +25,11 @@
     "test:ui": "playwright test --grep @smoke",
     "audit:ui": "playwright test --grep @explore",
     "typecheck:ui": "pnpm --filter @apt-anet-integration/web exec tsc --project ../../tsconfig.playwright.json",
-    "playwright:install": "playwright install chromium"
+    "playwright:install": "playwright install chromium",
+    "test:ui:compat": "playwright test --config playwright.compat.config.ts",
+    "test:ui:production": "playwright test --config playwright.production.config.ts",
+    "check:bundle": "node scripts/check-web-bundle-budget.mjs",
+    "test:bundle": "node --test scripts/check-web-bundle-budget.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
