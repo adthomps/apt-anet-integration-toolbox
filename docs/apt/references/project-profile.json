@@ -1,19 +1,198 @@
 {
+  "inventory_version": 2,
   "project": "apt-anet-integration-toolbox",
-  "purpose": "Unified Authorize.net integration toolbox for retained sandbox and demo methods.",
+  "purpose": "Authorize.Net API and hosted-solution definitions, demos, and samples. Feeds apt-anet-training.",
+  "description": "APT-style reference toolbox and pnpm monorepo for secure Authorize.net payment integrations: a Vite + React + TypeScript + Tailwind documentation and demo app, a Hono Cloudflare Worker with sandbox payment, profile, webhook, and Silent Post routes under /api/*, Cloudflare D1 and KV for retained payment and session metadata, and shared config, ui, and utils packages. The method registry (methodData in apps/web/src/data/index.ts) holds 15 methods: Accept.js, Accept UI, Accept Hosted, Accept Customer, SIM, DPM, Simple Checkout, Invoicing, Silent Post, XML / JSON API, SOAP API, REST / Webhooks, AIM / NVP API, OAuth 2.0, and Medusa Commerce.",
   "audience": [
-    "developers",
-    "integration reviewers",
+    "developers building or reviewing Accept Hosted, AcceptJS, AcceptUI, Accept Customer, SIM, DPM, Simple Checkout, and Invoicing flows",
+    "maintainers validating Cloudflare Pages and Workers deployment behavior",
+    "reviewers auditing API, UX, testing, and operations readiness before promoting changes",
     "APT maintainers"
   ],
   "adoption_mode": "apply",
   "principles_demonstrated": [
-    "thinking-before-building",
-    "design-complete-behavior",
-    "api-first",
-    "security-built-in",
-    "validate-before-release"
+    "thinking",
+    "design",
+    "api",
+    "security",
+    "quality-testing"
   ],
+  "repository_type": "monorepo",
+  "ownership": {
+    "owner": "APT",
+    "profile_maintainer": "Authorize.Net Integration Toolbox maintainers"
+  },
+  "architecture": {
+    "summary": "The browser UI submits payment and profile actions through apps/web/src/lib/api.ts; the Worker receives them on /api/*, validates and normalizes requests, calls Authorize.net where applicable, and persists status and response metadata in D1 with KV fallback for select retained flows; the UI polls or reads status and renders success and error states.",
+    "components": [
+      "apps/web (@apt-anet-integration/web): route-driven Vite + React UI with method content under src/content/<methodId>/, demos, simulator launchers, the /vas-map counterpart page, webhook and Silent Post activity dashboards, and the API client.",
+      "apps/worker (@apt-anet-integration/worker): Hono API routes under /api/* (process payment, payment status, Accept Hosted, Accept Customer, test auth, legacy form signature, diagnostics, webhook events, Silent Post events), GET /health, migration SQL, and Worker tests.",
+      "packages/config (@apt-anet-integration/config): shared repo, Pages, Worker, and environment constants.",
+      "packages/ui (@apt-anet-integration/ui): shared UI package placeholder for reusable APT primitives.",
+      "packages/utils (@apt-anet-integration/utils): pure shared helpers.",
+      "scripts/: local dev, smoke testing, deployment, Wrangler version, and web bundle budget helpers.",
+      "tests/browser and playwright*.config.ts: Playwright smoke, explore, compatibility, and production UI suites configured by config/sites.json, config/tests.json, and config/compass.json."
+    ],
+    "runtime_model": "The web app is a static Vite bundle (apps/web/dist) on Cloudflare Pages project apt-anet-integration-toolbox (anet.appliedpracticalthinking.com and apt-anet-integration-toolbox.pages.dev). It calls the Worker through VITE_API_BASE, defaulting to the workers.dev URL. Worker apt-anet-integration-toolbox-worker is the only deployed Worker and serves both sandbox and production traffic; it binds APT_ANET_INTEGRATION_D1 (database apt-anet-integration) and APT_ANET_INTEGRATION_KV, and restricts CORS to CORS_ORIGINS.",
+    "deployment_model": "Pages deploys apps/web/dist; the Worker deploys from apps/worker/wrangler.toml with --env production to workers.dev (no custom routes yet). An [env.sandbox] block defines a future separate sandbox Worker that is not deployed. Production and sandbox values are managed through Wrangler vars and secrets. GitHub Actions check.yml validates but does not deploy; Cloudflare Pages CI uses a frozen install."
+  },
+  "runtime": {
+    "summary": "Install with pnpm, run the web app on port 8081 and the Worker with wrangler dev --local on 8787, keep sandbox credentials in .dev.vars, and validate with check:design, typecheck, lint, test, test:bundle, build, and check:bundle (all run by validate:apt).",
+    "requirements": [
+      {
+        "name": "Node.js",
+        "declared": ">=20 in package.json engines",
+        "recommended": "Node.js 20, matching the check workflow",
+        "verified_by": "package.json; .github/workflows/apt-check.yml; .github/workflows/check.yml"
+      },
+      {
+        "name": "Package manager",
+        "declared": "pnpm@9.0.0 in package.json; engines pnpm >=9",
+        "recommended": "pnpm@9.0.0; run pnpm install --frozen-lockfile after changing pnpm.overrides (which pin @swc/core to 1.15.33)",
+        "verified_by": "package.json packageManager; README.md"
+      },
+      {
+        "name": "Cloudflare runtime",
+        "declared": "Wrangler Worker config with production and sandbox environments, D1 and KV bindings",
+        "recommended": "Confirm KV and D1 ids before deploying to a different Cloudflare account; check the Wrangler version with scripts/check-wrangler-version.ps1",
+        "verified_by": "apps/worker/wrangler.toml; README.md"
+      },
+      {
+        "name": "Authorize.net credentials",
+        "declared": "API login IDs, transaction key, client key, and webhook signature keys as Worker secrets",
+        "recommended": "Sandbox credentials in .dev.vars locally; never commit secrets",
+        "verified_by": "apps/worker/README-SECRETS.md; apps/worker/envs.example"
+      }
+    ],
+    "package_manager": "pnpm workspace; root scripts run recursively over @apt-anet-integration/* or filter the web and worker packages.",
+    "local_server": "pnpm dev:web serves the web app on port 8081; pnpm dev:worker runs wrangler dev --local on port 8787; pnpm dev:all runs both. Set VITE_API_BASE=http://127.0.0.1:8787 to use the local Worker.",
+    "build": "pnpm build runs the web Vite build into apps/web/dist and the Worker wrangler deploy --dry-run build.",
+    "deployment": "pnpm deploy:worker deploys the Worker with --env production; pnpm --filter @apt-anet-integration/worker run pages:deploy uploads apps/web/dist to the Pages project on main. Verify with the PowerShell smoke suites."
+  },
+  "local_cloudflare": {
+    "status": "Partial. Blueprint: [docs/plans/local-cloudflare.md](plans/local-cloudflare.md).",
+    "local_command": "from `apps/worker`, `pnpm dev` runs `wrangler dev --local --port 8787`. The web app is `pnpm dev` on port 8081.",
+    "fix": "the web client defaults to `https://apt-anet-integration-toolbox-worker.apt-account.workers.dev` unless `VITE_API_BASE` is set. The default D1 and KV ids are remote and have no preview ids. Set `VITE_API_BASE=http://127.0.0.1:8787` and use a local env that does not require the remote database. Keep sandbox credentials in `.dev.vars`."
+  },
+  "commands": [
+    { "name": "Install dependencies", "category": "setup", "command": "pnpm install", "purpose": "Install workspace dependencies (CI and Cloudflare Pages use --frozen-lockfile).", "mutates": true, "applicability": "applicable" },
+    { "name": "dev", "category": "run", "command": "pnpm run dev", "purpose": "Start the web app on port 8081 (same as dev:web).", "mutates": false, "applicability": "applicable" },
+    { "name": "dev:web", "category": "run", "command": "pnpm run dev:web", "purpose": "Start the Vite web app on port 8081.", "mutates": false, "applicability": "applicable" },
+    { "name": "dev:worker", "category": "run", "command": "pnpm run dev:worker", "purpose": "Start the Worker with wrangler dev --local on port 8787.", "mutates": false, "applicability": "applicable" },
+    { "name": "dev:all", "category": "run", "command": "pnpm run dev:all", "purpose": "Start the web app and Worker in parallel.", "mutates": false, "applicability": "applicable" },
+    { "name": "preview", "category": "run", "command": "pnpm run preview", "purpose": "Serve the built web app with vite preview.", "mutates": false, "applicability": "applicable" },
+    { "name": "build", "category": "build", "command": "pnpm run build", "purpose": "Build the web app into apps/web/dist and dry-run the Worker deploy build.", "mutates": true, "applicability": "applicable" },
+    { "name": "lint", "category": "validate", "command": "pnpm run lint", "purpose": "Run ESLint for the web app; Worker lint is handled by typecheck.", "mutates": false, "applicability": "applicable" },
+    { "name": "typecheck", "category": "validate", "command": "pnpm run typecheck", "purpose": "Run tsc --noEmit for the web app and Worker.", "mutates": false, "applicability": "applicable" },
+    { "name": "test", "category": "test", "command": "pnpm run test", "purpose": "Run Vitest for the web app and Worker.", "mutates": false, "applicability": "applicable" },
+    { "name": "check:design", "category": "validate", "command": "pnpm run check:design", "purpose": "Run the managed APT design governance check.", "mutates": false, "applicability": "applicable" },
+    { "name": "check:bundle", "category": "validate", "command": "pnpm run check:bundle", "purpose": "After a web build, check the static JavaScript import graph against scripts/web-bundle-budget.json (dynamic route and Mermaid chunks excluded).", "mutates": false, "applicability": "applicable" },
+    { "name": "test:bundle", "category": "test", "command": "pnpm run test:bundle", "purpose": "Run node:test for the bundle budget helper.", "mutates": false, "applicability": "applicable" },
+    { "name": "validate:apt", "category": "validate", "command": "pnpm run validate:apt", "purpose": "Run lint, typecheck, tests, build, Worker dry-run build, bundle checks, and AI-readiness validation.", "mutates": true, "applicability": "applicable" },
+    { "name": "validate:ai", "category": "validate", "command": "pnpm run validate:ai", "purpose": "Run the APT AI-readiness validator from ../apt-principles-agents against this repo.", "mutates": false, "applicability": "applicable" },
+    { "name": "playwright:install", "category": "setup", "command": "pnpm run playwright:install", "purpose": "Install the Playwright Chromium browser.", "mutates": true, "applicability": "applicable" },
+    { "name": "test:ui", "category": "test", "command": "pnpm run test:ui", "purpose": "Run Playwright @smoke UI tests.", "mutates": false, "applicability": "applicable" },
+    { "name": "audit:ui", "category": "audit", "command": "pnpm run audit:ui", "purpose": "Run Playwright @explore UI audits; reports land in the ignored reports/ folder.", "mutates": true, "applicability": "applicable" },
+    { "name": "typecheck:ui", "category": "validate", "command": "pnpm run typecheck:ui", "purpose": "Type-check the Playwright suites with tsconfig.playwright.json.", "mutates": false, "applicability": "applicable" },
+    { "name": "test:ui:compat", "category": "test", "command": "pnpm run test:ui:compat", "purpose": "Run the Playwright compatibility suite.", "mutates": false, "applicability": "applicable" },
+    { "name": "test:ui:production", "category": "test", "command": "pnpm run test:ui:production", "purpose": "Run the Playwright suite against production.", "mutates": false, "applicability": "applicable" },
+    { "name": "deploy:worker", "category": "deploy", "command": "pnpm run deploy:worker", "purpose": "Deploy apt-anet-integration-toolbox-worker with --env production.", "mutates": true, "applicability": "applicable" },
+    { "name": "Deploy Pages", "category": "deploy", "command": "pnpm --filter @apt-anet-integration/worker run pages:deploy", "purpose": "Upload apps/web/dist to the apt-anet-integration-toolbox Pages project on branch main.", "mutates": true, "applicability": "applicable" },
+    { "name": "Smoke suite (production)", "category": "test", "command": "powershell -File scripts/smoke-suite-prod.ps1", "purpose": "Run the production smoke suite against the deployed Worker.", "mutates": false, "applicability": "applicable" },
+    { "name": "Smoke suite (local Worker)", "category": "test", "command": "powershell -File scripts/smoke-suite-local.ps1", "purpose": "Run the smoke suite against the local Worker.", "mutates": false, "applicability": "applicable" },
+    { "name": "Check VAS alignment", "category": "validate", "command": "", "purpose": "After changing vasCounterparts, a method name, or the registry, run pnpm check:alignment in ../apt-vas-integration-toolbox; it is not a script in this repo.", "mutates": false, "applicability": "not-applicable" },
+    { "name": "Distribute reusable APT assets", "category": "distribute", "command": "", "purpose": "Not applicable; managed APT assets are distributed by apt-principles-agents into .apt/.", "mutates": false, "applicability": "not-applicable" }
+  ],
+  "structure": [
+    { "path": "apps/web/", "purpose": "Route-driven UI, method content, demos, simulator launchers, VAS map, activity dashboards, and the API client.", "authority": "canonical", "maintenance": "authored" },
+    { "path": "apps/web/src/data/index.ts", "purpose": "Method registry (methodData), the source of truth for which methods the toolbox covers.", "authority": "canonical", "maintenance": "authored" },
+    { "path": "apps/worker/", "purpose": "Hono Worker routes under /api/*, migrations, tests, secrets guide, and wrangler config.", "authority": "canonical", "maintenance": "authored" },
+    { "path": "apps/worker/migrations/", "purpose": "D1 SQL migrations for transactions, gateway fields, customer profiles, webhook events, and Silent Post events.", "authority": "operational", "maintenance": "authored" },
+    { "path": "packages/", "purpose": "Shared config, ui (placeholder), and utils packages.", "authority": "canonical", "maintenance": "authored" },
+    { "path": "scripts/", "purpose": "Local dev, smoke testing, deploy, Wrangler version, and web bundle budget helpers, plus hosted-original references.", "authority": "operational", "maintenance": "authored" },
+    { "path": "tests/", "purpose": "Playwright browser suites.", "authority": "supporting", "maintenance": "authored" },
+    { "path": "config/", "purpose": "Playwright explorer configuration: sites, tests, and compass comparisons.", "authority": "operational", "maintenance": "authored" },
+    { "path": "docs/", "purpose": "Repository governance, deployment, testing, worker endpoints, VAS method map, visualizations, plans, and docs/apt adoption, decisions, personas, Working Backwards packages, and reports.", "authority": "local", "maintenance": "mixed" },
+    { "path": "docs/hosted-toolbox-reference/", "purpose": "Preserved hosted-method source reference material.", "authority": "archived", "maintenance": "authored" },
+    { "path": "apt-core/", "purpose": "APT standards and readiness checklists copied into this repo.", "authority": "supporting", "maintenance": "authored" },
+    { "path": "ARCHITECTURE.md DESIGN.md CONTRIBUTING.md README-QuickCommands.md", "purpose": "Architecture, design model, contribution rules, and quick command reference.", "authority": "local", "maintenance": "authored" },
+    { "path": "reports/", "purpose": "Ignored local Playwright and analysis reports.", "authority": "generated", "maintenance": "generated" },
+    { "path": ".apt/ .agents/ .claude/ .codex/ .cursor/ .gemini/ .github/", "purpose": "Managed APT assets, tool adapters, GitHub agent definitions, and workflows.", "authority": "adapter", "maintenance": "tool-managed" },
+    { "path": ".apt-backups/", "purpose": "Recovery copies created by managed-asset repair operations.", "authority": "archived", "maintenance": "tool-managed" }
+  ],
+  "integrations": [
+    "Authorize.net APIs for retained Accept Suite flows and transaction processing.",
+    "Authorize.net hosted and legacy flows for SIM, DPM, Simple Checkout, and Invoicing demos and reference.",
+    "Cloudflare Workers runtime hosts the API (apt-anet-integration-toolbox-worker on workers.dev).",
+    "Cloudflare Pages project apt-anet-integration-toolbox hosts the frontend.",
+    "Cloudflare D1 (APT_ANET_INTEGRATION_D1, database apt-anet-integration) stores relational payment, profile, webhook, and Silent Post metadata.",
+    "Cloudflare KV (APT_ANET_INTEGRATION_KV) holds key-value fallback state.",
+    "Secrets: AUTHORIZE_NET_API_LOGIN_ID (per environment via ANET__API_LOGIN_ID_CAS / ANET__API_LOGIN_ID_PROD; also used to match a Silent Post delivery's x_login to a credential set, since Silent Post has no signature header), AUTHORIZE_NET_TRANSACTION_KEY, and AUTHORIZE_NET_CLIENT_KEY.",
+    "Secrets: ANET_SIGNATURE_KEY_CAS and ANET_SIGNATURE_KEY_PROD are both set on the single production Worker because one shared webhook URL serves sandbox and production traffic, and the receiver checks signatures against both; WEBHOOK_SIGNATURE_KEY is a legacy single-key fallback used only if neither is set.",
+    "Operational endpoints: GET /health and the /api/* mount.",
+    "Authorize.net Webhooks (independent of any one integration method): POST /api/webhooks/authorize-net receiver, GET /api/webhooks/health, and GET /api/webhooks/events with each event tagged by matched credential set; the /reference/webhooks/activity dashboard has expandable payload rows and environment and event-type filters, and no reachability self-test.",
+    "Silent Post (SIM/DPM): POST /api/silent-post logs a summary row per delivery and GET /api/silent-post/events returns date, transaction ID, response code, and matched credential set without the full payload; dashboard at /reference/silent-post/activity.",
+    "SIM/DPM receipt and relay HTML return flows are handled by standalone callback Workers, not the integration Worker.",
+    "VITE_VAS_TOOLBOX_URL optionally links each method's Visa Acceptance Solutions SMB counterparts to apt-vas-integration-toolbox; without it names show as plain text.",
+    "VAS mapping (2026-10-11): the static /vas-map page and method cards match the 13 offered VAS methods; additional products are planning rows only; support, evidence, and readiness are separate (docs/vas-method-map.md and the independently passed vas-mapping-sync package). No ANET method, demo, or Worker route changed.",
+    "VAS acceptance references (2026-10-11): the VAS mirror has 14 methods including Flex API v2, whose SMB support is Unknown with no ANET counterpart or catalog link. Unified Checkout listing evidence is Verified (not API parity or entitlement); Microform owner Yes is pending. The ANET registry keeps 15 methods and all reverse mapping roles. Broader VAS references and the three-option comparison live in the VAS toolbox, gated by ../apt-vas-integration-toolbox/docs/apt/working-backwards/acceptance-integration-options/critic-review.md (independent PASS). No payment demos or runtime routes were added.",
+    "This toolbox feeds apt-anet-training; counterpart changes are matched in apt-vas-integration-toolbox.",
+    "GitHub Actions check.yml runs check:design, typecheck, lint, test, test:bundle, build, and check:bundle on Node 20; apt-check.yml runs the APT check."
+  ],
+  "source_boundaries": {
+    "canonical": [
+      "The method registry (methodData in apps/web/src/data/index.ts) is the source of truth for covered methods and must match the README list.",
+      "apps/web owns UI, method content, and the API client; apps/worker owns /api/* routes, D1/KV access, and migrations.",
+      "docs/ owns repository-specific governance; docs/apt owns local adoption records, decisions, personas, and Working Backwards packages.",
+      "apt-principles-agents (sibling repo, https://github.com/adthomps/apt-principles-agents), not this repository, owns canonical APT doctrine and managed assets."
+    ],
+    "generated": [
+      ".apt/ and platform folders are installed by apt-principles-agents; do not edit them here.",
+      "docs/project-context.md is generated from this profile.",
+      "apps/web/dist/, local Wrangler state, and reports/ are generated and must not be committed."
+    ],
+    "archived": [
+      "docs/hosted-toolbox-reference/ preserves hosted-method source references.",
+      ".apt-backups/ holds recoverable managed-asset backups and is not active source."
+    ]
+  },
+  "constraints": [
+    "All frontend-to-Worker calls go through apps/web/src/lib/api.ts.",
+    "Worker JSON endpoints stay under /api/* and return stable success/data or success/error envelopes.",
+    "Keep hosted receipt, relay, and Silent Post endpoints compatible with browser form return flows.",
+    "Do not commit secrets, .dev.vars, generated build output, local Wrangler state, or real cardholder data.",
+    "Use the apt-anet-integration-* prefix for Cloudflare resources and APT_ANET_INTEGRATION_* for bindings.",
+    "Preserve behavior before refactors and document assumptions and evidence in reviews.",
+    "Update docs when commands, deployment steps, route contracts, or method scope change.",
+    "Treat Authorize.net examples as sandbox and reference material unless production readiness is explicitly requested.",
+    "Do not reintroduce Unified Checkout or Visa webhook demos, Worker routes, or runtime integration; owner-requested static counterpart cards and /vas-map references are allowed.",
+    "New developer-facing work (a new method or demo, guidance that changes what a developer builds, or a counterpart mapping change) needs a Working Backwards package with an independent critic PASS before code.",
+    "Keep counterpart pairs, the 14-name VAS mirror, support and catalog metadata, label-only products, and productMappings synchronized with apt-vas-integration-toolbox.",
+    "This repo handles payment workflows: maintain PCI-safe boundaries and avoid plaintext card handling.",
+    "Changing pnpm.overrides reinstalls every node_modules folder; stop dev servers, run pnpm install, then pnpm install --frozen-lockfile to confirm the lockfile agrees.",
+    "Known risk: Accept.js and Accept UI share the /process-payment route and full browser sandbox acceptance remains to be recorded; the unused accept-webhook route was removed because nothing registered it as an external callback.",
+    "Known risk: smoke and deploy scripts can drift from runtime paths if apps/worker or the /api mount changes.",
+    "Known risk: debug-heavy payment route logging can expose unnecessary operational detail unless tightened.",
+    "Known risk: Worker tests are weighted toward negative-path checks and need broader happy-path coverage.",
+    "Known risk: migration SQL includes duplicated table blocks and should be normalized in a follow-up."
+  ],
+  "evidence": [
+    { "path": "README.md", "supports": "Method registry list, structure, commands, dependency notes, runtime names, and APT alignment." },
+    { "path": "AGENTS.md", "supports": "Working rules, Working Backwards gate, validation set, agent routing, definition of done, and static VAS reference allowance." },
+    { "path": "package.json", "supports": "Scripts, package manager, engines, and pnpm overrides." },
+    { "path": "docs/project-identity.md", "supports": "Project name and description." },
+    { "path": "ARCHITECTURE.md", "supports": "Architecture and data flow." },
+    { "path": "apps/worker/wrangler.toml", "supports": "Worker name, environments, D1/KV bindings, CORS origins, and webhook key notes." },
+    { "path": "apps/worker/src/index.ts", "supports": "Route registration, /api mount, and /health." },
+    { "path": "apps/web/src/lib/api.ts", "supports": "VITE_API_BASE handling and default Worker URL." },
+    { "path": "docs/vas-method-map.md", "supports": "VAS method mapping." },
+    { "path": "docs/worker-endpoints.md", "supports": "Worker endpoint contracts." },
+    { "path": "docs/deployment/cloudflare.md", "supports": "Cloudflare deployment steps." },
+    { "path": ".github/workflows/check.yml", "supports": "CI validation steps on Node 20." },
+    { "path": ".github/workflows/apt-check.yml", "supports": "APT check workflow." },
+    { "path": ".apt/installation.json", "supports": "Installed APT manifests and managed files." }
+  ],
+  "last_verified": "2026-10-21",
   "maturity": "active",
   "showcase": {
     "include": false,
